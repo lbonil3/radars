@@ -57,6 +57,19 @@ function serve() {
       await p.locator('#sheet [data-star]').click(); await p.waitForTimeout(150);
       await p.fill('#sheet textarea[name="notes"]', 'smoke note'); await p.click('#sheet [data-capsave]'); await p.waitForTimeout(150);
       must(await p.evaluate((i) => i in JSON.parse(localStorage.getItem('radar.watch') || '{}') && JSON.parse(localStorage.getItem('radar.capture'))[i].notes === 'smoke note', id), 'star or note not saved');
+      // go / no-go check, past projects, and the letter draft
+      await p.click('#sheet [data-gng]'); await p.waitForTimeout(150);
+      must(await p.isVisible('#gngBox .gng') && await p.locator('#gngBox .gngrows li').count() > 2, 'go / no-go panel');
+      await p.click('#sheet [data-draft]'); await p.waitForTimeout(150);
+      must(await p.isVisible('#letterText') && /pleased to submit/.test(await p.inputValue('#letterText')), 'letter draft');
+      await p.click('#letterSheet [data-firm-open]'); await p.waitForTimeout(150);
+      await p.fill('#projPaste', 'Brays Bayou channel\tHCFCD\t2024\tDrainage design\t\tFinal PS&E'); await p.click('[data-proj-paste]'); await p.waitForTimeout(150);
+      must(await p.locator('#firmSheet .projrow').count() === 1, 'pasted project listed');
+      must(await p.evaluate(() => JSON.parse(localStorage.getItem('radar.firm')).projects[0].client === 'HCFCD'), 'project saved');
+      await p.keyboard.press('Escape'); await p.waitForTimeout(150);
+      must(await p.isHidden('#firmSheet') && await p.isVisible('#sheet'), 'Escape closes only the top sheet');
+      await p.click('#gngBox [data-gng-save]'); await p.waitForTimeout(200);
+      must(await p.evaluate((i) => /Go \/ no-go check/.test(JSON.parse(localStorage.getItem('radar.capture'))[i].reason), id), 'decision saved from the check');
       await p.keyboard.press('Escape'); await p.waitForTimeout(150);
       await p.click('#btnMore'); await p.waitForTimeout(150);
       must(await p.isVisible('#adv') && await p.isVisible('#btnFit') && await p.isVisible('#syncBar'), 'drawer rows');

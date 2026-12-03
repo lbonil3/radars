@@ -192,3 +192,35 @@ html[data-theme] body.radar .brief{margin:0 0 14px}
 .toast[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{.tabs,.filterbar,.rtop .tools,.star,#moreRows{display:none!important}}
+
+/* go / no-go check and proposal starter */
+.stools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:-6px 0 14px}
+.radar .btn.tool{min-height:44px;font-size:14px;background:var(--tint);border-color:color-mix(in srgb,var(--acc) 35%,var(--line))}
+.radar .btn.tool span{color:var(--acc);font-size:16px}
+@media (max-width:420px){.stools{grid-template-columns:1fr}}
+.gng{margin:0 0 14px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);position:relative;overflow:hidden}
+.gng::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--faint)}
+.gng-go::before{background:var(--ok)}.gng-nogo::before{background:var(--bad)}.gng-maybe::before{background:var(--warn)}.gng-track::before{background:var(--acc)}
+.gnghead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.gnghead>div{display:grid;gap:1px}
+.gngk{font-size:11.5px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.gngv{font-size:22px;letter-spacing:-.02em}
+.gng-go .gngv{color:var(--ok)}.gng-nogo .gngv{color:var(--bad)}.gng-maybe .gngv{color:var(--warn)}.gng-track .gngv{color:var(--acc)}
+.gngl{font-size:13.5px;color:var(--dim)}
+.gngrows{list-style:none;margin:12px 0;padding:0;display:grid;gap:6px;font-size:14px}
+.gngrows li{display:grid;grid-template-columns:20px 1fr;gap:6px;align-items:start}
+.gngrows i{font-style:normal;font-weight:800;text-align:center}
+.gngrows .t-plus i{color:var(--ok)}.gngrows .t-minus i{color:var(--bad)}.gngrows .t-info i{color:var(--faint)}
+.gngfacts{margin:8px 0;padding-top:10px;border-top:1px solid var(--line)}
+.gngfacts dd.est{color:var(--warn);font-weight:600}
+.toolsheet .fitcard{max-width:720px}
+.toolsheet .letter{min-height:340px;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap}
+.toolsheet .capgrid{margin-bottom:6px}
+.toolsheet .caprow.full,.toolsheet .full{grid-column:1/-1}
+.projlist{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:8px}
+.projrow{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+.projrow>div{display:grid;gap:2px;min-width:0}
+.projrow .pdesc{font-size:13px;color:var(--dim)}
+.projform{padding:12px;border:1px solid var(--acc);border-radius:12px;margin-bottom:10px}
+.toolsheet .capgrid input,.toolsheet .capgrid textarea{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);padding:8px 10px;font-size:14px;color:var(--ink);width:100%}
+.toolsheet .capgrid label{display:grid;gap:4px;font-size:12.5px;color:var(--dim)}

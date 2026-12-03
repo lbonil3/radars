@@ -131,4 +131,5 @@ for (const a of ['national', 'texas']) {
   assert.ok(/location\.replace\('\.\.\/radar\/'/.test(fs.readFileSync(path.join(ROOT, a, 'index.html'), 'utf8')), a + ' forwards to Radar');
   assert.ok(/registration\.unregister\(\)/.test(fs.readFileSync(path.join(ROOT, a, 'sw.js'), 'utf8')), a + ' sw unregisters');
 }
+require('./test-tools.js');
 console.log('radar tests passed');
