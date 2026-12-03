@@ -51,8 +51,8 @@ function build(now) {
   const np = nat.map(readNow), npPrev = nat.map((f) => readAt(rev, f));
   const staleOf = (g) => { const f = F.freshness(g, now); return f.stale ? f.text.replace(' ago', '') : null; };
   const prof = FIT ? FIT.DEFAULT_PROFILE : null;
-  const s1 = section({ name: 'Texas Opportunity', app: SITE + 'texas/', today, cur: texasSet(tx), prev: txPrev ? texasSet(txPrev) : null, due: (r) => r.date, where: (r) => (r.county ? r.county + ' County' : ''), stale: tx && staleOf(tx.generatedAt), fit: FIT ? (r) => FIT.score(FIT.texasFacts(r), prof).score : null });
-  const s2 = section({ name: 'National Radar', app: SITE + 'national/', today, cur: nationalSet(np[0], np[1], np[2]), prev: npPrev[0] ? nationalSet(npPrev[0], npPrev[1], npPrev[2]) : null, due: natDue, where: (r) => r.state || '', stale: np[0] && staleOf(np[0].generatedAt), fit: FIT ? (r) => FIT.score(FIT.nationalFacts(r), prof).score : null });
+  const s1 = section({ name: 'Radar: Texas local', app: SITE + 'radar/', today, cur: texasSet(tx), prev: txPrev ? texasSet(txPrev) : null, due: (r) => r.date, where: (r) => (r.county ? r.county + ' County' : ''), stale: tx && staleOf(tx.generatedAt), fit: FIT ? (r) => FIT.score(FIT.texasFacts(r), prof).score : null });
+  const s2 = section({ name: 'Radar: Nationwide', app: SITE + 'radar/', today, cur: nationalSet(np[0], np[1], np[2]), prev: npPrev[0] ? nationalSet(npPrev[0], npPrev[1], npPrev[2]) : null, due: natDue, where: (r) => r.state || '', stale: np[0] && staleOf(np[0].generatedAt), fit: FIT ? (r) => FIT.score(FIT.nationalFacts(r), prof).score : null });
   const d = new Date(Date.parse(today + 'T12:00:00Z')).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
   const md = '## ' + d + '\n\n' + s1.md + '\n' + s2.md + '\n<sub>Amounts and dates are as each source states them. Every link goes to the source notice.</sub>\n';
   const quiet = !s1.newCount && !s2.newCount && !s1.closingCount && !s2.closingCount && !s1.stale && !s2.stale;

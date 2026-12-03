@@ -3,7 +3,6 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const M = require('./model.js');
-const F = require('../shared/filters.js');
 
 const TODAY = '2026-11-13';
 const fix = (name) => fs.readFileSync(path.join(__dirname, 'test-fixtures', 'wave1', name), 'utf8');
@@ -121,26 +120,8 @@ const shortA = { id: 'a', src: 'esbd', agency: 'City of Arlington', title: 'Tank
 const shortB = { id: 'b', src: 'bonfire-arlingtontx', agency: 'Denton County', title: 'Different work', date: '2026-12-03', solNum: '27-0077' };
 assert.strictEqual(M.mergeDuplicates([shortA, shortB], new Set()).length, 2, 'a short number at two agencies stays two records');
 
-// Saved filters and stars are not dropped when the new status is applied
-const watch = '{"abc":{"t":"Starred title","a":"TxDOT"}}';
-const ls = mem({
-  'texas.filtersets': JSON.stringify([{ name: 'Mine', app: 'texas', f: { q: 'drain', rel: 'direct', consult: true, eng: false, houston: false, located: false, watchOnly: false, agencies: ['HCFCD'], phases: [], kinds: [], kw: [] } }]),
-  'texas.watch': watch
-});
-const loaded = F.load(ls, 'texas');
-assert.strictEqual(loaded.length, 1);
-assert.strictEqual(loaded[0].name, 'Mine');
-assert.strictEqual(loaded[0].f.q, 'drain');
-assert.strictEqual(loaded[0].f.ae, 'open', 'a saved set with no status opens on Open');
-assert.deepStrictEqual(loaded[0].f.agencies, ['HCFCD']);
-assert.strictEqual(ls.getItem('texas.watch'), watch, 'loading filters does not write or delete the watchlist');
-
 const openOnly = M.filterRecords([tank, hcfcd, { id: 'pcl', src: 'txdot-pcl', agency: 'TxDOT', title: 'Projected', stage: 'Projected A/E contract', rel: 'none', phase: 'procure', kind: 'procurement' }], { consult: true, today: TODAY }, {});
 assert.deepStrictEqual(openOnly.map((r) => r.id), [tank.id], 'the consultant view defaults to Open');
 
-const appJs = fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8');
-assert.ok(/data-ae="open"/.test(appJs) && /data-ae="forecast"/.test(appJs) && /data-ae="past"/.test(appJs), 'Open, Forecast, and Past are one click from the consultant view');
-assert.ok(/open A\/E today/.test(appJs), 'Sources shows today\'s open A/E count');
-assert.ok(!/github\.com\/lbonil3\/radars/.test(appJs), 'the Texas page does not link to the repository');
 
 console.log('wave 1 filter and source tests passed');

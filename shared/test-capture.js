@@ -98,16 +98,12 @@ const old = { 'abc': true, 'def': true };
 assert.deepStrictEqual(Object.keys(C.makeBackup(old, {}, '').watch).sort(), ['abc', 'def']);
 assert.strictEqual(C.toCSV(Object.keys(old).map((id) => ({ id, cap: undefined, snap: undefined })), T).split('\r\n').length, 4, 'header + 2 rows + trailing newline');
 
-// ---- the app wires it in (static checks: files, service worker, script order)
+// ---- the Radar wires it in: capture.js loads before watch.js and app.js, and is precached
 const fs = require('fs'), path = require('path');
-const nat = path.join(__dirname, '..', 'national');
-const html = fs.readFileSync(path.join(nat, 'index.html'), 'utf8'), sw = fs.readFileSync(path.join(nat, 'sw.js'), 'utf8'), app = fs.readFileSync(path.join(nat, 'app.js'), 'utf8');
-assert.ok(html.indexOf('../shared/capture.js') > 0 && html.indexOf('capture.js') < html.indexOf('app.js'), 'capture.js loads before app.js');
-const Cache = require('./cache.js');
-assert.ok(Cache.files('national').indexOf('../shared/capture.js') >= 0 && /RadarCache\.files\('national'\)/.test(sw), 'service worker caches capture.js');
-assert.ok(Cache.name('national') === 'radars-national-v29', 'service worker cache version was bumped past v3');
-assert.ok(app.indexOf("'nr.watch'") > 0, 'existing nr.watch key is still read'); assert.ok(app.indexOf("'nr.capture'") > 0);
-['capBar', 'btnCapCsv', 'btnBackup', 'btnRestore', 'btnRestoreAll', 'restoreFile', 'capSort'].forEach((id) => assert.ok(html.indexOf('id="' + id + '"') > 0, id + ' exists in the page'));
+const html = fs.readFileSync(path.join(__dirname, '..', 'radar', 'index.html'), 'utf8');
+assert.ok(html.indexOf('../shared/capture.js') > 0 && html.indexOf('capture.js') < html.indexOf('watch.js'), 'capture.js loads before watch.js');
+assert.ok(require('./cache.js').files('radar').indexOf('../shared/capture.js') >= 0, 'radar caches capture.js');
+assert.strictEqual(C.makeBackup({}, {}, '', 'radars-radar').app, 'radars-radar');
 
 const v2 = C.makeBackup({ a: true }, { a: C.clean({ notes: 'n' }) }, '2026-11-11T12:00:00Z');
 assert.strictEqual(v2.version, 2);

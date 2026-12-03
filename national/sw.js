@@ -1,18 +1,9 @@
-importScripts('../shared/cache.js');
-/* Offline cache for National Radar. Static files are cached on install; the data snapshot is network-first so a refreshed snapshot shows up when online. */
-var CACHE = RadarCache.name('national');
-var FILES = RadarCache.files('national');
-self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
-});
+/* The old app here was merged into Radar (../radar/). This worker replaces the old one, clears its caches and
+   removes itself, so an installed copy of the old app picks up the forwarding page. */
+self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (e) {
-  e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== CACHE && k.indexOf('radars-national-') === 0; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); }));
-});
-self.addEventListener('fetch', function (e) {
-  var req = e.request; if (req.method !== 'GET') return;
-  var url = new URL(req.url); if (url.origin !== location.origin) return; // live API calls go straight to the network
-  e.respondWith(fetch(req).then(function (r) {
-    if (r && r.ok) { var copy = r.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy); }).catch(function () {}); }
-    return r;
-  }).catch(function () { return caches.match(req).then(function (m) { return m || caches.match('./index.html'); }); }));
+  e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return /^radars-(national|texas)-/.test(k); }).map(function (k) { return caches.delete(k); })); })
+    .then(function () { return self.registration.unregister(); })
+    .then(function () { return self.clients.matchAll(); })
+    .then(function (cs) { cs.forEach(function (c) { if (c.navigate) c.navigate(c.url); }); }));
 });

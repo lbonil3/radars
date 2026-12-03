@@ -72,11 +72,8 @@ assert.strictEqual(blocked.sources[0].lastSuccess, '2026-11-01T00:00:00Z');
 assert.ok(blocked.sources[0].health !== 'failing' && blocked.sources[0].health !== 'stale');
 assert.ok(/Not bypassed/.test(blocked.sources[0].error || ''));
 
-const appJs = fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8');
 const wf = fs.readFileSync(path.join(__dirname, '..', '.github', 'workflows', 'refresh-opportunities.yml'), 'utf8');
-assert.ok(!/sam\.gov/i.test(appJs), 'the Sources view has no SAM.gov entry');
 assert.ok(!/SAM_API_KEY/.test(wf), 'the Texas workflow does not pass SAM_API_KEY');
-assert.ok(/blocked by site/.test(appJs), 'a blocked source is not called a failure');
 
 const snap = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'opportunities.json'), 'utf8'));
 ['ntta', 'houston-beacon', 'bidnet-travis', 'bidnet-dallas', 'bidnet-tpg'].forEach((id) => {

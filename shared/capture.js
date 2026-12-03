@@ -84,10 +84,11 @@
   var BACKUP_VERSION = 2;
   var APPS = {
     national: { id: 'radars-national', legacy: [BACKUP_APP] },
-    texas: { id: 'radars-texas', legacy: [OPP_BACKUP_APP] }
+    texas: { id: 'radars-texas', legacy: [OPP_BACKUP_APP] },
+    radar: { id: 'radars-radar', legacy: [] }
   };
   function familyOf(appId) {
-    var fams = [APPS.national, APPS.texas];
+    var fams = [APPS.national, APPS.texas, APPS.radar];
     if (!appId) return APPS.national;
     for (var i = 0; i < fams.length; i++) {
       if (fams[i].id === appId || fams[i].legacy.indexOf(appId) !== -1) return fams[i];

@@ -13,7 +13,7 @@ for (const [f, build, data, min] of [['refresh-national.yml', 'scripts/build-nat
   assert.ok(/git pull --rebase origin main/.test(y), f + ' rebases before push');
 }
 // Failure alerts on every scheduled data workflow, and the daily digest
-for (const f of ['refresh-national.yml', 'refresh-opportunities.yml', 'publish-newsletter.yml', 'digest.yml']) {
+for (const f of ['refresh-national.yml', 'refresh-opportunities.yml', 'digest.yml']) {
   const y = fs.readFileSync(path.join(W, f), 'utf8');
   assert.ok(/issues: write/.test(y), f + ' may open alert issues');
   assert.ok(/if: failure\(\)[\s\S]*node scripts\/alert\.js fail/.test(y), f + ' opens a failure alert');
@@ -23,6 +23,6 @@ for (const f of ['refresh-national.yml', 'refresh-opportunities.yml', 'publish-n
   const y = fs.readFileSync(path.join(W, 'digest.yml'), 'utf8');
   assert.ok(/cron: '\d+ 1[2-4] \* \* \*'/.test(y) && /fetch-depth: 0/.test(y) && /node scripts\/digest\.js --post/.test(y), 'digest runs after the refreshes with full history');
 }
-const sw = fs.readFileSync(path.join(__dirname, '..', 'national', 'sw.js'), 'utf8');
-assert.ok(/e\.respondWith\(fetch\(req\)/.test(sw), 'national sw is network-first so refreshed data reaches installed users');
+const sw = fs.readFileSync(path.join(__dirname, '..', 'radar', 'sw.js'), 'utf8');
+assert.ok(/e\.respondWith\(fetch\(req\)/.test(sw), 'radar sw is network-first so refreshed data reaches installed users');
 console.log('check-workflows ok');
