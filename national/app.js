@@ -27,8 +27,8 @@
   var SYNTH = { sectors: M.SECTORS.map(function (s) { return s.id; }) };
 
   function toast(t) { var el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { el.hidden = true; }, 3500); }
-  function saveWatch() { try { localStorage.setItem('national.watch', JSON.stringify(WATCH)); } catch (e) { toast('Could not save the watchlist on this device.'); } }
-  function saveCap() { try { localStorage.setItem('national.capture', JSON.stringify(CAP)); } catch (e) { toast('Could not save the capture file on this device.'); } }
+  function saveWatch() { try { localStorage.setItem('national.watch', JSON.stringify(WATCH)); } catch (e) { toast('Could not save the watchlist on this device.'); } if (window.RadarSync) RadarSync.soon(); }
+  function saveCap() { try { localStorage.setItem('national.capture', JSON.stringify(CAP)); } catch (e) { toast('Could not save the capture file on this device.'); } if (window.RadarSync) RadarSync.soon(); }
   function todayCentral() { return new Date().toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }); }
 
   // ---------- filtering ----------
@@ -494,12 +494,18 @@
   // Rebuild: Today briefing at the top of the List view, and a loud alert when the snapshot is old
   function renderBrief(list) {
     var st = $('staleAlert'); if (st && DATA) { var sh = BRIEF.staleHtml(DATA.generatedAt, Date.now(), 'The automatic daily refresh has not finished since then'); st.innerHTML = sh; st.hidden = !sh; }
-    var el = $('brief'); if (!el) return;
-    if (!DATA || S.tab !== 'list' || S.scope === 'watch') { el.hidden = true; return; }
+    var el = $('brief'), se = $('since'), home = $('sinceHome'); if (!el) return;
+    // Rebuild D: one place for "what's new". The since-last-visit chips sit inside the briefing, and the header
+    // New / Closing pill is hidden while the briefing shows (it stays on the other views).
+    if (se && home && se.parentNode !== home) home.appendChild(se);
+    var on = !!DATA && S.tab === 'list' && S.scope !== 'watch';
+    document.body.classList.toggle('has-brief', on);
+    if (!on) { el.hidden = true; return; }
     var t = todayCentral(), meta = function (r) { return [FMT.tidyTitle(r.agency), r.state ? (M.STATE_NAMES[r.state] || r.state) : null, r.amt ? M.fmtMoney(r.amt.v) : null].filter(Boolean).join(' · '); };
     var newIds = list.filter(function (r) { return V2.isNew(r, NEWBASE); }).map(function (r) { return r.id; });
     BRIEF.render(el, { app: 'national', today: t, records: list, watchRecords: RECS.filter(function (r) { return WATCH[r.id]; }), watch: WATCH, newIds: newIds, firstVisit: !VISIT, newAction: 'data-digest="new"',
       idOf: function (r) { return r.id; }, titleOf: function (r) { return r.title; }, metaOf: meta, dueOf: function (r) { return C.stageOf(r) === 'awarded' ? null : V2.dueOf(r); } });
+    if (se) el.appendChild(se);
   }
   function renderSince() {
     var el = $('since'), dis = null; try { dis = ssn && ssn.getItem(V4.SINCE_DISMISS); } catch (e) { dis = null; }
@@ -692,11 +698,13 @@
     var bk = CP.makeBackup(WATCH, CAP, new Date().toISOString()); bk.filtersets = FS; // v6: saved filter sets travel with the backup
     download('national-radar-capture-backup-' + todayCentral() + '.json', 'application/json', JSON.stringify(bk, null, 1), false); toast('Backup saved to your downloads.');
   }
-  function restoreBackup(text, mode) {
-    var p = CP.parseBackup(text); if (!p.ok) { toast(p.error); return; }
-    if (mode === 'replace' && !window.confirm('Replace the whole watchlist and every capture file on this device with the backup?')) return;
+  function backupText() { var bk = CP.makeBackup(WATCH, CAP, new Date().toISOString()); bk.filtersets = FS; return JSON.stringify(bk); }
+  function restoreBackup(text, mode, quiet) { // quiet: applied by sync (no prompt, no toast)
+    var p = CP.parseBackup(text); if (!p.ok) { if (!quiet) toast(p.error); return; }
+    if (mode === 'replace' && !quiet && !window.confirm('Replace the whole watchlist and every capture file on this device with the backup?')) return;
     try { var j6 = JSON.parse(text); if (j6 && Array.isArray(j6.filtersets)) { FS = mode === 'replace' ? V6.clean(j6.filtersets) : V6.merge(FS, j6.filtersets); V6.save(window.localStorage, FS); } } catch (e) { /* parseBackup already validated */ }
     var out = CP.applyBackup({ watch: WATCH, capture: CAP }, p, mode); WATCH = out.watch; CAP = out.capture; saveWatch(); saveCap(); migrateWatch();
+    if (quiet) { render(); return; }
     toast('Restored ' + Object.keys(p.watch).length + ' watchlist record(s) (' + (mode === 'replace' ? 'replaced' : 'merged') + ').' + (p.skipped ? ' ' + p.skipped + ' invalid entr' + (p.skipped === 1 ? 'y' : 'ies') + ' skipped.' : '')); render();
   }
   function renderCapBar() {
@@ -928,6 +936,7 @@
   initTopDet();
   document.addEventListener('click', function (e) { var w = e.target.closest('[data-way]'); if (w) wayOut(w.getAttribute('data-way')); });
   $('btnPurIcs').addEventListener('click', exportPursuitIcs); $('btnViewIcs').addEventListener('click', exportViewIcs);
+  if (window.RadarSync) RadarSync.init({ app: 'national', getText: backupText, applyText: function (t) { restoreBackup(t, 'replace', true); }, onStatus: function (st) { if (window.RadarSyncUI) RadarSyncUI.render(st); } });
   $('btnFit').addEventListener('click', function () { var ag = {}; RECS.forEach(function (r) { if (r.agency) ag[r.agency] = 1; }); FITUI.open(Object.keys(ag), function () { render(); }); });
   $('since').addEventListener('click', function (e) { if (e.target.closest('#sinceX')) { try { ssn && ssn.setItem(V4.SINCE_DISMISS, '1'); } catch (er) {} $('since').hidden = true; return; } var b = e.target.closest('[data-since]'); if (b) sinceTap(b.getAttribute('data-since')); });
   $('btnCapCsv').addEventListener('click', exportCapCsv); $('btnPurCsv').addEventListener('click', exportCapCsv); $('btnPurPrint').addEventListener('click', WKS.open); $('btnBackup').addEventListener('click', exportBackup);

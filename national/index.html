@@ -55,7 +55,7 @@ window.RadarLoadError=function(name){
 </header>
 <div id="staleAlert" class="stalewrap" hidden></div>
 <section class="brief" id="brief" aria-label="Today briefing" hidden></section>
-<section class="since" id="since" aria-label="Since you last visited" hidden></section>
+<div id="sinceHome"><section class="since" id="since" aria-label="Since you last visited" hidden></section></div>
 
 <section class="banner slim" id="banner" aria-label="Read this first">
   <div class="bline">
@@ -88,6 +88,7 @@ window.RadarLoadError=function(name){
   <div id="adv" class="drawer shell-drawer" hidden role="dialog" aria-label="Filters">
     <div class="drawhead"><h3>Filters</h3><button type="button" class="btn small" id="btnReset">Reset filters</button><button type="button" class="btn small" id="advClose">Close</button></div>
     <div class="fitbar"><div><b>My firm</b> <span class="hint" id="fitSum"></span></div><button type="button" class="btn small" id="btnFit">Edit fit</button></div>
+    <div class="fitbar syncbar" id="syncBar"></div>
     <h3>Saved filter sets <span class="hint">on this device; included in the capture backup</span></h3>
     <div class="fsets" id="fsets"></div>
     <div class="fsrow"><input id="fsName" type="text" maxlength="60" placeholder="Name the current filters" aria-label="Name for this filter set" autocomplete="off"><button type="button" class="btn small" id="fsSave">Save</button></div>
@@ -235,6 +236,8 @@ window.RadarLoadError=function(name){
 <script src="../shared/briefing.js" onerror="RadarLoadError(this.src)"></script>
 <script src="../shared/fit.js" onerror="RadarLoadError(this.src)"></script>
 <script src="../shared/fit-ui.js" onerror="RadarLoadError(this.src)"></script>
+<script src="../shared/sync.js" onerror="RadarLoadError(this.src)"></script>
+<script src="../shared/sync-ui.js" onerror="RadarLoadError(this.src)"></script>
 <script src="../shared/capture.js" onerror="RadarLoadError(this.src||this.href)"></script>
 <script src="v2.js"></script>
 <script src="v4.js"></script>

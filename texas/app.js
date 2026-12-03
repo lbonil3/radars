@@ -14,7 +14,7 @@
   };
   if (window.RadarStorage) RadarStorage.migrateCopy(localStorage, WATCH_KEY_LEGACY, WATCH_KEY);
   try { state.watch = JSON.parse((window.RadarStorage ? RadarStorage.read(localStorage, WATCH_KEY, [WATCH_KEY_LEGACY]) : localStorage.getItem(WATCH_KEY)) || '{}') || {}; } catch (e) { state.watch = {}; }
-  function saveWatch() { try { localStorage.setItem(WATCH_KEY, JSON.stringify(state.watch)); } catch (e) { toast('Could not save the watchlist (browser storage is blocked).'); } }
+  function saveWatch() { try { localStorage.setItem(WATCH_KEY, JSON.stringify(state.watch)); } catch (e) { toast('Could not save the watchlist (browser storage is blocked).'); } if (window.RadarSync) RadarSync.soon(); }
   function toast(msg) { var t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(function () { t.hidden = true; }, 3500); }
 
   var KIND_LABEL = { solicitation: 'Open solicitation', contract: 'Awarded contract (incumbent info)', procurement: 'Consultant procurement signal', project: 'Project', funding: 'Funding commitment' };
@@ -414,6 +414,11 @@
     toast(ev.length + ' calendar event' + (ev.length === 1 ? '' : 's') + ' saved, with reminders 1 week and 1 day before each due date.');
   }
   var WKS = null;
+  function backupObj() {
+    var ids = Object.keys(state.watch), caps = {}; ids.forEach(function (id) { var c = capOf(id); if (!c.snap) c.snap = snapFor(id) || undefined; caps[id] = c; });
+    var bk = CP.makeBackup(state.watch, caps, new Date().toISOString(), CAP_APP); bk.meta = {}; ids.forEach(function (id) { var w = state.watch[id]; bk.meta[id] = { t: w.t || '', a: w.a || '', u: w.u || null, at: w.at || '' }; });
+    bk.filtersets = FS; return bk;
+  }
   function exportBackup() {
     var ids = Object.keys(state.watch); if (!ids.length && !FS.length) { toast('The watchlist is empty, nothing to back up.'); return; }
     var caps = {}; ids.forEach(function (id) { var c = capOf(id); if (!c.snap) c.snap = snapFor(id) || undefined; caps[id] = c; });
@@ -421,9 +426,9 @@
     bk.filtersets = FS; // saved filter sets travel with the Texas backup (same field as National); still one file per app
     capDownload('texas-opportunity-capture-backup-' + todayCentral() + '.json', 'application/json', JSON.stringify(bk, null, 1), false); toast('Backup saved to your downloads.');
   }
-  function restoreBackup(text, mode) {
-    var p = CP.parseBackup(text, CAP_APP); if (!p.ok) { toast(p.error); return; }
-    if (mode === 'replace' && !window.confirm('Replace the whole watchlist and every capture file on this device with the backup?')) return;
+  function restoreBackup(text, mode, quiet) { // quiet: applied by sync (no prompt, no toast)
+    var p = CP.parseBackup(text, CAP_APP); if (!p.ok) { if (!quiet) toast(p.error); return; }
+    if (mode === 'replace' && !quiet && !window.confirm('Replace the whole watchlist and every capture file on this device with the backup?')) return;
     var meta = {}; try { meta = JSON.parse(text.replace(/^\ufeff/, '')).meta || {}; } catch (e) { meta = {}; }
     try { var j8 = JSON.parse(text.replace(/^\ufeff/, '')); if (j8 && Array.isArray(j8.filtersets)) { FS = mode === 'replace' ? RadarFilters.cleanFor('texas', j8.filtersets) : RadarFilters.mergeFor('texas', FS, j8.filtersets); RadarFilters.save(window.localStorage, 'texas', FS); renderSets(); } } catch (e) { /* parseBackup already validated */ }
     var cur = { watch: {}, capture: {} }; Object.keys(state.watch).forEach(function (id) { cur.watch[id] = true; if (state.watch[id].cap) cur.capture[id] = CP.clean(state.watch[id].cap); });
@@ -433,7 +438,7 @@
       next[id] = { t: String((old && old.t) || m.t || (sn && sn.title) || id).slice(0, 400), a: String((old && old.a) || m.a || (sn && sn.agency) || '').slice(0, 200), u: (old && old.u) || (/^https?:\/\//.test(m.u || '') ? m.u : null) || (sn && sn.url) || null, at: (old && old.at) || String(m.at || new Date().toISOString()).slice(0, 40) };
       if (cs && !CP.isEmpty(cs) || cs && cs.snap) next[id].cap = cs;
     });
-    state.watch = next; saveWatch(); toast('Restored ' + Object.keys(p.watch).length + ' watchlist record(s) (' + (mode === 'replace' ? 'replaced' : 'merged') + ').' + (p.skipped ? ' ' + p.skipped + ' invalid entr' + (p.skipped === 1 ? 'y' : 'ies') + ' skipped.' : '')); apply();
+    state.watch = next; saveWatch(); if (quiet) { apply(); return; } toast('Restored ' + Object.keys(p.watch).length + ' watchlist record(s) (' + (mode === 'replace' ? 'replaced' : 'merged') + ').' + (p.skipped ? ' ' + p.skipped + ' invalid entr' + (p.skipped === 1 ? 'y' : 'ies') + ' skipped.' : '')); apply();
   }
 
   // ---------- detail sheet ----------
@@ -552,6 +557,7 @@
     if (SHELL.isDesktop()) $('txMiniDet').open = true;
     $('txMiniDet').addEventListener('toggle', placeMap);
     document.addEventListener('click', onClick);
+    if (window.RadarSync) RadarSync.init({ app: 'texas', getText: function () { return JSON.stringify(backupObj()); }, applyText: function (t) { restoreBackup(t, 'replace', true); }, onStatus: function (st) { if (window.RadarSyncUI) RadarSyncUI.render(st); } });
     $('btnFit').addEventListener('click', function () { var ag = {}; state.recs.forEach(function (r) { if (r.agency) ag[r.agency] = 1; }); FITUI.open(Object.keys(ag), function () { sortList(state.filtered); renderAll(); }); });
     document.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.card[data-id]')) { e.preventDefault(); openSheet(e.target.getAttribute('data-id')); } if (e.key === 'Escape' && !$('sheet').hidden) closeSheet(); });
     $('q').addEventListener('input', function () { clearTimeout(init._t); init._t = setTimeout(function () { state.f.q = $('q').value.trim(); apply(); }, 200); });

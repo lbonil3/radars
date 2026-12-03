@@ -204,3 +204,10 @@ body.fit-open{overflow:hidden}
 html[data-theme] body.shell .qchip.qfit{border-color:color-mix(in srgb,var(--ok) 45%,transparent);color:var(--ok);font-weight:700}
 html[data-theme] body.shell .qchip.qfit.on{background:var(--ok);color:#fff;border-color:var(--ok)}
 .why .fitwhy{display:block;margin-top:2px;color:var(--dim);font-size:12px}
+/* D: while the Today briefing shows, it is the one place for "what's new" */
+body.has-brief #digestPill,body.has-brief #digest{display:none!important}
+.brief .since{margin:12px 0 0;padding:10px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none}
+.syncbar .syncbtns{display:flex;gap:6px;flex-wrap:wrap}
+.syncbar .syncerr{color:var(--bad)}
+.fitsheet a{color:var(--acc);font-weight:650}
+html[data-theme] body.shell .qchip.qfit::after{content:none}
