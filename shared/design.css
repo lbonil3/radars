@@ -211,3 +211,8 @@ body.has-brief #digestPill,body.has-brief #digest{display:none!important}
 .syncbar .syncerr{color:var(--bad)}
 .fitsheet a{color:var(--acc);font-weight:650}
 html[data-theme] body.shell .qchip.qfit::after{content:none}
+/* F: who usually wins */
+.winners{margin:4px 0 0;padding-left:22px}
+.winners li{margin:4px 0;font-size:14px}
+.winners li b{font-weight:650}
+.panel.firms{margin:0 calc(14px + env(safe-area-inset-right)) 0 calc(14px + env(safe-area-inset-left));padding:12px 14px}

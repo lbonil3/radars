@@ -458,6 +458,7 @@
     bars('bAgency', 'agencies', group(list, function (r) { return r.agency; }), function (k) { return k; }, true);
     bars('bSector', 'sectors', group(list, function (r) { return r.sectors || []; }), function (k) { return secLabel(k); }, true);
     bars('bSource', 'sources', group(list, function (r) { return r.src; }), function (k) { return SRC_SHORT[k] || k; }, true);
+    renderFirms();
   }
 
   // ---------- data quality ----------
@@ -745,6 +746,20 @@
   var WKS = RadarWeekly.bindSheet({ doc: document, win: window, model: function () { return RadarWeekly.model(purRows(), todayCentral(), CP, M.fmtDate); }, fileName: function (ext) { return 'national-radar-weekly-' + todayCentral() + '.' + ext; }, back: 'btnPurPrint', toast: toast, download: download });
 
   // ---------- detail sheet ----------
+  // Rebuild F: who usually wins at this agency, from award records already in the snapshot
+  var COMPETE = null;
+  function compete() { if (!COMPETE && window.RadarCompete) COMPETE = RadarCompete.build(RadarCompete.nationalAwards(RECS)); return COMPETE; }
+  function firmRow(f) { return '<li><b>' + esc(f.firm) + '</b> <span class="hint">' + f.wins + ' award' + (f.wins === 1 ? '' : 's') + (f.total ? ' · ' + esc(M.fmtMoney(f.total)) + ' stated' : '') + (f.last ? ' · last ' + esc(M.fmtDate(f.last)) : '') + '</span></li>'; }
+  function winnersHtml(r) {
+    var ix = compete(); if (!ix || !r.agency) return '';
+    var w = ix.forAgency(r.agency, r.subagency, 3); if (!w.firms.length) return '';
+    return '<h3>Who usually wins at ' + esc(FMT.tidyTitle(w.scope)) + '</h3><ol class="winners">' + w.firms.map(firmRow).join('') + '</ol><p class="note" style="margin:4px 0 0">From ' + w.awards + ' past award' + (w.awards === 1 ? '' : 's') + ' to this agency in the snapshot (USAspending, City Record and others). Past winners, not a prediction; useful for teaming and go / no-go.</p>';
+  }
+  function renderFirms() {
+    var el = $('bFirms'), ix = compete(); if (!el || !ix) return;
+    var top = ix.top(10);
+    el.innerHTML = top.length ? '<ol class="winners">' + top.map(firmRow).join('') + '</ol><p class="note" style="margin:6px 0 0">' + ix.size + ' awards in this snapshot name a winning firm. Each record\'s detail sheet shows the top winners at its own agency.</p>' : '<p class="note">No awards with a named firm in this snapshot.</p>';
+  }
   function openSheet(id) {
     var r = RECS.filter(function (x) { return x.id === id; })[0]; if (!r) return;
     var h = '<h2>' + esc(r.title) + '</h2><div>' + tagsFor(r) + '</div>';
@@ -759,6 +774,7 @@
     if (r._ln === 'road') h += costSectionHtml(r);
     h += '<h3>Details</h3><dl>' + [['Status', (STATUS_LABEL[r.status] || r.status) + ' · ' + (r.noticeLabel || r.noticeType || '')], ['Agency', [r.agency, r.subagency, r.office].filter(Boolean).join(' / ')], ['Place', [r.city, r.state].filter(Boolean).join(', ') || 'not stated'], ['Dates', dateText(r)], ['Awardee', r.awardee], ['Award #', r.awardNum], ['Solicitation #', r.solNum], ['NAICS / PSC', [r.naics, r.psc].filter(Boolean).join(' / ')], ['Sector (inferred)', (r._ln === 'pse' ? r.domains || [] : r.sectors || []).map(secLabel).join(', ')], ['Source', SRC_SHORT[r.src] || r.src], ['Snapshot as of', ASOF]].filter(function (x) { return x[1]; }).map(function (x) { return '<dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd>'; }).join('') + '</dl>';
     if (r.url) h += '<a class="srclink" href="' + esc(r.url) + '" target="_blank" rel="noopener">Open the source record</a>';
+    h += winnersHtml(r);
     h += '<details class="capdet" id="capDet"' + (CAP[r.id] && !CP.isEmpty(CAP[r.id]) ? ' open' : '') + '><summary>Capture file <span class="hint">(your notes on this device)</span></summary><div id="capPanel"></div></details>';
     var fk = Object.keys(r.fields || {}).filter(function (k) { return r.fields[k] !== '' && r.fields[k] !== null && r.fields[k] !== undefined; });
     if (fk.length) h += '<h3>All source fields</h3><dl>' + fk.map(function (k) { return '<dt>' + esc(k) + '</dt><dd>' + esc(r.fields[k]) + '</dd>'; }).join('') + '</dl>';
