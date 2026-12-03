@@ -40,8 +40,32 @@ function serve() {
     console.log('width ' + w + ', ' + theme);
     await check('home', async () => {
       const { p, ctx, errs } = await page('/', w, theme);
-      must(await p.isVisible('a.app.us') && await p.isVisible('a.app.tx'), 'app cards');
+      must(await p.isVisible('a.app.one') && await p.isVisible('a.app.us') && await p.isVisible('a.app.tx'), 'app cards');
       await p.waitForFunction(() => !/Checking/.test(document.getElementById('stUS').textContent), null, { timeout: 5000 });
+      must(!errs.length, errs.join(' | ')); await ctx.close();
+    });
+    await check('radar: list, sheet, star, notes, filters, every view', async () => {
+      const { p, ctx, errs } = await page('/radar/', w, theme);
+      must(await p.locator('#list .rcard').count() > 0, 'no cards');
+      must(await p.isVisible('#brief'), 'briefing hidden');
+      must(await p.locator('#list .rcard .fit').count() > 0, 'no fit chips');
+      for (const o of ['texas', 'national', 'all']) { await p.click('[data-origin="' + o + '"]'); await p.waitForTimeout(150); must(await p.locator('#list .rcard').count() > 0, 'no cards for ' + o); }
+      await p.click('[data-stage="pipeline"]'); await p.waitForTimeout(150); await p.click('[data-stage="pipeline"]');
+      await p.locator('#list [data-open]').first().click(); await p.waitForTimeout(250);
+      must(await p.isVisible('#sheet'), 'sheet did not open');
+      const id = await p.locator('#sheet [data-star]').getAttribute('data-star');
+      await p.locator('#sheet [data-star]').click(); await p.waitForTimeout(150);
+      await p.fill('#sheet textarea[name="notes"]', 'smoke note'); await p.click('#sheet [data-capsave]'); await p.waitForTimeout(150);
+      must(await p.evaluate((i) => i in JSON.parse(localStorage.getItem('radar.watch') || '{}') && JSON.parse(localStorage.getItem('radar.capture'))[i].notes === 'smoke note', id), 'star or note not saved');
+      await p.keyboard.press('Escape'); await p.waitForTimeout(150);
+      await p.click('#btnMore'); await p.waitForTimeout(150);
+      must(await p.isVisible('#adv') && await p.isVisible('#btnFit') && await p.isVisible('#syncBar'), 'drawer rows');
+      await p.click('#btnFit'); await p.waitForTimeout(150); must(await p.isVisible('#fitSheet'), 'fit sheet');
+      await p.click('[data-fit-save]'); await p.click('#advClose');
+      for (const t of ['map', 'watch', 'insights', 'list']) { await p.click('.tabs [data-tab="' + t + '"]'); await p.waitForTimeout(200); }
+      await p.click('.tabs [data-tab="map"]'); await p.locator('#map path[data-state="TX"]').click(); await p.waitForTimeout(150);
+      must(await p.locator('#mapSide [data-map-list]').count() === 1, 'map state pick');
+      must(await p.locator('#watchCount').textContent() !== '', 'watch count');
       must(!errs.length, errs.join(' | ')); await ctx.close();
     });
     for (const app of ['national', 'texas']) {

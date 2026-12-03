@@ -69,7 +69,18 @@ window.RadarLoadError=function(name){
     a.app{position:relative;display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:20px;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);box-shadow:var(--sh-2);transition:transform .15s,box-shadow .15s,border-color .15s;overflow:hidden}
     a.app::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c)}
     a.app:hover,a.app:focus-visible{transform:translateY(-3px);border-color:var(--c);outline:none}
-    a.app.us{--c:var(--acc)} a.app.tx{--c:var(--acc2)}
+    a.app.us{--c:var(--acc)} a.app.tx{--c:var(--acc2)} a.app.one{--c:linear-gradient(90deg,var(--acc),var(--acc2))}
+    a.app.one{padding:24px}
+    a.app.one:hover,a.app.one:focus-visible{border-color:var(--acc)}
+    a.app.mini{padding:14px 16px}
+    a.app.mini .apph img{width:40px;height:40px;border-radius:11px}
+    a.app.mini .apph h2{font-size:17px}
+    .status.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px 18px}
+    .status.two b{color:var(--ink);margin-right:6px}
+    .status.two span{display:inline-flex;flex-wrap:wrap;gap:4px 12px}
+    h2.sec.small{font-size:18px;margin-top:30px}
+    .cta{margin-top:18px!important}
+    .btnp{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--acc);color:var(--acc-ink);font-weight:700;text-decoration:none;box-shadow:var(--sh-2)}
     .apph{display:flex;gap:14px;align-items:center}
     .apph img{width:52px;height:52px;border-radius:14px;flex:none}
     .apph h2{margin:0;font-size:21px;letter-spacing:-.02em}
@@ -104,7 +115,8 @@ window.RadarLoadError=function(name){
   <section class="hero">
     <div>
       <h1>Find the engineering pursuits <em>worth chasing</em>, early.</h1>
-      <p>Two radars that read public procurement feeds every day and keep only consultant engineering work: design, drainage, and H&amp;H. Each record links to its source, and every dollar figure is shown as the source states it.</p>
+      <p>One radar that reads public procurement feeds nationwide and across Texas every day and keeps only consultant engineering work: design, drainage, and H&amp;H. Each record links to its source, and every dollar figure is shown as the source states it.</p>
+      <p class="cta"><a class="btnp" href="radar/">Open Radar</a></p>
       <div class="install" id="install" hidden>
         <button type="button" id="installBtn" hidden>Install app</button>
         <p id="iosHint" hidden>To install: tap Share, then Add to Home Screen.</p>
@@ -122,18 +134,21 @@ window.RadarLoadError=function(name){
     </svg>
   </section>
 
+  <a class="app one" href="radar/">
+    <div class="apph"><img src="icons/icon-192.png" alt=""><div><h2>Radar</h2><p class="sub">Nationwide and Texas in one list · consultant engineering work</p></div></div>
+    <p class="desc">Every open bid, forecast and award from both data sets in one place: a Today briefing, one map of the US, your watchlist with notes, a fit score for your firm and who usually wins.</p>
+    <div class="status two"><div><b>Nationwide</b> <span id="stUS">Checking data…</span></div><div><b>Texas</b> <span id="stTX">Checking data…</span></div></div>
+    <span class="go">Open Radar &rarr;</span>
+  </a>
+
+  <h2 class="sec small">Classic views</h2>
+  <p class="seclead">The two original apps stay available for their extra tools (Texas Intel and newsletter, the client deck, the cost what-if). Your stars are shared with Radar the first time you open it.</p>
   <div class="apps">
-    <a class="app us" href="national/">
+    <a class="app us mini" href="national/">
       <div class="apph"><img src="national/icon-192.png" alt=""><div><h2>National Radar</h2><p class="sub">All 50 states · PS&amp;E and H&amp;H over $5M</p></div></div>
-      <p class="desc">Federal, state DOT and city opportunities in one list, with a map, a timeline, change tracking and your pursuit watchlist.</p>
-      <div class="status" id="stUS"><span>Checking data…</span></div>
-      <span class="go">Open National Radar &rarr;</span>
     </a>
-    <a class="app tx" href="texas/">
+    <a class="app tx mini" href="texas/">
       <div class="apph"><img src="texas/icon-192.png" alt=""><div><h2>Texas Opportunity</h2><p class="sub">Texas agencies · drainage and A/E</p></div></div>
-      <p class="desc">Open RFQs and RFPs from TxDOT, counties, cities and authorities on a county map, plus a weekly Intel feed of news and planning signals.</p>
-      <div class="status" id="stTX"><span>Checking data…</span></div>
-      <span class="go">Open Texas Opportunity &rarr;</span>
     </a>
   </div>
 
@@ -143,7 +158,7 @@ window.RadarLoadError=function(name){
     <div class="step"><h3>Collect</h3><p>Every day, a script reads <b>public feeds</b> such as SAM.gov, USAspending, state DOT forecasts and Texas agency bid portals. A site that blocks robots is skipped and labeled as blocked.</p></div>
     <div class="step"><h3>Screen</h3><p>It keeps <b>consultant engineering</b> (design, PS&amp;E, drainage, H&amp;H) and drops construction and supplies. Each card shows <b>why it's here</b>, which words or codes matched.</p></div>
     <div class="step"><h3>Rank</h3><p>The Today briefing puts <b>what closes next</b> and what's new since your last visit at the top. Fees are shown only when the source states one; a project cost is never counted as a fee.</p></div>
-    <div class="step"><h3>Track</h3><p>Star a record to open a <b>capture file</b> with Go or No-go, due date, team and notes. It's saved on this device, and you can export it as a weekly list, a calendar file or a client deck.</p></div>
+    <div class="step"><h3>Track</h3><p>Star a record to track it, with Go or No-go, your due date, next step and notes. It's saved on this device, can sync across your devices, and exports as a spreadsheet.</p></div>
   </div>
 
   <footer>Data are daily snapshots of public agency feeds; every record links to its source notice.</footer>
@@ -166,6 +181,8 @@ window.RadarLoadError=function(name){
   }
   status('stUS', 'national/data/source-status.json');
   status('stTX', 'texas/data/source-status.json');
+  // the installed app opens straight into the one radar
+  if ((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true) { if (!/[?&]home\b/.test(location.search)) location.replace('radar/'); }
 
   var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
   var box = document.getElementById('install'), btn = document.getElementById('installBtn'), hint = document.getElementById('iosHint'), deferred = null;

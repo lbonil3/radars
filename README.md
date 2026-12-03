@@ -1,6 +1,6 @@
 # Radars
 
-Two static, phone-first, installable (PWA) pursuit radars built from public procurement feeds, split out of
+One radar (plus two classic views), static, phone-first and installable (PWA), built from public procurement feeds, split out of
 [hydraulics-tools](https://github.com/lbonil3/hydraulics-tools) (`national-radar/` and `opportunity-radar/`).
 
 Live: https://lbonil3.github.io/radars/
@@ -9,11 +9,25 @@ The live pages intentionally carry no links to this repository; data-source cita
 
 | App | Path | What it is |
 |---|---|---|
+| **Radar** (main) | [`radar/`](radar/) | The one overall radar: National and Texas records in one list, one US map, one watchlist with notes, insights. The home page and the installed app open here. |
 | National Radar | [`national/`](national/) | PS&E / H&H consultant opportunities over $5M, all states; roadway + drainage and water presets. See `national/README.md`. |
 | Texas Opportunity | [`texas/`](texas/) | Drainage and A/E consultant opportunities across Texas agencies on a county map (formerly "Opportunity Radar"). |
 
 Vanilla JS, no build step, no dependencies. The landing page is `index.html`; each app's Home button returns to it
 (`shared/shell.css`). Both apps share the layout shell (`shared/shell.js`, one 1024px breakpoint), the capture-file model (`shared/capture.js`), saved filter sets (`shared/filters.js`) and the weekly list (`shared/weekly.js`). Backups stay per app.
+
+## Radar: the one overall radar (`radar/`)
+
+Small files, one job each, no build step:
+
+| File | Job |
+|---|---|
+| `radar/model.js` | Turns National and Texas records into one record shape (`n:`/`t:` ids, stage, due, stated fee vs. other value, why, fit facts), drops a National copy of a Texas notice, filters and sorts. |
+| `radar/watch.js` | Stars and notes (`radar.watch`, `radar.capture`). Copies the old `national.watch` / `texas.watch` lists in once; reads backups from either old app. |
+| `radar/map.js` | The US map, shaded by records per state in the current filters. |
+| `radar/app.js` | The screen only: List (with the Today briefing), Map, Watchlist, Insights, filters drawer, detail sheet. |
+
+It reuses `shared/` for the briefing, fit score, gist sync and who-wins, and reads the same data files as the classic apps (`national/data/*.json`, `texas/data/opportunities.json`), so the daily refresh needs no change. Stages: Open now, Forecast, Pipeline (Texas projects in planning or design), Awarded, Closed. Money rule unchanged: only a stated consultant fee counts as a fee; project costs and design-build values are labeled as not fees. Tests: `node radar/test.js`; the browser smoke test walks it too.
 
 ## Shared look and the Today briefing
 

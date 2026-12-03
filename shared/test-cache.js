@@ -4,18 +4,20 @@ const fs = require('fs'), path = require('path');
 const C = require('./cache.js');
 const root = path.resolve(__dirname, '..');
 
-assert.strictEqual(C.VERSION, 29);
-assert.strictEqual(C.name('national'), 'radars-national-v29');
-assert.strictEqual(C.name('texas'), 'radars-texas-v29');
-assert.strictEqual(C.name('home'), 'radars-home-v29');
+assert.strictEqual(C.VERSION, 30);
+assert.strictEqual(C.name('national'), 'radars-national-v30');
+assert.strictEqual(C.name('texas'), 'radars-texas-v30');
+assert.strictEqual(C.name('home'), 'radars-home-v30');
+assert.strictEqual(C.name('radar'), 'radars-radar-v30');
 
 function appDir(app) {
   if (app === 'national') return path.join(root, 'national');
   if (app === 'texas') return path.join(root, 'texas');
+  if (app === 'radar') return path.join(root, 'radar');
   return root;
 }
 const sharedNames = ['storage.js', 'theme.js', 'filters.js', 'shell.js', 'weekly.js', 'capture.js', 'shell.css', 'cache.js', 'deck.js', 'deck.css'];
-for (const app of ['national', 'texas', 'home']) {
+for (const app of ['national', 'texas', 'home', 'radar']) {
   const list = C.files(app);
   assert.ok(Array.isArray(list) && list.length, app + ' file list');
   for (const f of list) {
