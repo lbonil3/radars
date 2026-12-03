@@ -15,6 +15,17 @@ The live pages intentionally carry no links to this repository; data-source cita
 Vanilla JS, no build step, no dependencies. The landing page is `index.html`; each app's Home button returns to it
 (`shared/shell.css`). Both apps share the layout shell (`shared/shell.js`, one 1024px breakpoint), the capture-file model (`shared/capture.js`), saved filter sets (`shared/filters.js`) and the weekly list (`shared/weekly.js`). Backups stay per app.
 
+## Shared look and the Today briefing
+
+Both apps and the landing page load `shared/design.css` last, so one set of Day / Night tokens, cards, chips and tabs applies everywhere (National's accent is blue, Texas's is teal).
+
+- **Today briefing** (`shared/briefing.js`): the panel at the top of each List view. It shows what closes next (with a countdown), your watchlist by due date, and what is new since your last visit (Texas keeps its own seen-list in `texas.brief.seen`; National reuses its existing New baseline). Collapsible; the choice is saved per app on the device.
+- **Stale-data alert**: a red banner in both apps when the snapshot is more than 36 hours old, so a stopped refresh is obvious.
+- **Cards**: ALL-CAPS titles are softened for reading (acronyms kept), each card has a countdown pill and a plain "Why it's here" line built only from what the record already carries (scope words, NAICS, keyword matches). `shared/format.js` holds these display helpers.
+- **Landing page**: live freshness and source health for each radar (read from each app's `data/source-status.json`) and a short "How it works".
+
+Display only: none of this changes a record, a filter or a stated amount. Tests: `node shared/test-briefing.js`.
+
 ## Rebuilding data (Node 18+)
 
     node scripts/build-national.js        # -> national/data/{national,roadway,pse,cost-prices}.json (reads bid-cost/prices.json)

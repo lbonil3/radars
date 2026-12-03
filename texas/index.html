@@ -43,6 +43,7 @@ window.RadarLoadError=function(name){
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="../shared/deck.css" onerror="RadarLoadError(this.src||this.href)">
   <link rel="stylesheet" href="magazine.css">
+  <link rel="stylesheet" href="../shared/design.css" onerror="RadarLoadError(this.src||this.href)">
 </head>
 <body class="shell" data-app="texas">
 <header class="top shell-head">
@@ -54,6 +55,8 @@ window.RadarLoadError=function(name){
   <div class="throw" role="group" aria-label="Deck and theme"><button type="button" class="deckbtn" id="btnDeck">Deck</button><button type="button" data-theme-set="day">Day</button><button type="button" data-theme-set="night">Night</button><button type="button" data-theme-set="auto">Auto</button></div>
 </header>
 
+<div id="staleAlert" class="stalewrap" hidden></div>
+<section class="brief" id="brief" aria-label="Today briefing" hidden></section>
 <section class="kpis" id="kpis" aria-label="Summary"></section>
 
 <section class="filters" aria-label="Filters">
@@ -240,6 +243,8 @@ window.RadarLoadError=function(name){
 <script src="../shared/theme.js" onerror="RadarLoadError(this.src||this.href)"></script>
 <script src="../shared/filters.js" onerror="RadarLoadError(this.src||this.href)"></script>
 <script src="../shared/shell.js" onerror="RadarLoadError(this.src||this.href)"></script>
+<script src="../shared/format.js" onerror="RadarLoadError(this.src)"></script>
+<script src="../shared/briefing.js" onerror="RadarLoadError(this.src)"></script>
 <script src="../shared/capture.js" onerror="RadarLoadError(this.src||this.href)"></script>
 <script src="../shared/weekly.js" onerror="RadarLoadError(this.src||this.href)"></script>
 <script src="texas-geo.js"></script>

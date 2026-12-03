@@ -1,7 +1,7 @@
 /* Texas Opportunity app. Static page; data comes from data/opportunities.json (snapshot) plus an optional live TxDOT refresh. */
 (function () {
   'use strict';
-  var M = window.RadarModel, CP = window.RadarCapture, CAP_APP = CP.OPP_BACKUP_APP;
+  var M = window.RadarModel, CP = window.RadarCapture, CAP_APP = CP.OPP_BACKUP_APP, FMT = window.RadarFormat, BRIEF = window.RadarBrief;
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var WATCH_KEY = 'texas.watch';
@@ -58,6 +58,8 @@
   }
   function ingest(data) {
     state.data = data; state.sources = data.sources || []; state.recs = data.records || [];
+    var seen = null; try { seen = window.localStorage; } catch (e) { seen = null; }
+    state.visit = BRIEF ? BRIEF.visit(seen, 'texas.brief.seen', state.recs.map(function (r) { return r.id; })) : { newIds: [], first: true };
     state.recs.forEach(function (r) { r._t = null; });
     reindex();
   }
@@ -96,17 +98,34 @@
   }
 
   // ---------- rendering ----------
-  function tagsFor(r) {
+  function tagsFor(r, onCard) { // onCard: the keyword matches are already in the card's "Why it's here" line
     var h = '';
     if (r.kind === 'solicitation' || r.kind === 'contract') {
       h += '<span class="tag dir">' + esc(r.status || 'status not given') + '</span>';
       if (r.solType) h += '<span class="tag">' + esc(r.solType) + '</span>';
+      if (onCard) return h;
       if (r.eng && r.eng.length) h += '<span class="tag inf">match: ' + esc(r.eng.map(M.engLabel).join(', ')) + '</span>';
       if (r.kw && r.kw.length) h += '<span class="tag inf">drainage match: ' + esc(r.kw.map(M.kwLabel).join(', ')) + '</span>';
       return h;
     }
     if (r.rel === 'none') return '<span class="tag">no drainage keyword</span>';
     return '<span class="tag ' + (r.rel === 'direct' ? 'dir' : 'inf') + '">' + (r.rel === 'direct' ? 'drainage: direct' : 'drainage: likely (inferred)') + '</span>';
+  }
+  // Rebuild: countdown pill for open solicitations and a plain "why it is here" line (display only)
+  function cdHtml(r) {
+    if (r.ghost || r.kind !== 'solicitation' || !r.date) return '';
+    var cd = FMT.countdown(r.date, state.today); if (!cd || cd.days < 0) return '';
+    return '<span class="cd cd-' + cd.tone + '">' + esc(cd.text) + '</span>';
+  }
+  function whyHtml(r) { var w = r.ghost ? '' : FMT.whyTexas(r, M.engLabel, M.kwLabel); return w ? '<div class="why"><b>Why it\'s here</b> ' + esc(w) + '</div>' : ''; }
+  function renderBrief() {
+    var st = $('staleAlert'); if (st && state.data) { var sh = state.live ? '' : BRIEF.staleHtml(state.data.generatedAt, Date.now(), 'The automatic daily refresh has not finished since then'); st.innerHTML = sh; st.hidden = !sh; }
+    var el = $('brief'); if (!el || !BRIEF) return;
+    if (!state.data || (state.tab && state.tab !== 'list') || state.f.watchOnly) { el.hidden = true; return; }
+    var meta = function (r) { return [r.agency, r.county && String(r.agency).indexOf(r.county) < 0 ? r.county + ' County' : null, r.solType || null].filter(Boolean).join(' · '); };
+    BRIEF.render(el, { app: 'texas', today: state.today, records: state.filtered, watchRecords: state.recs.filter(function (r) { return state.watch[r.id]; }), watch: state.watch,
+      newIds: state.visit ? state.visit.newIds : [], firstVisit: state.visit ? state.visit.first : true, noun: 'solicitation', nouns: 'solicitations',
+      idOf: function (r) { return r.id; }, titleOf: function (r) { return r.title; }, metaOf: meta, dueOf: function (r) { return r.kind === 'solicitation' ? r.date : null; } });
   }
   function card(r) {
     var star = state.watch[r.id] ? ' on' : '';
@@ -115,9 +134,9 @@
     var when = r.date ? (du === 0 ? 'today' : du > 0 ? 'in ' + du + ' d' : Math.abs(du) + ' d ago') : '';
     return '<div class="card" style="--c:' + colorOf(r) + '" data-id="' + esc(r.id) + '" role="button" tabindex="0">' +
       '<button type="button" class="star' + star + '" data-star="' + esc(r.id) + '" aria-label="' + (star ? 'Remove from' : 'Add to') + ' watchlist">' + (star ? '&#9733;' : '&#9734;') + '</button>' +
-      '<div class="b"><div class="t">' + esc(r.title) + '</div>' +
+      '<div class="b"><div class="t">' + (cdHtml(r)) + esc(FMT.tidyTitle(r.title)) + '</div>' +
       '<div class="m"><span>' + esc(r.agency) + '</span><span>' + esc(M.phaseLabel(r.phase)) + '</span><span>' + esc(d) + (when ? ' (' + when + ')' : '') + '</span><span>' + esc(r.cost ? M.fmtMoney(r.cost) : 'cost unknown') + '</span>' + (r.county ? '<span>' + esc(r.county) + '</span>' : '') + '</div>' +
-      '<div class="m" style="margin-top:4px">' + (r.ghost ? '<span class="tag inf">no longer in snapshot</span>' : tagsFor(r)) + (hasLoc(r) ? '' : '<span class="tag">no map location</span>') + (typeof r.lat !== 'number' && typeof r.alat === 'number' ? '<span class="tag inf">approx. location (county, inferred)</span>' : '') + '</div></div>' + (state.f.watchOnly && state.watch[r.id] ? capBlock(r.id) : '') + '</div>';
+      whyHtml(r) + '<div class="m" style="margin-top:4px">' + (r.ghost ? '<span class="tag inf">no longer in snapshot</span>' : tagsFor(r, true)) + (hasLoc(r) ? '' : '<span class="tag">no map location</span>') + (typeof r.lat !== 'number' && typeof r.alat === 'number' ? '<span class="tag inf">approx. location (county, inferred)</span>' : '') + '</div></div>' + (state.f.watchOnly && state.watch[r.id] ? capBlock(r.id) : '') + '</div>';
   }
   function renderKpis() {
     var f = state.filtered, n = f.length;
@@ -184,8 +203,12 @@
   function renderLegend() {
     var items;
     if (state.colorBy === 'phase') items = M.PHASES.map(function (p) { return [p.label, p.color]; });
-    else { var seen = {}; state.recs.forEach(function (r) { seen[r.agency] = 1; }); items = Object.keys(seen).map(function (a) { return [a, M.agencyColor(a)]; }); }
-    $('legend').innerHTML = items.map(function (i) { return '<span><i style="background:' + i[1] + '"></i>' + esc(i[0]) + '</span>'; }).join('') + '<span>size = known cost</span><span>dashed ring = approx. (county)</span><span style="color:#fbbf24">gold ring = watchlist</span>';
+    else { // Rebuild: only the agencies on the map right now, busiest first, so the legend stays short
+      var cnt = {}; state.filtered.forEach(function (r) { if (hasLoc(r)) cnt[r.agency] = (cnt[r.agency] || 0) + 1; });
+      items = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a] || (a < b ? -1 : 1); }).map(function (a) { return [a + ' ' + cnt[a], M.agencyColor(a)]; });
+    }
+    var more = items.length > 8 ? items.length - 8 : 0;
+    $('legend').innerHTML = items.slice(0, 8).map(function (i) { return '<span><i style="background:' + i[1] + '"></i>' + esc(i[0]) + '</span>'; }).join('') + (more ? '<span class="lgmore">+' + more + ' more</span>' : '') + '<span class="lgkey">size = known cost · dashed ring = approx. (county) · <span style="color:#fbbf24">gold ring = watchlist</span></span>';
   }
   function mapPoints() {
     var pts = [];
@@ -299,7 +322,7 @@
       '<li>Costs are what the agency lists (usually construction cost, not design fee). The label on each record says which.</li></ul>';
   }
   function renderAll() {
-    renderKpis(); renderFilters(); renderLegend(); renderMap(); renderAgencies(); renderTimeline(); renderList(); renderCapBar(); renderSources(); renderPursuits(); renderPurBadge();
+    renderBrief(); renderKpis(); renderFilters(); renderLegend(); renderMap(); renderAgencies(); renderTimeline(); renderList(); renderCapBar(); renderSources(); renderPursuits(); renderPurBadge();
     var fresh = state.data ? state.data.generatedAt : null;
     if (fresh) {
       var ageH = (Date.now() - Date.parse(fresh)) / 3600000;
@@ -487,6 +510,7 @@
   }
   function switchTab(t) {
     t = SHELL.showTab(t); state.tab = t; detailClosed(); // shared shell: views, tab bar, More menu, texas.tab
+    renderBrief();
     $('kpis').hidden = t === 'intel'; document.querySelector('.filters').hidden = t === 'intel'; /* Intel has its own filters */
     if (t === 'intel' && window.TXIntelUI) window.TXIntelUI.onShow();
     placeMap();

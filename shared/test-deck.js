@@ -146,7 +146,7 @@ for (const rel of ['national/index.html', 'texas/index.html']) {
 }
 assert.ok(fs.readFileSync(path.join(__dirname, 'deck.js'), 'utf8').indexOf('localStorage') < 0, 'the deck module does not touch localStorage');
 const Cache = require('./cache.js');
-assert.strictEqual(Cache.VERSION, 27);
+assert.strictEqual(Cache.VERSION, 28);
 assert.ok(Cache.files('texas').indexOf('../shared/deck.js') >= 0);
 assert.ok(Cache.files('national').indexOf('../shared/deck.css') >= 0);
 assert.ok(Cache.files('home').some((f) => f.indexOf('deck.js') >= 0));
