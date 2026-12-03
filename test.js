@@ -9,7 +9,7 @@ for (const d of ['.', 'shared', 'national', 'texas']) {
 }
 console.log('syntax ok');
 const sharedTests = fs.readdirSync(path.join(__dirname, 'shared')).filter((f) => /^test-.*\.js$/.test(f)).sort().map((f) => 'shared/' + f);
-for (const f of sharedTests.concat(['national/test.js', 'texas/test.js', 'scripts/check-paths.js', 'scripts/check-pwa.js', 'scripts/check-workflows.js'])) {
+for (const f of sharedTests.concat(['national/test.js', 'texas/test.js', 'scripts/test-alert-digest.js', 'scripts/check-paths.js', 'scripts/check-pwa.js', 'scripts/check-workflows.js'])) {
   console.log('> node ' + f);
   execFileSync(process.execPath, [f], { stdio: 'inherit', cwd: __dirname });
 }

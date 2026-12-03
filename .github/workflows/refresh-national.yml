@@ -8,6 +8,7 @@ on:
   workflow_dispatch: {}
 permissions:
   contents: write
+  issues: write      # failure alerts (scripts/alert.js)
 concurrency:
   group: refresh-data        # shared with the Texas refresh so the two never push at the same time
   cancel-in-progress: false
@@ -48,3 +49,16 @@ jobs:
             git pull --rebase origin main
             git push origin HEAD:main
           fi
+      # Failure alert: a GitHub issue that @-mentions the owner (GitHub emails it), closed again after a good run
+      - name: Open or update the failure alert
+        if: failure()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node scripts/alert.js fail "National Radar data refresh"
+      - name: Close the failure alert after a good run
+        if: success()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node scripts/alert.js ok "National Radar data refresh"
