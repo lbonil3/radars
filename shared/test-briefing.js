@@ -68,10 +68,10 @@ assert.ok(B.html(Object.assign({}, o, { titleOf: () => '<script>' })).includes('
 
 // ---- both apps load the helpers and show the briefing and alert containers
 const root = path.resolve(__dirname, '..');
-for (const rel of ['national/index.html', 'texas/index.html']) {
+for (const rel of ['radar/index.html']) {
   const html = fs.readFileSync(path.join(root, rel), 'utf8');
   ['../shared/format.js', '../shared/briefing.js', '../shared/design.css', 'id="brief"', 'id="staleAlert"'].forEach((k) => assert.ok(html.includes(k), rel + ' has ' + k));
-  assert.ok(html.indexOf('shared/design.css') > html.indexOf('style.css'), rel + ': design.css loads after the app style');
+  assert.ok(html.indexOf('shared/design.css') < html.indexOf('"style.css"'), rel + ': design.css loads before the radar layout');
 }
 const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 assert.ok(home.includes('shared/design.css') && home.includes('source-status.json') && home.includes('How it works'), 'home page: design system, live status, explainer');

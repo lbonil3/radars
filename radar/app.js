@@ -186,7 +186,7 @@
     $('watchHint').textContent = ids.length ? ids.length + ' starred. Notes, go / no-go and due dates are saved with each one.' : '';
     $('watchList').innerHTML = (list.length ? list.map(card).join('') : '') +
       gone.map(function (id) { var s = W.cap(id).snap || { title: id }; return '<article class="rcard gone"><button type="button" class="star on" data-star="' + esc(id) + '" aria-label="Remove from watchlist">★</button><div class="rmain"><span class="rt">' + esc(s.title || id) + '</span><span class="rm">' + esc(s.agency || '') + ' · no longer in the latest data' + (s.url ? ' · <a href="' + esc(s.url) + '" target="_blank" rel="noopener">source ↗</a>' : '') + '</span></div></article>'; }).join('') +
-      (!ids.length ? '<div class="empty"><b>No stars yet.</b> Tap ☆ on any record to track it here. Your stars from the old National and Texas apps were brought over automatically.</div>' : '');
+      (!ids.length ? '<div class="empty"><b>No stars yet.</b> Tap ☆ on any record to track it here. Stars you made in the older National and Texas apps were brought over automatically.</div>' : '');
   }
   function download(name, type, text) {
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type })); a.download = name; document.body.appendChild(a); a.click();

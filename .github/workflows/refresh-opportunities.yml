@@ -25,21 +25,10 @@ jobs:
         run: node texas/test.js
       - name: Build snapshot
         run: node scripts/build-opportunities.js
-      # Also writes the weekly newsletter issues; the Monday run is the first after a week ends, so it finalizes that issue.
-      - name: Build Intel feed (news and planning signals; one failing source never fails the job)
-        continue-on-error: true
-        timeout-minutes: 25
-        run: node scripts/build-intel.js
-      - name: Check a sample of Intel links (report only)
-        continue-on-error: true
-        timeout-minutes: 8
-        run: node scripts/check-intel-links.js 2
-      # Newsletter PDFs are published by publish-newsletter.yml (Sunday night); the daily run does not render them.
       - name: Re-run tests on the new data
         run: node test.js
       - name: Commit if changed
         run: |
-          git add -N texas/data/   # new newsletter files show up in the diff
           if git diff --quiet -- texas/data/; then
             echo "No data changes."
           else

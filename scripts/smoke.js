@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Browser smoke test: loads the home page and both apps in Chromium at phone and desktop widths, in Day and Night,
+// Browser smoke test: loads the home page and Radar in Chromium at phone and desktop widths, in Day and Night,
 // and walks every view and the main controls, failing on any page error or console error.
 // This tests behavior, not source text, so the big app files can be split up safely later.
 // Needs Playwright (npm i --no-save playwright && npx playwright install chromium). Run: node scripts/smoke.js
@@ -40,7 +40,7 @@ function serve() {
     console.log('width ' + w + ', ' + theme);
     await check('home', async () => {
       const { p, ctx, errs } = await page('/', w, theme);
-      must(await p.isVisible('a.app.one') && await p.isVisible('a.app.us') && await p.isVisible('a.app.tx'), 'app cards');
+      must(await p.isVisible('a.app.one'), 'Radar card');
       await p.waitForFunction(() => !/Checking/.test(document.getElementById('stUS').textContent), null, { timeout: 5000 });
       must(!errs.length, errs.join(' | ')); await ctx.close();
     });
@@ -68,40 +68,14 @@ function serve() {
       must(await p.locator('#watchCount').textContent() !== '', 'watch count');
       must(!errs.length, errs.join(' | ')); await ctx.close();
     });
-    for (const app of ['national', 'texas']) {
-      await check(app + ': list, briefing, cards', async () => {
+    await check('old addresses forward to Radar', async () => {
+      for (const app of ['national', 'texas']) {
         const { p, ctx, errs } = await page('/' + app + '/', w, theme);
-        must(await p.locator('#list .card').count() > 0, 'no cards');
-        must(await p.isVisible('#brief'), 'briefing hidden');
-        must(await p.locator('#list .card .why').count() > 0, 'no why lines');
-        must(await p.locator('#list .card .fit').count() > 0, 'no fit chips');
-        // detail sheet
-        await p.locator('#list .card [data-open], #list .card[data-id]').first().click(); await p.waitForTimeout(300);
-        must(await p.isVisible('#sheet'), 'sheet did not open');
-        await p.keyboard.press('Escape'); await p.waitForTimeout(200);
-        // star and unstar
-        const id = await p.locator('#list [data-star]').first().getAttribute('data-star');
-        await p.locator('#list [data-star]').first().click(); await p.waitForTimeout(200);
-        const key = app === 'national' ? 'national.watch' : 'texas.watch';
-        must(await p.evaluate(([k, i]) => i in JSON.parse(localStorage.getItem(k) || '{}'), [key, id]), 'star not saved');
-        // filters drawer, My firm, sync rows
-        await p.click('#btnMore'); await p.waitForTimeout(200);
-        must(await p.isVisible('#adv') && await p.isVisible('#btnFit') && await p.isVisible('#syncBar'), 'drawer rows');
-        await p.click('#btnFit'); await p.waitForTimeout(200); must(await p.isVisible('#fitSheet'), 'fit sheet');
-        await p.click('[data-fit-save]'); await p.click('#advClose');
+        must(/\/radar\/$/.test(new URL(p.url()).pathname), app + ' did not forward: ' + p.url());
+        must(await p.locator('#list .rcard').count() > 0, 'radar did not load after forwarding from ' + app);
         must(!errs.length, errs.join(' | ')); await ctx.close();
-      });
-      await check(app + ': every view', async () => {
-        const { p, ctx, errs } = await page('/' + app + '/', w, theme);
-        const tabs = await p.$$eval('[data-tab]', (b) => Array.from(new Set(b.map((x) => x.getAttribute('data-tab')))));
-        for (const t of tabs) {
-          await p.evaluate((tt) => { const b = document.querySelector('.tabs [data-tab="' + tt + '"]') || document.querySelector('[data-tab="' + tt + '"]'); b.click(); }, t);
-          await p.waitForTimeout(250);
-        }
-        must(tabs.length >= 4, 'tabs found: ' + tabs.join(','));
-        must(!errs.length, errs.join(' | ')); await ctx.close();
-      });
-    }
+      }
+    });
   }
   await browser.close(); srv.close();
   if (fails.length) { console.error('smoke failed:\n' + fails.join('\n')); process.exit(1); }

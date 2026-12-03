@@ -125,5 +125,10 @@ const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
 ['model.js', 'watch.js', 'map.js', 'app.js', '../shared/design.css', '../shared/briefing.js', '../shared/fit-ui.js', '../shared/sync-ui.js', '../shared/compete.js', 'id="brief"', 'id="staleAlert"', 'id="syncBar"', 'id="btnFit"']
   .forEach((k) => assert.ok(html.includes(k), 'radar/index.html has ' + k));
 const home = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-assert.ok(home.includes('href="radar/"') && home.includes('href="national/"') && home.includes('href="texas/"'), 'home: Radar first, classic apps linked');
+assert.ok(home.includes('href="radar/"') && !home.includes('href="national/"') && !home.includes('href="texas/"'), 'home: one Radar, no old apps');
+// the old addresses forward to Radar and their service workers remove themselves
+for (const a of ['national', 'texas']) {
+  assert.ok(/location\.replace\('\.\.\/radar\/'/.test(fs.readFileSync(path.join(ROOT, a, 'index.html'), 'utf8')), a + ' forwards to Radar');
+  assert.ok(/registration\.unregister\(\)/.test(fs.readFileSync(path.join(ROOT, a, 'sw.js'), 'utf8')), a + ' sw unregisters');
+}
 console.log('radar tests passed');

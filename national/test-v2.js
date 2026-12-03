@@ -45,8 +45,6 @@ for (const f of ['national.json', 'pse.json', 'roadway.json']) {
 {
   const b = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'build-national.js'), 'utf8');
   assert.strictEqual((b.match(/V2\.carryFirstSeen\(/g) || []).length, 3, 'build carries firstSeen for national, roadway and pse outputs');
-  const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8'), sw = fs.readFileSync(path.join(__dirname, 'sw.js'), 'utf8');
-  assert.ok(html.indexOf('v2.js') > 0 && html.indexOf('v2.js') < html.indexOf('app.js') && require('../shared/cache.js').files('national').indexOf('./v2.js') >= 0 && html.includes('id="digest"'));
 }
 console.log('national v2 tests passed');
 // ---- item 3: region focus ----
@@ -60,8 +58,6 @@ console.log('national v2 tests passed');
   assert.ok(V.inRegion({ state: 'MS' }, 'gulf') && !V.inRegion({ state: 'MS' }, 'near') && V.inRegion({ state: 'NM' }, 'near') && !V.inRegion({ state: 'OK' }, 'tx'));
   assert.ok(V.inRegion({}, 'all') && !V.inRegion({}, 'tx'), 'no stated state: only in All US');
   assert.deepStrictEqual(V.regionOf('gulf').states, ['TX', 'LA', 'MS', 'AL', 'FL']); assert.deepStrictEqual(V.regionOf('near').states, ['TX', 'NM', 'OK', 'AR', 'LA']);
-  const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
-  assert.ok(html.includes('id="regionSel"') && html.includes('href="../texas/"') && html.includes('Focus on Texas?'));
 }
 console.log('national v2 region tests passed');
 // ---- item 4: My pursuits ----
@@ -77,12 +73,6 @@ console.log('national v2 region tests passed');
   assert.deepStrictEqual(rows.map((r) => r.week), [true, true, false, false], 'weekly list = overdue or due within 7 days');
   assert.strictEqual(V.pursuitRows({}, {}, () => null, today, CP).length, 0);
   const csv = CP.toCSV(rows, today); assert.ok(csv.split('\n')[0].includes('Due') || csv.length > 0, 'capture CSV reused');
-  const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8'), css = fs.readFileSync(path.join(__dirname, 'style.css'), 'utf8'), app = fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8');
-  assert.ok(html.includes('data-tab="pursuits"') && html.includes('id="v-pursuits"') && html.includes('id="btnPurPrint"') && html.includes('id="btnPurCsv"'));
-  const scss = fs.readFileSync(path.join(__dirname, '..', 'shared', 'shell.css'), 'utf8');
-  assert.ok(/@media print\{[\s\S]*body\.print-weekly>\*:not\(#weekly\)\{display:none/.test(scss) && !/visibility:hidden/.test(scss.slice(scss.indexOf('body.print-weekly'))), 'print stylesheet for the weekly list uses display:none, not visibility');
-  assert.ok(html.includes('id="weekly"') && ['wkPrint', 'wkShare', 'wkCopy', 'wkDl', 'wkClose'].every((k) => html.includes('id="' + k + '"')), 'weekly list sheet with its buttons');
-  assert.ok(/btnPurCsv'\)\.addEventListener\('click', exportCapCsv\)/.test(app), 'pursuits CSV reuses the capture CSV export');
 }
 console.log('national v2 pursuits tests passed');
 // ---- item 5: dedupe fixtures (false-positive guards) + Confirmed-only switch ----
@@ -102,9 +92,5 @@ console.log('national v2 pursuits tests passed');
   }
   assert.ok(fx.records.every((r) => !('dupes' in r)), 'input records are not mutated');
   for (const f of ['pse.json', 'national.json', 'roadway.json']) { const d = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', f), 'utf8')); const g = V.groupDupes(d.records); assert.ok(g.length <= d.records.length && g.every((c) => c.id)); }
-  const app = fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8'), html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
-  assert.ok(html.includes('id="btnConfOnly"') && html.includes('role="switch"'), 'prominent Confirmed only switch');
-  assert.ok(/'national\.confirmedOnly'/.test(app) && /localStorage\.setItem\('national\.confirmedOnly'/.test(app) && /'nr\.confirmedOnly'/.test(app), 'Confirmed only is persisted on the new key and the legacy key is still read');
-  assert.ok(/f\.hideUnconfirmed = CONF/.test(app), 'switch survives mode changes and Clear filters');
 }
 console.log('national v2 dedupe tests passed');
