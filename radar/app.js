@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var M = window.RadarModelAll, F = window.RadarFormat, BRIEF = window.RadarBrief, FITUI = window.RadarFitUI, COMP = window.RadarCompete;
-  var MAP = window.RadarMap, NRC = window.NRC, CP = window.RadarCapture, GEO = window.US_GEO || { states: {} };
+  var TOOLS = window.RadarTools, MAP = window.RadarMap, NRC = window.NRC, CP = window.RadarCapture, GEO = window.US_GEO || { states: {} };
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var store = null; try { store = window.localStorage; } catch (e) { store = null; }
@@ -129,6 +129,8 @@
       '<p class="sagency">' + esc(r.agency) + (r.sub ? ' · ' + esc(r.sub) : '') + (where(r) ? ' · ' + esc(where(r)) : '') + '</p>' +
       '<div class="sactions">' + (r.url ? '<a class="btn pri" href="' + esc(r.url) + '" target="_blank" rel="noopener">Open the source ↗</a>' : '') +
         '<button type="button" class="btn wbtn' + (on ? ' on' : '') + '" data-star="' + esc(r.id) + '" aria-pressed="' + on + '">' + (on ? '★ On watchlist' : '☆ Add to watchlist') + '</button></div>' +
+      '<div class="stools"><button type="button" class="btn tool" data-gng="' + esc(r.id) + '" aria-expanded="false"><span aria-hidden="true">⚖</span> Go / no-go check</button>' +
+        '<button type="button" class="btn tool" data-draft="' + esc(r.id) + '"><span aria-hidden="true">✎</span> Draft qualifications letter</button></div><div id="gngBox"></div>' +
       '<div class="skpis">' +
         '<div><span>' + esc(r.dateLabel || 'Date') + '</span><b>' + esc(r.date ? M.fmtDate(r.date) : 'not stated') + '</b></div>' +
         '<div><span>' + (r.fee ? esc(r.fee.label) : r.value ? esc(r.value.label) : 'Fee') + '</span><b>' + (r.fee ? M.fmtMoney(r.fee.v) : r.value ? M.fmtMoney(r.value.v) : 'not stated') + '</b></div>' +
@@ -145,6 +147,26 @@
     try { history.replaceState(null, '', '#' + encodeURIComponent(r.id)); } catch (e) { /* file: */ }
     var c = $('sheetBody').querySelector('[data-close-sheet]'); if (c) c.focus();
   }
+  // ---------- go / no-go and proposal starter (screens in tools-ui.js) ----------
+  function gngOpts(r) {
+    var raw = r.raw || {};
+    return { today: S.today, fit: FITUI.scoreOf(r.id, r.facts), profile: FITUI.get(), winners: S.comp && S.comp.size ? S.comp.forAgency(raw.agency || r.agency, raw.subagency || '', 3) : null };
+  }
+  function toggleGng(id, btn) {
+    var r = S.byId[id], box = $('gngBox'); if (!r || !box) return;
+    var open = !box.innerHTML;
+    box.innerHTML = open ? TOOLS.gonogoHtml(r, gngOpts(r)) : '';
+    if (btn) btn.setAttribute('aria-expanded', String(open));
+    if (open) box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function useDecision(id, dec) {
+    var r = S.byId[id]; if (!r) return;
+    var e = W.cap(id), a = window.RadarGoNoGo.assess(r, Object.assign({ related: TOOLS.related(r) }, gngOpts(r)));
+    e.decision = dec; e.reason = ('Go / no-go check (' + S.today + '): ' + a.verdict.label + '. ' + a.rows.map(function (x) { return x.text; }).join(' ')).slice(0, 1000);
+    if (W.setCap(id, e, r)) { syncSoon(); refresh(); openSheet(id); toggleGng(id, document.querySelector('[data-gng]')); toast('Saved as ' + dec + ' in your notes, and starred.'); }
+    else toast('Could not save on this device (storage is blocked).');
+  }
+
   function closeSheet() {
     if ($('sheet').hidden) return;
     $('sheet').hidden = true; document.body.classList.remove('sheet-open');
@@ -230,6 +252,7 @@
     var sets = W.sets();
     $('setChips').innerHTML = sets.length ? sets.map(function (s, i) { return '<span class="setchip"><button type="button" class="chip" data-set="' + i + '">' + esc(s.name) + '</button><button type="button" class="x" data-setdel="' + i + '" aria-label="Delete ' + esc(s.name) + '">×</button></span>'; }).join('') : '<span class="hint">Save the current filters to come back to them in one tap.</span>';
     $('fitSummary').textContent = FITUI.summary();
+    var fm = TOOLS.get(); $('firmSummary').textContent = (fm.firm ? fm.firm + ' · ' : '') + fm.projects.length + ' past project' + (fm.projects.length === 1 ? '' : 's');
     if (window.RadarSyncUI) RadarSyncUI.render();
   }
   function openDrawer() { renderDrawer(); $('adv').hidden = false; document.body.classList.add('sheet-open'); }
@@ -260,6 +283,10 @@
       refresh(); if (!$('sheet').hidden && S.byId[id]) openSheet(id); return;
     }
     if ((b = t.closest('[data-open]'))) { openSheet(b.getAttribute('data-open')); return; }
+    if ((b = t.closest('[data-gng]'))) { toggleGng(b.getAttribute('data-gng'), b); return; }
+    if ((b = t.closest('[data-gng-save]'))) { useDecision(b.getAttribute('data-gng-save'), b.getAttribute('data-gng-dec')); return; }
+    if ((b = t.closest('[data-draft]'))) { var dr = S.byId[b.getAttribute('data-draft')]; if (dr) TOOLS.openLetter(dr, S.today); return; }
+    if (t.closest('#btnFirm')) { TOOLS.openFirm(); return; }
     if (t.closest('[data-close-sheet]')) { closeSheet(); return; }
     if ((b = t.closest('[data-capsave]'))) { saveCap(b.getAttribute('data-capsave')); return; }
     if (t.closest('[data-fit-edit]')) { closeSheet(); openFit(); return; }
@@ -298,6 +325,7 @@
   $('advClose').addEventListener('click', closeDrawer);
   function openFit() { FITUI.open(Object.keys(M.countBy(S.all.filter(function (r) { return r.stage === 'open' || r.stage === 'forecast'; }), function (r) { return r.agency; })).sort(), function () { FITUI.reset(); refresh(); renderDrawer(); }); }
   $('btnFit').addEventListener('click', openFit);
+  TOOLS.onChange(function () { if (!$('adv').hidden) renderDrawer(); var box = $('gngBox'); if (box && box.innerHTML && !$('sheet').hidden) { var b = document.querySelector('#sheetBody [data-gng]'); box.innerHTML = ''; toggleGng(b.getAttribute('data-gng'), b); } });
   $('setSave').addEventListener('click', function () {
     var n = $('setName').value.trim(); if (!n) { $('setName').focus(); return; }
     var ss = W.sets().filter(function (s) { return s.name !== n; }); ss.push({ name: n, f: Object.assign({}, S.f), sort: S.sort }); W.saveSets(ss); syncSoon();
