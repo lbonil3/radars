@@ -87,6 +87,10 @@ assert.strictEqual(ag.length, 1, 'ITB is dropped; the A/E RFQ is kept');
 assert.strictEqual(ag[0].solNum, '04-TARLTON-RFQ-0028');
 assert.strictEqual(ag[0].date, '2026-11-23');
 assert.ok(/As-Needed/i.test(ag[0].desc || ''), 'subtitle is kept');
+// a row whose title attribute is missing still gets a title (this blocked the daily refresh from 2026-11-17)
+const agNoName = M.parseAggieBid(fix('aggiebid-sample.html').replace(/(class="btn-link-header"[^>]*?)\sname="[^"]*"/gi, '$1'));
+assert.strictEqual(agNoName.length, 1, 'row without a name attribute is kept');
+assert.ok(agNoName[0].title && agNoName[0].title.trim(), 'row without a name attribute gets a title');
 assert.ok(M.isConsultant(ag[0]), 'AggieBid A/E on-call is A/E');
 assert.strictEqual(M.aeStatus(ag[0], TODAY), 'open');
 assert.ok(ag[0].url.indexOf('https://app01.jaggaer.com/apps/Router/ViewSourcingEvent') === 0);

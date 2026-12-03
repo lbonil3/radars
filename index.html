@@ -39,67 +39,134 @@ window.RadarLoadError=function(name){
 };
 </script>
   <link rel="stylesheet" href="shared/shell.css" onerror="RadarLoadError(this.src||this.href)">
+  <link rel="stylesheet" href="shared/design.css" onerror="RadarLoadError(this.src||this.href)">
   <style>
-    :root{color-scheme:dark}
-    html[data-theme=night]{color-scheme:dark}
-    html[data-theme=night] body{color:#e6edf7;background:radial-gradient(1200px 600px at 20% -10%,#16305a 0,transparent 60%),radial-gradient(900px 500px at 100% 110%,#0d3a2e 0,transparent 60%),#0a1020}
-    html[data-theme=night] p.lead{color:#9fb0c8}
-    html[data-theme=night] a.card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
-    html[data-theme=night] a.card p{color:#a9b8cd}
-    html[data-theme=night] footer{color:#6f819b}
-    html[data-theme=day]{color-scheme:light}
-    html[data-theme=day] body{color:#0f1a2e;background:#f5f7fb}
-    html[data-theme=day] p.lead,html[data-theme=day] a.card p,html[data-theme=day] #iosHint,html[data-theme=day] footer{color:#4a5875}
-    html[data-theme=day] a.card{background:#ffffff;border-color:#c9d3e3}
-    html[data-theme=day] a.card:hover,html[data-theme=day] a.card:focus-visible{background:#eef2f8;border-color:#9aadc4}
-    html[data-theme=day] #installBtn{border-color:#c9d3e3;background:rgba(29,95,191,.12);color:#0f1a2e}
-    .throw{display:flex;gap:4px;align-items:center}
-    .throw [data-theme-set]{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:inherit;font:600 14px/1 system-ui,-apple-system,sans-serif;cursor:pointer}
-    .throw [data-theme-set].on{border-color:#4f8cff;background:rgba(79,140,255,.28)}
-    html[data-theme=day] .throw [data-theme-set]{border-color:#c9d3e3;background:#fff;color:#0f1a2e}
-    html[data-theme=day] .throw [data-theme-set].on{border-color:#1d5fbf;background:rgba(29,95,191,.12);color:#0f1a2e}
     *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#e6edf7;background:radial-gradient(1200px 600px at 20% -10%,#16305a 0,transparent 60%),radial-gradient(900px 500px at 100% 110%,#0d3a2e 0,transparent 60%),#0a1020}
-    main{max-width:960px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 20px 40px}
-    h1{font-size:clamp(28px,5vw,40px);margin:12px 0 4px;letter-spacing:-.02em}
-    p.lead{margin:0 0 28px;color:#9fb0c8;max-width:640px}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-    a.card{display:flex;gap:16px;align-items:flex-start;padding:22px;border-radius:18px;text-decoration:none;color:inherit;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);transition:transform .15s,background .15s,border-color .15s;min-height:44px}
-    a.card:hover,a.card:focus-visible{transform:translateY(-2px);background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);outline:none}
-    a.card img{width:56px;height:56px;border-radius:14px;flex:none}
-    a.card h2{margin:0 0 4px;font-size:20px}
-    a.card p{margin:0;color:#a9b8cd;font-size:14.5px}
-    a.card.tx{border-left:4px solid #2fbf8f} a.card.us{border-left:4px solid #4f8cff}
-    .install{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 22px}
+    html[data-theme=day] body.home{--acc:#2456d3;--acc2:#0b7c70;--acc-ink:#fff;--hero:linear-gradient(160deg,#eaf0ff 0%,#f3f5f9 55%,#e6f6f2 100%)}
+    html[data-theme=night] body.home{--acc:#7aa7ff;--acc2:#3fd3bd;--acc-ink:#07112a;--hero:radial-gradient(900px 500px at 15% -10%,#17305f 0,transparent 60%),radial-gradient(800px 500px at 100% 100%,#0c3b33 0,transparent 60%),#0a0f1c}
+    body.home{margin:0;min-height:100vh;font:16px/1.5 var(--font);color:var(--ink);background:var(--hero);background-attachment:fixed;-webkit-font-smoothing:antialiased}
+    main{max-width:1040px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom))}
+    .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em}
+    .brand svg{width:34px;height:34px}
+    .throw{display:flex;gap:0;padding:3px;border-radius:999px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--sh-1)}
+    .throw [data-theme-set]{min-height:36px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:var(--dim);font:600 13px/1 var(--font);cursor:pointer}
+    .throw [data-theme-set].on{background:var(--acc);color:var(--acc-ink)}
+    .hero{display:grid;grid-template-columns:1fr;gap:24px;align-items:center;margin:28px 0 26px}
+    .hero h1{margin:0 0 12px;font-size:clamp(30px,5.4vw,52px);line-height:1.06;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
+    .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{margin:0;max-width:560px;color:var(--dim);font-size:17px}
+    .scope{display:none;justify-self:center;width:min(300px,70vw);aspect-ratio:1}
+    @media (min-width:820px){.hero{grid-template-columns:1.4fr 1fr}.scope{display:block}}
+    .scope .ring{fill:none;stroke:var(--line2);stroke-width:1}
+    .scope .axis{stroke:var(--line);stroke-width:1}
+    .scope .sweep{transform-origin:150px 150px;animation:sweep 5s linear infinite}
+    .scope .blip{animation:blip 5s ease-out infinite}
+    @keyframes sweep{to{transform:rotate(360deg)}}
+    @keyframes blip{0%,100%{opacity:.15}8%{opacity:1}40%{opacity:.35}}
+    @media (prefers-reduced-motion:reduce){.scope .sweep,.scope .blip{animation:none}}
+    .apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+    a.app{position:relative;display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:20px;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);box-shadow:var(--sh-2);transition:transform .15s,box-shadow .15s,border-color .15s;overflow:hidden}
+    a.app::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c)}
+    a.app:hover,a.app:focus-visible{transform:translateY(-3px);border-color:var(--c);outline:none}
+    a.app.us{--c:var(--acc)} a.app.tx{--c:var(--acc2)}
+    .apph{display:flex;gap:14px;align-items:center}
+    .apph img{width:52px;height:52px;border-radius:14px;flex:none}
+    .apph h2{margin:0;font-size:21px;letter-spacing:-.02em}
+    .apph .sub{margin:0;color:var(--dim);font-size:13.5px}
+    a.app p.desc{margin:0;font-size:15px;color:var(--ink)}
+    .status{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;color:var(--dim);padding-top:12px;border-top:1px solid var(--line)}
+    .status .dot{width:8px;height:8px;border-radius:50%;background:var(--faint);display:inline-block;margin-right:6px}
+    .status .ok .dot{background:var(--ok)} .status .bad .dot{background:var(--bad)} .status .bad{color:var(--bad);font-weight:650}
+    .go{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--c)}
+    h2.sec{margin:38px 0 6px;font-size:22px;letter-spacing:-.02em}
+    p.seclead{margin:0 0 16px;color:var(--dim);max-width:640px}
+    .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;counter-reset:s}
+    .step{padding:18px;border-radius:16px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--sh-1)}
+    .step h3{margin:0 0 6px;font-size:16px;display:flex;align-items:center;gap:10px}
+    .step h3::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--tint);color:var(--acc);font-size:13px;font-weight:800}
+    .step p{margin:0;color:var(--dim);font-size:14.5px}
+    .step b{color:var(--ink)}
+    .install{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:22px 0 0}
     .install[hidden],#installBtn[hidden],#iosHint[hidden]{display:none}
-    #installBtn{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid rgba(255,255,255,.3);background:rgba(79,140,255,.22);color:inherit;font:600 15px/1 system-ui,-apple-system,sans-serif;cursor:pointer}
-    #installBtn:hover,#installBtn:focus-visible{background:rgba(79,140,255,.36);outline:none}
-    #iosHint{margin:0;color:#9fb0c8;font-size:14px}
-    footer{margin-top:36px;color:#6f819b;font-size:13px}
+    #installBtn{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--acc);color:var(--acc-ink);font:700 15px/1 var(--font);cursor:pointer;box-shadow:var(--sh-2)}
+    #iosHint{margin:0;color:var(--dim);font-size:14px}
+    footer{margin-top:40px;color:var(--faint);font-size:13px}
   </style>
 </head>
-<body>
+<body class="home">
 <main>
-  <h1>Radars</h1>
-  <p class="lead">Consultant pursuit radars built from public procurement feeds. Static, phone-first, work offline.</p>
-  <div class="install">
+  <div class="bar">
+    <div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><circle cx="17" cy="17" r="8" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path d="M17 17 L17 2 A15 15 0 0 1 30 9.5 Z" fill="var(--acc)" fill-opacity=".55"/><circle cx="24" cy="10" r="2.5" fill="var(--acc2)"/></svg>Radars</div>
     <div class="throw" role="group" aria-label="Theme"><button type="button" data-theme-set="day">Day</button><button type="button" data-theme-set="night">Night</button><button type="button" data-theme-set="auto">Auto</button></div>
   </div>
-  <div class="install" id="install" hidden>
-    <button type="button" id="installBtn" hidden>Install app</button>
-    <p id="iosHint" hidden>To install: tap Share, then Add to Home Screen.</p>
+
+  <section class="hero">
+    <div>
+      <h1>Find the engineering pursuits <em>worth chasing</em>, early.</h1>
+      <p>Two radars that read public procurement feeds every day and keep only consultant engineering work: design, drainage, and H&amp;H. Each record links to its source, and every dollar figure is shown as the source states it.</p>
+      <div class="install" id="install" hidden>
+        <button type="button" id="installBtn" hidden>Install app</button>
+        <p id="iosHint" hidden>To install: tap Share, then Add to Home Screen.</p>
+      </div>
+    </div>
+    <svg class="scope" viewBox="0 0 300 300" aria-hidden="true">
+      <defs><linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--acc)" stop-opacity="0"/><stop offset="1" stop-color="var(--acc)" stop-opacity=".45"/></linearGradient></defs>
+      <circle class="ring" cx="150" cy="150" r="140"/><circle class="ring" cx="150" cy="150" r="100"/><circle class="ring" cx="150" cy="150" r="60"/><circle class="ring" cx="150" cy="150" r="20"/>
+      <line class="axis" x1="10" y1="150" x2="290" y2="150"/><line class="axis" x1="150" y1="10" x2="150" y2="290"/>
+      <g class="sweep"><path d="M150 150 L150 10 A140 140 0 0 1 271 80 Z" fill="url(#sw)"/><line x1="150" y1="150" x2="271" y2="80" stroke="var(--acc)" stroke-width="2"/></g>
+      <circle class="blip" cx="212" cy="96" r="5" fill="var(--acc2)" style="animation-delay:.5s"/>
+      <circle class="blip" cx="96" cy="208" r="4" fill="var(--acc)" style="animation-delay:3s"/>
+      <circle class="blip" cx="200" cy="220" r="6" fill="var(--acc2)" style="animation-delay:1.7s"/>
+      <circle class="blip" cx="80" cy="90" r="3.5" fill="var(--acc)" style="animation-delay:4.1s"/>
+    </svg>
+  </section>
+
+  <div class="apps">
+    <a class="app us" href="national/">
+      <div class="apph"><img src="national/icon-192.png" alt=""><div><h2>National Radar</h2><p class="sub">All 50 states · PS&amp;E and H&amp;H over $5M</p></div></div>
+      <p class="desc">Federal, state DOT and city opportunities in one list, with a map, a timeline, change tracking and your pursuit watchlist.</p>
+      <div class="status" id="stUS"><span>Checking data…</span></div>
+      <span class="go">Open National Radar &rarr;</span>
+    </a>
+    <a class="app tx" href="texas/">
+      <div class="apph"><img src="texas/icon-192.png" alt=""><div><h2>Texas Opportunity</h2><p class="sub">Texas agencies · drainage and A/E</p></div></div>
+      <p class="desc">Open RFQs and RFPs from TxDOT, counties, cities and authorities on a county map, plus a weekly Intel feed of news and planning signals.</p>
+      <div class="status" id="stTX"><span>Checking data…</span></div>
+      <span class="go">Open Texas Opportunity &rarr;</span>
+    </a>
   </div>
-  <div class="grid">
-    <a class="card us" href="national/"><img src="national/icon-192.png" alt=""><div><h2>National Radar</h2><p>Consultant engineering opportunities across all states in one list first, with quick filters, a small map, timeline and a pursuit watchlist.</p></div></a>
-    <a class="card tx" href="texas/"><img src="texas/icon-192.png" alt=""><div><h2>Texas Opportunity</h2><p>Drainage PS&amp;E opportunities across Texas agencies on a county map, with a capture watchlist.</p></div></a>
+
+  <h2 class="sec">How it works</h2>
+  <p class="seclead">Nothing is paid for and nothing is guessed. Here is what happens between a public notice and your list.</p>
+  <div class="steps">
+    <div class="step"><h3>Collect</h3><p>Every day, a script reads <b>public feeds</b> such as SAM.gov, USAspending, state DOT forecasts and Texas agency bid portals. A site that blocks robots is skipped and labeled as blocked.</p></div>
+    <div class="step"><h3>Screen</h3><p>It keeps <b>consultant engineering</b> (design, PS&amp;E, drainage, H&amp;H) and drops construction and supplies. Each card shows <b>why it's here</b>, which words or codes matched.</p></div>
+    <div class="step"><h3>Rank</h3><p>The Today briefing puts <b>what closes next</b> and what's new since your last visit at the top. Fees are shown only when the source states one; a project cost is never counted as a fee.</p></div>
+    <div class="step"><h3>Track</h3><p>Star a record to open a <b>capture file</b> with Go or No-go, due date, team and notes. It's saved on this device, and you can export it as a weekly list, a calendar file or a client deck.</p></div>
   </div>
-  <footer>Data are periodic snapshots of public agency feeds; every record links its source notice.</footer>
+
+  <footer>Data are daily snapshots of public agency feeds; every record links to its source notice.</footer>
 </main>
 <script src="shared/storage.js" onerror="RadarLoadError(this.src||this.href)"></script>
 <script src="shared/theme.js" onerror="RadarLoadError(this.src||this.href)"></script>
+<script src="shared/format.js" onerror="RadarLoadError(this.src||this.href)"></script>
 <script>if (window.RadarTheme) RadarTheme.bind(document, window.localStorage);</script>
 <script>
 (function () {
+  // Live status on each card, read from the small source-status file each refresh writes
+  function status(id, url) {
+    var el = document.getElementById(id);
+    fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (s) {
+      var f = window.RadarFormat ? RadarFormat.freshness(s.generatedAt, Date.now(), 36) : { stale: false, text: '' };
+      var list = s.sources || [], ok = list.filter(function (x) { return x.health === 'fresh'; }).length;
+      var used = list.filter(function (x) { return x.health !== 'disabled' && x.health !== 'blocked by site'; }).length;
+      el.innerHTML = '<span class="' + (f.stale ? 'bad' : 'ok') + '"><i class="dot"></i>' + (f.stale ? 'Data is ' + f.text.replace(' ago', ' old') : 'Updated ' + f.text) + '</span><span>' + ok + ' of ' + used + ' sources healthy</span>';
+    }).catch(function () { el.innerHTML = '<span>Status unavailable offline</span>'; });
+  }
+  status('stUS', 'national/data/source-status.json');
+  status('stTX', 'texas/data/source-status.json');
+
   var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
   var box = document.getElementById('install'), btn = document.getElementById('installBtn'), hint = document.getElementById('iosHint'), deferred = null;
   var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);

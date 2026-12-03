@@ -483,7 +483,13 @@ async function main() {
   const prefer = new Set(); if (prev) (prev.records || []).forEach((r) => prefer.add(r.id));
   ctx.records = M.mergeDuplicates(ctx.records, prefer);
   // stable ordering and id uniqueness
-  const seen = {}; const records = ctx.records.filter((r) => { if (seen[r.id]) return false; seen[r.id] = 1; return true; });
+  // A record missing a required field is dropped and logged, so one bad row never blocks the whole refresh.
+  const seen = {}; let dropped = 0;
+  const records = ctx.records.filter((r) => {
+    if (!(r.id && r.src && r.agency && r.title && r.phase && r.kind)) { dropped++; console.warn('dropped incomplete record', r.id || '(no id)', 'from', r.src || '?'); return false; }
+    if (seen[r.id]) return false; seen[r.id] = 1; return true;
+  });
+  if (dropped) console.warn('dropped', dropped, 'incomplete record(s)');
   records.sort((a, b) => (a.agency < b.agency ? -1 : a.agency > b.agency ? 1 : a.id < b.id ? -1 : 1));
   records.forEach((r) => { Object.keys(r).forEach((k) => { if (r[k] === null || r[k] === undefined || (Array.isArray(r[k]) && !r[k].length)) delete r[k]; }); delete r._t; });
   const out = { generatedAt: new Date().toISOString(), generator: 'scripts/build-opportunities.js', approxLocated: approx, sources: statuses, records };

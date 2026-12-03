@@ -42,6 +42,7 @@ window.RadarLoadError=function(name){
   <link rel="stylesheet" href="../shared/shell.css" onerror="RadarLoadError(this.src||this.href)">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="../shared/deck.css" onerror="RadarLoadError(this.src||this.href)">
+  <link rel="stylesheet" href="../shared/design.css" onerror="RadarLoadError(this.src||this.href)">
 </head>
 <body class="shell" data-app="national">
 <header class="top shell-head">
@@ -52,6 +53,8 @@ window.RadarLoadError=function(name){
   <div class="fresh" id="fresh" role="status" aria-live="polite"><span class="dot" id="freshDot"></span><span id="freshTxt">Loading data…</span><button type="button" class="pill" id="digestPill" aria-expanded="false" aria-controls="digest" hidden></button><button type="button" class="linkbtn wc" id="btnBanner" aria-expanded="false" aria-controls="bannerMore">What counts &rsaquo;</button></div>
   <div class="throw" role="group" aria-label="Deck and theme"><button type="button" class="deckbtn" id="btnDeck">Deck</button><button type="button" data-theme-set="day">Day</button><button type="button" data-theme-set="night">Night</button><button type="button" data-theme-set="auto">Auto</button></div>
 </header>
+<div id="staleAlert" class="stalewrap" hidden></div>
+<section class="brief" id="brief" aria-label="Today briefing" hidden></section>
 <section class="since" id="since" aria-label="Since you last visited" hidden></section>
 
 <section class="banner slim" id="banner" aria-label="Read this first">
@@ -226,6 +229,8 @@ window.RadarLoadError=function(name){
 <script src="proj.js"></script>
 <script src="us-geo.js"></script>
 <script src="mapview.js"></script>
+<script src="../shared/format.js" onerror="RadarLoadError(this.src)"></script>
+<script src="../shared/briefing.js" onerror="RadarLoadError(this.src)"></script>
 <script src="../shared/capture.js" onerror="RadarLoadError(this.src||this.href)"></script>
 <script src="v2.js"></script>
 <script src="v4.js"></script>

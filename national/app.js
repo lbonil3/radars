@@ -2,6 +2,7 @@
    Every record already carries the rule that included it, the source field of each dollar figure, and a source link. */
 (function () {
   'use strict';
+  var FMT = window.RadarFormat, BRIEF = window.RadarBrief;
   var V6 = window.NRV6, FS = [], C = window.NRC, V2 = window.NRV2, V4 = window.NRV4, HEALTH = null, CP = window.RadarCapture, M = window.NationalModel, RW = window.NationalRoadway, PS = window.NationalPse, CO = window.NationalCost, G = window.US_GEO, TX = window.NATIONAL_TEXT || { notUsed: [], rules: [] }, TXR = window.NATIONAL_ROAD_TEXT || { rules: [] }, TXP = window.NATIONAL_PSE_TEXT || { rules: [], pipe: '', db: '' };
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
@@ -141,8 +142,17 @@
     var h = r.history || []; if (!h.length) return '';
     return '<h3>Changes since first seen</h3><ul class="chgl">' + h.slice().reverse().map(function (c) { return '<li><b>' + esc(M.fmtDate(c.t)) + '</b> &middot; ' + esc(V4.changeText(c, fmtD, M.fmtMoney)) + '</li>'; }).join('') + '</ul><p class="note">Detected by comparing daily snapshots of the source (up to ' + V4.HISTORY_CAP + ' changes kept).</p>';
   }
+  // Rebuild: a countdown pill on the date line and a plain "why it is here" line on every card (display only)
+  function decorateCard(h, r, st) {
+    var due = V2.dueOf(r), cd = due && st !== 'awarded' && st !== 'closed' ? FMT.countdown(due, todayCentral()) : null;
+    if (cd) h = h.replace('<span class="dt">', '<span class="cd cd-' + cd.tone + '">' + esc(cd.text) + '</span><span class="dt">');
+    var why = FMT.whyNational(r);
+    if (why) h = h.replace('<span class="m src">', '<span class="why"><b>Why it\'s here</b> ' + esc(why) + '</span><span class="m src">');
+    return h;
+  }
   function cardHtml(r) {
     var h = cardHtmlBase(r), st = C.stageOf(r);
+    h = decorateCard(h, r, st);
     if (C.isPositionable(r, todayCentral())) h = h.replace('<div class="card"', '<div class="card pos"').replace('<!--POS-->', '<span class="posr">Positionable</span>'); // v6: tag sits on the date line
     else if (st === 'awarded' || st === 'closed') h = h.replace('<div class="card"', '<div class="card past"');
     return S.scope === 'watch' && WATCH[r.id] ? h.replace(/<\/div>$/, capBlock(r.id) + '</div>') : h;
@@ -150,15 +160,15 @@
   function cardHtmlBase(r) {
     var money;
     if (r._ln === 'pse') {
-      var wherep = [r.agency, r.subagency && r.subagency !== r.agency ? r.subagency : null, r.city ? r.city + ', ' + (r.state || '') : r.state ? (M.STATE_NAMES[r.state] || r.state) : 'state not stated'].filter(Boolean).join(' · ');
-      return '<div class="card" style="--c:' + colorOf(r) + '"><button type="button" class="star' + (WATCH[r.id] ? ' on' : '') + '" data-star="' + esc(r.id) + '" aria-label="' + (WATCH[r.id] ? 'Remove from watchlist' : 'Add to watchlist') + '">' + (WATCH[r.id] ? '&#9733;' : '&#9734;') + '</button><button type="button" class="b" data-open="' + esc(r.id) + '"><span class="t">' + esc(r.title) + '</span><span class="m"><span>' + esc(wherep) + '</span></span><span class="m dline"><span class="dt">' + esc(dateText(r)) + '</span><!--POS--></span><span class="cmoney">' + moneyPse(r) + '</span><span class="m src"><span>' + esc(SRC_SHORT[r.src] || r.src) + '</span></span><span>' + cardTags(r) + '</span>' + chgLine(r) + '</button></div>';
+      var wherep = [FMT.tidyTitle(r.agency), r.subagency && r.subagency !== r.agency ? FMT.tidyTitle(r.subagency) : null, r.city ? r.city + ', ' + (r.state || '') : r.state ? (M.STATE_NAMES[r.state] || r.state) : 'state not stated'].filter(Boolean).join(' · ');
+      return '<div class="card" style="--c:' + colorOf(r) + '"><button type="button" class="star' + (WATCH[r.id] ? ' on' : '') + '" data-star="' + esc(r.id) + '" aria-label="' + (WATCH[r.id] ? 'Remove from watchlist' : 'Add to watchlist') + '">' + (WATCH[r.id] ? '&#9733;' : '&#9734;') + '</button><button type="button" class="b" data-open="' + esc(r.id) + '"><span class="t">' + esc(FMT.tidyTitle(r.title)) + '</span><span class="m"><span>' + esc(wherep) + '</span></span><span class="m dline"><span class="dt">' + esc(dateText(r)) + '</span><!--POS--></span><span class="cmoney">' + moneyPse(r) + '</span><span class="m src"><span>' + esc(SRC_SHORT[r.src] || r.src) + '</span></span><span>' + cardTags(r) + '</span>' + chgLine(r) + '</button></div>';
     }
     if (r.amt) money = '<span class="lbl">' + esc(M.AMOUNT_KINDS[r.amt.kind] ? M.AMOUNT_KINDS[r.amt.kind].label : r.amt.kind) + '</span><span class="big">' + esc(M.fmtMoneyFull(r.amt.v)) + '</span>';
     else money = '<span class="lbl">No fee stated by the source</span>' + (r.projectCost ? '<span class="big" style="font-size:16px">project cost (not fee): ' + esc(M.fmtMoney(r.projectCost.v)) + '</span><span class="lbl">' + esc(r.projectCost.field) + '</span>' : '');
     if (r._ln === 'road' && r.amt) money = '<span class="lbl"><b class="basis ' + (r.feeBasis === 'total' ? 'tot' : 'dr') + '">' + esc(r.feeBasisLabel || '') + '</b> ' + esc(M.AMOUNT_KINDS[r.amt.kind] ? M.AMOUNT_KINDS[r.amt.kind].label : r.amt.kind) + '</span><span class="big">' + esc(M.fmtMoneyFull(r.amt.v)) + '</span>';
-    var where = [r.agency, r.subagency && r.subagency !== r.agency ? r.subagency : null, r.city ? r.city + ', ' + (r.state || '') : r.state ? (M.STATE_NAMES[r.state] || r.state) : 'state not stated'].filter(Boolean).join(' · ');
+    var where = [FMT.tidyTitle(r.agency), r.subagency && r.subagency !== r.agency ? FMT.tidyTitle(r.subagency) : null, r.city ? r.city + ', ' + (r.state || '') : r.state ? (M.STATE_NAMES[r.state] || r.state) : 'state not stated'].filter(Boolean).join(' · ');
     return '<div class="card" style="--c:' + colorOf(r) + '"><button type="button" class="star' + (WATCH[r.id] ? ' on' : '') + '" data-star="' + esc(r.id) + '" aria-label="' + (WATCH[r.id] ? 'Remove from watchlist' : 'Add to watchlist') + '">' + (WATCH[r.id] ? '&#9733;' : '&#9734;') + '</button>' +
-      '<button type="button" class="b" data-open="' + esc(r.id) + '"><span class="t">' + esc(r.title) + '</span><span class="m"><span>' + esc(where) + '</span></span><span class="m dline"><span class="dt">' + esc(dateText(r)) + '</span><!--POS--></span><span class="cmoney">' + money + '</span><span class="m src"><span>' + esc(SRC_SHORT[r.src] || r.src) + '</span></span><span>' + cardTags(r) + '</span>' + chgLine(r) + (r._ln === 'road' ? '<span class="costline">' + esc(costBrief(r)) + '</span>' : '') + '</button></div>';
+      '<button type="button" class="b" data-open="' + esc(r.id) + '"><span class="t">' + esc(FMT.tidyTitle(r.title)) + '</span><span class="m"><span>' + esc(where) + '</span></span><span class="m dline"><span class="dt">' + esc(dateText(r)) + '</span><!--POS--></span><span class="cmoney">' + money + '</span><span class="m src"><span>' + esc(SRC_SHORT[r.src] || r.src) + '</span></span><span>' + cardTags(r) + '</span>' + chgLine(r) + (r._ln === 'road' ? '<span class="costline">' + esc(costBrief(r)) + '</span>' : '') + '</button></div>';
   }
   function costBrief(r) {
     var c = r.cost; if (!c) return '';
@@ -480,6 +490,16 @@
   // ---------- v4.3: since you last visited + calendar ----------
   var VISIT = V4.visitBaseline(lsx, ssn, new Date().toISOString());
   function allRecs() { var o = {}; [DATA_P, DATA_W, DATA_R].forEach(function (d) { if (d) d.records.forEach(function (r) { if (!o[r.id]) o[r.id] = r; }); }); return o; }
+  // Rebuild: Today briefing at the top of the List view, and a loud alert when the snapshot is old
+  function renderBrief(list) {
+    var st = $('staleAlert'); if (st && DATA) { var sh = BRIEF.staleHtml(DATA.generatedAt, Date.now(), 'The automatic daily refresh has not finished since then'); st.innerHTML = sh; st.hidden = !sh; }
+    var el = $('brief'); if (!el) return;
+    if (!DATA || S.tab !== 'list' || S.scope === 'watch') { el.hidden = true; return; }
+    var t = todayCentral(), meta = function (r) { return [FMT.tidyTitle(r.agency), r.state ? (M.STATE_NAMES[r.state] || r.state) : null, r.amt ? M.fmtMoney(r.amt.v) : null].filter(Boolean).join(' · '); };
+    var newIds = list.filter(function (r) { return V2.isNew(r, NEWBASE); }).map(function (r) { return r.id; });
+    BRIEF.render(el, { app: 'national', today: t, records: list, watchRecords: RECS.filter(function (r) { return WATCH[r.id]; }), watch: WATCH, newIds: newIds, firstVisit: !VISIT, newAction: 'data-digest="new"',
+      idOf: function (r) { return r.id; }, titleOf: function (r) { return r.title; }, metaOf: meta, dueOf: function (r) { return C.stageOf(r) === 'awarded' ? null : V2.dueOf(r); } });
+  }
   function renderSince() {
     var el = $('since'), dis = null; try { dis = ssn && ssn.getItem(V4.SINCE_DISMISS); } catch (e) { dis = null; }
     if (!VISIT || dis || !DATA) { el.hidden = true; return; }
@@ -827,7 +847,7 @@
   }
   function render() {
     var list = scoped();
-    renderModes(); renderScopes(); renderDigest(); renderSince(); renderCapBar(); renderKpis(list); renderFilters();
+    renderModes(); renderScopes(); renderDigest(); renderSince(); renderBrief(list); renderCapBar(); renderKpis(list); renderFilters();
     if (S.tab === 'map') { RadarShell.guardMap(document, 'mapFail', function () { renderMap(list); }, 'mapWrap'); renderMapTop(list); } else if (S.tab === 'list') { renderList(list); RadarShell.guardMap(document, 'miniFail', function () { renderMini(list); }, 'usmini'); } else if (S.tab === 'timeline') renderTimeline(list); else if (S.tab === 'break') renderBreak(list); else if (S.tab === 'pursuits') renderPursuits(); else renderData();
     renderPurBadge();
   }
