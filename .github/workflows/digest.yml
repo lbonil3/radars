@@ -1,0 +1,35 @@
+# Daily digest of both radars, posted as a comment on the "Radars daily digest" issue (GitHub emails it to the owner).
+# Runs after the morning refreshes (Texas 10:17 UTC, National 10:41 UTC, which can take up to ~45 min).
+# Close the digest issue to switch it off; scripts/digest.js never reopens a closed one.
+name: Daily digest
+on:
+  schedule:
+    - cron: '20 12 * * *'   # 12:20 UTC = 6:20 AM CST / 7:20 AM CDT
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: digest
+  cancel-in-progress: false
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0       # yesterday's snapshot is read from history
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Build and post the digest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/digest.js --post
+      - name: Open or update the failure alert
+        if: failure()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node scripts/alert.js fail "Daily digest"

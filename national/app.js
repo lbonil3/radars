@@ -2,7 +2,7 @@
    Every record already carries the rule that included it, the source field of each dollar figure, and a source link. */
 (function () {
   'use strict';
-  var FMT = window.RadarFormat, BRIEF = window.RadarBrief;
+  var FMT = window.RadarFormat, BRIEF = window.RadarBrief, FITUI = window.RadarFitUI, FIT = window.RadarFit;
   var V6 = window.NRV6, FS = [], C = window.NRC, V2 = window.NRV2, V4 = window.NRV4, HEALTH = null, CP = window.RadarCapture, M = window.NationalModel, RW = window.NationalRoadway, PS = window.NationalPse, CO = window.NationalCost, G = window.US_GEO, TX = window.NATIONAL_TEXT || { notUsed: [], rules: [] }, TXR = window.NATIONAL_ROAD_TEXT || { rules: [] }, TXP = window.NATIONAL_PSE_TEXT || { rules: [], pipe: '', db: '' };
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
@@ -27,8 +27,8 @@
   var SYNTH = { sectors: M.SECTORS.map(function (s) { return s.id; }) };
 
   function toast(t) { var el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { el.hidden = true; }, 3500); }
-  function saveWatch() { try { localStorage.setItem('national.watch', JSON.stringify(WATCH)); } catch (e) { toast('Could not save the watchlist on this device.'); } }
-  function saveCap() { try { localStorage.setItem('national.capture', JSON.stringify(CAP)); } catch (e) { toast('Could not save the capture file on this device.'); } }
+  function saveWatch() { try { localStorage.setItem('national.watch', JSON.stringify(WATCH)); } catch (e) { toast('Could not save the watchlist on this device.'); } if (window.RadarSync) RadarSync.soon(); }
+  function saveCap() { try { localStorage.setItem('national.capture', JSON.stringify(CAP)); } catch (e) { toast('Could not save the capture file on this device.'); } if (window.RadarSync) RadarSync.soon(); }
   function todayCentral() { return new Date().toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }); }
 
   // ---------- filtering ----------
@@ -74,6 +74,7 @@
   function scopedRaw(scope, skip) { var o = Object.assign({}, S.f); (skip || []).forEach(function (k) { o[k] = Array.isArray(o[k]) ? [] : null; }); return V6.extra(C.filter(RECS, o, scope || S.scope, WATCH), o, todayCentral(), C.sectorsOf); }
   function fee(r) { return C.valueOf(r); }
   function sortFor(list, key) {
+    if (key === 'fit') return list.slice().sort(function (a, b) { return FITUI.scoreOf(b.id, FIT.nationalFacts(b)).score - FITUI.scoreOf(a.id, FIT.nationalFacts(a)).score || ((V2.dueOf(a) || '9999') < (V2.dueOf(b) || '9999') ? -1 : 1); });
     if (key === 'due' || key === 'decision') { var byId = {}; list.forEach(function (r) { byId[r.id] = r; }); return CP.sortRows(list.map(function (r) { return { id: r.id, cap: CAP[r.id] || CP.blank() }; }), key).map(function (x) { return byId[x.id]; }); }
     return sortStd(list, key);
   }
@@ -145,9 +146,9 @@
   // Rebuild: a countdown pill on the date line and a plain "why it is here" line on every card (display only)
   function decorateCard(h, r, st) {
     var due = V2.dueOf(r), cd = due && st !== 'awarded' && st !== 'closed' ? FMT.countdown(due, todayCentral()) : null;
-    if (cd) h = h.replace('<span class="dt">', '<span class="cd cd-' + cd.tone + '">' + esc(cd.text) + '</span><span class="dt">');
-    var why = FMT.whyNational(r);
-    if (why) h = h.replace('<span class="m src">', '<span class="why"><b>Why it\'s here</b> ' + esc(why) + '</span><span class="m src">');
+    h = h.replace('<span class="dt">', FITUI.chip(r.id, FIT.nationalFacts(r)) + (cd ? '<span class="cd cd-' + cd.tone + '">' + esc(cd.text) + '</span>' : '') + '<span class="dt">');
+    var why = FMT.whyNational(r), fr = FITUI.scoreOf(r.id, FIT.nationalFacts(r)).reasons.join(' · ');
+    if (why || fr) h = h.replace('<span class="m src">', '<span class="why"><b>Why it\'s here</b> ' + esc(why) + (fr ? '<span class="fitwhy">Fit: ' + esc(fr) + '</span>' : '') + '</span><span class="m src">');
     return h;
   }
   function cardHtml(r) {
@@ -457,6 +458,7 @@
     bars('bAgency', 'agencies', group(list, function (r) { return r.agency; }), function (k) { return k; }, true);
     bars('bSector', 'sectors', group(list, function (r) { return r.sectors || []; }), function (k) { return secLabel(k); }, true);
     bars('bSource', 'sources', group(list, function (r) { return r.src; }), function (k) { return SRC_SHORT[k] || k; }, true);
+    renderFirms();
   }
 
   // ---------- data quality ----------
@@ -493,12 +495,18 @@
   // Rebuild: Today briefing at the top of the List view, and a loud alert when the snapshot is old
   function renderBrief(list) {
     var st = $('staleAlert'); if (st && DATA) { var sh = BRIEF.staleHtml(DATA.generatedAt, Date.now(), 'The automatic daily refresh has not finished since then'); st.innerHTML = sh; st.hidden = !sh; }
-    var el = $('brief'); if (!el) return;
-    if (!DATA || S.tab !== 'list' || S.scope === 'watch') { el.hidden = true; return; }
+    var el = $('brief'), se = $('since'), home = $('sinceHome'); if (!el) return;
+    // Rebuild D: one place for "what's new". The since-last-visit chips sit inside the briefing, and the header
+    // New / Closing pill is hidden while the briefing shows (it stays on the other views).
+    if (se && home && se.parentNode !== home) home.appendChild(se);
+    var on = !!DATA && S.tab === 'list' && S.scope !== 'watch';
+    document.body.classList.toggle('has-brief', on);
+    if (!on) { el.hidden = true; return; }
     var t = todayCentral(), meta = function (r) { return [FMT.tidyTitle(r.agency), r.state ? (M.STATE_NAMES[r.state] || r.state) : null, r.amt ? M.fmtMoney(r.amt.v) : null].filter(Boolean).join(' · '); };
     var newIds = list.filter(function (r) { return V2.isNew(r, NEWBASE); }).map(function (r) { return r.id; });
     BRIEF.render(el, { app: 'national', today: t, records: list, watchRecords: RECS.filter(function (r) { return WATCH[r.id]; }), watch: WATCH, newIds: newIds, firstVisit: !VISIT, newAction: 'data-digest="new"',
       idOf: function (r) { return r.id; }, titleOf: function (r) { return r.title; }, metaOf: meta, dueOf: function (r) { return C.stageOf(r) === 'awarded' ? null : V2.dueOf(r); } });
+    if (se) el.appendChild(se);
   }
   function renderSince() {
     var el = $('since'), dis = null; try { dis = ssn && ssn.getItem(V4.SINCE_DISMISS); } catch (e) { dis = null; }
@@ -691,11 +699,13 @@
     var bk = CP.makeBackup(WATCH, CAP, new Date().toISOString()); bk.filtersets = FS; // v6: saved filter sets travel with the backup
     download('national-radar-capture-backup-' + todayCentral() + '.json', 'application/json', JSON.stringify(bk, null, 1), false); toast('Backup saved to your downloads.');
   }
-  function restoreBackup(text, mode) {
-    var p = CP.parseBackup(text); if (!p.ok) { toast(p.error); return; }
-    if (mode === 'replace' && !window.confirm('Replace the whole watchlist and every capture file on this device with the backup?')) return;
+  function backupText() { var bk = CP.makeBackup(WATCH, CAP, new Date().toISOString()); bk.filtersets = FS; return JSON.stringify(bk); }
+  function restoreBackup(text, mode, quiet) { // quiet: applied by sync (no prompt, no toast)
+    var p = CP.parseBackup(text); if (!p.ok) { if (!quiet) toast(p.error); return; }
+    if (mode === 'replace' && !quiet && !window.confirm('Replace the whole watchlist and every capture file on this device with the backup?')) return;
     try { var j6 = JSON.parse(text); if (j6 && Array.isArray(j6.filtersets)) { FS = mode === 'replace' ? V6.clean(j6.filtersets) : V6.merge(FS, j6.filtersets); V6.save(window.localStorage, FS); } } catch (e) { /* parseBackup already validated */ }
     var out = CP.applyBackup({ watch: WATCH, capture: CAP }, p, mode); WATCH = out.watch; CAP = out.capture; saveWatch(); saveCap(); migrateWatch();
+    if (quiet) { render(); return; }
     toast('Restored ' + Object.keys(p.watch).length + ' watchlist record(s) (' + (mode === 'replace' ? 'replaced' : 'merged') + ').' + (p.skipped ? ' ' + p.skipped + ' invalid entr' + (p.skipped === 1 ? 'y' : 'ies') + ' skipped.' : '')); render();
   }
   function renderCapBar() {
@@ -736,6 +746,20 @@
   var WKS = RadarWeekly.bindSheet({ doc: document, win: window, model: function () { return RadarWeekly.model(purRows(), todayCentral(), CP, M.fmtDate); }, fileName: function (ext) { return 'national-radar-weekly-' + todayCentral() + '.' + ext; }, back: 'btnPurPrint', toast: toast, download: download });
 
   // ---------- detail sheet ----------
+  // Rebuild F: who usually wins at this agency, from award records already in the snapshot
+  var COMPETE = null;
+  function compete() { if (!COMPETE && window.RadarCompete) COMPETE = RadarCompete.build(RadarCompete.nationalAwards(RECS)); return COMPETE; }
+  function firmRow(f) { return '<li><b>' + esc(f.firm) + '</b> <span class="hint">' + f.wins + ' award' + (f.wins === 1 ? '' : 's') + (f.total ? ' · ' + esc(M.fmtMoney(f.total)) + ' stated' : '') + (f.last ? ' · last ' + esc(M.fmtDate(f.last)) : '') + '</span></li>'; }
+  function winnersHtml(r) {
+    var ix = compete(); if (!ix || !r.agency) return '';
+    var w = ix.forAgency(r.agency, r.subagency, 3); if (!w.firms.length) return '';
+    return '<h3>Who usually wins at ' + esc(FMT.tidyTitle(w.scope)) + '</h3><ol class="winners">' + w.firms.map(firmRow).join('') + '</ol><p class="note" style="margin:4px 0 0">From ' + w.awards + ' past award' + (w.awards === 1 ? '' : 's') + ' to this agency in the snapshot (USAspending, City Record and others). Past winners, not a prediction; useful for teaming and go / no-go.</p>';
+  }
+  function renderFirms() {
+    var el = $('bFirms'), ix = compete(); if (!el || !ix) return;
+    var top = ix.top(10);
+    el.innerHTML = top.length ? '<ol class="winners">' + top.map(firmRow).join('') + '</ol><p class="note" style="margin:6px 0 0">' + ix.size + ' awards in this snapshot name a winning firm. Each record\'s detail sheet shows the top winners at its own agency.</p>' : '<p class="note">No awards with a named firm in this snapshot.</p>';
+  }
   function openSheet(id) {
     var r = RECS.filter(function (x) { return x.id === id; })[0]; if (!r) return;
     var h = '<h2>' + esc(r.title) + '</h2><div>' + tagsFor(r) + '</div>';
@@ -750,6 +774,7 @@
     if (r._ln === 'road') h += costSectionHtml(r);
     h += '<h3>Details</h3><dl>' + [['Status', (STATUS_LABEL[r.status] || r.status) + ' · ' + (r.noticeLabel || r.noticeType || '')], ['Agency', [r.agency, r.subagency, r.office].filter(Boolean).join(' / ')], ['Place', [r.city, r.state].filter(Boolean).join(', ') || 'not stated'], ['Dates', dateText(r)], ['Awardee', r.awardee], ['Award #', r.awardNum], ['Solicitation #', r.solNum], ['NAICS / PSC', [r.naics, r.psc].filter(Boolean).join(' / ')], ['Sector (inferred)', (r._ln === 'pse' ? r.domains || [] : r.sectors || []).map(secLabel).join(', ')], ['Source', SRC_SHORT[r.src] || r.src], ['Snapshot as of', ASOF]].filter(function (x) { return x[1]; }).map(function (x) { return '<dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd>'; }).join('') + '</dl>';
     if (r.url) h += '<a class="srclink" href="' + esc(r.url) + '" target="_blank" rel="noopener">Open the source record</a>';
+    h += winnersHtml(r);
     h += '<details class="capdet" id="capDet"' + (CAP[r.id] && !CP.isEmpty(CAP[r.id]) ? ' open' : '') + '><summary>Capture file <span class="hint">(your notes on this device)</span></summary><div id="capPanel"></div></details>';
     var fk = Object.keys(r.fields || {}).filter(function (k) { return r.fields[k] !== '' && r.fields[k] !== null && r.fields[k] !== undefined; });
     if (fk.length) h += '<h3>All source fields</h3><dl>' + fk.map(function (k) { return '<dt>' + esc(k) + '</dt><dd>' + esc(r.fields[k]) + '</dd>'; }).join('') + '</dl>';
@@ -847,6 +872,8 @@
   }
   function render() {
     var list = scoped();
+    var fs = $('fitSum'); if (fs) fs.textContent = FITUI.summary();
+    var qf = $('qFit'); if (qf) { qf.setAttribute('aria-pressed', String(S.sort === 'fit')); qf.classList.toggle('on', S.sort === 'fit'); }
     renderModes(); renderScopes(); renderDigest(); renderSince(); renderBrief(list); renderCapBar(); renderKpis(list); renderFilters();
     if (S.tab === 'map') { RadarShell.guardMap(document, 'mapFail', function () { renderMap(list); }, 'mapWrap'); renderMapTop(list); } else if (S.tab === 'list') { renderList(list); RadarShell.guardMap(document, 'miniFail', function () { renderMini(list); }, 'usmini'); } else if (S.tab === 'timeline') renderTimeline(list); else if (S.tab === 'break') renderBreak(list); else if (S.tab === 'pursuits') renderPursuits(); else renderData();
     renderPurBadge();
@@ -925,6 +952,8 @@
   initTopDet();
   document.addEventListener('click', function (e) { var w = e.target.closest('[data-way]'); if (w) wayOut(w.getAttribute('data-way')); });
   $('btnPurIcs').addEventListener('click', exportPursuitIcs); $('btnViewIcs').addEventListener('click', exportViewIcs);
+  if (window.RadarSync) RadarSync.init({ app: 'national', getText: backupText, applyText: function (t) { restoreBackup(t, 'replace', true); }, onStatus: function (st) { if (window.RadarSyncUI) RadarSyncUI.render(st); } });
+  $('btnFit').addEventListener('click', function () { var ag = {}; RECS.forEach(function (r) { if (r.agency) ag[r.agency] = 1; }); FITUI.open(Object.keys(ag), function () { render(); }); });
   $('since').addEventListener('click', function (e) { if (e.target.closest('#sinceX')) { try { ssn && ssn.setItem(V4.SINCE_DISMISS, '1'); } catch (er) {} $('since').hidden = true; return; } var b = e.target.closest('[data-since]'); if (b) sinceTap(b.getAttribute('data-since')); });
   $('btnCapCsv').addEventListener('click', exportCapCsv); $('btnPurCsv').addEventListener('click', exportCapCsv); $('btnPurPrint').addEventListener('click', WKS.open); $('btnBackup').addEventListener('click', exportBackup);
   $('btnRestore').addEventListener('click', function () { S.restoreMode = 'merge'; $('restoreFile').value = ''; $('restoreFile').click(); });
@@ -935,6 +964,7 @@
   $('regionSel').addEventListener('change', function () { setRegion(this.value); });
   $('q').addEventListener('input', function () { S.f.q = this.value.trim(); S.rows = 50; render(); });
   $('sort').addEventListener('change', function () { S.sort = this.value; render(); });
+  $('qFit').addEventListener('click', function () { S.sort = S.sort === 'fit' ? 'soon' : 'fit'; $('sort').value = S.sort; S.rows = 50; render(); });
   $('btnMoreRows').addEventListener('click', function () { S.rows += 50; render(); });
   $('digestPill').addEventListener('click', function (e) { e.stopPropagation(); if (S.digest) { S.digest = null; $('digest').hidden = true; this.setAttribute('aria-expanded', 'false'); render(); return; } var o = $('digest').hidden; $('digest').hidden = !o; this.setAttribute('aria-expanded', String(o)); });
   document.addEventListener('click', function (e) { // close popovers on outside click

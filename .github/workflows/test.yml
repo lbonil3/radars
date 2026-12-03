@@ -16,3 +16,18 @@ jobs:
           node-version: '22'
       - name: Run tests
         run: node test.js
+  smoke:
+    # Browser smoke test (scripts/smoke.js): both apps and the home page in Chromium, phone and desktop, Day and Night
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - name: Smoke test
+        run: node scripts/smoke.js

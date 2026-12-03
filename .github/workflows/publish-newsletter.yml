@@ -9,6 +9,7 @@ on:
   workflow_dispatch: {}
 permissions:
   contents: write
+  issues: write      # failure alerts (scripts/alert.js)
 concurrency:
   group: refresh-data
   cancel-in-progress: false
@@ -34,3 +35,16 @@ jobs:
           git add -A texas/data/newsletters/
           git commit -m "data(texas): weekly newsletter publication"
           for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep $((i*15)); done; exit 1
+      # Failure alert: a GitHub issue that @-mentions the owner (GitHub emails it), closed again after a good run
+      - name: Open or update the failure alert
+        if: failure()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node scripts/alert.js fail "Texas Intel Weekly publication"
+      - name: Close the failure alert after a good run
+        if: success()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node scripts/alert.js ok "Texas Intel Weekly publication"
