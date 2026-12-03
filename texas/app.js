@@ -1,7 +1,7 @@
 /* Texas Opportunity app. Static page; data comes from data/opportunities.json (snapshot) plus an optional live TxDOT refresh. */
 (function () {
   'use strict';
-  var M = window.RadarModel, CP = window.RadarCapture, CAP_APP = CP.OPP_BACKUP_APP, FMT = window.RadarFormat, BRIEF = window.RadarBrief;
+  var M = window.RadarModel, CP = window.RadarCapture, CAP_APP = CP.OPP_BACKUP_APP, FMT = window.RadarFormat, BRIEF = window.RadarBrief, FITUI = window.RadarFitUI, FIT = window.RadarFit;
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var WATCH_KEY = 'texas.watch';
@@ -85,6 +85,7 @@
     function dkey(r, desc) { return r.date || (desc ? '0000' : '9999-99'); }
     if (s === 'due' || s === 'decision') { var o = CP.sortRows(a.map(function (r) { return { id: r.id, r: r, cap: capOf(r.id) }; }), s).map(function (x) { return x.r; }); o.forEach(function (r, i) { a[i] = r; }); return; }
     a.sort(function (x, y) {
+      if (s === 'fit') { var fx = x.ghost ? -1 : FITUI.scoreOf(x.id, FIT.texasFacts(x)).score, fy = y.ghost ? -1 : FITUI.scoreOf(y.id, FIT.texasFacts(y)).score; if (fx !== fy) return fy - fx; return (x.date || '9999') < (y.date || '9999') ? -1 : 1; }
       if (s === 'date') { // upcoming first (soonest), then undated, then past (most recent first)
         var gx = !x.date ? 1 : x.date >= state.today ? 0 : 2, gy = !y.date ? 1 : y.date >= state.today ? 0 : 2;
         if (gx !== gy) return gx - gy; if (gx === 0) return x.date < y.date ? -1 : x.date > y.date ? 1 : (x.title < y.title ? -1 : 1);
@@ -117,7 +118,11 @@
     var cd = FMT.countdown(r.date, state.today); if (!cd || cd.days < 0) return '';
     return '<span class="cd cd-' + cd.tone + '">' + esc(cd.text) + '</span>';
   }
-  function whyHtml(r) { var w = r.ghost ? '' : FMT.whyTexas(r, M.engLabel, M.kwLabel); return w ? '<div class="why"><b>Why it\'s here</b> ' + esc(w) + '</div>' : ''; }
+  function whyHtml(r) {
+    if (r.ghost) return '';
+    var w = FMT.whyTexas(r, M.engLabel, M.kwLabel), fr = FITUI.scoreOf(r.id, FIT.texasFacts(r)).reasons.join(' · ');
+    return w || fr ? '<div class="why"><b>Why it\'s here</b> ' + esc(w) + (fr ? '<span class="fitwhy">Fit: ' + esc(fr) + '</span>' : '') + '</div>' : '';
+  }
   function renderBrief() {
     var st = $('staleAlert'); if (st && state.data) { var sh = state.live ? '' : BRIEF.staleHtml(state.data.generatedAt, Date.now(), 'The automatic daily refresh has not finished since then'); st.innerHTML = sh; st.hidden = !sh; }
     var el = $('brief'); if (!el || !BRIEF) return;
@@ -134,7 +139,7 @@
     var when = r.date ? (du === 0 ? 'today' : du > 0 ? 'in ' + du + ' d' : Math.abs(du) + ' d ago') : '';
     return '<div class="card" style="--c:' + colorOf(r) + '" data-id="' + esc(r.id) + '" role="button" tabindex="0">' +
       '<button type="button" class="star' + star + '" data-star="' + esc(r.id) + '" aria-label="' + (star ? 'Remove from' : 'Add to') + ' watchlist">' + (star ? '&#9733;' : '&#9734;') + '</button>' +
-      '<div class="b"><div class="t">' + (cdHtml(r)) + esc(FMT.tidyTitle(r.title)) + '</div>' +
+      '<div class="b"><div class="t">' + (r.ghost ? '' : FITUI.chip(r.id, FIT.texasFacts(r))) + (cdHtml(r)) + esc(FMT.tidyTitle(r.title)) + '</div>' +
       '<div class="m"><span>' + esc(r.agency) + '</span><span>' + esc(M.phaseLabel(r.phase)) + '</span><span>' + esc(d) + (when ? ' (' + when + ')' : '') + '</span><span>' + esc(r.cost ? M.fmtMoney(r.cost) : 'cost unknown') + '</span>' + (r.county ? '<span>' + esc(r.county) + '</span>' : '') + '</div>' +
       whyHtml(r) + '<div class="m" style="margin-top:4px">' + (r.ghost ? '<span class="tag inf">no longer in snapshot</span>' : tagsFor(r, true)) + (hasLoc(r) ? '' : '<span class="tag">no map location</span>') + (typeof r.lat !== 'number' && typeof r.alat === 'number' ? '<span class="tag inf">approx. location (county, inferred)</span>' : '') + '</div></div>' + (state.f.watchOnly && state.watch[r.id] ? capBlock(r.id) : '') + '</div>';
   }
@@ -322,6 +327,7 @@
       '<li>Costs are what the agency lists (usually construction cost, not design fee). The label on each record says which.</li></ul>';
   }
   function renderAll() {
+    var fs = $('fitSum'); if (fs) fs.textContent = FITUI.summary();
     renderBrief(); renderKpis(); renderFilters(); renderLegend(); renderMap(); renderAgencies(); renderTimeline(); renderList(); renderCapBar(); renderSources(); renderPursuits(); renderPurBadge();
     var fresh = state.data ? state.data.generatedAt : null;
     if (fresh) {
@@ -546,6 +552,7 @@
     if (SHELL.isDesktop()) $('txMiniDet').open = true;
     $('txMiniDet').addEventListener('toggle', placeMap);
     document.addEventListener('click', onClick);
+    $('btnFit').addEventListener('click', function () { var ag = {}; state.recs.forEach(function (r) { if (r.agency) ag[r.agency] = 1; }); FITUI.open(Object.keys(ag), function () { sortList(state.filtered); renderAll(); }); });
     document.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.card[data-id]')) { e.preventDefault(); openSheet(e.target.getAttribute('data-id')); } if (e.key === 'Escape' && !$('sheet').hidden) closeSheet(); });
     $('q').addEventListener('input', function () { clearTimeout(init._t); init._t = setTimeout(function () { state.f.q = $('q').value.trim(); apply(); }, 200); });
     $('btnCsv2').addEventListener('click', exportCsv);

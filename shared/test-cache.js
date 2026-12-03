@@ -4,10 +4,10 @@ const fs = require('fs'), path = require('path');
 const C = require('./cache.js');
 const root = path.resolve(__dirname, '..');
 
-assert.strictEqual(C.VERSION, 28);
-assert.strictEqual(C.name('national'), 'radars-national-v28');
-assert.strictEqual(C.name('texas'), 'radars-texas-v28');
-assert.strictEqual(C.name('home'), 'radars-home-v28');
+assert.strictEqual(C.VERSION, 29);
+assert.strictEqual(C.name('national'), 'radars-national-v29');
+assert.strictEqual(C.name('texas'), 'radars-texas-v29');
+assert.strictEqual(C.name('home'), 'radars-home-v29');
 
 function appDir(app) {
   if (app === 'national') return path.join(root, 'national');

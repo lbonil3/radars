@@ -87,6 +87,7 @@ window.RadarLoadError=function(name){
   </div>
   <div id="adv" class="drawer shell-drawer" hidden role="dialog" aria-label="Filters">
     <div class="drawhead"><h3>Filters</h3><button type="button" class="btn small" id="btnReset">Reset filters</button><button type="button" class="btn small" id="advClose">Close</button></div>
+    <div class="fitbar"><div><b>My firm</b> <span class="hint" id="fitSum"></span></div><button type="button" class="btn small" id="btnFit">Edit fit</button></div>
     <h3>Saved filter sets <span class="hint">on this device; included in the capture backup</span></h3>
     <div class="fsets" id="fsets"></div>
     <div class="fsrow"><input id="fsName" type="text" maxlength="60" placeholder="Name the current filters" aria-label="Name for this filter set" autocomplete="off"><button type="button" class="btn small" id="fsSave">Save</button></div>
@@ -153,7 +154,8 @@ window.RadarLoadError=function(name){
       <details class="qf" id="qfState"><summary class="qchip" id="qsState">State</summary><div class="qpop" id="qpState"></div></details>
       <details class="qf" id="qfWork"><summary class="qchip" id="qsWork">Work type</summary><div class="qpop" id="qpWork"></div></details>
       <details class="qf" id="qfDue"><summary class="qchip" id="qsDue">Due date</summary><div class="qpop" id="qpDue"><div class="chips" id="qDueChips"></div>
-        <label class="sortl">Sort <select id="sort"><option value="soon" selected>Upcoming first, soonest date</option><option value="conf">Confirmed first, then value</option><option value="fee">Stated value, high to low</option><option value="date">Date, soonest first</option><option value="agency">Agency</option><option value="due">My due date (watchlist)</option><option value="decision">My Go / No-go (watchlist)</option></select></label></div></details>
+        <label class="sortl">Sort <select id="sort"><option value="soon" selected>Upcoming first, soonest date</option><option value="fit">Best fit for my firm</option><option value="conf">Confirmed first, then value</option><option value="fee">Stated value, high to low</option><option value="date">Date, soonest first</option><option value="agency">Agency</option><option value="due">My due date (watchlist)</option><option value="decision">My Go / No-go (watchlist)</option></select></label></div></details>
+      <button type="button" class="qchip qfit" id="qFit" aria-pressed="false">Best fit first</button>
       <span id="listCount" class="hint"></span>
     </div>
     <div class="ftags" id="ftags" aria-label="Active filters" hidden></div>
@@ -231,6 +233,8 @@ window.RadarLoadError=function(name){
 <script src="mapview.js"></script>
 <script src="../shared/format.js" onerror="RadarLoadError(this.src)"></script>
 <script src="../shared/briefing.js" onerror="RadarLoadError(this.src)"></script>
+<script src="../shared/fit.js" onerror="RadarLoadError(this.src)"></script>
+<script src="../shared/fit-ui.js" onerror="RadarLoadError(this.src)"></script>
 <script src="../shared/capture.js" onerror="RadarLoadError(this.src||this.href)"></script>
 <script src="v2.js"></script>
 <script src="v4.js"></script>

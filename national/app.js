@@ -2,7 +2,7 @@
    Every record already carries the rule that included it, the source field of each dollar figure, and a source link. */
 (function () {
   'use strict';
-  var FMT = window.RadarFormat, BRIEF = window.RadarBrief;
+  var FMT = window.RadarFormat, BRIEF = window.RadarBrief, FITUI = window.RadarFitUI, FIT = window.RadarFit;
   var V6 = window.NRV6, FS = [], C = window.NRC, V2 = window.NRV2, V4 = window.NRV4, HEALTH = null, CP = window.RadarCapture, M = window.NationalModel, RW = window.NationalRoadway, PS = window.NationalPse, CO = window.NationalCost, G = window.US_GEO, TX = window.NATIONAL_TEXT || { notUsed: [], rules: [] }, TXR = window.NATIONAL_ROAD_TEXT || { rules: [] }, TXP = window.NATIONAL_PSE_TEXT || { rules: [], pipe: '', db: '' };
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
@@ -74,6 +74,7 @@
   function scopedRaw(scope, skip) { var o = Object.assign({}, S.f); (skip || []).forEach(function (k) { o[k] = Array.isArray(o[k]) ? [] : null; }); return V6.extra(C.filter(RECS, o, scope || S.scope, WATCH), o, todayCentral(), C.sectorsOf); }
   function fee(r) { return C.valueOf(r); }
   function sortFor(list, key) {
+    if (key === 'fit') return list.slice().sort(function (a, b) { return FITUI.scoreOf(b.id, FIT.nationalFacts(b)).score - FITUI.scoreOf(a.id, FIT.nationalFacts(a)).score || ((V2.dueOf(a) || '9999') < (V2.dueOf(b) || '9999') ? -1 : 1); });
     if (key === 'due' || key === 'decision') { var byId = {}; list.forEach(function (r) { byId[r.id] = r; }); return CP.sortRows(list.map(function (r) { return { id: r.id, cap: CAP[r.id] || CP.blank() }; }), key).map(function (x) { return byId[x.id]; }); }
     return sortStd(list, key);
   }
@@ -145,9 +146,9 @@
   // Rebuild: a countdown pill on the date line and a plain "why it is here" line on every card (display only)
   function decorateCard(h, r, st) {
     var due = V2.dueOf(r), cd = due && st !== 'awarded' && st !== 'closed' ? FMT.countdown(due, todayCentral()) : null;
-    if (cd) h = h.replace('<span class="dt">', '<span class="cd cd-' + cd.tone + '">' + esc(cd.text) + '</span><span class="dt">');
-    var why = FMT.whyNational(r);
-    if (why) h = h.replace('<span class="m src">', '<span class="why"><b>Why it\'s here</b> ' + esc(why) + '</span><span class="m src">');
+    h = h.replace('<span class="dt">', FITUI.chip(r.id, FIT.nationalFacts(r)) + (cd ? '<span class="cd cd-' + cd.tone + '">' + esc(cd.text) + '</span>' : '') + '<span class="dt">');
+    var why = FMT.whyNational(r), fr = FITUI.scoreOf(r.id, FIT.nationalFacts(r)).reasons.join(' · ');
+    if (why || fr) h = h.replace('<span class="m src">', '<span class="why"><b>Why it\'s here</b> ' + esc(why) + (fr ? '<span class="fitwhy">Fit: ' + esc(fr) + '</span>' : '') + '</span><span class="m src">');
     return h;
   }
   function cardHtml(r) {
@@ -847,6 +848,8 @@
   }
   function render() {
     var list = scoped();
+    var fs = $('fitSum'); if (fs) fs.textContent = FITUI.summary();
+    var qf = $('qFit'); if (qf) { qf.setAttribute('aria-pressed', String(S.sort === 'fit')); qf.classList.toggle('on', S.sort === 'fit'); }
     renderModes(); renderScopes(); renderDigest(); renderSince(); renderBrief(list); renderCapBar(); renderKpis(list); renderFilters();
     if (S.tab === 'map') { RadarShell.guardMap(document, 'mapFail', function () { renderMap(list); }, 'mapWrap'); renderMapTop(list); } else if (S.tab === 'list') { renderList(list); RadarShell.guardMap(document, 'miniFail', function () { renderMini(list); }, 'usmini'); } else if (S.tab === 'timeline') renderTimeline(list); else if (S.tab === 'break') renderBreak(list); else if (S.tab === 'pursuits') renderPursuits(); else renderData();
     renderPurBadge();
@@ -925,6 +928,7 @@
   initTopDet();
   document.addEventListener('click', function (e) { var w = e.target.closest('[data-way]'); if (w) wayOut(w.getAttribute('data-way')); });
   $('btnPurIcs').addEventListener('click', exportPursuitIcs); $('btnViewIcs').addEventListener('click', exportViewIcs);
+  $('btnFit').addEventListener('click', function () { var ag = {}; RECS.forEach(function (r) { if (r.agency) ag[r.agency] = 1; }); FITUI.open(Object.keys(ag), function () { render(); }); });
   $('since').addEventListener('click', function (e) { if (e.target.closest('#sinceX')) { try { ssn && ssn.setItem(V4.SINCE_DISMISS, '1'); } catch (er) {} $('since').hidden = true; return; } var b = e.target.closest('[data-since]'); if (b) sinceTap(b.getAttribute('data-since')); });
   $('btnCapCsv').addEventListener('click', exportCapCsv); $('btnPurCsv').addEventListener('click', exportCapCsv); $('btnPurPrint').addEventListener('click', WKS.open); $('btnBackup').addEventListener('click', exportBackup);
   $('btnRestore').addEventListener('click', function () { S.restoreMode = 'merge'; $('restoreFile').value = ''; $('restoreFile').click(); });
@@ -935,6 +939,7 @@
   $('regionSel').addEventListener('change', function () { setRegion(this.value); });
   $('q').addEventListener('input', function () { S.f.q = this.value.trim(); S.rows = 50; render(); });
   $('sort').addEventListener('change', function () { S.sort = this.value; render(); });
+  $('qFit').addEventListener('click', function () { S.sort = S.sort === 'fit' ? 'soon' : 'fit'; $('sort').value = S.sort; S.rows = 50; render(); });
   $('btnMoreRows').addEventListener('click', function () { S.rows += 50; render(); });
   $('digestPill').addEventListener('click', function (e) { e.stopPropagation(); if (S.digest) { S.digest = null; $('digest').hidden = true; this.setAttribute('aria-expanded', 'false'); render(); return; } var o = $('digest').hidden; $('digest').hidden = !o; this.setAttribute('aria-expanded', String(o)); });
   document.addEventListener('click', function (e) { // close popovers on outside click

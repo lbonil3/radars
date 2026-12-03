@@ -68,6 +68,7 @@ window.RadarLoadError=function(name){
   <div class="ftags" id="ftags" aria-label="Active filters" hidden></div>
   <div id="adv" class="shell-drawer" hidden role="dialog" aria-label="Filters">
     <div class="drawhead"><h3>Filters</h3><button type="button" class="btn small" id="advClose">Close</button></div>
+    <div class="fitbar"><div><b>My firm</b> <span class="hint" id="fitSum"></span></div><button type="button" class="btn small" id="btnFit">Edit fit</button></div>
     <h3>Saved filter sets <span class="hint">(this device)</span></h3>
     <div class="fsets" id="fsets"></div>
     <div class="fsrow"><input id="fsName" type="text" maxlength="60" placeholder="Name the current filters" aria-label="Name for this filter set" autocomplete="off"><button type="button" class="btn small" id="fsSave">Save</button></div>
@@ -144,7 +145,7 @@ window.RadarLoadError=function(name){
       </aside>
       <div class="shell-primary">
     <div class="listbar">
-      <label class="sortl">Sort <select id="sort"><option value="date">Upcoming first</option><option value="dateDesc">Date, latest first</option><option value="dateAsc">Date, oldest first</option><option value="cost">Cost, high to low</option><option value="agency">Agency</option><option value="title">Title</option><option value="due">My due date (watchlist)</option><option value="decision">My Go / No-go (watchlist)</option></select></label>
+      <label class="sortl">Sort <select id="sort"><option value="date">Upcoming first</option><option value="fit">Best fit for my firm</option><option value="dateDesc">Date, latest first</option><option value="dateAsc">Date, oldest first</option><option value="cost">Cost, high to low</option><option value="agency">Agency</option><option value="title">Title</option><option value="due">My due date (watchlist)</option><option value="decision">My Go / No-go (watchlist)</option></select></label>
       <span id="listCount" class="hint"></span><button type="button" class="btn small" id="btnCsv2">Export CSV</button>
     </div>
     <div class="capbar" id="capBar" hidden>
@@ -245,6 +246,8 @@ window.RadarLoadError=function(name){
 <script src="../shared/shell.js" onerror="RadarLoadError(this.src||this.href)"></script>
 <script src="../shared/format.js" onerror="RadarLoadError(this.src)"></script>
 <script src="../shared/briefing.js" onerror="RadarLoadError(this.src)"></script>
+<script src="../shared/fit.js" onerror="RadarLoadError(this.src)"></script>
+<script src="../shared/fit-ui.js" onerror="RadarLoadError(this.src)"></script>
 <script src="../shared/capture.js" onerror="RadarLoadError(this.src||this.href)"></script>
 <script src="../shared/weekly.js" onerror="RadarLoadError(this.src||this.href)"></script>
 <script src="texas-geo.js"></script>
