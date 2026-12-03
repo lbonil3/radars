@@ -28,7 +28,7 @@ assert.strictEqual(G.assess(rec({ stage: 'awarded', awardee: 'ACME' }), { today:
 assert.strictEqual(G.assess(rec({ due: '2026-11-01' }), { today: TODAY }).verdict.line, 'The response date has passed.');
 assert.strictEqual(G.assess(rec({ stage: 'forecast', due: null }), { today: TODAY, fit: fitHi }).verdict.id, 'track');
 a = G.assess(rec(), { today: TODAY, fit: { score: 50, reasons: ['x'] } });
-assert.ok(a.rows.some((x) => /competitors are unknown/.test(x.text)) && a.rows.some((x) => /Add your past projects/.test(x.text)), 'unknowns are said, not guessed');
+assert.ok(a.rows.some((x) => /competitors are unknown/.test(x.text)) && a.rows.some((x) => /Upload your past projects/.test(x.text)), 'unknowns are said, not guessed');
 assert.strictEqual(G.decisionOf({ verdict: { id: 'go' } }), 'Go'); assert.strictEqual(G.decisionOf({ verdict: { id: 'maybe' } }), 'Undecided');
 
 // ---- pasting projects

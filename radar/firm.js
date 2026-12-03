@@ -110,7 +110,7 @@
         L.push('  • ' + p.name + (bits ? ' (' + bits + ')' : '') + (p.desc ? ': ' + p.desc.replace(/\s+/g, ' ').replace(/\.?$/, '.') : '') + (p.fee ? ' Fee: ' + p.fee + '.' : ''));
       });
     } else {
-      L.push('Relevant experience. [Add two or three similar projects: name, client, year and one line on the result. Add them once under Your firm and past projects, and the letter will pick the closest ones for each listing.]');
+      L.push('Relevant experience. [Add two or three similar projects: name, client, year and one line on the result. Upload them once under Your firm and past projects, and the letter will pick the closest ones for each listing.]');
     }
     L.push('');
     L.push('Team. ' + '[Project manager name, license and years of experience]; [key staff and roles]; [subconsultants and any HUB / DBE participation the solicitation asks for].');

@@ -63,7 +63,7 @@ function serve() {
       await p.click('#sheet [data-draft]'); await p.waitForTimeout(150);
       must(await p.isVisible('#letterText') && /pleased to submit/.test(await p.inputValue('#letterText')), 'letter draft');
       await p.click('#letterSheet [data-firm-open]'); await p.waitForTimeout(150);
-      await p.fill('#projPaste', 'Brays Bayou channel\tHCFCD\t2024\tDrainage design\t\tFinal PS&E'); await p.click('[data-proj-paste]'); await p.waitForTimeout(150);
+      await p.setInputFiles('#projFile', { name: 'projects.csv', mimeType: 'text/csv', buffer: Buffer.from('\ufeffProject name,Client,Year\n"Brays Bayou channel",HCFCD,2024\n') }); await p.waitForTimeout(300);
       must(await p.locator('#firmSheet .projrow').count() === 1, 'pasted project listed');
       must(await p.evaluate(() => JSON.parse(localStorage.getItem('radar.firm')).projects[0].client === 'HCFCD'), 'project saved');
       await p.keyboard.press('Escape'); await p.waitForTimeout(150);

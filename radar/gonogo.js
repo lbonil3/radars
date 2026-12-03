@@ -72,7 +72,7 @@
     } else add('info', 'No past awards for this agency in the data, so competitors are unknown.');
 
     // your past projects
-    if (o.related === null || o.related === undefined) add('info', 'Add your past projects to check experience.');
+    if (o.related === null || o.related === undefined) add('info', 'Upload your past projects to check experience.');
     else if (o.related.length) add('plus', 'You have ' + o.related.length + ' related past project' + (o.related.length === 1 ? '' : 's') + ' (' + o.related[0].p.name + (o.related[0].why.length ? ': ' + o.related[0].why[0] : '') + ').', o.related[0].why.indexOf('same client') >= 0 ? 2 : 1);
     else add('minus', 'None of your past projects match this scope.', -1);
 
