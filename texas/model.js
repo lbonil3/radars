@@ -766,6 +766,7 @@
       if (!/^(RFQ|RFP)$/i.test(typeTxt)) return;
       var titleM = /class="btn-link-header"[^>]*name="([^"]*)"/i.exec(row);
       var title = titleM ? decodeHtml(titleM[1]).replace(/\s+/g, ' ').trim() : '';
+      if (!title) { var textM = /class="btn-link-header"[^>]*>([\s\S]*?)<\/(?:a|button)>/i.exec(row); title = textM ? decodeHtml(textM[1].replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim() : ''; }
       var subM = /class="phx display-block phxText[^"]*"[^>]*>([\s\S]*?)<\/div>/i.exec(row);
       var sub = subM ? decodeHtml(subM[1].replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim() : '';
       var hrefM = /href="(https:\/\/app01\.jaggaer\.com\/apps\/Router\/ViewSourcingEvent[^"]*)"/i.exec(row);
@@ -773,6 +774,8 @@
       var num = aggieField(row, 'NUMBER');
       var close = aggieField(row, 'CLOSE');
       var closeDate = isoFromMDY((String(close).match(/\d{1,2}\/\d{1,2}\/\d{4}/) || [])[0]);
+      if (!title) title = sub || (num ? 'AggieBid ' + typeTxt.toUpperCase() + ' ' + num : '');
+      if (!title) return;
       var type = solType(typeTxt + ' ' + title + ' ' + sub), text = title + ' ' + sub, eng = matchEng(text), kw = matchKeywords(text);
       var rec = {
         id: 'aggie:' + (num || title).replace(/\s+/g, ''), src: 'aggiebid', agency: 'TAMU', kind: 'solicitation', phase: 'procure',
