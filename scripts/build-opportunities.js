@@ -427,6 +427,8 @@ const SOURCES = [
     run: () => openGovBoard('co-hidalgo-tx', 'Hidalgo County', 'opengov-hidalgo', 'Hidalgo') },
   { id: 'opengov-hgac', name: 'H-GAC solicitations (OpenGov Procurement public list; A/E consultant rows only)', agency: 'H-GAC', type: 'Snapshot (JSON the public portal script posts; no login). Open, pending, and evaluation only.', page: 'https://procurement.opengov.com/portal/h-gac',
     run: () => openGovBoard('h-gac', 'H-GAC', 'opengov-hgac', null) },
+  { id: 'opengov-collin', name: 'Collin County solicitations (OpenGov Procurement public list; A/E consultant rows only)', agency: 'Collin County', type: 'Snapshot (JSON the public portal script posts; no login). Open, pending, and evaluation only.', page: 'https://procurement.opengov.com/portal/collincountytx',
+    run: () => openGovBoard('collincountytx', 'Collin County', 'opengov-collin', 'Collin') },
   { id: 'ionwave-plano', name: 'City of Plano current bids (IonWave). robots.txt disallows every crawler, so the bid list is not read.', agency: 'City of Plano', type: 'Not fetched (robots.txt Disallow: /)', page: 'https://planotx.ionwave.net/',
     run: () => ionwaveBoard('https://planotx.ionwave.net', 'City of Plano') },
   { id: 'ionwave-tarrant', name: 'Tarrant County current bids (IonWave). robots.txt disallows every crawler, so the bid list is not read.', agency: 'Tarrant County', type: 'Not fetched (robots.txt Disallow: /)', page: 'https://tarrantcountytx.ionwave.net/',

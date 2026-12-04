@@ -583,7 +583,15 @@
     { sub: 'ntmwd', agency: 'NTMWD', county: null },
     { sub: 'lcra', agency: 'LCRA', county: null },
     { sub: 'sara-tx', agency: 'San Antonio River Authority', county: 'Bexar' },
-    { sub: 'utexas', agency: 'University of Texas', county: 'Travis' }
+    { sub: 'utexas', agency: 'University of Texas', county: 'Travis' },
+    // added 2026-12-04 (probed from GitHub Actions: each returned the public open list)
+    { sub: 'mckinneytexas', agency: 'City of McKinney', county: 'Collin' },
+    { sub: 'friscotexas', agency: 'City of Frisco', county: 'Collin' },
+    { sub: 'roundrocktexas', agency: 'City of Round Rock', county: 'Williamson' },
+    { sub: 'lubbock', agency: 'City of Lubbock', county: 'Lubbock' },
+    { sub: 'amarillo', agency: 'City of Amarillo', county: 'Potter' },
+    { sub: 'midlandtexas', agency: 'City of Midland', county: 'Midland' },
+    { sub: 'brownsvilletx', agency: 'City of Brownsville', county: 'Cameron' }
   ];
   function bonfireDeptName(departments, id) {
     if (!departments || id === null || id === undefined || id === '') return '';
