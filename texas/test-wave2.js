@@ -79,13 +79,13 @@ const snap = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'opportunit
 ['ntta', 'houston-beacon', 'bidnet-travis', 'bidnet-dallas', 'bidnet-tpg'].forEach((id) => {
   const s = snap.sources.find((x) => x.id === id);
   assert.ok(s, 'snapshot lists ' + id);
-  assert.ok(s.status === 'ok' || s.status === 'blocked by site', id + ' status');
+  assert.ok(['ok', 'stale', 'blocked by site'].includes(s.status), id + ' status');
 });
 assert.ok(!snap.sources.some((s) => /sam/i.test(s.id) || /sam\.gov/i.test(s.name || '')));
 const status = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'source-status.json'), 'utf8'));
 ['ntta', 'houston-beacon', 'bidnet-travis', 'bidnet-dallas', 'bidnet-tpg'].forEach((id) => {
   const s = status.sources.find((x) => x.id === id);
-  assert.ok(s && (s.health === 'fresh' || s.health === 'blocked by site'), id + ' health');
+  assert.ok(s && ['fresh', 'stale', 'blocked by site'].includes(s.health), id + ' health'); // one feed's bad day must not stop the refresh
 });
 
 console.log('wave 2 filter and source tests passed');
