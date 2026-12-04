@@ -28,7 +28,7 @@ function serve() {
     await ctx.addInitScript((t) => { try { localStorage.setItem('radars.theme', t); } catch (e) { /* */ } }, theme);
     await ctx.route('https://**', (r) => r.abort()); // no network beyond the local server
     const p = await ctx.newPage(), errs = [];
-    p.on('pageerror', (e) => errs.push(e.message));
+    p.on('pageerror', (e) => errs.push(e.message + ' @ ' + String(e.stack).split('\n').slice(1,3).join(' ')));
     p.on('console', (m) => { if (m.type() === 'error' && !/net::ERR_FAILED|Failed to load resource/.test(m.text())) errs.push(m.text()); });
     await p.goto(base + url); await p.waitForTimeout(1500);
     return { p, ctx, errs };
@@ -44,48 +44,44 @@ function serve() {
       await p.waitForFunction(() => !/Checking/.test(document.getElementById('stUS').textContent), null, { timeout: 5000 });
       must(!errs.length, errs.join(' | ')); await ctx.close();
     });
-    await check('radar: list, sheet, star, notes, filters, every view', async () => {
+    await check('radar: open now, coming up, sheet, save, pass, notes, pursuits, settings', async () => {
       const { p, ctx, errs } = await page('/radar/', w, theme);
-      must(await p.locator('#list .rcard').count() > 0, 'no cards');
-      must(await p.isVisible('#brief'), 'briefing hidden');
-      must(await p.locator('#list .rcard .fit').count() > 0, 'no fit chips');
-      for (const o of ['texas', 'national', 'all']) { await p.click('[data-origin="' + o + '"]'); await p.waitForTimeout(150); must(await p.locator('#list .rcard').count() > 0, 'no cards for ' + o); }
-      await p.click('[data-stage="pipeline"]'); await p.waitForTimeout(150); await p.click('[data-stage="pipeline"]');
-      await p.locator('#list [data-open]').first().click(); await p.waitForTimeout(250);
-      must(await p.isVisible('#sheet'), 'sheet did not open');
-      const id = await p.locator('#sheet [data-star]').getAttribute('data-star');
-      await p.locator('#sheet [data-star]').click(); await p.waitForTimeout(150);
-      await p.fill('#sheet textarea[name="notes"]', 'smoke note'); await p.click('#sheet [data-capsave]'); await p.waitForTimeout(150);
-      must(await p.evaluate((i) => i in JSON.parse(localStorage.getItem('radar.watch') || '{}') && JSON.parse(localStorage.getItem('radar.capture'))[i].notes === 'smoke note', id), 'star or note not saved');
-      // go / no-go check, past projects, and the letter draft
-      await p.click('#sheet [data-gng]'); await p.waitForTimeout(150);
-      must(await p.isVisible('#gngBox .gng') && await p.locator('#gngBox .gngrows li').count() > 2, 'go / no-go panel');
+      const cards = async (v) => p.locator('#' + v + ' .opp').count();
+      must(await cards('nowList') + await p.locator('#soonList .opp').count() > 0, 'no cards in Open now or Coming up');
+      must(await p.isVisible('#nowHead svg.tline'), 'deadline strip');
+      for (const o of ['texas', 'national', 'all']) { await p.click('[data-where="' + o + '"]'); await p.waitForTimeout(120); }
+      await p.click('.tabs [data-tab="soon"]'); await p.waitForTimeout(150);
+      must(await p.isVisible('#soonHead .mbars') && await cards('soonList') > 0, 'coming up list');
+      const id = await p.locator('#soonList .opp').first().getAttribute('data-open');
+      await p.locator('#soonList .opp h3').first().click(); await p.waitForTimeout(200);
+      must(await p.isVisible('#sheet') && await p.isVisible('#sheetTitle'), 'sheet did not open');
+      await p.click('#sheet [data-dec="Go"]'); await p.waitForTimeout(150);
+      await p.fill('#capNotes', 'smoke note'); await p.click('#sheet [data-savenotes]'); await p.waitForTimeout(150);
+      must(await p.evaluate(() => { const c = JSON.parse(localStorage.getItem('radar.capture') || '{}'); return Object.values(c).some((e) => e.decision === 'Go' && e.notes === 'smoke note'); }), 'decision or note not saved');
+      await p.click('#sheet details.tools summary'); await p.waitForTimeout(100);
+      must(await p.locator('#sheet .gngrows li').count() > 1, 'go / no-go checklist');
       await p.click('#sheet [data-draft]'); await p.waitForTimeout(150);
       must(await p.isVisible('#letterText') && /pleased to submit/.test(await p.inputValue('#letterText')), 'letter draft');
-      await p.click('#letterSheet [data-firm-open]'); await p.waitForTimeout(150);
-      await p.setInputFiles('#projFile', { name: 'projects.csv', mimeType: 'text/csv', buffer: Buffer.from('\ufeffProject name,Client,Year\n"Brays Bayou channel",HCFCD,2024\n') }); await p.waitForTimeout(300);
-      must(await p.locator('#firmSheet .projrow').count() === 1, 'pasted project listed');
+      await p.keyboard.press('Escape'); await p.waitForTimeout(150);
+      await p.keyboard.press('Escape'); await p.waitForTimeout(150);
+      const before = await cards('soonList');
+      await p.locator('#soonList [data-pass]').nth(1).click(); await p.waitForTimeout(150);
+      must(await cards('soonList') === before - 1 || before === 1, 'pass hides the card');
+      await p.click('.tabs [data-tab="mine"]'); await p.waitForTimeout(150);
+      must(await cards('mineList') >= 1 && /Pursuing/.test(await p.textContent('#mineList')), 'my pursuits');
+      must(id && (await p.textContent('#cMine')) !== '', 'pursuit count');
+      await p.click('#btnSettings'); await p.waitForTimeout(150);
+      must(await p.isVisible('#settings') && await p.isVisible('#syncBar') && await p.locator('#health .hrow').count() === 2, 'settings');
+      await p.click('#btnFirm'); await p.waitForTimeout(150);
+      await p.setInputFiles('#projFile', { name: 'projects.csv', mimeType: 'text/csv', buffer: Buffer.from('﻿Project name,Client,Year\n"Brays Bayou channel",HCFCD,2024\n') }); await p.waitForTimeout(300);
       must(await p.evaluate(() => JSON.parse(localStorage.getItem('radar.firm')).projects[0].client === 'HCFCD'), 'project saved');
-      await p.keyboard.press('Escape'); await p.waitForTimeout(150);
-      must(await p.isHidden('#firmSheet') && await p.isVisible('#sheet'), 'Escape closes only the top sheet');
-      await p.click('#gngBox [data-gng-save]'); await p.waitForTimeout(200);
-      must(await p.evaluate((i) => /Go \/ no-go check/.test(JSON.parse(localStorage.getItem('radar.capture'))[i].reason), id), 'decision saved from the check');
-      await p.keyboard.press('Escape'); await p.waitForTimeout(150);
-      await p.click('#btnMore'); await p.waitForTimeout(150);
-      must(await p.isVisible('#adv') && await p.isVisible('#btnFit') && await p.isVisible('#syncBar'), 'drawer rows');
-      await p.click('#btnFit'); await p.waitForTimeout(150); must(await p.isVisible('#fitSheet'), 'fit sheet');
-      await p.click('[data-fit-save]'); await p.click('#advClose');
-      for (const t of ['map', 'watch', 'insights', 'list']) { await p.click('.tabs [data-tab="' + t + '"]'); await p.waitForTimeout(200); }
-      await p.click('.tabs [data-tab="map"]'); await p.locator('#map path[data-state="TX"]').click(); await p.waitForTimeout(150);
-      must(await p.locator('#mapSide [data-map-list]').count() === 1, 'map state pick');
-      must(await p.locator('#watchCount').textContent() !== '', 'watch count');
       must(!errs.length, errs.join(' | ')); await ctx.close();
     });
     await check('old addresses forward to Radar', async () => {
       for (const app of ['national', 'texas']) {
         const { p, ctx, errs } = await page('/' + app + '/', w, theme);
         must(/\/radar\/$/.test(new URL(p.url()).pathname), app + ' did not forward: ' + p.url());
-        must(await p.locator('#list .rcard').count() > 0, 'radar did not load after forwarding from ' + app);
+        must(await p.locator('.opp').count() > 0, 'radar did not load after forwarding from ' + app);
         must(!errs.length, errs.join(' | ')); await ctx.close();
       }
     });

@@ -66,11 +66,11 @@ assert.ok(h.includes('data-open="y"') && h.includes('Closing next') && h.include
 assert.ok(!B.html(Object.assign({}, o, { newIds: undefined })).includes('New since last visit'), 'New column only when the app gives new ids');
 assert.ok(B.html(Object.assign({}, o, { titleOf: () => '<script>' })).includes('&lt;script&gt;'), 'titles are escaped');
 
-// ---- both apps load the helpers and show the briefing and alert containers
+// ---- Radar loads the helpers and shows the stale-data alert (its lists replaced the briefing on 2026-12-04)
 const root = path.resolve(__dirname, '..');
 for (const rel of ['radar/index.html']) {
   const html = fs.readFileSync(path.join(root, rel), 'utf8');
-  ['../shared/format.js', '../shared/briefing.js', '../shared/design.css', 'id="brief"', 'id="staleAlert"'].forEach((k) => assert.ok(html.includes(k), rel + ' has ' + k));
+  ['../shared/format.js', '../shared/design.css', 'id="staleAlert"'].forEach((k) => assert.ok(html.includes(k), rel + ' has ' + k));
   assert.ok(html.indexOf('shared/design.css') < html.indexOf('"style.css"'), rel + ': design.css loads before the radar layout');
 }
 const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');

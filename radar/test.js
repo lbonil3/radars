@@ -2,7 +2,7 @@
 // backups from either old app, and the map shading. Run: node radar/test.js
 'use strict';
 const assert = require('assert'), fs = require('fs'), path = require('path');
-const M = require('./model.js'), WATCH = require('./watch.js'), MAP = require('./map.js'), NRC = require('../national/combined.js');
+const M = require('./model.js'), WATCH = require('./watch.js'), NRC = require('../national/combined.js');
 const ROOT = path.resolve(__dirname, '..'), TODAY = '2026-12-02';
 const j = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 
@@ -106,12 +106,6 @@ const SY = require('../shared/sync.js');
 const merged = SY.merge3(JSON.parse(bk), { app: 'radars-radar', version: 2, watch: { 'n:new': true }, capture: {} }, []);
 const w3 = WATCH.open(mem({}), 'z'); assert.ok(w3.restore(JSON.stringify(merged), 'replace').ok && w3.has('n:new') && w3.has('n:pse:pc'));
 
-// ---- map shading
-assert.strictEqual(MAP.step(0, 100), 0); assert.strictEqual(MAP.step(100, 100), 5); assert.ok(MAP.step(1, 100) >= 1);
-const geo = { states: { TX: { n: 'Texas', d: 'M0 0Z', cx: 1, cy: 2 }, RI: { n: 'Rhode Island', d: 'M0 0Z', cx: 3, cy: 4 } } };
-const svg = MAP.svg({ TX: 10, RI: 2 }, ['TX'], geo);
-assert.ok(/data-state="TX"/.test(svg) && /class="st s5 on"/.test(svg) && /RI 2/.test(svg), 'shading, selection and callouts');
-
 // ---- the shipped data builds cleanly
 const comb = NRC.merge(j('national/data/pse.json'), j('national/data/national.json'), j('national/data/roadway.json'));
 const txd = j('texas/data/opportunities.json');
@@ -122,7 +116,7 @@ assert.ok(real.some((r) => r.origin === 'national') && real.some((r) => r.origin
 
 // ---- the page wires every module and the home page points to it
 const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
-['model.js', 'watch.js', 'map.js', 'app.js', '../shared/design.css', '../shared/briefing.js', '../shared/fit-ui.js', '../shared/sync-ui.js', '../shared/compete.js', 'id="brief"', 'id="staleAlert"', 'id="syncBar"', 'id="btnFit"']
+['model.js', 'pursue.js', 'watch.js', 'app.js', '../shared/design.css', '../shared/sync-ui.js', '../shared/compete.js', 'data-tab="now"', 'data-tab="soon"', 'data-tab="mine"', 'id="staleAlert"', 'id="syncBar"', 'id="leftout"']
   .forEach((k) => assert.ok(html.includes(k), 'radar/index.html has ' + k));
 const home = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 assert.ok(home.includes('href="radar/"') && !home.includes('href="national/"') && !home.includes('href="texas/"'), 'home: one Radar, no old apps');
@@ -132,4 +126,5 @@ for (const a of ['national', 'texas']) {
   assert.ok(/registration\.unregister\(\)/.test(fs.readFileSync(path.join(ROOT, a, 'sw.js'), 'utf8')), a + ' sw unregisters');
 }
 require('./test-tools.js');
+require('./test-pursue.js');
 console.log('radar tests passed');
