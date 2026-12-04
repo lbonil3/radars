@@ -63,8 +63,56 @@
   var SUFFIX = /\b(inc|incorporated|llc|l l c|llp|l l p|pllc|pc|p c|corp|corporation|co|company|ltd|limited|lp|l p|group|the)\b\.?/g;
   function key(n) { return String(n || '').toLowerCase().split(/\s+\(?d\/?b\/?a\)?\s+/)[0].replace(/&/g, ' and ').replace(/[.,]/g, ' ').replace(SUFFIX, ' ').replace(/[^a-z0-9]+/g, ' ').trim(); }
 
-  /** data: radar/data/peps.json. */
-  function build(data) {
+  var LOCAL_FAM = { drain: 'hh', water: 'water', road: 'design', cei: 'cei', geo: 'mat', lab: 'mat', survey: 'svy', bldg: 'arch', pm: 'pm' };
+  var LOCAL_FAM_LABEL = { hh: 'drainage & flood', water: 'water & wastewater', design: 'roads & bridges', cei: 'inspection', mat: 'geotech & materials', svy: 'surveying', arch: 'architecture & facilities', pm: 'program management' };
+  var CLIENTS = {
+    hc: { name: 'Harris County', court: 'Commissioners Court' },
+    hou: { name: 'City of Houston', court: 'City Council' }
+  };
+  function clientOf(it) {
+    var r = it.rec || {}, a = [it.agency, r.agency, r.sub, (r.raw || {}).agency, (r.raw || {}).dept].filter(Boolean).join(' ');
+    if (/city of houston|\bhouston public works\b|houston airport/i.test(a) || /^(houston-|beacon|coh-)/.test(r.src || '')) return { c: 'hou' };
+    if (/flood control|\bhcfcd\b/i.test(a)) return { c: 'hc', dept: 'Flood Control' };
+    if (/\bhctra\b|toll road/i.test(a)) return { c: 'hc', dept: 'Toll Road Authority' };
+    if (/harris county/i.test(a) || /harriscounty/.test(r.src || '')) return { c: 'hc' };
+    return null;
+  }
+
+  /** local: radar/data/local-awards.json (Harris County and Houston approvals). */
+  function buildLocal(local, pepsWins) {
+    if (!local || !local.awards) return null;
+    var firms = local.firms || [];
+    return function (it) {
+      var who = clientOf(it); if (!who) return null;
+      var all = local.awards.filter(function (a) { return a.c === who.c; }), src = (local.sources || {})[who.c] || {};
+      var list = all, scope = [];
+      if (who.dept) { var d = all.filter(function (a) { return a.d === who.dept; }); if (d.length >= 3) { list = d; scope.push(who.dept); } }
+      var fam = LOCAL_FAM[it.type], byFam = fam ? list.filter(function (a) { return a.w === fam; }) : [];
+      if (fam && byFam.length >= 3) { list = byFam; scope.push(LOCAL_FAM_LABEL[fam]); }
+      if (!list.length) return { client: CLIENTS[who.c].name, court: CLIENTS[who.c].court, n: 0, source: src };
+      var W = {};
+      list.forEach(function (a) {
+        a.f.forEach(function (i) {
+          var w = W[i] || (W[i] = { firm: firms[i], awards: 0, amend: 0, total: 0, last: '' });
+          if (a.k === 'amendment' || a.k === 'renewal') w.amend++; else w.awards++;
+          if (a.a > 0 && a.f.length === 1) w.total += a.a;
+          if ((a.t || '') > w.last) w.last = a.t || '';
+        });
+      });
+      var winners = Object.keys(W).map(function (k) { var w = W[k]; w.txdot = pepsWins ? pepsWins(w.firm) : 0; return w; })
+        .sort(function (x, y) { return y.awards - x.awards || (y.awards + y.amend) - (x.awards + x.amend) || y.total - x.total || (x.last < y.last ? 1 : -1); });
+      var dates = list.map(function (a) { return a.t; }).filter(Boolean).sort();
+      var recent = list.slice().sort(function (x, y) { return (x.t || '') < (y.t || '') ? 1 : -1; }).slice(0, 6)
+        .map(function (a) { return { date: a.t, firms: a.f.map(function (i) { return firms[i]; }), kind: a.k, amount: a.a, title: a.x, url: a.u }; });
+      return {
+        client: CLIENTS[who.c].name, court: CLIENTS[who.c].court, scope: scope, wide: !scope.length && !!fam, n: list.length, from: dates[0], to: dates[dates.length - 1],
+        newAwards: list.filter(function (a) { return a.k !== 'amendment' && a.k !== 'renewal'; }).length, winners: winners, recent: recent, source: src
+      };
+    };
+  }
+
+  /** data: radar/data/peps.json. local: radar/data/local-awards.json (optional). */
+  function build(data, local) {
     var firms = (data && data.firms) || [], recs = ((data && data.recs) || []).filter(function (r) { return !r.cancelled && r.teams && r.teams.length; });
     var byKey = {}; firms.forEach(function (n, i) { byKey[key(n)] = i; });
 
@@ -141,6 +189,14 @@
       };
     }
 
+    // TxDOT wins per firm, to show next to a local winner
+    var winsBy = null;
+    function pepsWins(name) {
+      if (!winsBy) { winsBy = {}; recs.forEach(function (r) { r.teams.forEach(function (t) { winsBy[t.p[0]] = (winsBy[t.p[0]] || 0) + 1; }); }); }
+      var i = byKey[key(name)]; return i === undefined ? 0 : winsBy[i] || 0;
+    }
+    var localFor = buildLocal(local, pepsWins);
+
     return {
       size: recs.length,
       /** it: a board item from RadarPursue. opts: { firmName, comp (RadarCompete index or null) } */
@@ -156,6 +212,7 @@
           var r = it.rec || {}, raw = r.raw || {}, c = opts.comp.forAgency(raw.agency || it.agency, raw.subagency || '', 6);
           if (c && c.firms.length) out.awards = c;
         }
+        if (localFor) { var lo = localFor(it); if (lo) out.local = lo; }
         out.contacts = contactsOf(it);
         return out;
       }
@@ -171,5 +228,5 @@
     return out;
   }
 
-  return { build: build, codeOf: codeOf, famOf: famOf, scName: scName, key: key, CODES: CODES, FAMILY: FAMILY };
+  return { build: build, clientOf: clientOf, codeOf: codeOf, famOf: famOf, scName: scName, key: key, CODES: CODES, FAMILY: FAMILY };
 });

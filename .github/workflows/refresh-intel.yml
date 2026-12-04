@@ -1,4 +1,5 @@
-# Daily refresh of radar/data/peps.json: TxDOT PEPS selection results (who submitted, who won, and their subs) for the Intel room.
+# Daily refresh of the Intel room data: radar/data/peps.json (TxDOT PEPS selection results: who submitted, who won, their subs)
+# and radar/data/local-awards.json (Harris County Commissioners Court and Houston City Council engineering approvals).
 # Only the selections page and results from the last 120 days are fetched; older results are kept from radar/data/peps-raw.json.
 name: Refresh Intel room data
 on:
@@ -23,7 +24,9 @@ jobs:
       - name: Install pdftotext
         run: sudo apt-get install -y -q poppler-utils
       - name: Build snapshot
-        run: node scripts/build-peps.js
+        run: |
+          node scripts/build-peps.js
+          node scripts/build-local-awards.js
       - name: Re-run tests on the new data
         run: node radar/test-intel.js
       - name: Commit if changed

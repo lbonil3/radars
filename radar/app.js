@@ -365,7 +365,7 @@
   function getJ(u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }); }
   function soft(u) { return getJ(u).catch(function () { return null; }); }
   render();
-  Promise.all([getJ('../national/data/national.json'), soft('../national/data/roadway.json'), soft('../national/data/pse.json'), getJ('../texas/data/opportunities.json'), soft('../national/data/source-status.json'), soft('../texas/data/source-status.json'), soft('data/peps.json')]).then(function (x) {
+  Promise.all([getJ('../national/data/national.json'), soft('../national/data/roadway.json'), soft('../national/data/pse.json'), getJ('../texas/data/opportunities.json'), soft('../national/data/source-status.json'), soft('../texas/data/source-status.json'), soft('data/peps.json'), soft('data/local-awards.json')]).then(function (x) {
     var comb = NRC.merge(x[2], x[0], x[1]), tx = x[3];
     S.today = todayCentral();
     var all = M.build(comb.records, tx.records || [], S.today, tx.sources);
@@ -375,7 +375,7 @@
     S.gen = { national: comb.generatedAt, texas: tx.generatedAt };
     S.status = { national: x[4], texas: x[5] };
     S.comp = COMP ? COMP.build(COMP.nationalAwards(comb.records)) : null;
-    S.intel = INTEL ? INTEL.build(x[6]) : null;
+    S.intel = INTEL ? INTEL.build(x[6], x[7]) : null;
     freshLine(); renderLeftout(); render();
     var h = decodeURIComponent((location.hash || '').slice(1)); if (h && itemById(h)) openSheet(h);
     if (window.RadarSync) window.RadarSync.init({ app: 'radar', getText: function () { return JSON.stringify(W.backup()); }, applyText: function (t) { W.restore(t, 'replace'); render(); }, onStatus: function (st) { if (window.RadarSyncUI) window.RadarSyncUI.render(st); } });
