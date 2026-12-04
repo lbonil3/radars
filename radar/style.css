@@ -188,3 +188,35 @@ details.tools .gng{margin:10px 0 0}
 
 html[data-theme] body.radar .btn.pri{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
 .toast .linkbtn{color:color-mix(in srgb,var(--acc) 45%,#fff);white-space:nowrap}
+
+/* desktop table (900px and wider) */
+.layout{display:none}
+@media (min-width:900px){
+  .radar main,.radar .rtop,.radar .tabs,.radar #staleAlert{max-width:1280px}
+  .radar .tabs button{flex:0 0 auto;padding-left:18px;padding-right:18px}
+  .layout{display:inline-flex;margin-left:auto;align-self:center;border:1px solid var(--line);border-radius:999px;background:var(--panel);padding:2px}
+  .radar .tabs .layout button{flex:none;min-height:0;border:0;background:transparent;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:650;color:var(--dim)}
+  html[data-theme] body.radar .tabs .layout button.on{background:var(--acc);color:var(--acc-ink)}
+  .radar .tabs .layout button::after{display:none}
+  .controls{grid-template-columns:420px 1fr}
+  .summary{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+}
+.twrap{margin:14px 0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:auto;box-shadow:var(--sh-1)}
+.otable{width:100%;border-collapse:collapse;font-size:13.5px}
+.otable th{position:sticky;top:0;background:var(--panel2);text-align:left;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--line);white-space:nowrap}
+.otable th button{border:0;background:none;padding:10px 10px;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
+.otable th[aria-sort=ascending],.otable th[aria-sort=descending]{color:var(--acc)}
+.otable td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.35}
+.otable tbody tr{cursor:pointer}
+.otable tbody tr:hover{background:var(--panel2)}
+.otable tbody tr td:first-child{box-shadow:inset 4px 0 0 var(--tc)}
+.otable td.due{white-space:nowrap;min-width:72px}
+.otable td.due b{font-size:15px;color:var(--cool)}.otable td.due b.hot{color:var(--hot)}.otable td.due b.warm{color:var(--warm)}
+.otable td.ttl{min-width:300px;max-width:520px}
+.otable td.ttl b{font-weight:650}
+.otable .num{text-align:right;white-space:nowrap}
+.otable .money{color:var(--ok);font-weight:700}
+.otable td.tacts{white-space:nowrap;padding:4px}
+.otable .act{width:34px;height:34px;display:inline-grid}
+.otable .tag{font-size:11.5px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}

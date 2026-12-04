@@ -16,7 +16,7 @@
 
   var W = window.RadarWatch.open(store, new Date().toISOString());
   var S = { tab: pref('radar.view', 'now'), where: pref('radar.where', 'all'), q: '', type: '', more: { now: false, soon: false },
-    today: todayCentral(), board: null, items: {}, recs: {}, gen: {}, status: {}, comp: null };
+    today: todayCentral(), layout: pref('radar.layout', 'table'), sortBy: { k: 'date', dir: 1 }, board: null, items: {}, recs: {}, gen: {}, status: {}, comp: null };
   if (['now', 'soon', 'mine'].indexOf(S.tab) < 0) S.tab = 'now';
 
   var TYPE_COLOR = { drain: '#1f6fd1', water: '#0f9aa8', road: '#d9822b', civil: '#6b5bd6', cei: '#8a8f99', geo: '#8d6e4f', pm: '#8a8f99', lab: '#8a8f99', env: '#3f9a4d', bldg: '#b0558f', survey: '#8a8f99' };
@@ -122,6 +122,49 @@
     }).join('') + (S.type ? '<button type="button" class="tchip clear" data-type="">Show all types</button>' : '') + '</div>';
   }
 
+  // ---------- desktop table (wide screens only; phones always get cards) ----------
+  function isWide() { return window.matchMedia ? window.matchMedia('(min-width: 900px)').matches : false; }
+  function useTable() { return S.layout === 'table' && isWide(); }
+  var COLS = [
+    { k: 'date', label: 'Due', v: function (it) { return it.announced ? '9999' : (it.due || it.date || '9999'); } },
+    { k: 'title', label: 'Opportunity', v: function (it) { return it.title.toLowerCase(); } },
+    { k: 'agency', label: 'Agency', v: function (it) { return it.agency.toLowerCase(); } },
+    { k: 'place', label: 'Where', v: function (it) { return (it.rec.state || '') + ' ' + it.place.toLowerCase(); } },
+    { k: 'type', label: 'Work', v: function (it) { return it.typeLabel; } },
+    { k: 'money', label: 'Money', v: function (it) { return it.money.v || 0; }, num: true },
+    { k: 'src', label: 'Posted on', v: function (it) { return (it.links[0] && it.links[0].label || '').toLowerCase(); } }
+  ];
+  function sorted(items) {
+    var c = COLS.filter(function (x) { return x.k === S.sortBy.k; })[0] || COLS[0], d = S.sortBy.dir;
+    return items.slice().sort(function (a, b) { var x = c.v(a), y = c.v(b); return (x < y ? -1 : x > y ? 1 : 0) * d || (a.date < b.date ? -1 : 1); });
+  }
+  function dueCell(it, mode) {
+    if (mode === 'soon' || !it.due) return it.announced ? '<span class="hint">Announced</span>' : esc(/-01$/.test(it.date || '') && /wave|est/i.test(it.dateLabel) ? P.monthLabel(it.date) : fmtDate(it.date)) ;
+    var d = it.days, tone = d <= 2 ? 'hot' : d <= 7 ? 'warm' : '';
+    return '<b class="' + tone + '">' + (d > 365 ? 'All year' : d === 0 ? 'Today' : d + ' d') + '</b><br><span class="hint">' + esc(shortDate(it.due)) + '</span>';
+  }
+  function table(items, mode, extra) {
+    var head = COLS.map(function (c) {
+      var on = S.sortBy.k === c.k;
+      return '<th scope="col"' + (c.num ? ' class="num"' : '') + ' aria-sort="' + (on ? (S.sortBy.dir > 0 ? 'ascending' : 'descending') : 'none') + '"><button type="button" data-sort="' + c.k + '">' + c.label + (on ? (S.sortBy.dir > 0 ? ' ▲' : ' ▼') : '') + '</button></th>';
+    }).join('') + (extra ? '<th scope="col">Status</th>' : '') + '<th scope="col"><span class="sr">Actions</span></th>';
+    var rows = sorted(items).map(function (x) {
+      var it = x.it || x, d = decOf(it), saved = d && d.dec !== 'No-go', link = it.links[0];
+      return '<tr data-open="' + esc(it.id) + '" tabindex="0" style="--tc:' + (TYPE_COLOR[it.type] || '#888') + '">' +
+        '<td class="due">' + dueCell(it, mode) + '</td>' +
+        '<td class="ttl"><b>' + esc(it.title) + '</b>' + (it.early ? ' <span class="tag warn">Sources sought</span>' : '') + (it.designBuild ? ' <span class="tag warn">Design-build</span>' : '') + (x.cap && x.cap.next ? '<br><span class="hint">Next: ' + esc(x.cap.next) + '</span>' : '') + '</td>' +
+        '<td>' + esc(it.agency) + '</td><td>' + esc(it.place) + '</td>' +
+        '<td><span class="tag type"><i></i>' + esc(it.typeLabel) + '</span></td>' +
+        '<td class="num">' + (it.money.kind === 'stated' ? '<span class="money">' + esc(it.money.short) + '</span>' : it.money.kind === 'estimate' ? '<span class="hint" title="' + esc(it.money.long) + '">' + esc(it.money.short) + ' est.</span>' : '') + '</td>' +
+        '<td class="hint">' + esc(link ? link.label : '') + (it.copies > 1 ? ' +' + (it.copies - 1) : '') + '</td>' +
+        (extra ? '<td>' + esc(DEC[x.cap.decision] || '') + '</td>' : '') +
+        '<td class="tacts">' + (link ? '<a class="act" href="' + esc(link.url) + '" target="_blank" rel="noopener" aria-label="Open the notice">' + ICON.ext + '</a>' : '') +
+        '<button type="button" class="act' + (saved ? ' on' : '') + '" data-save="' + esc(it.id) + '" aria-label="' + (saved ? 'Saved' : 'Save') + '">' + (saved ? ICON.starOn : ICON.star) + '</button>' +
+        (mode !== 'mine' ? '<button type="button" class="act" data-pass="' + esc(it.id) + '" aria-label="Pass: hide it">' + ICON.x + '</button>' : '') + '</td></tr>';
+    }).join('');
+    return '<div class="twrap"><table class="otable"><thead><tr>' + head + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+  }
+
   // ---------- views ----------
   function visible(list, key) {
     var all = list.filter(function (it) { return !passed(it) && matches(it); });
@@ -138,7 +181,7 @@
     $('cNow').textContent = v.core.length;
     $('nowHead').innerHTML = '<p class="lead"><b>' + its.length + ' open solicitation' + (its.length === 1 ? '' : 's') + '</b> ' + (S.more.now || S.type ? 'shown' : 'for civil work') +
       (week ? ', <b class="hot">' + week + ' due this week</b>' : '') + '.</p>' + timeline(its) + typeChips(v.all);
-    var html = P.buckets(its).map(function (b) {
+    var html = useTable() ? (its.length ? table(its, 'now') : '') : P.buckets(its).map(function (b) {
       return '<section class="grp"><h2>' + esc(b.label) + ' <span>' + b.items.length + '</span></h2>' + b.items.map(function (it) { return card(it, 'now'); }).join('') + '</section>';
     }).join('');
     $('nowList').innerHTML = (html || empty('Nothing open matches.')) + moreBtn(v, 'now');
@@ -147,7 +190,7 @@
     var v = visible(S.board.soon, 'soon'), its = v.shown;
     $('cSoon').textContent = v.core.length;
     $('soonHead').innerHTML = '<p class="lead"><b>' + its.length + ' coming up</b>: forecasts and announcements, not advertised yet. A head start to talk to the client and line up a team.</p>' + monthBars(its) + typeChips(v.all);
-    var html = P.months(its).map(function (g) {
+    var html = useTable() ? (its.length ? table(its, 'soon') : '') : P.months(its).map(function (g) {
       return '<section class="grp"><h2>' + esc(g.label) + ' <span>' + g.items.length + '</span></h2>' + g.items.map(function (it) { return card(it, 'soon'); }).join('') + '</section>';
     }).join('');
     $('soonList').innerHTML = (html || empty('No forecasts match.')) + moreBtn(v, 'soon');
@@ -172,6 +215,7 @@
     $('mineHead').innerHTML = rows.length ? '<div class="mstats">' + groups.map(function (g) { var n = rows.filter(function (x) { return x.cap.decision === g[0]; }).length; return '<div class="ms ms-' + g[0].toLowerCase().replace('-', '') + '"><b>' + n + '</b><span>' + g[1] + '</span></div>'; }).join('') + '</div>' +
       (next ? '<p class="lead">Next deadline: <b>' + esc(next.it.title) + '</b>, ' + (next.it.days === 0 ? '<b class="hot">today</b>' : 'in <b>' + next.it.days + ' day' + (next.it.days === 1 ? '' : 's') + '</b>') + '.</p>' : '') : '';
     if (!rows.length) { $('mineList').innerHTML = empty('Nothing saved yet. Tap the star on anything in Open now or Coming up, and it lands here with your notes.'); return; }
+    if (useTable()) { $('mineList').innerHTML = table(rows.filter(function (x) { return x.cap.decision !== 'No-go'; }), 'mine', true) + (rows.some(function (x) { return x.cap.decision === 'No-go'; }) ? '<details class="grp"><summary><h2>Passed <span>' + rows.filter(function (x) { return x.cap.decision === 'No-go'; }).length + '</span></h2></summary>' + table(rows.filter(function (x) { return x.cap.decision === 'No-go'; }), 'mine', true) + '</details>' : ''); return; }
     $('mineList').innerHTML = groups.map(function (g) {
       var list = rows.filter(function (x) { return x.cap.decision === g[0]; }).sort(function (a, b) { return (a.it.days === null ? 9e9 : a.it.days) - (b.it.days === null ? 9e9 : b.it.days); });
       if (!list.length) return '';
@@ -194,6 +238,7 @@
     document.querySelectorAll('[data-tab]').forEach(function (b) { var on = b.getAttribute('data-tab') === S.tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
     document.querySelectorAll('[data-where]').forEach(function (b) { var on = b.getAttribute('data-where') === S.where; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
     $('controls').hidden = S.tab === 'mine';
+    document.querySelectorAll('[data-layout]').forEach(function (b) { var on = b.getAttribute('data-layout') === S.layout; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
     if (!S.board) return;
     renderNow(); renderSoon(); renderMine();
   }
@@ -252,6 +297,8 @@
     if ((b = t.closest('[data-tab]'))) { S.tab = b.getAttribute('data-tab'); S.type = ''; setPref('radar.view', S.tab); render(); window.scrollTo(0, 0); return; }
     if ((b = t.closest('[data-where]'))) { S.where = b.getAttribute('data-where'); S.type = ''; setPref('radar.where', S.where); render(); return; }
     if ((b = t.closest('[data-type]'))) { S.type = b.getAttribute('data-type'); render(); return; }
+    if ((b = t.closest('[data-layout]'))) { S.layout = b.getAttribute('data-layout'); setPref('radar.layout', S.layout); render(); return; }
+    if ((b = t.closest('[data-sort]'))) { var sk = b.getAttribute('data-sort'); S.sortBy = { k: sk, dir: S.sortBy.k === sk ? -S.sortBy.dir : (sk === 'money' ? -1 : 1) }; render(); return; }
     if ((b = t.closest('[data-more]'))) { var k = b.getAttribute('data-more'); S.more[k] = !S.more[k]; render(); return; }
     if ((b = t.closest('[data-save]'))) { var it = itemById(b.getAttribute('data-save')), d = it && decOf(it); if (!it) return; if (d && d.dec !== 'No-go') unsave(it); else setDecision(it, 'Undecided'); return; }
     if ((b = t.closest('[data-pass]'))) { var ip = itemById(b.getAttribute('data-pass')); if (ip) setDecision(ip, 'No-go'); return; }
@@ -272,6 +319,7 @@
     if (e.key === 'Escape') closeSheets();
     if (e.key === 'Enter' && e.target.matches && e.target.matches('[data-open]')) openSheet(e.target.getAttribute('data-open'));
   });
+  if (window.matchMedia) { var mq = window.matchMedia('(min-width: 900px)'); var onMq = function () { render(); }; if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq); }
   var qT; $('q').addEventListener('input', function () { clearTimeout(qT); qT = setTimeout(function () { S.q = $('q').value.trim(); render(); }, 150); });
   $('btnSettings').addEventListener('click', function () { renderSettings(); $('settings').hidden = false; document.body.classList.add('sheet-open'); });
   $('btnFirm').addEventListener('click', function () { if (TOOLS) TOOLS.openFirm(); });
