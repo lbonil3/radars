@@ -1,0 +1,175 @@
+/* Intel room: for one opportunity, who is likely to bid, who to team with, and who to reach (browser global RadarIntel; Node module).
+   Evidence only. Every firm shown comes from a published TxDOT PEPS selection result (radar/data/peps.json) or, for
+   federal work, from award records already in the snapshot. Counts are counts of those documents; nothing is predicted.
+   When the data has little or nothing for a client or a kind of work, the room says so instead of filling in.          */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.RadarIntel = factory();
+})(typeof window !== 'undefined' ? window : this, function () {
+  'use strict';
+
+  // TxDOT work-type codes (from TxDOT's own acronym sheet), grouped into families of similar work
+  var CODES = {
+    'H&H': ['Hydraulics / hydrology', 'hh'],
+    'PS&E': ['Plans, specifications and estimate', 'design'], 'SEP': ['Schematic, environmental and PS&E', 'design'], 'S&E': ['Schematic and environmental', 'design'],
+    'SCH/ENV': ['Schematic and environmental', 'design'], 'S/E': ['Schematic and environmental', 'design'], 'SE': ['Schematic and environmental', 'design'],
+    'FS&E': ['Feasibility, schematic and environmental', 'design'], 'RDWY': ['Roadway design', 'design'], 'PVMT': ['Pavement design', 'design'],
+    'BRGD': ['Bridge design', 'design'], 'BGRD': ['Bridge design', 'design'],
+    'TRFE': ['Traffic engineering', 'traffic'], 'TRF': ['Traffic engineering', 'traffic'], 'TE': ['Traffic engineering', 'traffic'], 'TRF-E&S': ['Traffic engineering and studies', 'traffic'],
+    'ITS': ['Intelligent transportation systems', 'traffic'], 'SPMS': ['Signing, marking and signals', 'traffic'],
+    'CEI': ['Construction engineering and inspection', 'cei'], 'OVT': ['Owner-verified testing and inspection', 'cei'], 'OVTI': ['Owner-verified testing and inspection', 'cei'],
+    'IE': ['Independent engineer', 'cei'], 'CPM': ['Critical path scheduling', 'cei'], 'CSS': ['Construction scheduling support', 'cei'],
+    'MAT': ['Materials engineering', 'mat'], 'GEO': ['Geotechnical', 'mat'], 'TST': ['Testing', 'mat'],
+    'GEC': ['General engineering consultant', 'pm'], 'PMC': ['Program management', 'pm'], 'CEC': ['Comprehensive engineering consultant', 'pm'], 'PCE': ['Procurement engineer', 'pm'],
+    'SVY': ['Surveying', 'svy'], 'SRV': ['Surveying', 'svy'], 'UE': ['Utility engineering', 'svy'], 'UT': ['Utility engineering', 'svy'],
+    'HAZ': ['Hazardous materials', 'env'], 'ARCH': ['Architecture', 'arch'],
+    'PLN': ['Planning', 'plan'], 'ENGR-PLN': ['Engineering planning', 'plan'], 'PEL': ['Planning and environmental linkage', 'plan'],
+    'BRGI': ['Bridge inspection', 'brgi'],
+    'ENGR': ['Engineering, other', 'engr'], 'ENG': ['Engineering, other', 'engr'], 'VE': ['Value engineering', 'engr']
+  };
+  var FAMILY = { hh: 'hydraulics & hydrology', design: 'roadway & bridge design', traffic: 'traffic engineering', cei: 'inspection (CEI)', mat: 'geotech & materials', pm: 'program management', svy: 'surveying & utilities', env: 'environmental', arch: 'architecture', plan: 'planning', brgi: 'bridge inspection', engr: 'other engineering' };
+  // the app's work types, when the notice gives no TxDOT code
+  var TYPE_FAMILY = { drain: 'hh', road: 'design', cei: 'cei', geo: 'mat', pm: 'pm', lab: 'mat', survey: 'svy', env: 'env', bldg: 'arch', water: 'engr', civil: 'engr' };
+  var NAME_CODE = [[/hydraulic|hydrolog/i, 'H&H'], [/plans, specifications/i, 'PS&E'], [/construction engineering inspection|\bcei\b/i, 'CEI'], [/owner verif/i, 'OVTI'],
+    [/geotechnical/i, 'GEO'], [/materials/i, 'MAT'], [/general engineering consultant/i, 'GEC'], [/procurement engineer/i, 'PCE'], [/bridge inspection/i, 'BRGI'],
+    [/architect/i, 'ARCH'], [/traffic/i, 'TRFE'], [/survey/i, 'SVY'], [/schematic/i, 'S&E'], [/engineering, other/i, 'ENGR']];
+  // what a sub likely brings, read from its name only (shown as "from the name")
+  var ROLE = [[/survey|mapping|geodetic|aerial|lidar/i, 'survey'], [/subsurface utility|\bsue\b|utility/i, 'utilities'], [/testing|laborator|geotech|geotest|materials/i, 'geotech / testing'],
+    [/traffic|counting|transportation planning/i, 'traffic'], [/environmental|ecolog|archeolog|archaeolog/i, 'environmental'], [/landscape/i, 'landscape'], [/public involvement|outreach|communications|strategist/i, 'public outreach'],
+    [/hydro|water|drainage/i, 'water / drainage'], [/structur|bridge/i, 'structures'], [/architect/i, 'architecture']];
+
+  var MIN = 3;   // fewer similar procurements than this at one level: widen the scope and say so
+
+  function codeOf(raw) {
+    var w = String((raw && raw.work) || '').trim(), m = /\(([A-Za-z&\/\-]+)\)\s*$/.exec(w), c;
+    if (m && CODES[(c = m[1].toUpperCase())]) return c;
+    if (CODES[w.toUpperCase()]) return w.toUpperCase();
+    for (var i = 0; i < NAME_CODE.length; i++) if (NAME_CODE[i][0].test(w)) return NAME_CODE[i][1];
+    return null;
+  }
+  function famOf(code) { var c = CODES[String(code || '').toUpperCase()]; return c ? c[1] : null; }
+  function scName(s) {
+    s = String(s || '').trim(); if (!s || /not listed|procuring/i.test(s)) return null;
+    if (/division/i.test(s)) return 'Service Center for Divisions';
+    return /service center/i.test(s) ? s : s + ' Service Center';
+  }
+  function extra(raw, re) { var e = (raw && raw.extra) || []; for (var i = 0; i < e.length; i++) if (re.test(e[i][0])) return e[i][1]; return null; }
+  function isTxdot(it) {
+    var r = it.rec || {}, a = (it.agency || '') + ' ' + (r.agency || '');
+    return /^txdot/.test(r.src || '') || /bonfire-txdot/.test(r.src || '') || /\btxdot\b|texas department of transportation/i.test(a);
+  }
+  function inTexas(it) { var r = it.rec || {}; return r.origin === 'texas' || r.state === 'TX' || /texas|\btx\b/i.test(it.place || ''); }
+  function median(a) { if (!a.length) return null; var s = a.slice().sort(function (x, y) { return x - y; }), h = s.length >> 1; return s.length % 2 ? s[h] : Math.round((s[h - 1] + s[h]) / 2); }
+  var SUFFIX = /\b(inc|incorporated|llc|l l c|llp|l l p|pllc|pc|p c|corp|corporation|co|company|ltd|limited|lp|l p|group|the)\b\.?/g;
+  function key(n) { return String(n || '').toLowerCase().split(/\s+\(?d\/?b\/?a\)?\s+/)[0].replace(/&/g, ' and ').replace(/[.,]/g, ' ').replace(SUFFIX, ' ').replace(/[^a-z0-9]+/g, ' ').trim(); }
+
+  /** data: radar/data/peps.json. */
+  function build(data) {
+    var firms = (data && data.firms) || [], recs = ((data && data.recs) || []).filter(function (r) { return !r.cancelled && r.teams && r.teams.length; });
+    var byKey = {}; firms.forEach(function (n, i) { byKey[key(n)] = i; });
+
+    function select(code, fam, sc) {
+      var levels = [];
+      if (code) { levels.push({ f: function (r) { return r.type && r.type.toUpperCase() === code && r.sc === sc; }, label: code + ' at the ' + sc, needSc: true }); levels.push({ f: function (r) { return r.type && r.type.toUpperCase() === code; }, label: code + ' statewide' }); }
+      if (fam) { levels.push({ f: function (r) { return famOf(r.type) === fam && r.sc === sc; }, label: FAMILY[fam] + ' at the ' + sc, needSc: true }); levels.push({ f: function (r) { return famOf(r.type) === fam; }, label: FAMILY[fam] + ' statewide' }); }
+      var first = null, start = -1;
+      for (var i = 0; i < levels.length; i++) {
+        if (levels[i].needSc && !sc) continue;
+        if (start < 0) start = i;
+        var got = recs.filter(levels[i].f); if (!first && got.length) first = { list: got, label: levels[i].label, level: i, widened: i !== start };
+        if (got.length >= MIN) return { list: got, label: levels[i].label, level: i, widened: i !== start };
+      }
+      return first || { list: [], label: code || FAMILY[fam] || 'this work', level: -1, widened: false };
+    }
+
+    function analyze(list) {
+      var F = {}, primes = {}, subs = {};
+      function f(i) { return F[i] || (F[i] = { i: i, firm: firms[i], tries: 0, short: 0, won: 0, last: '', hub: false, dbe: false, asSub: 0 }); }
+      list.forEach(function (r) {
+        var d = r.selected || r.closed || '';
+        r.teams.forEach(function (t) {
+          var p = f(t.p[0]); p.tries++; p.short++; p.won++; if (d > p.last) p.last = d; if (t.p[1] & 1) p.hub = true; if (t.p[1] & 2) p.dbe = true;
+          var pr = primes[t.p[0]] || (primes[t.p[0]] = { i: t.p[0], firm: firms[t.p[0]], won: 0, subs: {}, hubSubs: 0, teamSizes: [] });
+          pr.won++; pr.teamSizes.push(t.s.length);
+          t.s.forEach(function (s) {
+            pr.subs[s[0]] = 1; if (s[1]) pr.hubSubs++;
+            f(s[0]).asSub++;
+            var x = subs[s[0]] || (subs[s[0]] = { i: s[0], firm: firms[s[0]], teams: 0, primes: {}, hub: false, dbe: false, last: '' });
+            x.teams++; x.primes[firms[t.p[0]]] = 1; if (s[1] & 1) x.hub = true; if (s[1] & 2) x.dbe = true; if (d > x.last) x.last = d;
+          });
+        });
+        r.others.forEach(function (o) { var p = f(o[0]); p.tries++; if (o[3]) p.short++; if (d > p.last) p.last = d; if (o[1] & 1) p.hub = true; if (o[1] & 2) p.dbe = true; });
+      });
+      return { F: F, primes: primes, subs: subs };
+    }
+
+    function forTxdot(it, opts) {
+      var raw = (it.rec && it.rec.raw) || {}, code = codeOf(raw);
+      if (!code && /geotech/i.test(it.title)) code = 'GEO';
+      var fam = famOf(code) || TYPE_FAMILY[it.type] || 'engr';
+      var sc = scName(extra(raw, /service center/i));
+      var pick = select(code, fam, sc), list = pick.list;
+      return summarize(list, { code: code, fam: fam, sc: sc, label: pick.label, client: 'TxDOT', proxy: false, widened: pick.widened }, opts);
+    }
+    function forProxy(it, opts) {
+      var fam = TYPE_FAMILY[it.type] || 'engr', pick = select(null, fam, null);
+      return summarize(pick.list, { code: null, fam: fam, sc: null, label: pick.label, client: it.agency, proxy: true }, opts);
+    }
+
+    function summarize(list, scope, opts) {
+      opts = opts || {};
+      if (!list.length) return { kind: 'none', scope: scope, n: 0 };
+      var a = analyze(list);
+      var years = list.map(function (r) { return +r.fy || +(String(r.selected || r.closed || '').slice(0, 4)) || 0; }).filter(Boolean);
+      var field = list.map(function (r) { return { id: r.id, n: r.responsive || (r.teams.length + r.others.length), won: r.teams.length, when: r.selected || r.closed, url: r.url }; })
+        .sort(function (x, y) { return (x.when || '') < (y.when || '') ? -1 : 1; });
+      var bidders = Object.keys(a.F).map(function (k) { return a.F[k]; }).filter(function (x) { return x.tries > 0; })
+        .sort(function (x, y) { return y.won - x.won || y.tries - x.tries || y.short - x.short || (x.last < y.last ? 1 : -1); });
+      var primes = Object.keys(a.primes).map(function (k) { var p = a.primes[k]; return { i: p.i, firm: p.firm, won: p.won, subsUsed: Object.keys(p.subs).length, hubSubs: p.hubSubs, avgTeam: Math.round(p.teamSizes.reduce(function (s, x) { return s + x; }, 0) / p.teamSizes.length) }; })
+        .sort(function (x, y) { return y.won - x.won || y.subsUsed - x.subsUsed; });
+      var subs = Object.keys(a.subs).map(function (k) { var s = a.subs[k], role = null; for (var j = 0; j < ROLE.length; j++) if (ROLE[j][0].test(s.firm)) { role = ROLE[j][1]; break; } return { i: s.i, firm: s.firm, teams: s.teams, primes: Object.keys(s.primes), hub: s.hub, dbe: s.dbe, role: role, alsoPrime: a.F[s.i] ? a.F[s.i].won : 0 }; })
+        .sort(function (x, y) { return y.teams - x.teams || y.primes.length - x.primes.length; });
+      var you = null, yk = key(opts.firmName);
+      if (yk) {
+        var yi = byKey[yk]; if (yi === undefined) Object.keys(byKey).some(function (k) { if (k.indexOf(yk) === 0 || yk.indexOf(k) === 0 && k.length > 4) { yi = byKey[k]; return true; } return false; });
+        you = yi !== undefined ? (a.F[yi] ? { firm: firms[yi], tries: a.F[yi].tries, won: a.F[yi].won, asSub: a.F[yi].asSub, inData: true } : { firm: firms[yi], tries: 0, won: 0, asSub: 0, inData: true, notHere: true }) : { firm: opts.firmName, inData: false };
+      }
+      return {
+        kind: 'txdot', scope: scope, n: list.length, from: years.length ? Math.min.apply(null, years) : null, to: years.length ? Math.max.apply(null, years) : null,
+        field: field, typical: median(field.map(function (x) { return x.n; })), typicalWon: median(field.map(function (x) { return x.won; })),
+        bidders: bidders, primes: primes, subs: subs, you: you, firmCount: bidders.length
+      };
+    }
+
+    return {
+      size: recs.length,
+      /** it: a board item from RadarPursue. opts: { firmName, comp (RadarCompete index or null) } */
+      forItem: function (it, opts) {
+        opts = opts || {};
+        var out;
+        var aviation = isTxdot(it) && /aviation/i.test(it.title);
+        if (isTxdot(it) && !aviation) out = forTxdot(it, opts);
+        else if (inTexas(it) && !aviation) out = forProxy(it, opts);
+        else out = { kind: 'none', scope: { client: it.agency }, n: 0 };
+        if (isTxdot(it) && /aviation/i.test(it.title)) out.note = 'TxDOT Aviation hires consultants outside the PEPS process, so TxDOT selection results do not cover it.';
+        if (opts.comp && !isTxdot(it)) {
+          var r = it.rec || {}, raw = r.raw || {}, c = opts.comp.forAgency(raw.agency || it.agency, raw.subagency || '', 6);
+          if (c && c.firms.length) out.awards = c;
+        }
+        out.contacts = contactsOf(it);
+        return out;
+      }
+    };
+  }
+
+  /** Who to reach at the client: only what the notice itself lists. */
+  function contactsOf(it) {
+    var r = it.rec || {}, raw = r.raw || {}, out = [];
+    (raw.contacts || r.contacts || []).forEach(function (c) { out.push({ role: c.role, name: c.name, title: c.title, email: c.email, phone: c.phone }); });
+    var pre = extra(raw, /pre-solicitation meeting/i); if (pre && !/not listed/i.test(pre)) out.push({ role: 'Pre-solicitation meeting', name: pre });
+    var mgr = extra(raw, /managing district/i); if (mgr && !/not listed/i.test(mgr)) out.push({ role: 'Managing district / division', name: mgr });
+    return out;
+  }
+
+  return { build: build, codeOf: codeOf, famOf: famOf, scName: scName, key: key, CODES: CODES, FAMILY: FAMILY };
+});

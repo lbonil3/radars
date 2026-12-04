@@ -216,6 +216,13 @@
     extractAmounts(text).forEach(function (x) { if (x.cls === 'fee') out.push({ v: x.v, kind: x.kind, field: 'Description text', ctx: x.ctx }); else if (x.cls === 'cost') out.push({ v: x.v, kind: 'project_cost', field: 'Description text', ctx: x.ctx }); });
     return out;
   }
+  // the notice's own primary and secondary points of contact, as SAM.gov lists them (nothing added)
+  function samContacts(row) {
+    return ['Primary', 'Secondary'].map(function (k) {
+      var c = { role: k === 'Primary' ? 'Primary contact' : 'Secondary contact', name: clean(row[k + 'ContactFullname']), title: clean(row[k + 'ContactTitle']), email: clean(row[k + 'ContactEmail']), phone: clean(row[k + 'ContactPhone']) };
+      return c.name || c.email || c.phone ? c : null;
+    }).filter(Boolean);
+  }
   function normSam(row) {
     var typ = row.Type, status = SAM_STATUS[typ]; if (!status) return null;
     var desc = stripHtml(row.Description), title = clean(row.Title);
@@ -227,7 +234,7 @@
       state: clean(row.PopState) || null, city: clean(row.PopCity) || null, naics: naics, psc: psc, status: status, noticeType: typ, noticeLabel: SAM_TYPE_LABEL[typ],
       amounts: amounts, dates: { posted: isoDate(row.PostedDate), due: status === 'awarded' ? null : isoDate(row.ResponseDeadLine), award: isoDate(row.AwardDate) },
       solNum: clean(row['Sol#']) || null, awardNum: clean(row.AwardNumber) || null, awardee: clean(row.Awardee) || null, foreign: !!(clean(row.PopCountry) && clean(row.PopCountry) !== 'USA'),
-      titleSuggestsConstruction: CONSTRUCTION_TITLE_RE.test(title) && !ENG_WORDS_RE.test(title),
+      titleSuggestsConstruction: CONSTRUCTION_TITLE_RE.test(title) && !ENG_WORDS_RE.test(title), contacts: samContacts(row),
       fields: { 'Notice ID': clean(row.NoticeId), 'Solicitation #': clean(row['Sol#']), 'Type': typ, 'Posted': clean(row.PostedDate), 'Response deadline': clean(row.ResponseDeadLine), 'NAICS': naics, 'PSC (ClassificationCode)': psc, 'Set-aside': clean(row.SetASide), 'Office': clean(row.Office), 'Place of performance': [clean(row.PopCity), clean(row.PopState)].filter(Boolean).join(', '), 'Award number': clean(row.AwardNumber), 'Award$ field': clean(row['Award$']), 'Awardee': clean(row.Awardee) }
     };
   }
@@ -391,7 +398,8 @@
       amts: (cand.amounts || []).filter(function (a) { return a.ctx || a.kind === 'project_cost' || a !== ev.amt; }).map(function (a) { return { v: a.v, kind: a.kind, field: a.field, ctx: a.ctx || null }; }).slice(0, 8),
       projectCost: ev.projectCost ? { v: ev.projectCost.v, field: ev.projectCost.field, ctx: ev.projectCost.ctx || null } : null,
       dates: cand.dates || {}, awardee: cand.awardee || null, awardNum: cand.awardNum || null, solNum: cand.solNum || null, fields: cand.fields || {},
-      desc: (cand.desc || '').slice(0, 900) || null, sectorHits: ev.sector.hits.slice(0, 8), flags: ev.flags, isIdv: cand.isIdv || undefined
+      desc: (cand.desc || '').slice(0, 900) || null, sectorHits: ev.sector.hits.slice(0, 8), flags: ev.flags, isIdv: cand.isIdv || undefined,
+      contacts: cand.contacts && cand.contacts.length ? cand.contacts : undefined
     };
     if (cand.lat) { rec.lat = cand.lat; rec.lon = cand.lon; rec.geo = cand.geo; }
     if (rec.bucket === 'award') {

@@ -1,0 +1,109 @@
+/* Intel room markup for the detail sheet (browser global RadarIntelUI; Node module for tests).
+   Takes RadarIntel.forItem() output and draws it: field size, likely competitors, teaming partners, who to reach,
+   and the documents behind every number. Plain HTML + CSS bars; no chart library. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.RadarIntelUI = factory();
+})(typeof window !== 'undefined' ? window : this, function () {
+  'use strict';
+  function esc(s) { return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function flags(x) { return (x.hub ? '<span class="chip hub" title="Certified Historically Underutilized Business, as printed on the TxDOT result">HUB</span>' : '') + (x.dbe ? '<span class="chip dbe" title="Disadvantaged Business Enterprise, as printed on the TxDOT result">DBE</span>' : ''); }
+  function lookup(firm) { return '<a class="ilook" href="https://www.google.com/search?q=' + encodeURIComponent('"' + firm + '" Texas office contact') + '" target="_blank" rel="noopener">Find contact</a>'; }
+  function short(n) { return String(n).replace(/,?\s+(Inc\.?|LLC|L\.L\.C\.|LLP|PLLC|Corporation|Corp\.?|Ltd\.?|L\.P\.|LP|P\.C\.)$/i, ''); }
+  function plural(n, a, b) { return n + ' ' + (n === 1 ? a : (b || a + 's')); }
+  function fmtDate(s) { var m = /^(\d{4})-(\d{2})/.exec(s || ''); return m ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+m[2] - 1] + ' ' + m[1] : ''; }
+
+  function fieldChart(x) {
+    var max = Math.max.apply(null, x.field.map(function (f) { return f.n; }).concat([1]));
+    var bars = x.field.map(function (f) {
+      var h = Math.max(6, Math.round(f.n / max * 100)), w = Math.max(3, Math.round(Math.min(f.won, f.n) / max * 100));
+      return '<a class="fbar" href="' + esc(f.url || '#') + '" target="_blank" rel="noopener" title="' + esc(f.id + ' · ' + fmtDate(f.when) + ': ' + f.n + ' firms submitted, ' + f.won + ' selected') + '"><i style="height:' + h + '%"></i><b style="height:' + w + '%"></b></a>';
+    }).join('');
+    return '<figure class="field"><div class="fbars" role="img" aria-label="' + esc(x.field.length + ' past procurements; typically ' + x.typical + ' firms submitted and ' + x.typicalWon + ' were selected') + '">' + bars + '</div>' +
+      '<figcaption><span class="key k1"></span>firms that submitted <span class="key k2"></span>selected · one bar per past procurement, oldest first</figcaption></figure>';
+  }
+
+  function competitors(x, you) {
+    var max = Math.max.apply(null, x.bidders.slice(0, 8).map(function (b) { return b.tries; }).concat([1]));
+    var yi = you && you.inData ? you.firm : null;
+    function row(b) {
+      var me = yi && b.firm === yi;
+      return '<li class="crow' + (me ? ' me' : '') + '"><div class="cname"><b>' + esc(short(b.firm)) + '</b>' + (me ? '<span class="chip you">You</span>' : '') + flags(b) + '</div>' +
+        '<div class="cbar"><i style="width:' + Math.round(b.tries / max * 100) + '%"></i><b style="width:' + Math.round(b.won / max * 100) + '%"></b></div>' +
+        '<div class="cnum">' + (b.won ? '<b>won ' + b.won + '</b> of ' + b.tries : 'tried ' + b.tries + (b.short > b.won ? ', short-listed ' + (b.short - b.won) : '')) + '</div></li>';
+    }
+    var top = x.bidders.slice(0, 8), rest = x.bidders.slice(8);
+    return '<ol class="clist">' + top.map(row).join('') + '</ol>' +
+      (rest.length ? '<details class="imore"><summary>All ' + x.bidders.length + ' firms that went after this work</summary><ol class="clist">' + rest.map(row).join('') + '</ol></details>' : '');
+  }
+
+  function partners(x) {
+    // subs that fill a role on winning teams, led by firms that are not themselves winning primes here
+    var subs = x.subs.filter(function (s) { return !s.alsoPrime; }).slice(0, 6);
+    var primes = x.primes.slice(0, 5);
+    return '<div class="pgrid">' +
+      '<div class="pcol"><h5>If you lead: subs that keep landing on winning teams</h5>' + (subs.length ? '<ul class="plist">' + subs.map(function (s) {
+        return '<li><div class="cname"><b>' + esc(short(s.firm)) + '</b>' + flags(s) + (s.role ? '<span class="chip role" title="Read from the firm name only">' + esc(s.role) + '</span>' : '') + '</div>' +
+          '<p>On ' + plural(s.teams, 'winning team') + ' with ' + esc(s.primes.slice(0, 3).map(short).join(', ')) + (s.primes.length > 3 ? ' and ' + (s.primes.length - 3) + ' more' : '') + '. ' + lookup(s.firm) + '</p></li>';
+      }).join('') + '</ul>' : '<p class="hint">No subs listed on these results.</p>') + '</div>' +
+      '<div class="pcol"><h5>If you join: primes that win this work</h5>' + (primes.length ? '<ul class="plist">' + primes.map(function (p) {
+        return '<li><div class="cname"><b>' + esc(short(p.firm)) + '</b></div><p>Won ' + plural(p.won, 'time') + ', bringing ' + plural(p.subsUsed, 'different sub') + (p.hubSubs ? ' (' + p.hubSubs + ' HUB/DBE spots)' : '') + '. ' + lookup(p.firm) + '</p></li>';
+      }).join('') + '</ul>' : '') + '</div></div>';
+  }
+
+  function contacts(x, noticeUrl) {
+    var c = x.contacts || [];
+    return '<ul class="who">' + c.map(function (p) {
+      return '<li><span class="hint">' + esc(p.role) + '</span><b>' + esc(p.name || '') + '</b>' + (p.title ? ' <span class="hint">' + esc(p.title) + '</span>' : '') +
+        (p.email ? '<br><a href="mailto:' + esc(p.email) + '">' + esc(p.email) + '</a>' : '') + (p.phone ? '<br><a href="tel:' + esc(String(p.phone).replace(/[^\d+]/g, '')) + '">' + esc(p.phone) + '</a>' : '') + '</li>';
+    }).join('') +
+      (c.some(function (p) { return p.email || p.phone; }) ? '' : '<li><span class="hint">Buyer contact</span>The notice names who to contact; it is not in the data feed. ' + (noticeUrl ? '<a href="' + esc(noticeUrl) + '" target="_blank" rel="noopener">Open the notice</a>' : '') + '</li>') +
+      '<li><span class="hint">Partner firms</span>Each firm above has a <b>Find contact</b> link: a web search for its Texas office. No partner contact is stored here.</li></ul>';
+  }
+
+  // the three calls the evidence points to first: two subs (one HUB/DBE when there is one) and one prime
+  function startHere(x) {
+    var where = x.scope && x.scope.proxy ? ' at TxDOT' : ' here';
+    var subs = x.subs.filter(function (s) { return !s.alsoPrime; }), picks = [];
+    if (subs[0]) picks.push(['If you lead', subs[0], 'on ' + plural(subs[0].teams, 'winning team') + where]);
+    var hub = subs.filter(function (s) { return (s.hub || s.dbe) && s !== subs[0]; })[0] || subs[1];
+    if (hub) picks.push(['If you lead', hub, (hub.hub || hub.dbe ? 'certified ' + [hub.hub ? 'HUB' : '', hub.dbe ? 'DBE' : ''].filter(Boolean).join('/') + ', ' : '') + 'on ' + plural(hub.teams, 'winning team')]);
+    var p = x.primes[0]; if (p) picks.push(['If you join', p, 'won ' + plural(p.won, 'time') + where + ', with ' + plural(p.subsUsed, 'different sub')]);
+    if (!picks.length) return '';
+    return '<div class="istart"><b>Start here</b><ol>' + picks.map(function (k) { return '<li><span class="hint">' + k[0] + '</span><b>' + esc(short(k[1].firm)) + '</b> ' + esc(k[2]) + '. ' + lookup(k[1].firm) + '</li>'; }).join('') + '</ol>' +
+      (x.n < 3 ? '<p class="hint">Few results behind this. Check before relying on it.</p>' : '') + '</div>';
+  }
+
+  /** x: RadarIntel.forItem() result. o: { noticeUrl, agency } */
+  function html(x, o) {
+    o = o || {};
+    var s = x.scope || {}, parts = [];
+    var head = '<div class="ihead"><span class="eyebrow">Intel room</span><h3>' + (x.kind === 'txdot' ? 'Who is in this race' : 'What the data knows') + '</h3></div>';
+    if (x.kind === 'txdot') {
+      var span = x.from && x.to ? (x.from === x.to ? 'FY' + x.from : 'FY' + x.from + ' to FY' + x.to) : '';
+      parts.push('<p class="ibasis">' + (s.proxy
+        ? '<b>No award records for ' + esc(o.agency || s.client) + ' in the data yet.</b> Below is who goes after <b>' + esc(s.label) + '</b> work at TxDOT (' + plural(x.n, 'selection result') + ', ' + span + '). Firms that chase it there are likely to chase it here too, but this is TxDOT evidence, not this client\'s.'
+        : 'Based on <b>' + plural(x.n, 'TxDOT selection result') + '</b> for <b>' + esc(s.label) + '</b>, ' + span + '.' + (s.widened ? ' Fewer than 3 results matched more closely, so the scope is wider.' : '') + (x.n < 3 ? ' That is thin evidence: treat it as a lead, not a pattern.' : '')) + '</p>');
+      parts.push('<div class="istats"><div><b>' + x.typical + '</b><span>firms typically submit</span></div><div><b>' + x.typicalWon + '</b><span>typically selected</span></div><div><b>' + x.firmCount + '</b><span>different firms tried</span></div></div>');
+      parts.push(fieldChart(x));
+      parts.push(startHere(x));
+      if (x.you) parts.push('<p class="iyou">' + (x.you.inData ? (x.you.notHere ? '<b>' + esc(short(x.you.firm)) + '</b> appears in TxDOT results, but not on these.' : '<b>' + (s.proxy ? 'Your firm in this TxDOT work' : 'Your firm here') + ':</b> tried ' + x.you.tries + ', won ' + x.you.won + (x.you.asSub ? ', on ' + plural(x.you.asSub, 'winning team') + ' as a sub' : '') + '.') : '<b>' + esc(x.you.firm) + '</b> (your firm in Settings) is not in any TxDOT selection result since FY2022.') + '</p>');
+      parts.push('<h4>Likely competitors</h4><p class="hint">Firms that submitted on these procurements, most wins first.</p>' + competitors(x, x.you));
+      parts.push('<h4>Teaming partners</h4>' + partners(x));
+    } else if (x.awards && x.awards.firms.length) {
+      parts.push('<p class="ibasis">' + (x.note ? esc(x.note) + ' ' : '') + 'The data has past federal awards at <b>' + esc(x.awards.scope) + '</b> (' + plural(x.awards.awards, 'award') + '), but no list of who submitted. The winners below are the firms to expect; nothing else is filled in.</p>');
+    } else {
+      parts.push('<p class="ibasis">' + (x.note ? esc(x.note) + ' ' : '') + 'No selection or award records for <b>' + esc(o.agency || s.client || 'this client') + '</b> in the data. Nothing is filled in. Once the client posts a shortlist or award, ask for the list of firms that responded: that is the best market research for the next one.</p>');
+    }
+    if (x.awards && x.awards.firms.length) {
+      parts.push('<h4>Past awardees at ' + esc(x.awards.scope) + '</h4><ul class="plist">' + x.awards.firms.map(function (f) { return '<li><div class="cname"><b>' + esc(short(f.firm)) + '</b></div><p>' + plural(f.wins, 'award') + ' in the federal records here. ' + lookup(f.firm) + '</p></li>'; }).join('') + '</ul>');
+    }
+    parts.push('<h4>Who to reach</h4>' + contacts(x, o.noticeUrl));
+    if (x.kind === 'txdot') parts.push('<details class="imore"><summary>The ' + plural(x.n, 'document') + ' behind these numbers</summary><ul class="docs">' + x.field.slice().reverse().map(function (f) {
+      return '<li><a href="' + esc(f.url || '#') + '" target="_blank" rel="noopener">' + esc(f.id) + '</a> <span class="hint">' + esc(fmtDate(f.when)) + ' · ' + f.n + ' firms · ' + f.won + ' selected</span></li>';
+    }).join('') + '</ul><p class="hint">Source: TxDOT "Consultants selected for negotiations", read weekly. Names are as printed; HUB/DBE marks are as printed on each result.</p></details>');
+    return '<section class="intel" aria-label="Intel room">' + head + parts.join('') + '</section>';
+  }
+
+  return { html: html, short: short };
+});

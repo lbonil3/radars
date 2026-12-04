@@ -2,7 +2,7 @@
 // Data refresh workflows: installed, scheduled + manual, long timeout, contents: write, commit-only-when-changed, never force-push.
 const fs = require('fs'), path = require('path'), assert = require('assert');
 const W = path.join(__dirname, '..', '.github', 'workflows');
-for (const [f, build, data, min] of [['refresh-national.yml', 'scripts/build-national.js', 'national/data/', 45], ['refresh-opportunities.yml', 'scripts/build-opportunities.js', 'texas/data/', 15]]) {
+for (const [f, build, data, min] of [['refresh-national.yml', 'scripts/build-national.js', 'national/data/', 45], ['refresh-opportunities.yml', 'scripts/build-opportunities.js', 'texas/data/', 15], ['refresh-intel.yml', 'scripts/build-peps.js', 'radar/data/', 15]]) {
   const y = fs.readFileSync(path.join(W, f), 'utf8');
   assert.ok(/schedule:\s*\n\s*- cron: '\d+ \d+ \* \* \*'/.test(y), f + ' daily cron');
   assert.ok(/workflow_dispatch/.test(y), f + ' manual trigger');
@@ -13,7 +13,7 @@ for (const [f, build, data, min] of [['refresh-national.yml', 'scripts/build-nat
   assert.ok(/git pull --rebase origin main/.test(y), f + ' rebases before push');
 }
 // Failure alerts on every scheduled data workflow, and the daily digest
-for (const f of ['refresh-national.yml', 'refresh-opportunities.yml', 'digest.yml']) {
+for (const f of ['refresh-national.yml', 'refresh-opportunities.yml', 'refresh-intel.yml', 'digest.yml']) {
   const y = fs.readFileSync(path.join(W, f), 'utf8');
   assert.ok(/issues: write/.test(y), f + ' may open alert issues');
   assert.ok(/if: failure\(\)[\s\S]*node scripts\/alert\.js fail/.test(y), f + ' opens a failure alert');
