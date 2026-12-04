@@ -127,4 +127,5 @@ for (const a of ['national', 'texas']) {
 }
 require('./test-tools.js');
 require('./test-pursue.js');
+require('./test-intel.js');
 console.log('radar tests passed');

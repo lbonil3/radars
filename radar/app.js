@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   var M = window.RadarModelAll, P = window.RadarPursue, F = window.RadarFormat, NRC = window.NRC, CP = window.RadarCapture;
-  var TOOLS = window.RadarTools, COMP = window.RadarCompete;
+  var TOOLS = window.RadarTools, COMP = window.RadarCompete, INTEL = window.RadarIntel, INTEL_UI = window.RadarIntelUI;
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var store = null; try { store = window.localStorage; } catch (e) { store = null; }
@@ -16,7 +16,7 @@
 
   var W = window.RadarWatch.open(store, new Date().toISOString());
   var S = { tab: pref('radar.view', 'now'), where: pref('radar.where', 'all'), q: '', type: '', more: { now: false, soon: false },
-    today: todayCentral(), layout: pref('radar.layout', 'table'), sortBy: { k: 'date', dir: 1 }, board: null, items: {}, recs: {}, gen: {}, status: {}, comp: null };
+    today: todayCentral(), layout: pref('radar.layout', 'table'), sortBy: { k: 'date', dir: 1 }, board: null, items: {}, recs: {}, gen: {}, status: {}, comp: null, intel: null };
   if (['now', 'soon', 'mine'].indexOf(S.tab) < 0) S.tab = 'now';
 
   var TYPE_COLOR = { drain: '#1f6fd1', water: '#0f9aa8', road: '#d9822b', civil: '#6b5bd6', cei: '#8a8f99', geo: '#8d6e4f', pm: '#8a8f99', lab: '#8a8f99', env: '#3f9a4d', bldg: '#b0558f', survey: '#8a8f99' };
@@ -263,8 +263,8 @@
       '<dl class="facts"><dt>Money</dt><dd' + (it.money.kind === 'estimate' ? ' class="est"' : '') + '>' + esc(it.money.long) + '</dd>' +
       (it.detail && it.detail !== it.title ? '<dt>What it is</dt><dd>' + esc(F.clip(it.detail, 600)) + '</dd>' : '') +
       (it.why ? '<dt>Why it\'s here</dt><dd>' + esc(it.why) + '</dd>' : '') +
-      '<dt>Who usually wins here</dt><dd>' + (comp && comp.firms.length ? esc(comp.firms.map(function (f) { return f.firm + ' (' + f.wins + ')'; }).join(', ')) + ' <span class="hint">past awards at ' + esc(comp.scope) + '</span>' : '<span class="hint">No award history for this agency in the data.</span>') + '</dd>' +
       '<dt>Posted on</dt><dd>' + it.links.map(function (l) { return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + '</a>'; }).join('<br>') + (it.links.length > 1 ? '<br><span class="hint">The same bid on ' + it.links.length + ' sites, shown once.</span>' : '') + '</dd></dl>' +
+      intelHtml(it) +
       '<section class="notes"><h3>Your notes</h3><label>Next step<input id="capNext" maxlength="500" value="' + esc(cap.next) + '" placeholder="Call the PM, find a survey sub…"></label>' +
       '<label>Notes<textarea id="capNotes" rows="3" maxlength="5000" placeholder="Contacts, incumbent, teaming…">' + esc(cap.notes) + '</textarea></label>' +
       '<div class="nrow"><span class="hint" id="capMsg">' + (window.RadarSync && window.RadarSync.status().on ? 'Synced to your other devices.' : 'Saved on this device.') + '</span><button type="button" class="btn small" data-savenotes="' + esc(it.id) + '">Save notes</button></div></section>' +
@@ -272,6 +272,12 @@
       '<div class="sacts"><button type="button" class="btn" data-draft="' + esc(it.id) + '">Draft a qualifications letter</button></div>';
     $('sheet').hidden = false; $('sheet').setAttribute('data-id', it.id); document.body.classList.add('sheet-open');
     try { history.replaceState(null, '', '#' + encodeURIComponent(it.id)); } catch (e) { /* file:// */ }
+  }
+  function intelHtml(it) {
+    if (!INTEL_UI || !S.intel) return '';
+    var firm = window.RadarFirm ? window.RadarFirm.load(store).firm : '';
+    var x = S.intel.forItem(it, { firmName: firm, comp: S.comp && S.comp.size ? S.comp : null });
+    return INTEL_UI.html(x, { noticeUrl: (it.links[0] || {}).url, agency: it.agency });
   }
   function closeSheets() {
     ['sheet', 'settings'].forEach(function (k) { $(k).hidden = true; }); document.body.classList.remove('sheet-open');
@@ -359,7 +365,7 @@
   function getJ(u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }); }
   function soft(u) { return getJ(u).catch(function () { return null; }); }
   render();
-  Promise.all([getJ('../national/data/national.json'), soft('../national/data/roadway.json'), soft('../national/data/pse.json'), getJ('../texas/data/opportunities.json'), soft('../national/data/source-status.json'), soft('../texas/data/source-status.json')]).then(function (x) {
+  Promise.all([getJ('../national/data/national.json'), soft('../national/data/roadway.json'), soft('../national/data/pse.json'), getJ('../texas/data/opportunities.json'), soft('../national/data/source-status.json'), soft('../texas/data/source-status.json'), soft('data/peps.json')]).then(function (x) {
     var comb = NRC.merge(x[2], x[0], x[1]), tx = x[3];
     S.today = todayCentral();
     var all = M.build(comb.records, tx.records || [], S.today, tx.sources);
@@ -369,6 +375,7 @@
     S.gen = { national: comb.generatedAt, texas: tx.generatedAt };
     S.status = { national: x[4], texas: x[5] };
     S.comp = COMP ? COMP.build(COMP.nationalAwards(comb.records)) : null;
+    S.intel = INTEL ? INTEL.build(x[6]) : null;
     freshLine(); renderLeftout(); render();
     var h = decodeURIComponent((location.hash || '').slice(1)); if (h && itemById(h)) openSheet(h);
     if (window.RadarSync) window.RadarSync.init({ app: 'radar', getText: function () { return JSON.stringify(W.backup()); }, applyText: function (t) { W.restore(t, 'replace'); render(); }, onStatus: function (st) { if (window.RadarSyncUI) window.RadarSyncUI.render(st); } });

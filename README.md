@@ -30,6 +30,7 @@ Small files, one job each, no build step:
 | `radar/model.js` | Turns National and Texas records into one record shape (`n:`/`t:` ids, stage, due, stated fee vs. other value, why, fit facts), drops a National copy of a Texas notice, filters and sorts. |
 | `radar/watch.js` | Stars and notes (`radar.watch`, `radar.capture`). Copies the old `national.watch` / `texas.watch` lists in once; reads backups from either old app. |
 | `radar/pursue.js` | Decides what is worth showing: open consultant solicitations due today or later (Open now), forecasts dated this month or later (Coming up), duplicates across portals merged, work type, money label, and a count of everything left out and why. |
+| `radar/intel.js`, `intel-ui.js` | Intel room on each opportunity: likely competitors, teaming partners (subs on winning teams, primes that win), who to reach, and the documents behind every number. Evidence is TxDOT PEPS selection results (`radar/data/peps.json`) and, for federal work, past awardees. Other Texas clients get TxDOT evidence for the same kind of work, labeled as not that client's; a client with no data is shown as such. Contacts come only from the notice (SAM.gov points of contact, TxDOT district and meetings). |
 | `radar/app.js` | The screen only: three views, the deadline strip and month bars, detail sheet (decision, notes, calendar file, go / no-go checklist, letter starter), settings. |
 
 Stages: Open now, Forecast, Pipeline (Texas projects in planning or design), Awarded, Closed. "Consultant work only"
@@ -45,11 +46,12 @@ private GitHub Gist (`shared/sync.js`, `sync-ui.js`, file `radar.json`), who usu
 
     node scripts/build-national.js        # -> national/data/{national,roadway,pse,cost-prices}.json (reads bid-cost/prices.json)
     node scripts/build-opportunities.js   # -> texas/data/opportunities.json
+    node scripts/build-peps.js            # -> radar/data/peps.json (+ peps-raw.json cache); needs pdftotext and unzip
     node scripts/build-us-geo.js          # one-time: national/us-geo.js state outlines
 
 `bid-cost/prices.json` is a copy of the TxDOT low-bid averages from hydraulics-tools, used for the roadway cost base.
 
-Daily refresh workflows in `.github/workflows/` (refresh-national.yml, refresh-opportunities.yml; daily + manual) open
+Daily refresh workflows in `.github/workflows/` (refresh-national.yml, refresh-opportunities.yml, refresh-intel.yml; daily + manual) open
 a GitHub issue that @-mentions the owner when a run fails and close it after a good run (`scripts/alert.js`).
 `digest.yml` posts a daily digest comment. Optional secret `SAM_API_KEY` for a SAM.gov API path (not written; the
 public extract is used). Paid sources are not used. A site that disallows every crawler in robots.txt, or that answers
