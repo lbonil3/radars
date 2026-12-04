@@ -1,0 +1,90 @@
+https://www.txdot.gov/content/dam/docs/division/ppd/selected-consultants/fy2026/601ct0000006301.pdf
+                                        Selection Results
+                                                             Selection Date:    10/28/2025
+                                                     Solicitation Close Date:   09/25/2025
+
+
+ RFP Number: 601CT0000006301                                    Legacy #        156RFP5003
+ Total Value of all Contracts: $12,000,000.00                     Wave              2026-1
+ Process Type: Non Fed No Int HUB                                      San Antonio Service Center
+ Number of Contracts: 4
+ Number of Responsive Firms:          37
+ Number of Responses Received:        39                                                      Rank
+
+
+Contract Nbr: 0000000000000000000016114                                   Legacy # 156IDP5003
+Prime: KIMLEY-HORN AND ASSOCIATES, INC.                                                         1
+
+Sub: CEA ENGINEERING GROUP, INC.                                          HUB      DBE
+Sub: GRAM TRAFFIC COUNTING, INC.                                          HUB      DBE
+Sub: HDR ENGINEERING, INC.
+Sub: LEGACY ENGINEERING GROUP, PLLC                                       HUB      DBE
+Sub: MCGRAY AND MCGRAY LAND SURVEYORS, INC.                               HUB      DBE
+Sub: OTHON, INC.                                                          HUB      DBE
+Sub: SURVEYING AND MAPPING, LLC
+Sub: TEDSI INFRASTRUCTURE GROUP, INC.                                     HUB      DBE
+Sub: THE RIOS GROUP, INC.                                                 HUB      DBE
+Sub: TRAF-IQ, INC.                                                        HUB      DBE
+
+Contract Nbr: 0000000000000000000016115                                   Legacy # 156IDP5004
+Prime: ATKINSREALIS USA INC.                                                                    2
+
+Sub: INFRATECH ENGINEERS & INNOVATORS, LLC.                               HUB      DBE
+Sub: LEGACY ENGINEERING GROUP, PLLC                                       HUB      DBE
+Sub: MBCO ENGINEERING, LLC                                                HUB      DBE
+Sub: TRANSCEND ENGINEERS & PLANNERS, LLC                                  HUB      DBE
+
+Contract Nbr: 0000000000000000000016116                                   Legacy # 156IDP5005
+Prime: LJA ENGINEERING, INC.                                                                    3
+
+Sub: AC GROUP, LLC                                                        HUB      DBE
+Sub: KBH TRAFFIC ENGINEERING, LLC                                         HUB      DBE
+Sub: LEGACY ENGINEERING GROUP, PLLC                                       HUB      DBE
+Sub: LJA SURVEYING, INC.
+Sub: THE ESTES GROUP, LLC                                                 HUB      DBE
+Sub: THE RIOS GROUP, INC.                                                 HUB      DBE
+Sub: WESTWOOD PROFESSIONAL SERVICES, INC.
+Contract Nbr: 0000000000000000000016113                                   Legacy # 156IDP5006
+Prime: GARVER, LLC                                                                              4
+Sub: AC GROUP, LLC                            HUB   DBE
+Sub: ASRI TECHNICAL SERVICES LLC              HUB   DBE
+Sub: LEGACY ENGINEERING GROUP, PLLC           HUB   DBE
+Sub: MCGRAY AND MCGRAY LAND SURVEYORS, INC.   HUB   DBE
+Sub: STEVENS TECHNICAL SERVICES, INC.         HUB   DBE
+Sub: THE RIOS GROUP, INC.                     HUB   DBE
+Sub: WSP USA INC.
+Responsive Firms
+Prime QUIDDITY ENGINEERING, LLC                           5
+Prime WSB LLC                                             6
+Prime CONSOR ENGINEERS, LLC                               7
+Prime DKS ASSOCIATES                                      8
+Prime COBB, FENDLEY & ASSOCIATES, INC.                    9
+Prime PAPE-DAWSON CONSULTING ENGINEERS, LLC              10
+Prime WSP USA INC.                                       11
+Prime GANNETT FLEMING, INC.                              12
+Prime WESTWOOD PROFESSIONAL SERVICES, INC.               13
+Prime HNTB CORPORATION                                   14
+Prime LEGACY ENGINEERING GROUP, PLLC           HUB DBE   15
+Prime BURGESS & NIPLE, INC.                              16
+Prime HDR ENGINEERING, INC.                              17
+Prime TRAF-IQ, INC.                            HUB DBE   18
+Prime STV INCORPORATED                                   19
+Prime ITERIS, INC.                                       20
+Prime HALFF ASSOCIATES, INC.                             21
+Prime STEVENS TECHNICAL SERVICES, INC.         HUB DBE   22
+Prime OTHON, INC.                              HUB DBE   23
+Prime WOOLPERT, INC.                                     24
+Prime JACOBS ENGINEERING GROUP INC.                      25
+Prime INFRATECH ENGINEERS & INNOVATORS, LLC.   HUB DBE   26
+Prime AECOM TECHNICAL SERVICES, INC.                     27
+Prime ARCADIS U.S., INC.                                 28
+Prime BGE, INC.                                          29
+Prime MICHAEL BAKER INTERNATIONAL, INC.                  30
+Prime WHITMAN, REQUARDT & ASSOCIATES, LLP                31
+Prime LEE ENGINEERING, L.L.C.                            32
+Prime TEDSI INFRASTRUCTURE GROUP, INC.         HUB DBE   33
+Prime RUMMEL, KLEPPER & KAHL, LLP DBA RK&K               34
+Prime TRANSCEND ENGINEERS & PLANNERS, LLC      HUB DBE   35
+Prime ARDURRA GROUP, INC.                                36
+Prime GONZALEZ, KYPUROS AND WHITE, INC.        HUB       37
+

@@ -1,0 +1,134 @@
+https://www.txdot.gov/content/dam/docs/division/ppd/selected-consultants/fy2024/601ct0000005943.pdf
+                                        Selection Results
+                                                             Selection Date:       07/26/2024
+                                                     Solicitation Close Date:      07/02/2024
+
+
+ RFP Number: 601CT0000005943                                    Legacy #           184RFP5030
+ Total Value of all Contracts: $80,000,000.00                     Wave                 2024-4
+ Process Type: Non Fed No Int HUB                                               Dallas Service Center
+ Number of Contracts: 8
+ Number of Responsive Firms:          29
+ Number of Responses Received:        29                                                          Rank
+
+
+Contract Nbr: 0000000000000000000014969                                   Legacy # 184IDP5030
+Prime: HALFF ASSOCIATES, INC.                                                                       1
+
+Sub: AU+ENGINEERING LLC                                                   HUB         DBE
+Sub: BEYOND ENGINEERING AND TESTING, LLC                                  HUB         DBE
+Sub: DALLAS AERIAL SURVEYS, INC.                                          HUB         DBE
+Sub: GRAM TRAFFIC NORTH TEXAS, INC.                                       HUB         DBE
+Sub: HICKS & COMPANY ENVIRONMENTAL/ARCHEOLOGICAL CONSULTANTS              HUB
+Sub: INTEGRATED ENVIRONMENTAL SOLUTIONS, LLC                              HUB         DBE
+Sub: LINA T. RAMEY AND ASSOCIATES, INC.
+Sub: OTHON, INC.                                                          HUB         DBE
+Sub: RJ RIVERA ASSOCIATES, INC.                                           HUB         DBE
+Sub: WHITE HAWK ENGINEERING & DESIGN, LLC                                             DBE
+Contract Nbr: 0000000000000000000014970                                   Legacy # 184IDP5031
+Prime: HDR ENGINEERING, INC.                                                                        2
+
+Sub: BOWMAN ENGINEERING & CONSULTING, INC.                                HUB         DBE
+Sub: CP&Y, INC. DBA STV INFRASTRUCTURE
+Sub: DALLAS AERIAL SURVEYS, INC.                                          HUB         DBE
+Sub: GORRONDONA & ASSOCIATES, INC.                                        HUB
+Sub: KIMLEY-HORN AND ASSOCIATES, INC.
+Sub: LANDTECH, INC.                                                       HUB         DBE
+Sub: TERRACON CONSULTANTS, INC.
+Sub: THE ESTES GROUP, LLC                                                 HUB         DBE
+Sub: THE RIOS GROUP, INC.
+Contract Nbr: 0000000000000000000014971                                   Legacy # 184IDP5032
+Prime: JACOBS ENGINEERING GROUP INC.                                                                3
+Sub: DALLAS AERIAL SURVEYS, INC.                               HUB     DBE
+Sub: GEOTEX ENGINEERING LLC                                    HUB     DBE
+Sub: GRAM TRAFFIC NORTH TEXAS, INC.                            HUB     DBE
+Sub: HARMAN ENGINEERING CONSULTANT, LP                         HUB
+Sub: HICKS & COMPANY ENVIRONMENTAL/ARCHEOLOGICAL CONSULTANTS   HUB
+Sub: LANDTECH, INC.                                            HUB     DBE
+Sub: PROCURA360 GROUP, LLC
+Sub: SEILER/LANKES GROUP, LLC                                  HUB     DBE
+Sub: SOLARAY ENGINEERING, INC.                                 HUB     DBE
+Sub: THE RIOS GROUP, INC.                                      HUB     DBE
+Contract Nbr: 0000000000000000000014972                        Legacy # 184IDP5033
+Prime: BGE, INC.                                                                     4
+
+Sub: DALLAS AERIAL SURVEYS, INC.
+Sub: ECOSYSTEM PLANNING AND RESTORATION, LLC
+Sub: HICKS & COMPANY ENVIRONMENTAL/ARCHEOLOGICAL CONSULTANTS   HUB
+Sub: HVJ NORTH TEXAS-CHELLIAH CONSULTANTS, INC.                HUB     DBE
+Sub: MESA INTEGRATED SOLUTIONS, INC.                           HUB     DBE
+Sub: RJ RIVERA ASSOCIATES, INC.                                HUB     DBE
+Sub: SURVEYING AND MAPPING, LLC
+Sub: THE ESTES GROUP, LLC                                      HUB     DBE
+Sub: TRANSCEND ENGINEERS & PLANNERS, LLC                       HUB     DBE
+Sub: WHITE HAWK ENGINEERING & DESIGN, LLC                      HUB     DBE
+Contract Nbr: 0000000000000000000014973                        Legacy # 184IDP5034
+Prime: LINA T. RAMEY AND ASSOCIATES, INC.                                            5
+
+Sub: CIVIL REEL, LLC                                           HUB     DBE
+Sub: CIVIL SYSTEMS ENGINEERING, INC.                           HUB     DBE
+Sub: CORSAIR CONSULTING LLC                                    HUB     DBE
+Sub: GORRONDONA & ASSOCIATES, INC.                             HUB
+Sub: HALFF ASSOCIATES, INC.
+Sub: HICKS & COMPANY ENVIRONMENTAL/ARCHEOLOGICAL CONSULTANTS   HUB
+Sub: OTHON, INC.                                               HUB     DBE
+Sub: RJ RIVERA ASSOCIATES, INC.                                HUB     DBE
+Sub: THE RIOS GROUP, INC.                                      HUB     DBE
+Contract Nbr: 0000000000000000000014974                        Legacy # 184IDP5035
+Prime: ENTECH CIVIL ENGINEERS, INC.                                                  6
+Sub: (RAM) RODS AERIAL MAPPING LLC                             HUB
+Sub: AIG TECHNICAL SERVICES, LLC                               HUB     DBE
+Sub: BLANTON & ASSOCIATES, INC.
+Sub: Community Awareness Services, Inc                         HUB     DBE
+Sub: ECOSYSTEM PLANNING AND RESTORATION, LLC
+Sub: HVJ NORTH TEXAS-CHELLIAH CONSULTANTS, INC.                HUB     DBE
+Sub: MICHAEL BAKER INTERNATIONAL, INC.
+Sub: OTHON, INC.                                               HUB     DBE
+Sub: PAPE-DAWSON CONSULTING ENGINEERS, LLC
+Sub: RODS SURVEYING, INC.                                      HUB     DBE
+Sub: SURVEYING AND MAPPING, LLC
+Contract Nbr: 0000000000000000000014975                        Legacy # 184IDP5036
+Prime: RPS INFRASTRUCTURE, INC.                                                      7
+
+Sub: AECOM TECHNICAL SERVICES, INC.
+Sub: HICKS & COMPANY ENVIRONMENTAL/ARCHEOLOGICAL CONSULTANTS   HUB
+Sub: HVJ NORTH TEXAS-CHELLIAH CONSULTANTS, INC.                HUB     DBE
+Sub: OTHON, INC.                                               HUB     DBE
+Sub: SURVEYING AND MAPPING, LLC
+Sub: TETRA TECH, INC.
+Sub: THE RIOS GROUP, INC.
+Contract Nbr: 0000000000000000000014976                        Legacy # 184IDP5037
+Prime: MICHAEL BAKER INTERNATIONAL, INC.                                             8
+
+Sub: BOWMAN ENGINEERING & CONSULTING, INC.                     HUB     DBE
+Sub: GARVER, LLC
+Sub: HICKS & COMPANY ENVIRONMENTAL/ARCHEOLOGICAL CONSULTANTS   HUB
+Sub: HVJ NORTH TEXAS-CHELLIAH CONSULTANTS, INC.                HUB     DBE
+Sub: OTHON, INC.                                               HUB     DBE
+Sub: PUBLIC INFORMATION ASSOCIATES, LLC                        HUB     DBE
+Sub: SURVEYING AND MAPPING, LLC
+Sub: THE RIOS GROUP, INC.                                      HUB     DBE
+Sub: WHITE HAWK ENGINEERING & DESIGN, LLC                      HUB     DBE
+Responsive Firms
+Prime AIG TECHNICAL SERVICES, LLC                   HUB DBE    9
+Prime HNTB CORPORATION                                        10
+Prime PARSONS TRANSPORTATION GROUP INC.                       11
+Prime BRIDGEFARMER & ASSOCIATES, INC.                         12
+Prime WESTWOOD PROFESSIONAL SERVICES, INC.                    13
+Prime BURNS & MCDONNELL ENGINEERING COMPANY, INC.             14
+Prime CP&Y, INC. DBA STV INFRASTRUCTURE                       15
+Prime GARVER, LLC                                             16
+Prime LAMB-STAR ENGINEERING, LLC                    HUB DBE   17
+Prime BARTLETT & WEST, INC.                                   18
+Prime KIMLEY-HORN AND ASSOCIATES, INC.                        19
+Prime LJA ENGINEERING, INC.                                   20
+Prime WSB LLC                                                 21
+Prime ATKINSREALIS USA INC.                                   22
+Prime ARDURRA GROUP, INC.                                     23
+Prime HUITT-ZOLLARS, INC.                                     24
+Prime IEA INC.                                      HUB DBE   25
+Prime VRX INC.                                      HUB DBE   26
+Prime AMERICAN STRUCTUREPOINT, INC.                           27
+Prime ALFRED BENESCH & COMPANY                                28
+Prime BOWMAN CONSULTING GROUP, LTD                            29
+

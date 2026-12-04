@@ -1,0 +1,281 @@
+https://www.txdot.gov/content/dam/docs/division/ppd/selected-consultants/fy2022/601ct0000005158.pdf
+                                        Selection Results
+                                                             Selection Date:    05/17/2022
+                                                     Solicitation Close Date:   04/25/2022
+
+
+ RFP Number: 601CT0000005158                                    Legacy #        882RFP5041
+ Total Value of all Contracts: $150,000,000.00                    Wave              2022-3
+ Process Type: Non Fed No Int DBE                                     Service Center for Divisions
+ Number of Contracts: 20
+ Number of Responsive Firms:     35
+ Number of Proposals Received:     36                                                          Rank
+Contract Nbr: 0000000000000000000012927                                   Legacy # 882IDP5041
+Prime: GEORGE BUTLER ASSOCIATES, INC.                                                            1
+
+Sub: BARNHART CONSTRUCTORS, INC.                                          HUB
+Sub: BONTEMPO STRUCTURAL ENGINEERING, INC.
+Sub: BURGESS & NIPLE, INC.
+Sub: CLEAR SPAN ENGINEERING, INC.
+Sub: COLLINS ENGINEERS, INCORPORATED
+Sub: EST, INC.
+Sub: MCLAIN ENGINEERING, INC.
+Sub: MJB Engineering, LLC
+Sub: MODJESKI AND MASTERS, INC
+Sub: REBI LLC                                                             HUB      DBE
+Sub: STAR ENGINEERING GROUP, INC.                                         HUB      DBE
+Sub: STRINTEG CORPORATION
+Sub: TFB ENGINEERING, LLC
+Sub: VOLKERT, INC.
+Sub: WSP USA INC.
+Contract Nbr: 0000000000000000000012928                                   Legacy # 882IDP5042
+Prime: CHAD WRIGHT ENGINEERING, LLC                                                              2
+
+Sub: BARNHART CONSTRUCTORS, INC.                                          HUB
+Sub: HUGO SPADAFORA, P.E.                                                          DBE
+Sub: KIMLEY-HORN AND ASSOCIATES, INC.
+Sub: MCLAIN ENGINEERING, INC.
+Sub: MICHAEL BAKER INTERNATIONAL, INC.
+Sub: TFB ENGINEERING, LLC
+Sub: YVONNE NEWMAN ENGINEERING, INC.                                      HUB      DBE
+Contract Nbr: 0000000000000000000012949                                   Legacy # 882IDP5043
+Prime: BONTEMPO STRUCTURAL ENGINEERING, INC.                                                     3
+Sub: 360 STRUCTURAL DESIGN, INC.
+Sub: ARCHER STRUCTURAL SERVICES, LLC
+Sub: CLEAR SPAN ENGINEERING, INC.
+Sub: CLEAR SPAN ENGINEERING, INC.
+Sub: COLLINS ENGINEERS, INCORPORATED
+Sub: CRONCH SPECIALTY INSPECTION, LLC
+Sub: DONALD L. TOWLES, P.E.
+Sub: EXCALIBUR ENGINEERING, LLC
+Sub: GEORGE BUTLER ASSOCIATES, INC.
+Sub: HUGO SPADAFORA, P.E.                         DBE
+Sub: JIM WEST ENGINEERING, LLC
+Sub: LINWOOD E HOWELL, JR., P.E.
+Sub: MAVERICK ENGINEERING, INC.
+Sub: MJB Engineering, LLC
+Sub: MOEHLMAN ENGINEERING, LLC
+Sub: PICKETT, KELM & ASSOCIATES, INC.
+Sub: REBI LLC                             HUB     DBE
+Sub: TEJAS STRUCTURAL, LLC
+Sub: UNINTECH CONSULTING ENGINEERS, INC   HUB     DBE
+Sub: WPS ENGINEERING, LLC
+Contract Nbr: 0000000000000000000012931   Legacy # 882IDP5044
+Prime: STRINTEG CORPORATION                                     4
+
+Sub: BURGESS & NIPLE, INC.
+Sub: CONSOR ENGINEERS, LLC
+Sub: GEORGE BUTLER ASSOCIATES, INC.
+Sub: MODJESKI AND MASTERS, INC
+Sub: YVONNE NEWMAN ENGINEERING, INC.      HUB     DBE
+Contract Nbr: 0000000000000000000012932   Legacy # 882IDP5045
+Prime: WSP USA INC.                                             5
+
+Sub: GEORGE BUTLER ASSOCIATES, INC.
+Sub: YVONNE NEWMAN ENGINEERING, INC.      HUB     DBE
+
+Contract Nbr: 0000000000000000000012933   Legacy # 882IDP5046
+Prime: CLEAR SPAN ENGINEERING, INC.                             6
+Sub: 360 STRUCTURAL DESIGN, INC.
+Sub: BONTEMPO STRUCTURAL ENGINEERING, INC.
+Sub: CRONCH SPECIALTY INSPECTION, LLC
+Sub: DONALD L. TOWLES, P.E.
+Sub: EXCALIBUR ENGINEERING, LLC
+Sub: GEORGE BUTLER ASSOCIATES, INC.
+Sub: HUGO SPADAFORA, P.E.                            DBE
+Sub: LINWOOD E HOWELL, JR., P.E.
+Sub: LMB ENGINEERING, INC.
+Sub: MJB Engineering, LLC
+Sub: PICKETT, KELM & ASSOCIATES, INC.
+Sub: REBI LLC                                HUB     DBE
+Sub: TEJAS STRUCTURAL, LLC
+Sub: YVONNE NEWMAN ENGINEERING, INC.         HUB     DBE
+Contract Nbr: 0000000000000000000012934      Legacy # 882IDP5047
+Prime: CONSOR ENGINEERS, LLC                                       7
+
+Sub: SEK ENGINEERING, CORP.                  HUB
+Sub: STAR ENGINEERING GROUP, INC.            HUB     DBE
+Sub: STRINTEG CORPORATION
+Sub: VRX INC.                                HUB     DBE
+Contract Nbr: 0000000000000000000012935      Legacy # 882IDP5048
+Prime: MJB Engineering, LLC                                        8
+
+Sub: 360 STRUCTURAL DESIGN, INC.
+Sub: ARCHER STRUCTURAL SERVICES, LLC
+Sub: BONTEMPO STRUCTURAL ENGINEERING, INC.
+Sub: CLEAR SPAN ENGINEERING, INC.
+Sub: CRONCH SPECIALTY INSPECTION, LLC
+Sub: DONALD L. TOWLES, P.E.
+Sub: EST, INC.
+Sub: EXCALIBUR ENGINEERING, LLC
+Sub: GEORGE BUTLER ASSOCIATES, INC.
+Sub: HUGO SPADAFORA, P.E.                            DBE
+Sub: LINWOOD E HOWELL, JR., P.E.
+Sub: LMB ENGINEERING, INC.
+Sub: MOEHLMAN ENGINEERING, LLC
+Sub: PICKETT, KELM & ASSOCIATES, INC.
+Sub: REBI LLC                                HUB     DBE
+Sub: TEJAS STRUCTURAL, LLC
+Sub: WPS ENGINEERING, LLC
+Sub: YVONNE NEWMAN ENGINEERING, INC.         HUB     DBE
+Contract Nbr: 0000000000000000000012936      Legacy # 882IDP5049
+Prime: WPS ENGINEERING, LLC                                        9
+Sub: 360 STRUCTURAL DESIGN, INC.
+Sub: BONTEMPO STRUCTURAL ENGINEERING, INC.
+Sub: CRONCH SPECIALTY INSPECTION, LLC
+Sub: DONALD L. TOWLES, P.E.
+Sub: EXCALIBUR ENGINEERING, LLC
+Sub: HUGO SPADAFORA, P.E.                            DBE
+Sub: JIM WEST ENGINEERING, LLC
+Sub: LINWOOD E HOWELL, JR., P.E.
+Sub: LMB ENGINEERING, INC.
+Sub: MJB Engineering, LLC
+Sub: MOEHLMAN ENGINEERING, LLC
+Sub: PICKETT, KELM & ASSOCIATES, INC.
+Sub: REBI LLC                                HUB     DBE
+Sub: TEJAS STRUCTURAL, LLC
+Sub: UNINTECH CONSULTING ENGINEERS, INC      HUB     DBE
+Contract Nbr: 0000000000000000000012937      Legacy # 882IDP5050
+Prime: BARNHART CONSTRUCTORS, INC.           HUB                   10
+
+Sub: CHAD WRIGHT ENGINEERING, LLC
+Sub: LMB ENGINEERING, INC.
+Sub: REBI LLC                                HUB     DBE
+Sub: RPS INFRASTRUCTURE, INC.
+Sub: SEK ENGINEERING, CORP.                  HUB
+Sub: STAR ENGINEERING GROUP, INC.            HUB     DBE
+Sub: TEJAS STRUCTURAL, LLC
+Sub: UNINTECH CONSULTING ENGINEERS, INC      HUB     DBE
+Sub: YVONNE NEWMAN ENGINEERING, INC.         HUB     DBE
+Contract Nbr: 0000000000000000000012938      Legacy # 882IDP5051
+Prime: STANTEC CONSULTING SERVICES INC.                            11
+
+Sub: BURGESS & NIPLE, INC.
+Sub: COLLINS ENGINEERS, INCORPORATED
+Sub: HDR ENGINEERING, INC.
+Sub: KIMLEY-HORN AND ASSOCIATES, INC.
+Sub: PATRICK ENGINEERING INC.
+Sub: REBI LLC                                HUB     DBE
+Sub: UNINTECH CONSULTING ENGINEERS, INC      HUB     DBE
+Sub: VRX INC.                                HUB     DBE
+Sub: YVONNE NEWMAN ENGINEERING, INC.         HUB     DBE
+Contract Nbr: 0000000000000000000012939      Legacy # 882IDP5052
+Prime: SCIENTECH ENGINEERS, INC                                    12
+Sub: BARNHART CONSTRUCTORS, INC.                      HUB
+Sub: REBI LLC                                         HUB     DBE
+Sub: RPS INFRASTRUCTURE, INC.
+Sub: SEK ENGINEERING, CORP.                           HUB
+Sub: STAR ENGINEERING GROUP, INC.                     HUB
+Sub: YVONNE NEWMAN ENGINEERING, INC.                  HUB     DBE
+Contract Nbr: 0000000000000000000012940               Legacy # 882IDP5053
+Prime: BCC ENGINEERING, LLC                                                 13
+
+Sub: COBB, FENDLEY & ASSOCIATES, INC.
+Sub: ENGINEERING OPERATIONS LLC
+Sub: FORESIGHT PLANNING & ENGINEERING SERVICES, LLC   HUB     DBE
+Sub: HANNA SURVEYING AND ENGINEERING, LLC
+Sub: SAM-CONSTRUCTION SERVICES, LLC
+Sub: SURVEYING AND MAPPING, LLC
+Sub: ULTEIG ENGINEERS, INC.
+Sub: VOLKERT, INC.
+Sub: VRX INC.                                         HUB     DBE
+Contract Nbr: 0000000000000000000012941               Legacy # 882IDP5054
+Prime: RS&H, INC.                                                           14
+
+Sub: BARNHART CONSTRUCTORS, INC.
+Sub: BURGESS & NIPLE, INC.
+Sub: GEORGE BUTLER ASSOCIATES, INC.
+Sub: LAMB-STAR ENGINEERING, LLC                       HUB     DBE
+Sub: UNINTECH ENGINEERS, LLC                          HUB     DBE
+Sub: VRX INC.                                         HUB     DBE
+Sub: YVONNE NEWMAN ENGINEERING, INC.
+Contract Nbr: 0000000000000000000012942               Legacy # 882IDP5055
+Prime: JIM WEST ENGINEERING, LLC                                            15
+
+Sub: BONTEMPO STRUCTURAL ENGINEERING, INC.
+Sub: CIVILTECH ENGINEERING, INC.
+Sub: HUGO SPADAFORA, P.E.                                     DBE
+Sub: LINWOOD E HOWELL, JR., P.E.
+Sub: MCLAIN ENGINEERING, INC..
+Sub: PICKETT, KELM & ASSOCIATES, INC.
+Sub: REBI LLC                                         HUB     DBE
+Sub: STRUCTURAL DIAGNOSTICS, INC.
+Sub: TEJAS STRUCTURAL, LLC
+Sub: UNINTECH CONSULTING ENGINEERS, INC               HUB     DBE
+Sub: WPS ENGINEERING, LLC
+Contract Nbr: 0000000000000000000012943               Legacy # 882IDP5056
+Prime: YVONNE NEWMAN ENGINEERING, INC.                HUB    DBE            16
+Sub: BARNHART CONSTRUCTORS, INC.                                      HUB
+Sub: CHAD WRIGHT ENGINEERING, LLC
+Sub: CLEAR SPAN ENGINEERING, INC.
+Sub: H W Lochner, Inc.
+Sub: KIMLEY-HORN AND ASSOCIATES, INC.
+Sub: LMB ENGINEERING, INC.
+Sub: MCLAIN ENGINEERING, INC.
+Sub: MJB Engineering, LLC
+Sub: RS&H, INC.
+Sub: SCIENTECH ENGINEERS, INC
+Sub: SEK ENGINEERING, CORP.                                           HUB
+Sub: STRINTEG CORPORATION
+Sub: TFB ENGINEERING, LLC
+Sub: TRANSYSTEMS CORPORATION DBA TRANSYSTEMS CORPORATION CONS
+Sub: WSP USA INC.
+Contract Nbr: 0000000000000000000012944                               Legacy # 882IDP5057
+Prime: MICHAEL BAKER INTERNATIONAL, INC.                                                    17
+
+Sub: CHAD WRIGHT ENGINEERING, LLC
+Sub: REBI LLC                                                         HUB     DBE
+Sub: STAR ENGINEERING GROUP, INC.                                     HUB     DBE
+Sub: TFB ENGINEERING, LLC
+Contract Nbr: 0000000000000000000012945                               Legacy # 882IDP5058
+Prime: TRANSYSTEMS CORPORATION DBA TRANSYSTEMS CORPORATION CONSULTA                         18
+
+Sub: VRX INC.                                                         HUB     DBE
+Sub: YVONNE NEWMAN ENGINEERING, INC.                                  HUB     DBE
+
+Contract Nbr: 0000000000000000000012946                               Legacy # 882IDP5059
+Prime: STAR ENGINEERING GROUP, INC.                                   HUB    DBE            19
+
+Sub: BARNHART CONSTRUCTORS, INC.                                      HUB
+Sub: REBI LLC                                                         HUB     DBE
+Sub: RPS INFRASTRUCTURE, INC.
+Sub: SCIENTECH ENGINEERS, INC
+Sub: SEK ENGINEERING, CORP.                                           HUB
+Contract Nbr: 0000000000000000000012947                               Legacy # 882IDP5060
+Prime: LMB ENGINEERING, INC.                                                                20
+Sub: 360 STRUCTURAL DESIGN, INC.
+Sub: BARNHART CONSTRUCTORS, INC.           HUB
+Sub: CLEAR SPAN ENGINEERING, INC.
+Sub: CRONCH SPECIALTY INSPECTION, LLC
+Sub: DONALD L. TOWLES, P.E.
+Sub: EXCALIBUR ENGINEERING, LLC
+Sub: HUGO SPADAFORA, P.E.                        DBE
+Sub: KIMLEY-HORN AND ASSOCIATES, INC.
+Sub: LINWOOD E HOWELL, JR., P.E.
+Sub: MJB Engineering, LLC
+Sub: PICKETT, KELM & ASSOCIATES, INC.
+Sub: REBI LLC                              HUB   DBE
+Sub: TEJAS STRUCTURAL, LLC
+Sub: WPS ENGINEERING, LLC
+Sub: YVONNE NEWMAN ENGINEERING, INC.       HUB   DBE
+
+
+
+
+Responsive Firms
+Prime EST, INC.                                            21
+Prime BURGESS & NIPLE, INC.                                22
+Prime SEK ENGINEERING, CORP.                     HUB       23
+Prime REBI LLC                                   HUB DBE   24
+Prime RPS INFRASTRUCTURE, INC.                             25
+Prime KIMLEY-HORN AND ASSOCIATES, INC.                     26
+Prime HDR ENGINEERING, INC.                                27
+Prime CIVILTECH ENGINEERING, INC.                          28
+Prime PATRICK ENGINEERING INC.                             29
+Prime VRX INC.                                   HUB DBE   30
+Prime HARDESTY & HANOVER, LLC                              31
+Prime UNINTECH CONSULTING ENGINEERS, INC         HUB DBE   32
+Prime H W Lochner, Inc.                                    33
+Prime VOLKERT, INC.                                        34
+Prime MODJESKI AND MASTERS, INC                            35
+

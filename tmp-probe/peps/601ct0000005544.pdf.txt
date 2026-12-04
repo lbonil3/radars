@@ -1,0 +1,112 @@
+https://www.txdot.gov/content/dam/docs/division/ppd/selected-consultants/fy2023/601ct0000005544.pdf
+                                          Selection Results
+                                                               Selection Date:    05/08/2023
+                                                       Solicitation Close Date:   04/18/2023
+
+
+ RFP Number: 601CT0000005544                                      Legacy #        123RFP5016
+ Total Value of all Contracts: $35,000,000.00                       Wave              2023-3
+ Process Type: Non Fed No Int HUB                                            Houston Service Center
+ Number of Contracts: 7
+ Number of Responsive Firms:     28
+ Number of Proposals Received:        0                                                         Rank
+Contract Nbr:                                                               Legacy # 123IDP5016
+Prime: WOOLPERT, INC.                                                                             1
+
+Sub: AGHA ENGINEERING LLC                                                   HUB      DBE
+Sub: AVILES ENGINEERING CORPORATION                                         HUB      DBE
+Sub: BGE, INC.
+Sub: COBB, FENDLEY & ASSOCIATES, INC.
+Sub: CONSOR ENGINEERS, LLC
+Sub: EDGE ENGINEEERING, PLLC
+Sub: HUITT-ZOLLARS, INC.
+Sub: IEA INC.                                                               HUB      DBE
+Sub: MICHAEL BAKER INTERNATIONAL, INC.
+Sub: RODS SURVEYING, INC.                                                   HUB      DBE
+Contract Nbr:                                                               Legacy # 123IDP5017
+Prime: GAUGE ENGINEERING, LLC                                                                     2
+
+Sub: AVILES ENGINEERING CORPORATION                                         HUB      DBE
+Sub: CASCADE CIVIL SERVICES, LLC                                            HUB      DBE
+Sub: EDGE ENGINEEERING, PLLC                                                HUB      DBE
+Sub: HUITT-ZOLLARS, INC.
+Sub: INFRATECH ENGINEERS & INNOVATORS, LLC.
+Sub: JACOBS ENGINEERING GROUP INC.
+Sub: LANDTECH, INC.                                                         HUB      DBE
+Contract Nbr:                                                               Legacy # 123IDP5018
+Prime: TEAGUE NALL AND PERKINS, INC.                                                              3
+
+Sub: AGUIRRE & FIELDS, LP
+Sub: B2Z ENGINEERING, LLC                                                   HUB      DBE
+Sub: BGE, INC.
+Sub: CASCADE CIVIL SERVICES, LLC                                            HUB      DBE
+Sub: EDGE ENGINEEERING, PLLC
+Sub: LJA ENGINEERING, INC.
+Sub: MICHAEL BAKER INTERNATIONAL, INC.
+Sub: RODRIGUEZ TRANSPORTATION GROUP, INC.                                   HUB
+Contract Nbr:                                                       Legacy # 123IDP5019
+Prime: BGE, INC.                                                                          4
+
+Sub: CASCADE CIVIL SERVICES, LLC                                    HUB     DBE
+Sub: EDGE ENGINEEERING, PLLC
+Sub: GEOTEST ENGINEERING, INC.                                      HUB     DBE
+Sub: INFRASTRUCTURE ASSOCIATES INC                                          DBE
+Sub: RODS SURVEYING, INC.                                           HUB     DBE
+Sub: TEAGUE NALL AND PERKINS, INC.
+Sub: WOOLPERT, INC.
+Contract Nbr:                                                       Legacy # 123IDP5020
+Prime: COBB, FENDLEY & ASSOCIATES, INC.                                                   5
+
+Sub: CASCADE CIVIL SERVICES, LLC                                    HUB     DBE
+Sub: CIVIL SYSTEMS ENGINEERING, INC.                                HUB     DBE
+Sub: GEOTEST ENGINEERING, INC.                                      HUB     DBE
+Sub: IEA INC.                                                       HUB     DBE
+Sub: JOHNSON, MIRMIRAN & THOMPSON, INC.
+Sub: WOOLPERT, INC.
+Contract Nbr:                                                       Legacy # 123IDP5021
+Prime: AGHA ENGINEERING LLC                                         HUB    DBE            6
+
+Sub: AVILES ENGINEERING CORPORATION                                 HUB     DBE
+Sub: B2Z ENGINEERING, LLC                                           HUB     DBE
+Sub: CONSOR ENGINEERS, LLC
+Sub: CP&Y, INC.
+Sub: EDGE ENGINEEERING, PLLC                                        HUB     DBE
+Sub: GRATIA GEOMATICS, LLC                                          HUB     DBE
+Sub: JOHNSON, MIRMIRAN & THOMPSON, INC.
+Sub: MICHAEL BAKER INTERNATIONAL, INC.
+Sub: RODS SURVEYING, INC.                                           HUB     DBE
+Sub: WSB & ASSOCIATES, INC. DBA WSB ENGINEERS AND SURVEYORS, INC.
+Contract Nbr:                                                       Legacy # 123IDP5022
+Prime: HUITT-ZOLLARS, INC.                                                                7
+
+Sub: AIG TECHNICAL SERVICES, LLC                                    HUB     DBE
+Sub: CASCADE CIVIL SERVICES, LLC                                    HUB     DBE
+Sub: DAE & ASSOCIATES, LTD.                                         HUB     DBE
+Sub: GAUGE ENGINEERING, LLC
+Sub: LANDTECH, INC.                                                 HUB     DBE
+Sub: OMEGA ENGINEERS, INC.                                          HUB     DBE
+Sub: RODS SURVEYING, INC.                                           HUB     DBE
+Sub: WOOLPERT, INC.
+Responsive Firms
+Prime AGUIRRE & FIELDS, LP                                    8
+Prime MICHAEL BAKER INTERNATIONAL, INC.                       9
+Prime CASCADE CIVIL SERVICES, LLC                  HUB DBE   10
+Prime CONSOR ENGINEERS, LLC                                  11
+Prime CIVIL SYSTEMS ENGINEERING, INC.              HUB DBE   12
+Prime OMEGA ENGINEERS, INC.                        HUB DBE   13
+Prime LJA ENGINEERING, INC.                                  14
+Prime PAPE-DAWSON CONSULTING ENGINEERS, INC.                 15
+Prime K FRIESE & ASSOCIATES, INC.                  HUB       16
+Prime EDGE ENGINEEERING, PLLC                                17
+Prime QUIDDITY ENGINEERING, LLC                              18
+Prime GARVER, LLC                                            19
+Prime JOHNSON, MIRMIRAN & THOMPSON, INC.                     20
+Prime I. S. ENGINEERS, L.L.C.                                21
+Prime HDR ENGINEERING, INC.                                  22
+Prime ATKINS NORTH AMERICA, INC.                             23
+Prime S & B Infrastructure, Ltd.                             24
+Prime 5ENGINEERING, LLC DBA FIVEENGINEERING, LLC   HUB DBE   25
+Prime NEEL-SCHAFFER, INC.                                    26
+Prime CP&Y, INC.                                             27
+Prime DE CORP.                                               28
+

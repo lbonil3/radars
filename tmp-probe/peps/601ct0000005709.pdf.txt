@@ -1,0 +1,74 @@
+https://www.txdot.gov/content/dam/docs/division/ppd/selected-consultants/fy2024/601ct0000005709.pdf
+                                        Selection Results
+                                                             Selection Date:    11/15/2023
+                                                     Solicitation Close Date:   10/06/2023
+
+
+ RFP Number: 601CT0000005709                                    Legacy #        124RFP5006
+ Total Value of all Contracts: $25,000,000.00                     Wave              2024-1
+ Process Type: Non Fed No Int HUB                                         Houston Service Center
+ Number of Contracts: 5
+ Number of Responsive Firms:     12
+ Number of Proposals Received:     13                                                        Rank
+Contract Nbr: 0000000000000000000014387                                   Legacy # 124IDP5006
+Prime: AECOM TECHNICAL SERVICES, INC.                                                           1
+
+Sub: AIG TECHNICAL SERVICES, LLC                                          HUB      DBE
+Sub: ARDURRA GROUP, INC.
+Sub: C J HENSCH & ASSOCIATES, INC.                                        HUB      DBE
+Sub: DCCM NORTH AMERICA, LLC
+Sub: ISANI CONSULTANTS, L.P.                                              HUB      DBE
+Sub: TRAF-IQ, INC.                                                        HUB      DBE
+Contract Nbr: 0000000000000000000014388                                   Legacy # 124IDP5007
+Prime: ARCADIS U.S., INC.                                                                       2
+
+Sub: AIG TECHNICAL SERVICES, LLC                                          HUB      DBE
+Sub: C J HENSCH & ASSOCIATES, INC.                                        HUB      DBE
+Sub: CAMBRIDGE SYSTEMATICS, INC.
+Sub: Community Awareness Services, Inc                                    HUB      DBE
+Sub: CONSOR ENGINEERS, LLC
+Sub: METROPIA, INC.                                                                DBE
+Sub: NOVUS INTEGRATED TECHNOLOGY SOLUTIONS, LLC                           HUB      DBE
+Contract Nbr: 0000000000000000000014389                                   Legacy # 124IDP5008
+Prime: CDM SMITH INC.                                                                           3
+
+Sub: AIG TECHNICAL SERVICES, LLC                                          HUB      DBE
+Sub: C J HENSCH & ASSOCIATES, INC.
+Sub: CONSOR ENGINEERS, LLC
+Sub: HOLLAWAY ENVIRONMENTAL AND COMMUNICATIONS SERVICES, INC.             HUB      DBE
+Sub: ISANI CONSULTANTS, L.P.                                              HUB      DBE
+Sub: METROPIA, INC.                                                                DBE
+Sub: TOOLE DESIGN GROUP, LLC
+Sub: TRAF-IQ, INC.                                                        HUB      DBE
+Contract Nbr: 0000000000000000000014390                                   Legacy # 124IDP5009
+Prime: HDR ENGINEERING, INC.                                                                    4
+Sub: AIG TECHNICAL SERVICES, LLC              HUB     DBE
+Sub: ARDURRA GROUP, INC.
+Sub: C J HENSCH & ASSOCIATES, INC.            HUB     DBE
+Sub: METROPIA, INC.                                   DBE
+Sub: OTHON, INC.                              HUB     DBE
+ Contract Nbr: 0000000000000000000014391      Legacy # 124IDP5010
+ Prime: WSP USA INC.                                                5
+
+Sub: ARDURRA GROUP, INC.
+Sub: C J HENSCH & ASSOCIATES, INC.            HUB     DBE
+Sub: FORD MOMENTUM LLC
+Sub: KIMLEY-HORN AND ASSOCIATES, INC.
+Sub: METROPIA, INC.
+Sub: OTHON, INC.                              HUB     DBE
+Sub: R.R.P. CONSULTING ENGINEERS, L.L.C.
+Sub: STREETLIGHT DATA INC.
+Sub: TRAF-IQ, INC.                            HUB     DBE
+
+
+
+
+Responsive Firms
+Prime TRAF-IQ, INC.                                  HUB DBE            6
+Prime OTHON, INC.                                    HUB DBE            7
+Prime AIG TECHNICAL SERVICES, LLC                    HUB DBE            8
+Prime ENTECH CIVIL ENGINEERS, INC.                   HUB                9
+Prime PAPE-DAWSON CONSULTING ENGINEERS, LLC                         10
+Prime ALLIANCE TRANSPORTATION GROUP, LLC                            11
+Prime RS&H, INC.                                                    12
+

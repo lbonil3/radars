@@ -1,0 +1,66 @@
+https://www.txdot.gov/content/dam/docs/division/ppd/selected-consultants/fy2027/601CT0000006543%20.docx
+
+Selection Results for RFP Number
+601CT0000006543 (17-7SDP5001)
+Solicitation Information
+Selection Date: 11/20/2026
+Solicitation Close Date: 10/06/2026
+Fiscal Year: 2027
+Wave: 1
+Process Type: Federal with Interview Disadvantaged Business Enterprise
+Service Center: Central Service Center
+Total Value of all Contracts:  TO BE NEGOTIATED
+Number of Contracts: 1
+Number of Responsive Firms: 17
+Number of Responses Received:  17
+
+Selected Firm Information
+Contract  0000000000000000000016862
+Legacy Number: 177SDP5001
+Prime Firm Name: HNTB CORPORATION
+Subproviders:
+BEYOND ENGINEERING AND TESTING, LLC
+COBB, FENDLEY & ASSOCIATES, INC.
+EAST TEXAS TESTING LABORATORY, INC.
+INFRASTRUCTURE ASSOCIATES INC
+Short Listed Firms
+Rank
+	Name
+	2
+	Egis USA, Inc.
+	3
+	VOLKERT, INC.
+	4
+	LAMB-STAR ENGINEERING, LLC
+	
+
+Responsive Firms
+Rank
+	Name
+	5
+	CDM SMITH INC.
+	6
+	BGE, INC.
+	7
+	ESP ASSOCIATES, INC.
+	8
+	Consor North America, Inc.
+	9
+	SAM-CONSTRUCTION SERVICES, LLC
+	10
+	Infrastructure Consulting & Engineering, LLC
+	11
+	JOHNSON, MIRMIRAN & THOMPSON, INC.
+	12
+	ATKINSREALIS USA INC.
+	13
+	MICHAEL BAKER INTERNATIONAL, INC.
+	14
+	ATSER LP
+	15
+	VRX INC.
+	16
+	LINA T. RAMEY AND ASSOCIATES, INC.
+	17
+	TLC ENGINEERING, INC.
+	

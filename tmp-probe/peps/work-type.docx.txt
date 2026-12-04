@@ -1,0 +1,77 @@
+https://www.txdot.gov/content/dam/docs/division/ppd/selected-consultants/work-type.docx
+
+014557800-476655-1124761Architectural, Engineering and Surveying Consultants Work Type Acronym
+11/03/2026
+Acronym
+	Type of Work
+	ARCH
+	Architectural
+	BRGD
+	Bridge On / Off Design
+	BRGI
+	Bridge Inspection
+	CEC
+	Comprehensive Engineering Consultant
+	CEI
+	Construction Engineering and Inspection
+	CPM
+	Critical Path Method
+	CSS
+	Construction Scheduling Support
+	ENGR
+	Engineering, Other
+	ENGR-PLN
+	Engineering Planning
+	FS&E
+	Feasibility, Schematic and Environmental
+	GEC
+	General Engineering Consultant
+	GEO
+	Geotechnical Services
+	HAZ
+	Hazardous Materials Engineering
+	H&H
+	Hydraulics / Hydrological
+	ITS
+	Intelligent Transportation Systems
+	MAT
+	Materials Testing Engineering
+	OVT
+	Owner-Verified Testing and Inspection
+	PVMT
+	Pavement Design
+	PEL
+	Planning Environmental Linkage
+	PLN
+	Planning
+	PcE
+	Procurement Engineer
+	PMC
+	Program Management Consultant
+	PS&E
+	Plans, Specifications and Estimate
+	RDWY
+	Roadway Design
+	S&E
+	Schematic and Environmental
+	SEP
+	Schematic, Environmental and PS&E
+	SPMS
+	Signing, Pavement Marking & Signalization
+	SPS&E
+	Schematics and PS&E
+	SVY
+	Surveying
+	TRFE
+	Traffic Engineering
+	TRFT
+	Traffic Signal Timing
+	T&R
+	Traffic and Revenue
+	UE
+	Utility Engineering
+	VE
+	Value Engineering
+	
+
+

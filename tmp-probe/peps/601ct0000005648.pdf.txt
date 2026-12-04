@@ -1,0 +1,67 @@
+https://www.txdot.gov/content/dam/docs/division/ppd/selected-consultants/fy2023/601ct0000005648.pdf
+                                         Selection Results
+                                                              Selection Date:     09/20/2023
+                                                      Solicitation Close Date:    07/26/2023
+
+
+ RFP Number: 601CT0000005648                                     Legacy #         483RFP5006
+ Total Value of all Contracts: $24,000,000.00                      Wave               2023-4
+ Process Type: Fed with Int DBE                                        Service Center for Divisions
+ Number of Contracts: 4
+ Number of Responsive Firms:      13
+ Number of Proposals Received:      14                                                          Rank
+Contract Nbr: 0000000000000000000014174                                    Legacy # 483IDP5006
+Prime: WOOLPERT, INC.                                                                             1
+
+Sub: CASCADE CIVIL SERVICES, LLC                                           HUB       DBE
+Sub: COBB, FENDLEY & ASSOCIATES, INC.
+Sub: EDGE ENGINEEERING, PLLC
+Sub: K FRIESE & ASSOCIATES, LLC                                            HUB
+Sub: MICHAEL BAKER INTERNATIONAL, INC.
+Sub: WEST CONSULTANTS, INC.
+Sub: WSP USA INC.
+Contract Nbr: 0000000000000000000014175                                    Legacy # 483IDP5007
+Prime: IEA INC.                                                             HUB     DBE           2
+
+Sub: FREESE AND NICHOLS, INC.
+Sub: GARVER, LLC
+Sub: GAUGE ENGINEERING, LLC
+Sub: HUITT-ZOLLARS, INC.
+Sub: J.L Robinson INc
+Sub: KLEINSCHMIDT ASSOCIATES
+Sub: WSP USA ENVIRONMENT & INFRASTRUCTURE INC.
+Sub: WSP USA INC.
+Contract Nbr: 0000000000000000000014177                                    Legacy # 483IDP5008
+Prime: HUITT-ZOLLARS, INC.                                                                        3
+
+Sub: 2M ASSOCIATES, LLC                                                    HUB       DBE
+Sub: ARS ENGINEERS, INCORPORATED                                           HUB       DBE
+Sub: EDGE ENGINEEERING, PLLC                                               HUB       DBE
+Sub: IEA INC.                                                              HUB       DBE
+Sub: J.L Robinson INc
+Sub: MICHAEL BAKER INTERNATIONAL, INC.
+Sub: university of Texas at Arlington
+Sub: WEST CONSULTANTS, INC.
+ Contract Nbr: 0000000000000000000014178   Legacy # 483IDP5009
+ Prime: CASCADE CIVIL SERVICES, LLC        HUB    DBE            4
+
+Sub: AIG TECHNICAL SERVICES, LLC           HUB     DBE
+Sub: DCCM NORTH AMERICA, LLC
+Sub: DE CORP.
+Sub: HALFF ASSOCIATES, INC.
+Sub: LOCKWOOD, ANDREWS & NEWNAM, INC.
+Sub: MICHAEL BAKER INTERNATIONAL, INC.
+Sub: TEAGUE NALL AND PERKINS, INC.
+Sub: WEST CONSULTANTS, INC.
+Short Listed Firms
+ Prime KIMLEY-HORN AND ASSOCIATES, INC.                              5
+ Prime EDGE ENGINEEERING, PLLC                    HUB DBE            6
+ Prime MICHAEL BAKER INTERNATIONAL, INC.                             7
+Responsive Firms
+Prime GAUGE ENGINEERING, LLC                                         8
+Prime AECOM TECHNICAL SERVICES, INC.                                 9
+Prime DE CORP.                                                   10
+Prime HALFF ASSOCIATES, INC.                                     11
+Prime HDR ENGINEERING, INC.                                      12
+Prime LJA ENGINEERING, INC.                                      13
+

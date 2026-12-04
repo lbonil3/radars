@@ -1,0 +1,130 @@
+https://www.txdot.gov/content/dam/docs/division/ppd/selected-consultants/fy2025/601ct0000006041.pdf
+                                        Selection Results
+                                                              Selection Date:    11/20/2024
+                                                      Solicitation Close Date:   10/16/2024
+
+
+ RFP Number: 601CT0000006041                                     Legacy #        365RFP5166
+ Total Value of all Contracts: $40,000,000.00                      Wave              2025-1
+ Process Type: Non Fed No Int HUB                                            Central Service Center
+ Number of Contracts: 8
+ Number of Responsive Firms:          22
+ Number of Responses Received:        22                                                        Rank
+
+
+Contract Nbr: 0000000000000000000015391                                    Legacy # 365IDP5166
+Prime: WSP USA INC.                                                                               1
+
+Sub: AG3 GROUP, LLC                                                        HUB      DBE
+Sub: FORESIGHT PLANNING & ENGINEERING SERVICES, LLC                        HUB      DBE
+Sub: GRAM TRAFFIC COUNTING, INC.                                           HUB      DBE
+Sub: IEA INC.                                                              HUB      DBE
+Sub: R.R.P. CONSULTING ENGINEERS, L.L.C.                                   HUB      DBE
+Sub: THE RIOS GROUP, INC.                                                  HUB      DBE
+Contract Nbr: 0000000000000000000015392                                    Legacy # 365IDP5167
+Prime: HNTB CORPORATION                                                                           2
+
+Sub: B2Z ENGINEERING, LLC                                                  HUB      DBE
+Sub: BEYOND ENGINEERING AND TESTING, LLC                                   HUB      DBE
+Sub: GORRONDONA & ASSOCIATES, INC.                                         HUB
+Sub: OMEGA ENGINEERS, INC.                                                 HUB
+Sub: OTHON, INC.                                                           HUB      DBE
+Sub: RODS SURVEYING, INC.                                                  HUB      DBE
+Sub: SANCHEZ - SALAZAR & ASSOCIATES, LLC                                   HUB      DBE
+Sub: SOLARAY ENGINEERING, INC.                                             HUB      DBE
+Sub: TEAGUE NALL AND PERKINS, INC.
+Sub: THE RIOS GROUP, INC.                                                  HUB      DBE
+Contract Nbr: 0000000000000000000015393                                    Legacy # 365IDP5168
+Prime: LJA PROGRAM MANAGEMENT, LLC                                                                3
+Sub: HVJ ASSOCIATES, INC.                             HUB     DBE
+Sub: HVJ SOUTH CENTRAL TEXAS - M&J, INC.                      DBE
+Sub: LJA ENGINEERING, INC.
+Sub: LJA ENVIRONMENTAL SERVICES, LLC
+Sub: LJA SURVEYING, INC.
+Sub: MCGRAY AND MCGRAY LAND SURVEYORS, INC.           HUB     DBE
+Sub: NOVUS INTEGRATED TECHNOLOGY SOLUTIONS LLC        HUB     DBE
+Sub: OTHON, INC.                                      HUB     DBE
+Sub: POZNECKI-CAMARILLO, LLC                          HUB     DBE
+Sub: THE RIOS GROUP, INC.                             HUB     DBE
+Sub: THE TRANSTEC GROUP, INC.                         HUB     DBE
+Sub: TJ HUNTER ENGINEERING, INC.                      HUB     DBE
+Contract Nbr: 0000000000000000000015394               Legacy # 365IDP5169
+Prime: PAPE-DAWSON CONSULTING ENGINEERS, LLC                                4
+
+Sub: APPLIED RESEARCH ASSOCIATES, INC.
+Sub: AVENUE CONSULTANTS, INC.
+Sub: CDM SMITH INC.
+Sub: FORESIGHT PLANNING & ENGINEERING SERVICES, LLC   HUB     DBE
+Sub: R.R.P. CONSULTING ENGINEERS, L.L.C.              HUB     DBE
+Sub: THE ESTES GROUP, LLC                             HUB     DBE
+Sub: THE RIOS GROUP, INC.                             HUB     DBE
+Sub: VRX INC.                                         HUB     DBE
+
+Contract Nbr: 0000000000000000000015395               Legacy # 365IDP5170
+Prime: CONSOR ENGINEERS, LLC                                                5
+
+Sub: AG3 GROUP, LLC                                   HUB     DBE
+Sub: APPLIED RESEARCH ASSOCIATES, INC.
+Sub: ARIAS & ASSOCIATES, INC.                         HUB     DBE
+Sub: CYPRESS ENVIRONMENTAL CONSULTING LLC             HUB     DBE
+Sub: GEOTEST ENGINEERING, INC.                        HUB     DBE
+Sub: ISANI CONSULTANTS, L.P.                          HUB     DBE
+Sub: MBCO ENGINEERING, LLC                            HUB
+Sub: SOLARAY ENGINEERING, INC.                        HUB     DBE
+Sub: TRAF-IQ, INC.                                    HUB     DBE
+Contract Nbr: 0000000000000000000015396               Legacy # 365IDP5171
+Prime: H W LOCHNER, INC.                                                    6
+Sub: AG3 GROUP, LLC                                            HUB     DBE
+Sub: FORESIGHT PLANNING & ENGINEERING SERVICES, LLC            HUB     DBE
+Sub: HICKS & COMPANY ENVIRONMENTAL/ARCHEOLOGICAL CONSULTANTS   HUB
+Sub: K FRIESE & ASSOCIATES, LLC
+Sub: KIMLEY-HORN AND ASSOCIATES, INC.
+Sub: NANCY LEDBETTER & ASSOCIATES, INC.                        HUB     DBE
+Sub: QUIDDITY ENGINEERING, LLC
+Sub: TEXAS TRANSPORTATION SOLUTIONS, INC.                      HUB     DBE
+Sub: THE RIOS GROUP, INC.                                      HUB     DBE
+Sub: YELLOW ROSE MAPPING LLC                                   HUB     DBE
+Contract Nbr: 0000000000000000000015397                        Legacy # 365IDP5172
+Prime: HDR ENGINEERING, INC.                                                         7
+
+Sub: AGHA ENGINEERING LLC                                      HUB     DBE
+Sub: FORESIGHT PLANNING & ENGINEERING SERVICES, LLC            HUB     DBE
+Sub: GRAM TRAFFIC COUNTING, INC.                               HUB     DBE
+Sub: HVJ ASSOCIATES, INC.                                      HUB     DBE
+Sub: HVJ SOUTH CENTRAL TEXAS - M&J, INC.                       HUB     DBE
+Sub: KIMLEY-HORN AND ASSOCIATES, INC.
+Sub: LAMB-STAR ENGINEERING, LLC                                HUB     DBE
+Sub: MAESTAS & ASSOCIATES, LLC                                 HUB     DBE
+Sub: RODS SUBSURFACE UTILITY ENGINEERING INC.                  HUB     DBE
+Sub: SANCHEZ - SALAZAR & ASSOCIATES, LLC                       HUB     DBE
+Contract Nbr: 0000000000000000000015398                        Legacy # 365IDP5173
+Prime: KIMLEY-HORN AND ASSOCIATES, INC.                                              8
+
+Sub: AIG TECHNICAL SERVICES, LLC                               HUB     DBE
+Sub: ARS ENGINEERS, INCORPORATED                               HUB
+Sub: BOWMAN ENGINEERING & CONSULTING, INC.                     HUB     DBE
+Sub: EAST TEXAS TESTING LABORATORY, INC.                       HUB
+Sub: ENVIRONMENTAL RESEARCH GROUP, LLC                                 DBE
+Sub: GORRONDONA & ASSOCIATES, INC.                             HUB
+Sub: GRAM TRAFFIC NORTH TEXAS, INC.                            HUB     DBE
+Sub: LAMB-STAR ENGINEERING, LLC                                HUB     DBE
+Sub: MESA INTEGRATED SOLUTIONS, INC.                           HUB     DBE
+Sub: OTHON, INC.                                               HUB     DBE
+Sub: THE TRANSTEC GROUP, INC.                                  HUB     DBE
+Sub: YELLOW ROSE MAPPING LLC                                   HUB     DBE
+Responsive Firms
+Prime CP&Y, INC. DBA STV INFRASTRUCTURE                        9
+Prime BINKLEY & BARFIELD, INC.                                10
+Prime JACOBS ENGINEERING GROUP INC.                           11
+Prime AECOM TECHNICAL SERVICES, INC.                          12
+Prime ARDURRA GROUP, INC.                                     13
+Prime BURNS & MCDONNELL ENGINEERING COMPANY, INC.             14
+Prime WSB LLC                                                 15
+Prime QUIDDITY ENGINEERING, LLC                               16
+Prime THE ESTES GROUP, LLC                          HUB DBE   17
+Prime ATKINSREALIS USA INC.                                   18
+Prime PARKHILL, SMITH & COOPER, INC.                          19
+Prime FREESE AND NICHOLS, INC.                                20
+Prime AIG TECHNICAL SERVICES, LLC                   HUB DBE   21
+Prime BRIDGEFARMER & ASSOCIATES, INC.                         22
+

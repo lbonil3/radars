@@ -1,0 +1,46 @@
+https://www.txdot.gov/content/dam/docs/division/ppd/selected-consultants/fy2024/601ct0000005793.pdf
+                                         Selection Results
+                                                              Selection Date:    02/22/2024
+                                                      Solicitation Close Date:   02/01/2024
+
+
+ RFP Number: 601CT0000005793                                     Legacy #         504RFP5013
+ Total Value of all Contracts: $15,000,000.00                      Wave               2024-2
+ Process Type: Non Fed No Int DBE                                       Service Center for Divisions
+ Number of Contracts: 3
+ Number of Responsive Firms:     9
+ Number of Proposals Received:       9                                                           Rank
+Contract Nbr: 0000000000000000000014555                                    Legacy # 504IDP5013
+Prime: CDM SMITH INC.                                                                              1
+
+Sub: AIG TECHNICAL SERVICES, LLC                                           HUB       DBE
+Sub: ALLIANCE TRANSPORTATION GROUP, LLC
+Sub: BAEZ CONSULTING, LLC                                                  HUB       DBE
+Sub: GRAM TRAFFIC NORTH TEXAS, INC.                                        HUB       DBE
+Sub: PAPE-DAWSON CONSULTING ENGINEERS, LLC
+Sub: RESOURCE SYSTEMS GROUP, INC.
+Sub: TRAF-IQ, INC.                                                         HUB       DBE
+Contract Nbr: 0000000000000000000014556                                    Legacy # 504IDP5014
+Prime: KIMLEY-HORN AND ASSOCIATES, INC.                                                            2
+
+Sub: C&M ASSOCIATES, INC.                                                            DBE
+Sub: GRAM TRAFFIC NORTH TEXAS, INC.                                        HUB       DBE
+Sub: JACOBS ENGINEERING GROUP INC.
+Sub: OTHON, INC.                                                           HUB       DBE
+Contract Nbr: 0000000000000000000014557                                    Legacy # 504IDP5015
+Prime: JACOBS ENGINEERING GROUP INC.                                                               3
+
+Sub: BLUE DOOR STRATEGY LLC
+Sub: C J HENSCH & ASSOCIATES, INC.                                         HUB       DBE
+Sub: C&M ASSOCIATES, INC.                                                            DBE
+Sub: GRAM TRAFFIC NORTH TEXAS, INC.                                        HUB       DBE
+Sub: KIMLEY-HORN AND ASSOCIATES, INC.
+Sub: OTHON, INC.                                                           HUB       DBE
+Responsive Firms
+Prime OTHON, INC.                          HUB DBE   4
+Prime AECOM TECHNICAL SERVICES, INC.                 5
+Prime ALLIANCE TRANSPORTATION GROUP, LLC             6
+Prime WSP USA INC.                                   7
+Prime HDR ENGINEERING, INC.                          8
+Prime C&M ASSOCIATES, INC.                     DBE   9
+

@@ -1,0 +1,86 @@
+https://www.txdot.gov/content/dam/docs/division/ppd/selected-consultants/fy2023/601ct0000005473.pdf
+                                         Selection Results
+                                                              Selection Date:       02/27/2023
+                                                      Solicitation Close Date:      01/25/2023
+
+
+ RFP Number: 601CT0000005473                                     Legacy #           143RFP5003
+ Total Value of all Contracts: $50,000,000.00                      Wave                 2023-2
+ Process Type: Non Fed with Int HUB                                              Austin Service Center
+ Number of Contracts: 5
+ Number of Responsive Firms:     10
+ Number of Proposals Received:      10                                                             Rank
+Contract Nbr: 0000000000000000000013669                                    Legacy # 143IDP5003
+Prime: THE ESTES GROUP, LLC                                                 HUB        DBE           1
+
+Sub: ALLIANCE TRANSPORTATION GROUP, LLC
+Sub: BLANTON & ASSOCIATES, INC.
+Sub: Cambrian Environmental
+Sub: DANIELLE SKIDMORE CONSULTING, PLLC                                    HUB          DBE
+Sub: EDGE ENGINEEERING, PLLC                                               HUB          DBE
+Sub: HICKS & COMPANY ENVIRONMENTAL/ARCHEOLOGICAL CONSULTANTS               HUB
+Sub: MCGRAY AND MCGRAY LAND SURVEYORS, INC.                                HUB          DBE
+Sub: PAPE-DAWSON CONSULTING ENGINEERS, INC.
+Sub: RABA KISTNER, INC.
+Sub: RIFELINE, LLC                                                         HUB
+Sub: THE RIOS GROUP, INC.                                                  HUB          DBE
+Contract Nbr: 0000000000000000000013670                                    Legacy # 143IDP5004
+Prime: ATKINS NORTH AMERICA, INC.                                                                    2
+
+Sub: ALLIANCE TRANSPORTATION GROUP, LLC
+Sub: ARREDONDO, ZEPEDA & BRUNZ, LLC                                        HUB
+Sub: Cambrian Environmental
+Sub: HICKS & COMPANY ENVIRONMENTAL/ARCHEOLOGICAL CONSULTANTS               HUB
+Sub: HVJ SOUTH CENTRAL TEXAS - M&J, INC.                                   HUB          DBE
+Sub: K FRIESE & ASSOCIATES, INC.                                           HUB          DBE
+Sub: MESA INTEGRATED SOLUTIONS, INC.                                       HUB          DBE
+Sub: VOLKERT, INC.
+Contract Nbr: 0000000000000000000013671                                    Legacy # 143IDP5005
+Prime: HDR ENGINEERING, INC.                                                                         3
+Sub: AGUIRRE & FIELDS, LP
+Sub: BURGESS & NIPLE, INC.
+Sub: Cambrian Environmental
+Sub: FORESIGHT PLANNING & ENGINEERING SERVICES, LLC            HUB     DBE
+Sub: GRAM TRAFFIC COUNTING, INC.                               HUB     DBE
+Sub: HVJ SOUTH CENTRAL TEXAS - M&J, INC.                       HUB     DBE
+Sub: RIFELINE, LLC                                             HUB
+Sub: RODS SUBSURFACE UTILITY ENGINEERING INC.                  HUB     DBE
+Sub: RODS SURVEYING, INC.                                      HUB     DBE
+Sub: RUMMEL, KLEPPER & KAHL, LLP DBA RK&K
+Sub: SANCHEZ - SALAZAR & ASSOCIATES, LLC                       HUB     DBE
+Sub: THE ESTES GROUP, LLC                                      HUB     DBE
+Contract Nbr: 0000000000000000000013672                        Legacy # 143IDP5006
+Prime: PAPE-DAWSON CONSULTING ENGINEERS, INC.                                        4
+
+Sub: D&S ENGINEERING LABS, LLC                                 HUB
+Sub: FORESIGHT PLANNING & ENGINEERING SERVICES, LLC            HUB     DBE
+Sub: LJA ENGINEERING, INC.
+Sub: LJA PROGRAM MANAGEMENT, LLC                               HUB
+Sub: THE ESTES GROUP, LLC                                      HUB     DBE
+Sub: THE RIOS GROUP, INC.                                      HUB     DBE
+Sub: VRX INC.                                                  HUB     DBE
+Sub: WSP USA INC.
+Contract Nbr: 0000000000000000000013673                        Legacy # 143IDP5007
+Prime: LJA PROGRAM MANAGEMENT, LLC                             HUB                   5
+
+Sub: APPLIED RESEARCH ASSOCIATES, INC.
+Sub: BERG - OLIVER ASSOCIATES, INC.
+Sub: HICKS & COMPANY ENVIRONMENTAL/ARCHEOLOGICAL CONSULTANTS
+Sub: HORIZON ENVIRONMENTAL SERVICES, INC.
+Sub: HVJ SOUTH CENTRAL TEXAS - M&J, INC.                       HUB     DBE
+Sub: K FRIESE & ASSOCIATES, INC.                               HUB     DBE
+Sub: LJA ENGINEERING, INC.
+Sub: LONESTAR PROGRAM CONTROLS GROUP, LLC
+Sub: MALDONADO-BURKETT, LLP                                    HUB     DBE
+Sub: MCGRAY AND MCGRAY LAND SURVEYORS, INC.                    HUB     DBE
+Sub: PAPE-DAWSON CONSULTING ENGINEERS, INC.
+Sub: POZNECKI-CAMARILLO, LLC                                   HUB     DBE
+Sub: RUMMEL, KLEPPER & KAHL, LLP DBA RK&K
+Sub: TJ HUNTER ENGINEERING, INC.                               HUB     DBE
+Responsive Firms
+Prime CP&Y, INC.                                  6
+Prime H W Lochner, Inc.                           7
+Prime BGE, INC.                                   8
+Prime ARREDONDO, ZEPEDA & BRUNZ, LLC       HUB    9
+Prime JOHNSON, MIRMIRAN & THOMPSON, INC.         10
+

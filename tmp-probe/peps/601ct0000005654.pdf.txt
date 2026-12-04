@@ -1,0 +1,108 @@
+https://www.txdot.gov/content/dam/docs/division/ppd/selected-consultants/fy2023/601ct0000005654.pdf
+                                        Selection Results
+                                                              Selection Date:    09/18/2023
+                                                      Solicitation Close Date:   07/18/2023
+
+
+ RFP Number: 601CT0000005654                                     Legacy #        153RFP5005
+ Total Value of all Contracts: $42,000,000.00                      Wave              2023-4
+ Process Type: Fed with Int DBE                                         San Antonio Service Center
+ Number of Contracts: 6
+ Number of Responsive Firms:      28
+ Number of Proposals Received:     29                                                          Rank
+Contract Nbr: 0000000000000000000014158                                    Legacy # 153IDP5011
+Prime: CP&Y, INC.                                                                                1
+
+Sub: ATKINS NORTH AMERICA, INC.
+Sub: B2Z ENGINEERING, LLC                                                  HUB      DBE
+Sub: BROWNE ENGINEERING PARTNERS, CORPORATION
+Sub: CONSOR ENGINEERS, LLC
+Sub: LJA ENGINEERING, INC.
+Sub: MICHAEL BAKER INTERNATIONAL, INC.
+Sub: RABA KISTNER, INC.
+Sub: RJ RIVERA ASSOCIATES, INC.                                            HUB      DBE
+Sub: SANCHEZ - SALAZAR & ASSOCIATES, LLC                                   HUB      DBE
+Sub: THE RIOS GROUP, INC.                                                  HUB      DBE
+Contract Nbr: 0000000000000000000014161                                    Legacy # 153IDP5012
+Prime: RABA KISTNER, INC.                                                                        2
+
+Sub: ATLAS TECHNICAL CONSULTANTS LLC
+Sub: BASELINE CORPORATION
+Sub: BROWNE ENGINEERING PARTNERS, CORPORATION
+Sub: CONSOR ENGINEERS, LLC
+Sub: CP&Y, INC.
+Sub: FORESIGHT PLANNING & ENGINEERING SERVICES, LLC                        HUB      DBE
+Sub: FOSTER CM GROUP, INC.                                                          DBE
+Sub: G SYLVA, LLC                                                          HUB      DBE
+Sub: HVJ SOUTH CENTRAL TEXAS - M&J, INC.                                   HUB      DBE
+Sub: LAMB-STAR ENGINEERING, LLC                                            HUB      DBE
+Sub: VOLKERT, INC.
+Sub: WOOLPERT, INC.
+Contract Nbr: 0000000000000000000014163                                    Legacy # 153IDP5013
+Prime: ATLAS TECHNICAL CONSULTANTS LLC                                                           3
+Sub: AG3 GROUP, LLC                                             HUB     DBE
+Sub: ATKINS NORTH AMERICA, INC.
+Sub: FORESIGHT PLANNING & ENGINEERING SERVICES, LLC             HUB     DBE
+Sub: G SYLVA, LLC                                               HUB     DBE
+Sub: JACOBS ENGINEERING GROUP INC.
+Sub: RABA KISTNER, INC.
+Sub: SANCHEZ - SALAZAR & ASSOCIATES, LLC                        HUB     DBE
+Sub: THE RIOS GROUP, INC.                                       HUB     DBE
+Sub: TRANSYSTEMS CORPORATION DBA TRANSYSTEMS CORPORATION CONS
+Sub: VRX INC.                                                   HUB     DBE
+Contract Nbr: 0000000000000000000014159                         Legacy # 153IDP5014
+Prime: VRX INC.                                                 HUB    DBE            4
+
+Sub: ATKINS NORTH AMERICA, INC.
+Sub: ATLAS TECHNICAL CONSULTANTS LLC
+Sub: CDM SMITH INC.
+Sub: CIVILCORP, LLC                                             HUB     DBE
+Sub: HVJ SOUTH CENTRAL TEXAS - M&J, INC.                        HUB     DBE
+Sub: JACOBS ENGINEERING GROUP INC.
+Sub: MICHAEL BAKER INTERNATIONAL, INC.
+Sub: RJ RIVERA ASSOCIATES, INC.                                 HUB     DBE
+Sub: SAM-CONSTRUCTION SERVICES, LLC
+Sub: TAM CONSULTING SERVICES LLC                                HUB     DBE
+Contract Nbr: 0000000000000000000014160                         Legacy # 153IDP5015
+Prime: HNTB CORPORATION                                                               5
+
+Sub: ATLAS TECHNICAL CONSULTANTS LLC
+Sub: HVJ SOUTH CENTRAL TEXAS - M&J, INC.                        HUB     DBE
+Sub: MCGRAY AND MCGRAY LAND SURVEYORS, INC.                     HUB     DBE
+Sub: SANCHEZ - SALAZAR & ASSOCIATES, LLC                        HUB     DBE
+Sub: THE RIOS GROUP, INC.                                       HUB     DBE
+Contract Nbr: 0000000000000000000014164                         Legacy # 153IDP5016
+Prime: ATKINS NORTH AMERICA, INC.                                                     6
+
+Sub: ATLAS TECHNICAL CONSULTANTS LLC
+Sub: BROWNE ENGINEERING PARTNERS, CORPORATION
+Sub: CP&Y, INC.
+Sub: FOSTER CM GROUP, INC.                                              DBE
+Sub: HVJ SOUTH CENTRAL TEXAS - M&J, INC.                        HUB     DBE
+Sub: MICHAEL BAKER INTERNATIONAL, INC.
+Sub: VRX INC.                                                   HUB     DBE
+Short Listed Firms
+ Prime AECOM TECHNICAL SERVICES, INC.                        7
+ Prime LAMB-STAR ENGINEERING, LLC                 HUB DBE    8
+Responsive Firms
+Prime MICHAEL BAKER INTERNATIONAL, INC.                      9
+Prime CONSOR ENGINEERS, LLC                                 10
+Prime BGE, INC.                                             11
+Prime JACOBS ENGINEERING GROUP INC.                         12
+Prime JOHNSON, MIRMIRAN & THOMPSON, INC.                    13
+Prime H W Lochner, Inc.                                     14
+Prime VOLKERT, INC.                                         15
+Prime RS&H, INC.                                            16
+Prime B2Z ENGINEERING, LLC                        HUB DBE   17
+Prime BINKLEY & BARFIELD, INC.                              18
+Prime BRIDGEFARMER & ASSOCIATES, INC.                       19
+Prime GARVER, LLC                                           20
+Prime KCI TECHNOLOGIES, INC.                                21
+Prime CDM SMITH INC.                                        22
+Prime PAPE-DAWSON CONSULTING ENGINEERS, LLC                 23
+Prime SANCHEZ - SALAZAR & ASSOCIATES, LLC         HUB DBE   24
+Prime SAM-CONSTRUCTION SERVICES, LLC                        25
+Prime SIEGFRIED ENGINEERING & CONSTRUCTION, LLC   HUB DBE   26
+Prime CIVILCORP, LLC                              HUB DBE   27
+Prime AG3 GROUP, LLC                              HUB DBE   28
+

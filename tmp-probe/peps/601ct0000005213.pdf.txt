@@ -1,0 +1,100 @@
+https://www.txdot.gov/content/dam/docs/division/ppd/selected-consultants/fy2022/601ct0000005213.pdf
+                                         Selection Results
+                                                              Selection Date:     10/13/2022
+                                                      Solicitation Close Date:    08/26/2022
+
+
+ RFP Number: 601CT0000005213                                     Legacy #         122RFP5014
+ Total Value of all Contracts: $40,000,000.00                      Wave               2022-4
+ Process Type: Fed with Int DBE                                             Houston Service Center
+ Number of Contracts: 5
+ Number of Responsive Firms:      34
+ Number of Proposals Received:      34                                                         Rank
+Contract Nbr: 0000000000000000000013318                                    Legacy # 122IDP5001
+Prime: B2Z ENGINEERING, LLC                                                 HUB     DBE          1
+
+Sub: AECOM TECHNICAL SERVICES, INC.
+Sub: ATKINS NORTH AMERICA, INC.
+Sub: CDM SMITH INC.
+Sub: COBB, FENDLEY & ASSOCIATES, INC.
+Sub: CONCEPT DEVELOPMENT & PLANNING, LLC                                   HUB       DBE
+Sub: CONSOR ENGINEERS, LLC
+Sub: CP&Y, INC.
+Sub: HALFF ASSOCIATES, INC.
+Sub: LJA ENGINEERING, INC.
+Sub: SAM-CONSTRUCTION SERVICES, LLC
+Contract Nbr: 0000000000000000000013319                                    Legacy # 122IDP5002
+Prime: HNTB CORPORATION                                                                          2
+
+Sub: BINKLEY & BARFIELD, INC.
+Sub: CIVILCORP, LLC                                                        HUB       DBE
+Sub: Fronza & Francis
+Sub: HVJ ASSOCIATES, INC.                                                  HUB       DBE
+Sub: VERSA INFRASTRUCTURE LLC                                              HUB       DBE
+Contract Nbr: 0000000000000000000013320                                    Legacy # 122IDP5003
+Prime: IDCUS INC.                                                                                3
+Sub: AIG TECHNICAL SERVICES, LLC                 HUB     DBE
+Sub: BINKLEY & BARFIELD, INC.
+Sub: CIVILTECH ENGINEERING, INC.
+Sub: ENTECH CIVIL ENGINEERS, INC.                HUB
+Sub: FREESE AND NICHOLS, INC.
+Sub: GEOTEST ENGINEERING, INC.                   HUB     DBE
+Sub: INFRASTRUCTURE ASSOCIATES INC
+Sub: JACOBS ENGINEERING GROUP INC.
+Sub: KCI TECHNOLOGIES, INC.
+Sub: RODS SUBSURFACE UTILITY ENGINEERING INC.    HUB     DBE
+Sub: RODS SURVEYING, INC.                        HUB     DBE
+Sub: SIEGFRIED ENGINEERING & CONSTRUCTION, LLC   HUB     DBE
+Contract Nbr: 0000000000000000000013321          Legacy # 122IDP5004
+Prime: BGE, INC.                                                       4
+
+Sub: CDM SMITH INC.
+Sub: GEOTEST ENGINEERING, INC.                   HUB     DBE
+Sub: HVJ ASSOCIATES, INC.                        HUB     DBE
+Sub: VERSA INFRASTRUCTURE LLC                    HUB     DBE
+Contract Nbr: 0000000000000000000013322          Legacy # 122IDP5005
+Prime: CIVILTECH ENGINEERING, INC.                                     5
+
+Sub: AGHA ENGINEERING LLC                        HUB     DBE
+Sub: BINKLEY & BARFIELD, INC.
+Sub: COBB, FENDLEY & ASSOCIATES, INC.
+Sub: CONSOR ENGINEERS, LLC
+Sub: ENTECH CIVIL ENGINEERS, INC.                HUB
+Sub: GAUGE ENGINEERING, LLC
+Sub: HR GREEN, INC.
+Sub: IDCUS INC.
+Sub: OTHON, INC.                                 HUB     DBE
+Sub: RABA KISTNER, INC.
+Sub: VOLKERT, INC.
+Short Listed Firms
+ Prime AECOM TECHNICAL SERVICES, INC.                        6
+ Prime JACOBS ENGINEERING GROUP INC.                         7
+ Prime CDM SMITH INC.                                        8
+Responsive Firms
+Prime CONSOR ENGINEERS, LLC                                  9
+Prime CP&Y, INC.                                            10
+Prime COBB, FENDLEY & ASSOCIATES, INC.                      11
+Prime SIEGFRIED ENGINEERING & CONSTRUCTION, LLC   HUB DBE   12
+Prime HDR ENGINEERING, INC.                                 13
+Prime H W Lochner, Inc.                                     14
+Prime VOLKERT, INC.                                         15
+Prime HALFF ASSOCIATES, INC.                                16
+Prime FREESE AND NICHOLS, INC.                              17
+Prime ATKINS NORTH AMERICA, INC.                            18
+Prime IEA INC.                                    HUB DBE   19
+Prime HR GREEN, INC.                                        20
+Prime RABA KISTNER, INC.                                    21
+Prime BINKLEY & BARFIELD, INC.                              22
+Prime SAM-CONSTRUCTION SERVICES, LLC                        23
+Prime LJA ENGINEERING, INC.                                 24
+Prime OTHON, INC.                                 HUB DBE   25
+Prime VRX INC.                                    HUB DBE   26
+Prime ECM INTERNATIONAL, INC.                               27
+Prime RS&H, INC.                                            28
+Prime CIVILCORP, LLC                              HUB DBE   29
+Prime ATLAS TECHNICAL CONSULTANTS LLC                       30
+Prime LONESTAR PROGRAM CONTROLS GROUP, LLC                  31
+Prime S & B Infrastructure, Ltd.                            32
+Prime HUITT-ZOLLARS, INC.                                   33
+Prime ATSER LP                                    HUB DBE   34
+

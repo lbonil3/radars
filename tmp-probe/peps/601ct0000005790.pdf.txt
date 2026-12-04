@@ -1,0 +1,99 @@
+https://www.txdot.gov/content/dam/docs/division/ppd/selected-consultants/fy2024/601ct0000005790.pdf
+                                        Selection Results
+                                                                 Selection Date:     02/16/2024
+                                                         Solicitation Close Date:    01/31/2024
+
+
+ RFP Number: 601CT0000005790                                        Legacy #         384RFP5001
+ Total Value of all Contracts: $40,000,000.00                         Wave               2024-2
+ Process Type: Non Fed No Int HUB                                         Service Center for Divisions
+ Number of Contracts: 8
+ Number of Responsive Firms:          13
+ Number of Responses Received:        13                                                           Rank
+
+Contract Nbr: 0000000000000000000014531                                       Legacy # 384IDP5001
+Prime: LOCKWOOD, ANDREWS & NEWNAM, INC.                                                              1
+
+Sub: ASAKURA ROBINSON COMPANY, LLC                                            HUB       DBE
+Sub: EAST TEXAS TESTING LABORATORY, INC.                                      HUB
+Sub: GORRONDONA & ASSOCIATES, INC.                                            HUB
+Sub: JQ INFRASTRUCTURE, LLC                                                   HUB       DBE
+Sub: LYNN CLARK ASSOCIATES, INC. DBA LCA ENVIRONMENTAL, INC.                  HUB       DBE
+Sub: MEZA ENGINEERING, INCORPORATED                                           HUB       DBE
+Sub: REY DE LA REZA AIA ARCHITECTS, INC.                                      HUB       DBE
+Sub: THE RIOS GROUP, INC.                                                     HUB       DBE
+Contract Nbr: 0000000000000000000014532                                       Legacy # 384IDP5002
+Prime: KCI TECHNOLOGIES, INC.                                                                        2
+
+Sub: ATLAS TECHNICAL CONSULTANTS LLC
+Sub: HVJ ASSOCIATES, INC.                                                     HUB       DBE
+Sub: Moose Engineers, LLC
+Sub: PARKHILL, SMITH & COOPER, INC.
+Sub: REY DE LA REZA AIA ARCHITECTS, INC.                                      HUB       DBE
+Sub: Summit Geomatics, Inc                                                    HUB
+Sub: TERRACON CONSULTANTS, INC.
+Sub: THE RIOS GROUP, INC.                                                     HUB       DBE
+Sub: UNINTECH CONSULTING ENGINEERS, INC                                       HUB       DBE
+Contract Nbr: 0000000000000000000014533                                       Legacy # 384IDP5003
+Prime: AECOM TECHNICAL SERVICES, INC.                                                                3
+
+Sub: ASAKURA ROBINSON COMPANY, LLC                                            HUB       DBE
+Sub: BAIN MEDINA BAIN, INC.                                                   HUB
+Sub: BEYOND ENGINEERING AND TESTING, LLC                                      HUB       DBE
+Sub: HVJ ASSOCIATES, INC.                                                     HUB       DBE
+Sub: LYNN CLARK ASSOCIATES, INC. DBA LCA ENVIRONMENTAL, INC.                  HUB       DBE
+Contract Nbr: 0000000000000000000014534                                       Legacy # 384IDP5004
+Prime: JOHNSON & PACE INCORPORATED                                             HUB                   4
+Sub: BRADY ENVIRONMENTAL SERVICES, INC.                        HUB
+Sub: EAST TEXAS TESTING LABORATORY, INC.                       HUB
+Sub: HUITT-ZOLLARS, INC.
+Sub: RESTL ENGINEERS TX LLC                                    HUB     DBE
+Sub: SURVEYING AND MAPPING, LLC
+
+Contract Nbr: 0000000000000000000014535                        Legacy # 384IDP5005
+Prime: WGI, INC.                                                                     5
+
+Sub: AUTOARCH ARCHITECTS, LLC                                  HUB     DBE
+Sub: DOUCET & ASSOCIATES, INC.                                 HUB
+Sub: GESSNER ENGINEERING, LLC                                  HUB
+Sub: HVJ ASSOCIATES, INC.                                      HUB     DBE
+Sub: KLEINFELDER, INC.
+Sub: LONESTAR STATE ENVIRONMENTAL SERVICES, LP                 HUB     DBE
+Contract Nbr: 0000000000000000000014536                        Legacy # 384IDP5006
+Prime: JOHNSON, MIRMIRAN & THOMPSON, INC.                                            6
+
+Sub: ATLAS TECHNICAL CONSULTANTS LLC
+Sub: ENCOTECH ENGINEERING CONSULTANTS, INC.
+Sub: GESSNER ENGINEERING, LLC                                  HUB
+Sub: MWM DESIGN GROUP, INC.                                    HUB
+Sub: PARKHILL, SMITH & COOPER, INC.
+Sub: SUNLAND GROUP, INC.                                       HUB     DBE
+Sub: THE RIOS GROUP, INC.                                      HUB     DBE
+Contract Nbr: 0000000000000000000014537                        Legacy # 384IDP5007
+Prime: ENCOTECH ENGINEERING CONSULTANTS, INC.                                        7
+
+Sub: ARIAS & ASSOCIATES, INC.                                  HUB     DBE
+Sub: HDR ENGINEERING, INC.
+Sub: HUITT-ZOLLARS, INC.
+Sub: KIMLEY-HORN AND ASSOCIATES, INC.
+Sub: LYNN CLARK ASSOCIATES, INC. DBA LCA ENVIRONMENTAL, INC.
+Sub: MCGRAY AND MCGRAY LAND SURVEYORS, INC.                    HUB     DBE
+Sub: PAPE-DAWSON CONSULTING ENGINEERS, LLC
+Sub: SUNLAND GROUP, INC.                                       HUB     DBE
+Sub: SUNLAND GROUP, INC.                                       HUB     DBE
+Sub: THE RIOS GROUP, INC.                                      HUB     DBE
+Contract Nbr: 0000000000000000000014538                        Legacy # 384IDP5008
+Prime: HUITT-ZOLLARS, INC.                                                           8
+
+Sub: CONCEPT ENGINEERS, INC.                                   HUB     DBE
+Sub: HVJ ASSOCIATES, INC.                                      HUB     DBE
+Sub: LONESTAR STATE ENVIRONMENTAL SERVICES, LP                 HUB     DBE
+Sub: RILEY MOUNTAIN ENGINEERING, LLC
+Sub: RODS SUBSURFACE UTILITY ENGINEERING INC.                  HUB     DBE
+Responsive Firms
+Prime HMG & ASSOCIATES, INC.            9
+Prime PARKHILL, SMITH & COOPER, INC.   10
+Prime BARTLETT & WEST, INC.            11
+Prime CYNTERGY AEC LLC                 12
+Prime GARVER, LLC                      13
+

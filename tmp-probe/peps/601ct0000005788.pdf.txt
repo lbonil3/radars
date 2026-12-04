@@ -1,0 +1,52 @@
+https://www.txdot.gov/content/dam/docs/division/ppd/selected-consultants/fy2024/601ct0000005788.pdf
+                                        Selection Results
+                                                              Selection Date:    07/29/2024
+                                                      Solicitation Close Date:   06/24/2024
+
+
+ RFP Number: 601CT0000005788                                     Legacy #         504RFP5100
+ Total Value of all Contracts: $40,000,000.00                      Wave               2024-4
+ Process Type: Fed with Int DBE                                         Service Center for Divisions
+ Number of Contracts: 3
+ Number of Responsive Firms:           6
+ Number of Responses Received:         6                                                         Rank
+
+
+Contract Nbr: 0000000000000000000014980                                    Legacy # 504IDP5100
+Prime: AECOM TECHNICAL SERVICES, INC.                                                              1
+
+Sub: BOWMAN ENGINEERING & CONSULTING, INC.
+Sub: CDM SMITH INC.
+Sub: Flick Strategy Group, LLC
+Sub: KLEINMAN CONSULTANTS, P.L.L.C.                                        HUB       DBE
+Sub: MICHAEL BAKER INTERNATIONAL, INC.
+Sub: NOVUS INTEGRATED TECHNOLOGY SOLUTIONS LLC                             HUB       DBE
+Sub: OTHON, INC.                                                           HUB       DBE
+Sub: Wiljan Consulting LLC
+Contract Nbr: 0000000000000000000014981                                    Legacy # 504IDP5101
+Prime: HNTB CORPORATION                                                                            2
+
+Sub: ARCADIS U.S., INC.
+Sub: BLANTON & ASSOCIATES, INC.
+Sub: C&M ASSOCIATES, INC.                                                            DBE
+Sub: CAMBRIDGE SYSTEMATICS, INC.
+Sub: CPCS TRANSCOM INC
+Sub: FORESIGHT PLANNING & ENGINEERING SERVICES, LLC                        HUB       DBE
+Sub: GARVER, LLC
+Sub: ITERIS, INC.
+Sub: MONARCH GLOBAL STRATEGIES LLC
+Sub: TRANSCEND ENGINEERS & PLANNERS, LLC                                   HUB       DBE
+Sub: WSP USA INC.
+Contract Nbr: 0000000000000000000014982                                    Legacy # 504IDP5102
+Prime: HDR ENGINEERING, INC.                                                                       3
+
+Sub: B2Z ENGINEERING, LLC                                                  HUB       DBE
+Sub: BGE, INC.
+Sub: CPCS TRANSCOM INC
+Sub: NOVUS INTEGRATED TECHNOLOGY SOLUTIONS LLC                             HUB       DBE
+Sub: TRANSCEND ENGINEERS & PLANNERS, LLC                                   HUB       DBE
+Responsive Firms
+Prime JACOBS ENGINEERING GROUP INC.      4
+Prime KIMLEY-HORN AND ASSOCIATES, INC.   5
+Prime STANTEC CONSULTING SERVICES INC.   6
+

@@ -1,0 +1,44 @@
+https://www.txdot.gov/content/dam/docs/division/ppd/selected-consultants/fy2027/601ct0000006546.docx
+
+Selection Results for RFP Number
+601CT0000006546 (487RFP5008)
+Solicitation Information
+Selection Date: 10/26/2026
+Solicitation Close Date: 10/06/2026
+Fiscal Year: 2027
+Wave: 1
+Process Type: Non-Federal No Interview Historically Underutilized Business
+Service Center: Service Center for Divisions
+Total Value of all Contracts: $12,000,000.00
+Number of Contracts: 3
+Number of Responsive Firms: 7
+Number of Responses Received: 10
+Selected Firm Information
+Contract 0000000000000000000016765
+Legacy Number: 487IDP5008
+Prime Firm Name: HDR ENGINEERING, INC.
+
+Selected Firm Information
+Contract 0000000000000000000016766
+Legacy Number: 487IDP5009
+Prime Firm Name: AECOM TECHNICAL SERVICES, INC.
+Selected Firm Information
+Contract 0000000000000000000016767
+Legacy Number: 487IDP5010
+Prime Firm Name: WSP USA INC.
+Subproviders:
+BEYOND ENGINEERING AND TESTING, LLC
+BURGESS & NIPLE, INC.
+PAPE-DAWSON CONSULTING ENGINEERS, LLC
+Responsive Firms
+Rank
+	Name
+	4
+	MICHAEL BAKER INTERNATIONAL, INC.
+	5
+	RUMMEL, KLEPPER & KAHL, LLP DBA RK&K
+	6
+	HNTB CORPORATION
+	7
+	BURGESS & NIPLE, INC.
+	

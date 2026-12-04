@@ -1,0 +1,71 @@
+https://www.txdot.gov/content/dam/docs/division/ppd/selected-consultants/fy2026/601ct0000006434.docx
+
+Selection Results for RFP Number
+601CT0000006434
+Solicitation Information
+Selection Date: 04/29/2026
+Solicitation Close Date: 04/06/2026
+Fiscal Year: 2026
+Wave: 3
+Process Type: Non Federal No Interview Historically Underutilized Business
+Service Center: Service Center for Divisions
+Total Value of all Contracts:  $6,000,000.00
+Number of Contracts: 3
+Number of Responsive Firms: 14
+Number of Responses Received:  14
+Selected Firm Information
+Contract Number: 0000000000000000000016454
+Legacy Number: 476IDP8002
+Prime Firm Name: SECORD & LEBOW ARCHITECTS, LLP
+Subproviders:
+BAIRD, HAMPTON & BROWN, INC.
+CIRCLE V LANDSCAPE ARCHITECTURE, LLC
+ECKERMANN ENGINEERING, INC.
+HALFF ASSOCIATES, INC.
+HDR ENGINEERING, INC.
+TERRACON CONSULTANTS, INC.
+Selected Firm Information
+Contract Number: 0000000000000000000016455
+Legacy Number: 476IDP8003
+Prime Firm Name: ATKINSREALIS USA INC.
+Subproviders:
+DCCM Infrastructure, Inc.
+ENCOTECH ENGINEERING CONSULTANTS, INC.
+HVJ ASSOCIATES, INC.
+KCI TECHNOLOGIES, INC.
+LANDTECH, INC.
+Selected Firm Information
+Contract Number: 0000000000000000000016456
+Legacy Number: 476IDP8004
+Prime Firm Name: LOPEZ SALAS ARCHITECTS, INC.
+Subproviders:
+BAIN MEDINA BAIN, INC.
+Dunaway Associates, LLC
+ENCOTECH ENGINEERING CONSULTANTS, INC.
+HALFF ASSOCIATES, INC.
+Responsive Firms
+Rank
+	Name
+	4
+	MICHAEL BAKER INTERNATIONAL, INC.
+	5
+	FREESE AND NICHOLS, INC.
+	6
+	LOCKWOOD, ANDREWS & NEWNAM, INC.
+	7
+	HUITT-ZOLLARS, INC.
+	8
+	HDR ENGINEERING, INC.
+	9
+	CDM SMITH INC.
+	10
+	HADDON+COWAN ARCHITECTS, L.L.C.
+	11
+	GARVER, LLC
+	12
+	PARKHILL, SMITH & COOPER, INC.
+	13
+	MARMON MOK, LP
+	14
+	RICHTER ASSOCIATES, ARCHITECTS INCORPORATED
+	

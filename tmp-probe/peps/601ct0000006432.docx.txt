@@ -1,0 +1,71 @@
+https://www.txdot.gov/content/dam/docs/division/ppd/selected-consultants/fy2026/601ct0000006432.docx
+
+Selection Results for RFP Number
+601CT0000006432
+Solicitation Information
+Selection Date: 05/22/2026
+Solicitation Close Date: 04/03/2026
+Fiscal Year:2026
+Wave:3
+Process Type: Federal with Interview Disadvantaged Business Enterprise
+Service Center: Central Service Center
+Total Value of all Contracts:  TO BE NEGOTIATED
+Number of Contracts: 1
+Number of Responsive Firms: 21
+Number of Responses Received:  22
+Selected Firm Information
+Contract Number: 0000000000000000000016512
+Legacy Number: 136SDP5001
+Prime Firm Name: RS&H, INC.
+Subproviders:
+AVILES ENGINEERING CORPORATION
+GEOTERRA SURVEYING & MAPPING LLC
+HDR ENGINEERING, INC.
+VRX INC.
+Short Listed Firms
+Rank
+	Name
+	2
+	LJA ENGINEERING, INC.
+	3
+	VOLKERT, INC.
+	Responsive Firms
+Rank
+	Name
+	4
+	TTL, INC.
+	5
+	Infrastructure Consulting & Engineering, LLC
+	6
+	H W LOCHNER, INC.
+	7
+	VRX INC.
+	8
+	RABA KISTNER, INC.
+	9
+	BEYOND ENGINEERING AND TESTING, LLC
+	10
+	Consor North America, Inc.
+	11
+	JOHNSON, MIRMIRAN & THOMPSON, INC.
+	12
+	TAM CONSULTING SERVICES LLC
+	13
+	JACOBS ENGINEERING GROUP INC.
+	14
+	ESP ASSOCIATES, INC.
+	15
+	IEA INC.
+	16
+	SAM-CONSTRUCTION SERVICES, LLC
+	17
+	COBB, FENDLEY & ASSOCIATES, INC.
+	18
+	MICHAEL BAKER INTERNATIONAL, INC.
+	19
+	BRIDGEFARMER & ASSOCIATES, INC.
+	20
+	TLC ENGINEERING, INC.
+	21
+	HILL INTERNATIONAL, INC.
+	

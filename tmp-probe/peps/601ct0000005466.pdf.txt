@@ -1,0 +1,70 @@
+https://www.txdot.gov/content/dam/docs/division/ppd/selected-consultants/fy2023/601ct0000005466.pdf
+                                         Selection Results
+                                                              Selection Date:     03/09/2023
+                                                      Solicitation Close Date:    02/15/2023
+
+
+ RFP Number: 601CT0000005466                                     Legacy #         473RFP5002
+ Total Value of all Contracts: $7,500,000.00                       Wave               2023-2
+ Process Type: Non Fed No Int HUB                                      Service Center for Divisions
+ Number of Contracts: 5
+ Number of Responsive Firms:     15
+ Number of Proposals Received:      15                                                          Rank
+Contract Nbr: 0000000000000000000013690                                    Legacy # 473IDP5002
+Prime: THE TRANSTEC GROUP, INC                                                                    1
+
+Sub: ATLAS TECHNICAL CONSULTANTS LLC
+Sub: BEYOND ENGINEERING AND TESTING, LLC                                   HUB       DBE
+Sub: FLORES GEOTECHNICAL, LLC                                              HUB       DBE
+Sub: HVJ ASSOCIATES, INC.                                                  HUB       DBE
+Sub: RABA KISTNER, INC.
+Sub: RODRIGUEZ ENGINEERING LABORATORIES LLC                                HUB       DBE
+Sub: TERRACON CONSULTANTS, INC.
+Contract Nbr: 0000000000000000000013686                                    Legacy # 473IDP5003
+Prime: TERRACON CONSULTANTS, INC.                                                                 2
+
+Sub: FLORES GEOTECHNICAL, LLC                                              HUB       DBE
+Sub: PAVEMENT SYSTEMS ENGINEERING PLLC
+Sub: THE TRANSTEC GROUP, INC
+Sub: TOLUNAY-WONG ENGINEERS, INC.                                          HUB
+Contract Nbr: 0000000000000000000013867                                    Legacy # 473IDP5004
+Prime: ATLAS TECHNICAL CONSULTANTS LLC                                                            3
+
+Sub: APPLIED RESEARCH ASSOCIATES, INC.
+Sub: PAVEMENT SYSTEMS ENGINEERING PLLC
+Sub: RODRIGUEZ ENGINEERING LABORATORIES LLC                                HUB       DBE
+Sub: THE TRANSTEC GROUP, INC
+Contract Nbr: 0000000000000000000013688                                    Legacy # 473IDP5005
+Prime: BEYOND ENGINEERING AND TESTING, LLC                                  HUB     DBE           4
+
+Sub: APPLIED RESEARCH ASSOCIATES, INC.
+Sub: CORSAIR CONSULTING LLC                                                HUB       DBE
+Sub: FLORES GEOTECHNICAL, LLC                                              HUB       DBE
+Sub: HVJ ASSOCIATES, INC.                                                  HUB       DBE
+Sub: THE TRANSTEC GROUP, INC
+ Contract Nbr: 0000000000000000000013691          Legacy # 473IDP5006
+ Prime: APPLIED RESEARCH ASSOCIATES, INC.                               5
+
+Sub: ARIAS & ASSOCIATES, INC.                     HUB     DBE
+Sub: ATLAS TECHNICAL CONSULTANTS LLC
+Sub: BEYOND ENGINEERING AND TESTING, LLC          HUB     DBE
+Sub: FLORES GEOTECHNICAL, LLC                     HUB     DBE
+Sub: RABA KISTNER, INC.
+Sub: TERRACON CONSULTANTS, INC.
+Sub: VRX INC.                                     HUB     DBE
+
+
+
+
+Responsive Firms
+Prime CORSAIR CONSULTING LLC                             HUB DBE            6
+Prime HVJ ASSOCIATES, INC.                               HUB DBE            7
+Prime FUGRO USA LAND, INC.                                                  8
+Prime KENALL GEO, LLC                                                       9
+Prime RABA KISTNER, INC.                                                10
+Prime FLORES GEOTECHNICAL, LLC                           HUB DBE        11
+Prime D&S ENGINEERING LABS, LLC                          HUB            12
+Prime WSP USA ENVIRONMENT & INFRASTRUCTURE INC.                         13
+Prime LJA ENGINEERING, INC.                                             14
+Prime ATSER LP                                           HUB DBE        15
+

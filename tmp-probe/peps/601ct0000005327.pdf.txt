@@ -1,0 +1,47 @@
+https://www.txdot.gov/content/dam/docs/division/ppd/selected-consultants/fy2023/601ct0000005327.pdf
+                                         Selection Results
+                                                              Selection Date:    11/16/2022
+                                                      Solicitation Close Date:   10/31/2022
+
+
+ RFP Number: 601CT0000005327                                     Legacy #        583RFP5002
+ Total Value of all Contracts: $12,000,000.00                      Wave              2023-1
+ Process Type: Non Fed No Int HUB                                      Service Center for Divisions
+ Number of Contracts: 3
+ Number of Responsive Firms:     12
+ Number of Proposals Received:      12                                                          Rank
+Contract Nbr: 0000000000000000000013416                                    Legacy # 583IDP5002
+Prime: AECOM TECHNICAL SERVICES, INC.                                                             1
+
+Sub: AU+ENGINEERING LLC
+Sub: ENTHEOS ENGINEERING PLLC                                              HUB      DBE
+Sub: STEVENS TECHNICAL SERVICES, INC.                                      HUB      DBE
+Contract Nbr: 0000000000000000000013417                                    Legacy # 583IDP5003
+Prime: KIMLEY-HORN AND ASSOCIATES, INC.                                                           2
+
+Sub: ARCADIS U.S., INC.
+Sub: MALDONADO-BURKETT, LLP                                                HUB      DBE
+Sub: STEVENS TECHNICAL SERVICES, INC.                                      HUB      DBE
+Sub: TRAF-IQ, INC.                                                         HUB      DBE
+Contract Nbr: 0000000000000000000013418                                    Legacy # 583IDP5004
+Prime: DKS ASSOCIATES                                                                             3
+
+Sub: C J HENSCH & ASSOCIATES, INC.                                         HUB      DBE
+Sub: ICF INCORPORATED L.L.C.
+Sub: ITERIS, INC.
+Sub: JM ENGINEERING, LLC
+Sub: STV INCORPORATED
+Sub: SV TRAFFIC, LLC                                                       HUB
+Sub: WSP USA ENVIRONMENT & INFRASTRUCTURE INC.
+Sub: WSP USA INC.
+Responsive Firms
+Prime ARCADIS U.S., INC.                                4
+Prime ATKINS NORTH AMERICA, INC.                        5
+Prime WSP USA INC.                                      6
+Prime BGE, INC.                                         7
+Prime HDR ENGINEERING, INC.                             8
+Prime STEVENS TECHNICAL SERVICES, INC.       HUB DBE    9
+Prime HALFF ASSOCIATES, INC.                           10
+Prime RUMMEL, KLEPPER & KAHL, LLP DBA RK&K             11
+Prime OLSSON, INC.                                     12
+

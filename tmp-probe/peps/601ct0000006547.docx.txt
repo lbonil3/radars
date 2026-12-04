@@ -1,0 +1,37 @@
+https://www.txdot.gov/content/dam/docs/division/ppd/selected-consultants/fy2027/601ct0000006547.docx
+
+Selection Results for RFP 601CT0000006547 (587IDP5001)
+Solicitation Information
+Selection Date: 10/21/2026
+Solicitation Close Date: 10/01/2026
+Wave: 2027
+Wave: 1
+Process Type: Non-Federal No Interview Disadvantaged Business Enterprise
+Service Center: Service Center for Divisions
+Total Value of all Contracts: $5,000,000.00
+Number of Contracts: 1
+Number of Responsive Firms: 5
+Number of Responses Received: 5
+Selected Firm Information
+Contract 0000000000000000000016761
+Legacy Number: 587IDP5001
+Prime Firm Name: MICHAEL BAKER INTERNATIONAL, INC.
+
+Subproviders:
+BUREAU VERITAS NORTH AMERICA, INC.
+BURGESS & NIPLE, INC.
+GEORGE BUTLER ASSOCIATES, INC.
+KIMLEY-HORN AND ASSOCIATES, INC.
+Setu Engineering, PLLC
+Responsive Firms
+Rank
+	Name
+	2
+	HNTB CORPORATION
+	3
+	VRX INC.
+	4
+	LJA ENGINEERING, INC.
+	5
+	AECOM TECHNICAL SERVICES, INC.
+	

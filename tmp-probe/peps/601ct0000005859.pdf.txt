@@ -1,0 +1,60 @@
+https://www.txdot.gov/content/dam/docs/division/ppd/selected-consultants/fy2024/601ct0000005859.pdf
+                                         Selection Results
+                                                              Selection Date:     05/20/2024
+                                                      Solicitation Close Date:    04/11/2024
+
+
+ RFP Number: 601CT0000005859                                     Legacy #         024RFP5011
+ Total Value of all Contracts: $30,000,000.00                      Wave               2024-3
+ Process Type: Non Fed with Int HUB                                      Fort Worth Service Center
+ Number of Contracts: 3
+ Number of Responsive Firms:     8
+ Number of Proposals Received:       8                                                         Rank
+Contract Nbr: 0000000000000000000014801                                    Legacy # 024IDP5011
+Prime: HNTB CORPORATION                                                                          1
+
+Sub: ALLIANCE GEOTECHNICAL GROUP, INC.                                              DBE
+Sub: GORRONDONA & ASSOCIATES, INC.                                         HUB
+Sub: MALDONADO-BURKETT, LLP                                                HUB      DBE
+Sub: OMEGA ENGINEERS, INC.
+Sub: OTHON, INC.                                                           HUB      DBE
+Sub: SOLARAY ENGINEERING, INC.                                             HUB      DBE
+Sub: TEAGUE NALL AND PERKINS, INC.
+Sub: THE RIOS GROUP, INC.                                                  HUB      DBE
+Contract Nbr: 0000000000000000000014802                                    Legacy # 024IDP5012
+Prime: CONSOR ENGINEERS, LLC                                                                     2
+
+Sub: ARS ENGINEERS, INCORPORATED                                           HUB
+Sub: BRIDGEFARMER & ASSOCIATES, INC.
+Sub: CYPRESS ENVIRONMENTAL CONSULTING LLC                                  HUB      DBE
+Sub: DALLAS AERIAL SURVEYS, INC.                                           HUB      DBE
+Sub: GAUGE ENGINEERING, LLC
+Sub: HICKS & COMPANY ENVIRONMENTAL/ARCHEOLOGICAL CONSULTANTS               HUB
+Sub: HVJ NORTH TEXAS-CHELLIAH CONSULTANTS, INC.                            HUB      DBE
+Sub: OMEGA ENGINEERS, INC.                                                 HUB      DBE
+Sub: OTHON, INC.                                                           HUB      DBE
+Sub: SOLARAY ENGINEERING, INC.                                             HUB      DBE
+Sub: THE TRANSTEC GROUP, INC.                                              HUB      DBE
+Contract Nbr: 0000000000000000000014803                                    Legacy # 024IDP5013
+Prime: LJA PROGRAM MANAGEMENT, LLC                                          HUB                  3
+Sub: APPLIED RESEARCH ASSOCIATES, INC.
+Sub: BARTLETT & WEST, INC.
+Sub: GEOTEST ENGINEERING, INC.                 HUB   DBE
+Sub: INTEGRATED ENVIRONMENTAL SOLUTIONS, LLC   HUB   DBE
+Sub: LAMB-STAR ENGINEERING, LLC                HUB   DBE
+Sub: LJA ENGINEERING, INC.
+Sub: LJA ENVIRONMENTAL SERVICES, LLC
+Sub: LONESTAR PROGRAM CONTROLS GROUP, LLC
+Sub: OTHON, INC.                               HUB   DBE
+Sub: PAPE-DAWSON CONSULTING ENGINEERS, LLC
+Sub: THE ESTES GROUP, LLC                      HUB   DBE
+Sub: THE RIOS GROUP, INC.                      HUB   DBE
+Sub: TJ HUNTER ENGINEERING, INC.               HUB   DBE
+Short Listed Firms
+ Prime AECOM TECHNICAL SERVICES, INC.                      4
+ Prime JOHNSON, MIRMIRAN & THOMPSON, INC.                  5
+ Prime GAUGE ENGINEERING, LLC                              6
+Responsive Firms
+Prime H W LOCHNER, INC.                                    7
+Prime PARSONS TRANSPORTATION GROUP INC.                    8
+

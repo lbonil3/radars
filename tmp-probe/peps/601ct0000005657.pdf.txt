@@ -1,0 +1,45 @@
+https://www.txdot.gov/content/dam/docs/division/ppd/selected-consultants/fy2023/601ct0000005657.pdf
+                                         Selection Results
+                                                              Selection Date:    08/28/2023
+                                                      Solicitation Close Date:   08/02/2023
+
+
+ RFP Number: 601CT0000005657                                     Legacy #        833RFP5001
+ Total Value of all Contracts: $30,000,000.00                      Wave              2023-4
+ Process Type: Fed No Int DBE                                          Service Center for Divisions
+ Number of Contracts: 3
+ Number of Responsive Firms:     4
+ Number of Proposals Received:       4                                                          Rank
+Contract Nbr: 0000000000000000000014121                                    Legacy # 833IDP5001
+Prime: TRANSYSTEMS CORPORATION DBA TRANSYSTEMS CORPORATION CONSULTA                               1
+
+Sub: AECOM TECHNICAL SERVICES, INC.
+Sub: ALLIANCE TRANSPORTATION GROUP, LLC
+Sub: CDM SMITH INC.
+Sub: CIVILCORP, LLC                                                        HUB      DBE
+Sub: POZNECKI-CAMARILLO, LLC                                               HUB      DBE
+Sub: RODS SURVEYING, INC.                                                  HUB      DBE
+Sub: SANCHEZ - SALAZAR & ASSOCIATES, LLC                                   HUB      DBE
+Sub: SURVWEST, LLC
+Sub: TRANSCEND ENGINEERS & PLANNERS, LLC                                   HUB      DBE
+Contract Nbr: 0000000000000000000014122                                    Legacy # 833IDP5002
+Prime: HDR ENGINEERING, INC.                                                                      2
+
+Sub: ALFRED BENESCH & COMPANY
+Sub: ALLIANCE TRANSPORTATION GROUP, LLC
+Sub: ARS ENGINEERS, INCORPORATED                                           HUB
+Sub: CIVILCORP, LLC                                                        HUB      DBE
+Sub: KIMLEY-HORN AND ASSOCIATES, INC.
+Sub: SURVEYING AND MAPPING, LLC
+Sub: TRANSCEND ENGINEERS & PLANNERS, LLC                                   HUB      DBE
+Contract Nbr: 0000000000000000000014123                                    Legacy # 833IDP5003
+Prime: HNTB CORPORATION                                                                           3
+
+Sub: ALFRED BENESCH & COMPANY
+Sub: BOWMAN ENGINEERING & CONSULTING, INC.                                 HUB      DBE
+Sub: COBB, FENDLEY & ASSOCIATES, INC.
+Sub: GRADIENT GROUP, LLC                                                   HUB
+Sub: MCGRAY AND MCGRAY LAND SURVEYORS, INC.                                HUB      DBE
+Responsive Firms
+Prime BRIDGEFARMER & ASSOCIATES, INC.   4
+

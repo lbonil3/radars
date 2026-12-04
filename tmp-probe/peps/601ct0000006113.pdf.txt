@@ -1,0 +1,47 @@
+https://www.txdot.gov/content/dam/docs/division/ppd/selected-consultants/fy2025/601ct0000006113.pdf
+                                        Selection Results
+                                                             Selection Date:    02/11/2025
+                                                     Solicitation Close Date:   01/30/2025
+
+
+ RFP Number: 601CT0000006113                                    Legacy #         585RFP5001
+ Total Value of all Contracts: $12,000,000.00                     Wave               2025-2
+ Process Type: Non Fed No Int HUB                                      Service Center for Divisions
+ Number of Contracts: 3
+ Number of Responsive Firms:          10
+ Number of Responses Received:        10                                                        Rank
+
+
+Contract Nbr: 0000000000000000000015522                                   Legacy # 585IDP5001
+Prime: KIMLEY-HORN AND ASSOCIATES, INC.                                                           1
+
+Sub: GRAM TRAFFIC NORTH TEXAS, INC.                                       HUB       DBE
+Sub: OTHON, INC.                                                          HUB       DBE
+Sub: STEVENS TECHNICAL SERVICES, INC.                                     HUB       DBE
+Sub: TRAF-IQ, INC.                                                        HUB       DBE
+Sub: WSP USA INC.
+Contract Nbr: 0000000000000000000015523                                   Legacy # 585IDP5002
+Prime: HNTB CORPORATION                                                                           2
+
+Sub: AG3 GROUP, LLC                                                       HUB       DBE
+Sub: AU+ENGINEERING LLC                                                   HUB       DBE
+Sub: C J HENSCH & ASSOCIATES, INC.                                                  DBE
+Sub: MALDONADO-BURKETT, LLP                                               HUB       DBE
+Sub: TRAF-IQ, INC.                                                        HUB       DBE
+Contract Nbr: 0000000000000000000015524                                   Legacy # 585IDP5003
+Prime: AECOM TECHNICAL SERVICES, INC.                                                             3
+
+Sub: AU+ENGINEERING LLC                                                   HUB       DBE
+Sub: DKS ASSOCIATES
+Sub: ENTHEOS ENGINEERING PLLC                                             HUB       DBE
+Sub: RPS INFRASTRUCTURE, INC.
+Sub: TRAF-IQ, INC.                                                        HUB       DBE
+Responsive Firms
+Prime DKS ASSOCIATES                                   4
+Prime MALDONADO-BURKETT, LLP                HUB DBE    5
+Prime CONSOR ENGINEERS, LLC                            6
+Prime WHITMAN, REQUARDT & ASSOCIATES, LLP              7
+Prime WOOLPERT, INC.                                   8
+Prime ATKINSREALIS USA INC.                            9
+Prime HALFF ASSOCIATES, INC.                          10
+

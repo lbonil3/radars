@@ -1,0 +1,88 @@
+https://www.txdot.gov/content/dam/docs/division/ppd/selected-consultants/fy2023/601ct0000005621.pdf
+                                         Selection Results
+                                                              Selection Date:       07/25/2023
+                                                      Solicitation Close Date:      07/06/2023
+
+
+ RFP Number: 601CT0000005621                                     Legacy #           363RFP5040
+ Total Value of all Contracts: $28,000,000.00                      Wave                 2023-4
+ Process Type: Non Fed No Int HUB                                                Dallas Service Center
+ Number of Contracts: 7
+ Number of Responsive Firms:     22
+ Number of Proposals Received:      22                                                             Rank
+Contract Nbr: 0000000000000000000014020                                    Legacy # 363IDP5040
+Prime: CORSAIR CONSULTING LLC                                               HUB       DBE            1
+
+Sub: BEYOND ENGINEERING AND TESTING, LLC                                   HUB         DBE
+Sub: HVJ NORTH TEXAS-CHELLIAH CONSULTANTS, INC.                            HUB         DBE
+Sub: LINA T. RAMEY AND ASSOCIATES, INC.                                    HUB         DBE
+Sub: WSP USA ENVIRONMENT & INFRASTRUCTURE INC.
+Contract Nbr: 0000000000000000000014021                                    Legacy # 363IDP5041
+Prime: ALLIANCE GEOTECHNICAL GROUP, INC.                                    HUB       DBE            2
+
+Sub: EAGLE BARRICADE, LLC                                                  HUB         DBE
+Sub: LINA T. RAMEY AND ASSOCIATES, INC.                                    HUB         DBE
+Sub: Texas Geo Bore Drilling, LLC.                                         HUB         DBE
+Sub: TEXPLOR OF DALLAS, INC.                                               HUB         DBE
+Sub: Total Depth Geotech LLC                                               HUB         DBE
+Contract Nbr: 0000000000000000000014022                                    Legacy # 363IDP5042
+Prime: GEOTEX ENGINEERING LLC                                               HUB       DBE            3
+
+Sub: BEYOND ENGINEERING AND TESTING, LLC                                   HUB         DBE
+Sub: CRIADO & ASSOCIATES, INC.                                             HUB         DBE
+Sub: EAGLE BARRICADE, LLC                                                  HUB         DBE
+Sub: FORESIGHT PLANNING & ENGINEERING SERVICES, LLC                        HUB         DBE
+Sub: JRB ENGINEERING, LLC                                                  HUB         DBE
+Sub: RABA KISTNER, INC.
+Sub: RGJ SERVICES LLC DBA BARRICADES PLUS                                  HUB         DBE
+Sub: WSP USA ENVIRONMENT & INFRASTRUCTURE INC.
+Contract Nbr: 0000000000000000000014023                                    Legacy # 363IDP5043
+Prime: B2Z ENGINEERING, LLC                                                 HUB       DBE            4
+
+Sub: GEOTEX ENGINEERING LLC                                                HUB         DBE
+Sub: RODS SURVEYING, INC.                                                  HUB         DBE
+Contract Nbr: 0000000000000000000014024               Legacy # 363IDP5044
+Prime: BEYOND ENGINEERING AND TESTING, LLC            HUB    DBE            5
+
+Sub: COBB, FENDLEY & ASSOCIATES, INC.
+Sub: CORSAIR CONSULTING LLC                           HUB     DBE
+Sub: FORESIGHT PLANNING & ENGINEERING SERVICES, LLC   HUB     DBE
+Sub: GEOTEX ENGINEERING LLC                           HUB     DBE
+Sub: HALFF ASSOCIATES, INC.
+Sub: HVJ SOUTH CENTRAL TEXAS - M&J, INC.              HUB     DBE
+Sub: JRB ENGINEERING, LLC                             HUB     DBE
+Contract Nbr: 0000000000000000000014025               Legacy # 363IDP5045
+Prime: RABA KISTNER, INC.                                                   6
+
+Sub: ARS ENGINEERS, INCORPORATED                      HUB     DBE
+Sub: EAST TEXAS TESTING LABORATORY, INC.              HUB
+Sub: FOUR J TRAFFIC CONTROLS, LLC                     HUB     DBE
+Sub: GBC General Barricade Company LLC                HUB     DBE
+Sub: GEOTEX ENGINEERING LLC                           HUB     DBE
+Sub: HALFF ASSOCIATES, INC.
+Sub: JAG Public Safety, LLC                           HUB     DBE
+Contract Nbr: 0000000000000000000014026               Legacy # 363IDP5046
+Prime: FUGRO USA LAND, INC.                                                 7
+
+Sub: ARS ENGINEERS, INCORPORATED                      HUB     DBE
+Sub: BEYOND ENGINEERING AND TESTING, LLC              HUB     DBE
+Sub: EAGLE BARRICADE, LLC                             HUB     DBE
+Sub: HVJ NORTH TEXAS-CHELLIAH CONSULTANTS, INC.       HUB     DBE
+Sub: SUN STAR SERVICES, LLC                           HUB     DBE
+Responsive Firms
+Prime EST, INC.                                               8
+Prime ECS SOUTHWEST, LLP                                      9
+Prime FLORES GEOTECHNICAL, LLC                     HUB DBE   10
+Prime KENALL GEO, LLC                                  DBE   11
+Prime WSP USA ENVIRONMENT & INFRASTRUCTURE INC.              12
+Prime TERRACON CONSULTANTS, INC.                             13
+Prime HVJ NORTH TEXAS-CHELLIAH CONSULTANTS, INC.   HUB DBE   14
+Prime SCHNABEL ENGINEERING, LLC                              15
+Prime HVJ SOUTH CENTRAL TEXAS - M&J, INC.          HUB DBE   16
+Prime PROFESSIONAL SERVICE INDUSTRIES, INC.                  17
+Prime BRAUN INTERTEC CORPORATION                             18
+Prime KLEINFELDER, INC.                                      19
+Prime RINER ENGINEERING, INC.                                20
+Prime BALCONES GEOTECHNICAL, LLC                   HUB DBE   21
+Prime ARIAS & ASSOCIATES, INC.                     HUB DBE   22
+
