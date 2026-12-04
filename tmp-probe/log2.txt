@@ -1,0 +1,8 @@
+https://www.houstontx.gov/citysec/agenda.html -> 200 https://houstontx.primegov.com/public/portal text/html; charset=utf-8 249849  <!DOCTYPE html> <html lang="en"> <head> <meta
+https://www.houstontx.gov/citysec/agenda/2026/Oct1326.pdf -> 404 https://www.houstontx.gov/citysec/agenda/2026/Oct1326.pdf text/html; charset=iso-8859-1 14 Page not found
+https://www.houstontx.gov/citysec/agenda/2026/20260915.pdf -> 404 https://www.houstontx.gov/citysec/agenda/2026/20260915.pdf text/html; charset=iso-8859-1 14 Page not found
+https://houstontx.primegov.com/api/v2/PublicPortal/ListArchivedMeetings?year=2026 -> 200 https://houstontx.primegov.com/api/v2/PublicPortal/ListArchivedMeetings?year=2026 application/json; charset=utf-8 82106 [{"id":602,"meetingTypeId":2,"committeeId":1,"dateTime":"202
+https://houston.primegov.com/api/v2/PublicPortal/ListArchivedMeetings?year=2026 ERR fetch failed
+https://houstontx.primegov.com/public/portal -> 200 https://houstontx.primegov.com/public/portal text/html; charset=utf-8 249849  <!DOCTYPE html> <html lang="en"> <head> <meta
+https://cityofhouston.primegov.com/api/v2/PublicPortal/ListArchivedMeetings?year=2026 ERR fetch failed
+https://houstontx.gov/council/meetingsinfo.html -> 200 https://houstontx.gov/council/meetingsinfo text/html; charset=utf-8 91456 <!DOCTYPE html> <!--[if IE 8 ]><html class="coh-ie8" lang="
