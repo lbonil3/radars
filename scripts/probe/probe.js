@@ -1,31 +1,32 @@
-// Temporary: fetch candidate source pages from GitHub Actions (the dev container cannot reach agency sites).
-// Saves each response and the host's robots.txt to probe-out/. Removed before merge.
+// Temporary: fetch candidate source pages from GitHub Actions and print condensed text to the log
+// (the dev container cannot reach agency sites or artifact storage). Removed before merge.
 const fs = require('fs'), path = require('path');
 const UA = 'Mozilla/5.0 (compatible; RadarsBot/1.0; +https://lbonil3.github.io/radars/)';
-const out = path.join(process.cwd(), 'probe-out'); fs.mkdirSync(out, { recursive: true });
 const urls = fs.readFileSync(path.join(__dirname, 'urls.txt'), 'utf8').split('\n').map((s) => s.trim()).filter((s) => s && !s.startsWith('#'));
 const bonfire = fs.readFileSync(path.join(__dirname, 'bonfire.txt'), 'utf8').split(/\s+/).filter(Boolean);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-async function grab(u, name) {
+function condense(html) {
+  return html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<a [^>]*href="([^"]*)"[^>]*>/gi, ' [$1] ').replace(/<\/(tr|p|div|li|h\d)>/gi, '\n').replace(/<(td|th)[^>]*>/gi, ' | ')
+    .replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n');
+}
+async function grab(u) {
   try {
     const r = await fetch(u, { headers: { 'user-agent': UA, accept: '*/*' }, redirect: 'follow', signal: AbortSignal.timeout(30000) });
-    const t = await r.text();
-    fs.writeFileSync(path.join(out, name), t);
-    return r.status + ' ' + t.length + ' ' + r.url;
-  } catch (e) { return 'ERR ' + e.message; }
+    return { s: r.status, t: await r.text(), u: r.url, ct: r.headers.get('content-type') };
+  } catch (e) { return { s: 'ERR ' + e.message, t: '' }; }
 }
 (async () => {
-  const log = [], hosts = {};
-  let i = 0;
-  for (const u of urls) {
-    const h = new URL(u).origin;
-    if (!hosts[h]) { hosts[h] = 1; log.push('robots ' + h + ' ' + await grab(h + '/robots.txt', 'robots-' + new URL(u).hostname + '.txt')); }
-    log.push((++i) + ' ' + u + ' -> ' + await grab(u, 'u' + i + '.html'));
+  for (const line of urls) {
+    const [u, lim, raw] = line.split(' ');
+    const r = await grab(u);
+    console.log('\n==== ' + u + ' -> ' + r.s + ' ' + (r.ct || '') + ' ' + r.t.length);
+    const txt = raw === 'raw' ? r.t : condense(r.t);
+    console.log(txt.slice(0, +(lim || 6000)));
   }
   for (const s of bonfire) {
-    log.push('bonfire ' + s + ' -> ' + await grab('https://' + s + '.bonfirehub.com/PublicPortal/getOpenPublicOpportunitiesSectionData', 'bonfire-' + s + '.json'));
+    const r = await grab('https://' + s + '.bonfirehub.com/PublicPortal/getOpenPublicOpportunitiesSectionData');
+    console.log('\n==== bonfire ' + s + ' -> ' + r.s + '\n' + r.t.slice(0, 2500));
     await sleep(6000);
   }
-  fs.writeFileSync(path.join(out, 'log.txt'), log.join('\n'));
-  console.log(log.join('\n'));
 })();

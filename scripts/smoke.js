@@ -46,14 +46,16 @@ function serve() {
     });
     await check('radar: open now, coming up, sheet, save, pass, notes, pursuits, settings', async () => {
       const { p, ctx, errs } = await page('/radar/', w, theme);
-      const cards = async (v) => p.locator('#' + v + ' .opp').count();
-      must(await cards('nowList') + await p.locator('#soonList .opp').count() > 0, 'no cards in Open now or Coming up');
+      const cards = async (v) => p.locator('#' + v + ' [data-open]').count(); // cards on phones, table rows on wide screens
+      must(await cards('nowList') + await cards('soonList') > 0, 'no cards in Open now or Coming up');
       must(await p.isVisible('#nowHead svg.tline'), 'deadline strip');
       for (const o of ['texas', 'national', 'all']) { await p.click('[data-where="' + o + '"]'); await p.waitForTimeout(120); }
       await p.click('.tabs [data-tab="soon"]'); await p.waitForTimeout(150);
       must(await p.isVisible('#soonHead .mbars') && await cards('soonList') > 0, 'coming up list');
-      const id = await p.locator('#soonList .opp').first().getAttribute('data-open');
-      await p.locator('#soonList .opp h3').first().click(); await p.waitForTimeout(200);
+      if (w >= 900) must(await p.locator('#soonList table.otable').count() === 1, 'desktop table');
+      if (w >= 900) { await p.click('#soonList [data-sort="money"]'); await p.waitForTimeout(100); }
+      const id = await p.locator('#soonList [data-open]').first().getAttribute('data-open');
+      await p.locator('#soonList [data-open] :is(h3, .ttl b)').first().click(); await p.waitForTimeout(200);
       must(await p.isVisible('#sheet') && await p.isVisible('#sheetTitle'), 'sheet did not open');
       await p.click('#sheet [data-dec="Go"]'); await p.waitForTimeout(150);
       await p.fill('#capNotes', 'smoke note'); await p.click('#sheet [data-savenotes]'); await p.waitForTimeout(150);
@@ -81,7 +83,7 @@ function serve() {
       for (const app of ['national', 'texas']) {
         const { p, ctx, errs } = await page('/' + app + '/', w, theme);
         must(/\/radar\/$/.test(new URL(p.url()).pathname), app + ' did not forward: ' + p.url());
-        must(await p.locator('.opp').count() > 0, 'radar did not load after forwarding from ' + app);
+        must(await p.locator('[data-open]').count() > 0, 'radar did not load after forwarding from ' + app);
         must(!errs.length, errs.join(' | ')); await ctx.close();
       }
     });

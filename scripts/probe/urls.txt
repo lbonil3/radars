@@ -1,19 +1,12 @@
-https://apps.saws.org/Business_Center/ContractSol/
-https://apps.saws.org/Business_Center/ContractSol/index.cfm
-https://www.collincountytx.gov/government/purchasing/solicitations
-https://www.corpuschristitx.gov/department-directory/finance-procurement/contracts-and-procurement/supplier-portal-information/
-https://buyspeed.porthouston.com/bso/view/search/external/advancedSearchBid.xhtml?openBids=true
-https://www.bexar.org/opportunities
-https://www.montgomerycountytx.gov/departments-i-z/purchasing/bids-rfps
-https://pdaexternal.fdot.gov/Pub/AdvertisementPublic/PS/A
-https://pdaexternal.fdot.gov/Pub/AdvertisementPublic/AllAdDetail/PS/A
-https://connect.ncdot.gov/letting/Pages/Private-Engineering-Firm-Advertisements-.aspx
-https://www.tn.gov/tdot/professional-services/current-advertisements-and-selection-results.html
-https://www.dot.state.oh.us/Divisions/Engineering/Consultant/Pages/loi-instructions.aspx
-https://www.transportation.ohio.gov/working/engineering/consultant-services
-https://www.dot.ga.gov/GDOT/Pages/Consultants.aspx
-https://www.virginiadot.org/business/pc-professional-services.asp
-https://www.epwater.org/our_utility/doing_business_with_us/bids_and_rfps
-https://www.glo.texas.gov/the-glo/business-with-the-glo/contracting-opportunities/index.html
-https://www.hayscountytx.com/departments/purchasing/
-https://www.trinityra.org/business-opportunities
+https://apps.saws.org/robots.txt 1500 raw
+https://apps.saws.org/Business_Center/ContractSol/ 9000
+https://www.collincountytx.gov/government/purchasing/solicitations 7000
+https://www.corpuschristitx.gov/robots.txt 400 raw
+https://www.corpuschristitx.gov/department-directory/finance-procurement/contracts-and-procurement/supplier-portal-information/ 3000
+https://pdaexternal.fdot.gov/robots.txt 2700 raw
+https://pdaexternal.fdot.gov/Pub/AdvertisementPublic/PS/A 6000
+https://pdaexternal.fdot.gov/Pub/AdvertisementPublic/AllAdDetail/PS/A 9000
+https://connect.ncdot.gov/robots.txt 600 raw
+https://connect.ncdot.gov/letting/Pages/Private-Engineering-Firm-Advertisements-.aspx 9000
+https://www.dot.state.oh.us/robots.txt 400 raw
+https://www.dot.state.oh.us/Divisions/Engineering/Consultant/Pages/loi-instructions.aspx 5000
