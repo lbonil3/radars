@@ -21,6 +21,12 @@ async function grab(u) {
     const [u, lim, raw] = line.split(' ');
     const r = await grab(u);
     console.log('\n==== ' + u + ' -> ' + r.s + ' ' + (r.ct || '') + ' ' + r.t.length);
+    if (raw === 'scripts') {
+      const srcs = [...r.t.matchAll(/<script[^>]+src="([^"]+)"/gi)].map((m) => new URL(m[1], u).href).filter((x) => new URL(x).host === new URL(u).host);
+      console.log('scripts: ' + srcs.join(' '));
+      for (const sx of srcs) { const js = await grab(sx); const hits = [...new Set((js.t.match(/["'][^"'\s]{0,80}(?:\/Pub\/|api\/|Get[A-Z][A-Za-z]+|\.json)[^"'\s]{0,80}["']/g) || []))]; console.log('-- ' + sx + ' ' + js.t.length + '\n' + hits.slice(0, 80).join('\n')); }
+      continue;
+    }
     const txt = raw === 'raw' ? r.t : raw === 'grep' ? r.t.split('\n').filter((l) => /api|\.js|Url|url:|\$http|fetch\(/i.test(l)).map((l) => l.trim().slice(0, 300)).join('\n') : condense(r.t);
     console.log(txt.slice(0, +(lim || 6000)));
   }
