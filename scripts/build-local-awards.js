@@ -80,7 +80,7 @@ function pack(list) {
     let e = byKey[k]; if (!e) { e = byKey[k] = { i: firms.length, names: {} }; firms.push(e); }
     e.names[n] = (e.names[n] || 0) + 1; return e.i;
   }
-  const awards = list.map((r) => ({ c: r.client === 'Harris County' ? 'hc' : 'hou', d: r.dept, t: r.date, f: r.firms.map(idx).filter((i) => i >= 0), k: r.kind, a: r.amount, w: r.fam, x: String(r.title || '').slice(0, 240), u: r.url, id: r.id }))
+  const awards = list.map((r) => ({ c: r.client === 'Harris County' ? 'hc' : 'hou', d: r.dept, t: r.date, f: r.firms.map(idx).filter((i) => i >= 0), k: r.kind, a: r.amount, w: r.fam, x: String(r.title || '').slice(0, 180), u: r.url, id: r.client === 'City of Houston' ? r.id : undefined }))
     .filter((a) => a.f.length);
   const names = firms.map((e) => {
     const best = Object.keys(e.names).sort((a, b) => (/[a-z]/.test(b) - /[a-z]/.test(a)) || e.names[b] - e.names[a] || a.length - b.length)[0];
