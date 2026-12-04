@@ -1,21 +1,21 @@
-# TEMPORARY: fetch Harris County and Houston award sources once so parsers can be written. Removed before merge.
-name: Probe local award sources
+# TEMPORARY: run the live local-awards build once on this branch to check it end to end. Removed before merge.
+name: Probe local awards build
 on:
   push:
     branches: [claude/project-thread-l10k7o]
-    paths: [scripts/probe-local.js, .github/workflows/probe-local.yml]
+    paths: [.github/workflows/probe-local.yml]
 permissions:
   contents: write
 jobs:
-  probe:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
-      - run: sudo apt-get install -y -q poppler-utils >/dev/null
-      - run: node scripts/probe-local.js
+      - run: node scripts/build-local-awards.js
+      - run: node radar/test-local.js
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tmp-probe && git commit -q -m "Temporary: local award source probe" && git push origin HEAD:claude/project-thread-l10k7o
+          git add radar/data/local-awards.json && git commit -q -m "data(intel): local awards first live build" && git push origin HEAD:claude/project-thread-l10k7o
