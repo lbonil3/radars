@@ -21,8 +21,18 @@ async function grab(u) {
     const [u, lim, raw] = line.split(' ');
     const r = await grab(u);
     console.log('\n==== ' + u + ' -> ' + r.s + ' ' + (r.ct || '') + ' ' + r.t.length);
-    const txt = raw === 'raw' ? r.t : condense(r.t);
+    const txt = raw === 'raw' ? r.t : raw === 'grep' ? r.t.split('\n').filter((l) => /api|\.js|Url|url:|\$http|fetch\(/i.test(l)).map((l) => l.trim().slice(0, 300)).join('\n') : condense(r.t);
     console.log(txt.slice(0, +(lim || 6000)));
+  }
+  const og = fs.readFileSync(path.join(__dirname, 'opengov.txt'), 'utf8').split(/\s+/).filter(Boolean);
+  for (const c of og) {
+    try {
+      const r = await fetch('https://api.procurement.opengov.com/api/v1/government/' + c + '/project/public', { method: 'POST', headers: { 'user-agent': UA, accept: 'application/json', 'content-type': 'application/json' }, body: JSON.stringify({ filters: [{ type: 'status', value: 'open' }], limit: 100, page: 1 }), signal: AbortSignal.timeout(30000) });
+      const t = await r.text(); let sum = '';
+      try { const j = JSON.parse(t); const rows = j.rows || j.projects || j.data || []; sum = 'count=' + (j.count || j.total || rows.length) + ' :: ' + rows.slice(0, 40).map((x) => (x.title || x.name) + ' @' + (x.proposalDeadline || x.deadline || '')).join(' || '); } catch (e) { sum = t.slice(0, 200); }
+      console.log('\n==== opengov ' + c + ' -> ' + r.status + ' ' + sum.slice(0, 3000));
+    } catch (e) { console.log('\n==== opengov ' + c + ' -> ERR ' + e.message); }
+    await sleep(1500);
   }
   for (const s of bonfire) {
     const r = await grab('https://' + s + '.bonfirehub.com/PublicPortal/getOpenPublicOpportunitiesSectionData');

@@ -1,12 +1,1 @@
-https://apps.saws.org/robots.txt 1500 raw
-https://apps.saws.org/Business_Center/ContractSol/ 9000
-https://www.collincountytx.gov/government/purchasing/solicitations 7000
-https://www.corpuschristitx.gov/robots.txt 400 raw
-https://www.corpuschristitx.gov/department-directory/finance-procurement/contracts-and-procurement/supplier-portal-information/ 3000
-https://pdaexternal.fdot.gov/robots.txt 2700 raw
-https://pdaexternal.fdot.gov/Pub/AdvertisementPublic/PS/A 6000
-https://pdaexternal.fdot.gov/Pub/AdvertisementPublic/AllAdDetail/PS/A 9000
-https://connect.ncdot.gov/robots.txt 600 raw
-https://connect.ncdot.gov/letting/Pages/Private-Engineering-Firm-Advertisements-.aspx 9000
-https://www.dot.state.oh.us/robots.txt 400 raw
-https://www.dot.state.oh.us/Divisions/Engineering/Consultant/Pages/loi-instructions.aspx 5000
+https://pdaexternal.fdot.gov/Pub/AdvertisementPublic/AllAdDetail/PS/A 12000 grep
