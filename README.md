@@ -11,7 +11,7 @@ The live pages intentionally carry no links to this repository; data-source cita
 
 | Folder | What it is |
 |---|---|
-| [`radar/`](radar/) | The app: National and Texas records in one list, one US map, one watchlist with notes, insights. |
+| [`radar/`](radar/) | The app: Open now, Coming up, My pursuits. |
 | [`national/`](national/) | Nationwide feed logic and data: `model.js` rules, `pse.js`, `roadway.js`, `srf.js`, `advance.js`, `cost.js`, `v2.js`/`v4.js` helpers, `combined.js` (merges the three snapshot files), `us-geo.js` map outlines, `data/*.json`. |
 | [`texas/`](texas/) | Texas feed logic and data: `model.js` (normalizers, consultant rule, A/E status), `texas-geo.js` county outlines used by the build, `data/opportunities.json`. |
 | [`shared/`](shared/) | Design tokens (`design.css`), briefing, format helpers, fit score, gist sync, who-wins, capture-file model, theme, storage, PWA cache lists. |
@@ -29,8 +29,8 @@ Small files, one job each, no build step:
 |---|---|
 | `radar/model.js` | Turns National and Texas records into one record shape (`n:`/`t:` ids, stage, due, stated fee vs. other value, why, fit facts), drops a National copy of a Texas notice, filters and sorts. |
 | `radar/watch.js` | Stars and notes (`radar.watch`, `radar.capture`). Copies the old `national.watch` / `texas.watch` lists in once; reads backups from either old app. |
-| `radar/map.js` | The US map, shaded by records per state in the current filters. |
-| `radar/app.js` | The screen only: List (with the Today briefing), Map, Watchlist, Insights, filters drawer, detail sheet. |
+| `radar/pursue.js` | Decides what is worth showing: open consultant solicitations due today or later (Open now), forecasts dated this month or later (Coming up), duplicates across portals merged, work type, money label, and a count of everything left out and why. |
+| `radar/app.js` | The screen only: three views, the deadline strip and month bars, detail sheet (decision, notes, calendar file, go / no-go checklist, letter starter), settings. |
 
 Stages: Open now, Forecast, Pipeline (Texas projects in planning or design), Awarded, Closed. "Consultant work only"
 hides construction and supply bids (Pipeline projects pass it: no consultant is hired yet). Money rule: only a stated

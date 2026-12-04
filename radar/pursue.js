@@ -1,0 +1,212 @@
+/* Pursue: turns the combined records into the short lists a person can act on (browser global RadarPursue; Node module).
+   The question it answers: "what is worth my time today?"
+
+     now    open consultant solicitations with a response date today or later, each listed once
+     soon   forecasts and announcements dated this month or later (real upcoming work, not old forecasts)
+     hidden counts of what was left out and why, so nothing disappears silently
+
+   Each item carries a work type (Drainage & flood, Roads & bridges, ...) and whether it is core civil work.
+   Money: a stated fee or consultant contract value is shown as stated; otherwise a labeled design-fee estimate of
+   5 to 10% of a stated project cost; never an estimate from a design-build value.                                  */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.RadarPursue = factory();
+})(typeof window !== 'undefined' ? window : this, function () {
+  'use strict';
+
+  // ---- work type. Checked in order; the first match wins. core = civil work the firm chases first.
+  var TYPES = [
+    { id: 'cei', label: 'Inspection (CEI)', core: false, re: /\bcei\b|inspection|verification testing|\bovti\b|construction management/ },
+    { id: 'geo', label: 'Geotech & materials', core: false, re: /geotech|materials (engineering|testing)|\(mat\)|\(geo\)/ },
+    { id: 'pm', label: 'Program management', core: false, re: /program management|pm support|procurement engineer|staff augmentation|\bgec\b|general engineering consultant/ },
+    { id: 'lab', label: 'Testing & sampling', core: false, re: /\blab\b|laborator|sampling|testing services/ },
+    { id: 'drain', label: 'Drainage & flood', core: true, re: /drain|flood|storm ?water|hydraul|hydrolog|\bh&h\b|detention|channel|culvert|levee|\bdams?\b|watershed|erosion|coastal|resilien|outfall|\blid\b|green infrastructure|\bgi\b|natural and hybrid|nature.based|natural infrastructure/ },
+    { id: 'water', label: 'Water & wastewater', core: true, re: /water|sewer|wastewater|utilit|\bwtp\b|\bwwtp\b|lift station|pipeline/ },
+    { id: 'road', label: 'Roads & bridges', core: true, re: /\broads?\b|roadway|street|highway|bridge|paving|ps&e|plans, specifications|interchange|\b(ih|us|sh|fm|sl|rm|i)[ -]?\d|traffic|transportation|sidewalk|\btrails?\b|quiet zone|\brail|airport|aviation|tunnel|mobility|ped\/bike/ },
+    { id: 'env', label: 'Environmental', core: false, re: /environmental|remediation|ecolog/ },
+    { id: 'bldg', label: 'Buildings & architecture', core: false, re: /roof|hvac|\bmep\b|building|facilit|landscape|interior|campus|school|housing|museum|library/ },
+    { id: 'survey', label: 'Surveying', core: false, re: /^(?!.*engineer).*survey/ },
+    { id: 'civil', label: 'General engineering', core: true, re: /civil|engineering|architect.?engineer|\ba\/?e\b|idiq|indefinite delivery|professional services/ }
+  ];
+  // not consultant work, whatever the feed says
+  var NOT_CONSULT = /\brental\b|supplies|janitor|mowing|furnish(ing)? and install|purchase of|\bdemolition\b|^replace |\brepairs? (of|to)\b|uniforms|vehicles?\b|catering|security guard/;
+  var NOT_SOLICITATION = /award|intent to award|justification|sole source|modification/i;
+  var EARLY_NOTICE = /sources sought|request for information|\brfi\b/i;  // A/E presolicitations with an SF330 date are real solicitations
+  // feeds that are lists of funded loans or construction lettings, not consultant opportunities
+  var NOT_LEADS = { 'srf-cw': 'loan', 'srf-dw': 'loan', 'txdot-pi': 'letting', 'txdot-tracker': 'letting' };
+  var NO_DUE_WINDOW = 45;   // an open notice with no response date counts as "announced" for this many days after posting
+
+  function text(r) {
+    var raw = r.raw || {};
+    return [r.title, raw.work, raw.desc, raw.noticeType, raw.solType].filter(Boolean).join(' ').toLowerCase();
+  }
+  // the title (and TxDOT's work category) decide first; the long description only when they say nothing specific
+  function typeOf(r) {
+    var raw = r.raw || {}, head = [r.title, raw.work].filter(Boolean).join(' ').toLowerCase(), body = String(raw.desc || '').toLowerCase().slice(0, 600);
+    var last = TYPES.length - 1, i;
+    for (i = 0; i < last; i++) if (TYPES[i].re.test(head)) return TYPES[i];
+    for (i = 0; i < last; i++) if (TYPES[i].re.test(body)) return TYPES[i];
+    return TYPES[last];
+  }
+  /** Is this consultant (A/E) work? Texas rows carry the feed's own test; SAM rows use their NAICS / PSC codes. */
+  function isConsult(r) {
+    var raw = r.raw || {};
+    if (NOT_CONSULT.test(String(r.title || '').toLowerCase())) return false;
+    if (r.origin === 'texas') return !!r.consult;
+    if (r.src === 'sam') return /^5413/.test(raw.naics || '') || /^C/.test(raw.psc || '') || /architect|engineer/i.test(r.title);
+    return true;
+  }
+  function isDesignBuild(r) { return /design.?build|\bdb\b|p3\b|public.private/i.test(text(r)) || (r.value && /design-build/i.test(r.value.label)); }
+  function noticeKind(r) {
+    var raw = r.raw || {}, nt = raw.noticeType || raw.noticeLabel || '';
+    if (EARLY_NOTICE.test(nt) || /^rfi\b|request for information|sources sought/i.test(r.title)) return 'early';
+    if (NOT_SOLICITATION.test(nt)) return 'award';
+    return 'solicitation';
+  }
+
+  // ---- dates (YYYY-MM-DD strings; today is US Central)
+  function dn(s) { var m = /^(\d{4})-(\d{2})(?:-(\d{2}))?/.exec(s || ''); return m ? Date.UTC(+m[1], +m[2] - 1, +(m[3] || 1)) / 864e5 : null; }
+  function daysBetween(a, b) { var x = dn(a), y = dn(b); return x === null || y === null ? null : y - x; }
+  function monthOf(s) { return String(s || '').slice(0, 7); }
+
+  // ---- money
+  function money(v) { return v >= 1e9 ? '$' + (v / 1e9).toFixed(1) + 'B' : v >= 1e6 ? '$' + (v / 1e6).toFixed(v >= 1e8 ? 0 : 1) + 'M' : v >= 1e3 ? '$' + Math.round(v / 1e3) + 'K' : '$' + Math.round(v); }
+  /** { kind: 'stated' | 'estimate' | 'db' | 'none', short, long } */
+  function moneyOf(r) {
+    var raw = r.raw || {};
+    if (r.fee && r.fee.v > 0) return { kind: 'stated', v: r.fee.v, short: money(r.fee.v), long: money(r.fee.v) + ': ' + r.fee.label.toLowerCase() + ', as the source states it.' };
+    // TxDOT states the consultant contract value itself on its projected contracts list
+    if (r.value && r.value.v > 0 && /consultant/i.test(raw.costLabel || '')) return { kind: 'stated', v: r.value.v, short: 'up to ' + money(r.value.v), long: 'Up to ' + money(r.value.v) + ': ' + raw.costLabel + ', as TxDOT states it.' };
+    if (r.value && r.value.v > 0 && /design-build/i.test(r.value.label)) return { kind: 'db', v: 0, short: '', long: money(r.value.v) + ' design-build value. That includes construction, so no design fee is estimated from it.' };
+    if (r.value && r.value.v > 0) {
+      var lo = r.value.v * 0.05, hi = r.value.v * 0.10, base = r.value.label.replace(/\s*\(not a fee\)/i, '').toLowerCase();
+      return { kind: 'estimate', v: lo, short: '~' + money(lo) + '–' + money(hi).replace('$', ''), long: 'Estimate, not from the source: about ' + money(lo) + ' to ' + money(hi) + ' for design, which is 5 to 10% of the stated ' + money(r.value.v) + ' ' + base + '.' };
+    }
+    return { kind: 'none', v: 0, short: '', long: 'No fee or project cost stated.' };
+  }
+
+  // ---- one listing, many feeds: the same bid often appears on the agency portal, BidNet and ESBD
+  var NOISE = /\b(rfq|rfp|rfsq|rfi|request for (qualifications|proposals|statements? of qualifications)|notice to consultants|solicitation|the|for|of|and|services?|no|number)\b/g;
+  function titleKey(t) { return String(t || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').replace(NOISE, ' ').replace(/\s+/g, ' ').trim().slice(0, 70); }
+  function sameListing(a, b) {
+    if (titleKey(a.title) !== titleKey(b.title)) return false;
+    var d = daysBetween(a.due || a.date, b.due || b.date);
+    if (d !== null && Math.abs(d) > 3) return false;   // same title, different dates: different jobs (e.g. one notice per airport)
+    var ad = a.raw && a.raw.desc, bd = b.raw && b.raw.desc;
+    return !(ad && bd && a.src === b.src && ad !== bd);
+  }
+  function rank(r) { return (r.url ? 0 : 4) + (/bidnet|tpg/i.test(r.src) ? 2 : 0) + (r.origin === 'national' ? 1 : 0); } // agency's own page first
+  function group(list) {
+    var out = [], byKey = {};
+    list.forEach(function (r) {
+      var k = titleKey(r.title), bucket = byKey[k] || (byKey[k] = []);
+      for (var i = 0; i < bucket.length; i++) if (sameListing(bucket[i].rec, r)) { bucket[i].all.push(r); return; }
+      var it = { rec: r, all: [r] }; bucket.push(it); out.push(it);
+    });
+    return out.map(function (it) {
+      it.all.sort(function (a, b) { return rank(a) - rank(b); });
+      it.rec = it.all[0];
+      return it;
+    });
+  }
+
+  function itemOf(g, today) {
+    var r = g.rec, ty = typeOf(r), m = moneyOf(r);
+    g.all.forEach(function (x) { var mm = moneyOf(x); if (mm.kind === 'stated' && (m.kind !== 'stated' || mm.v > m.v)) m = mm; });
+    var date = r.due || r.date || null;
+    var links = [], seen = {};
+    g.all.forEach(function (x) { if (x.url && !seen[x.url]) { seen[x.url] = 1; links.push({ label: x.srcLabel, url: x.url }); } });
+    return {
+      id: r.id, ids: g.all.map(function (x) { return x.id; }), rec: r,
+      title: r.title, agency: r.agency || (r.raw && r.raw.agency) || '', place: [r.place, r.state].filter(Boolean).join(', '),
+      origin: r.origin, due: r.due || null, date: date, days: date ? daysBetween(today, date) : null, dateLabel: r.dateLabel || '',
+      type: ty.id, typeLabel: ty.label, core: ty.core, designBuild: isDesignBuild(r), early: noticeKind(r) === 'early',
+      money: m, links: links, copies: g.all.length, detail: (r.raw && (r.raw.desc || r.raw.work)) || '', why: r.why || ''
+    };
+  }
+
+  /** Build the board. all = RadarModelAll.build(...) output. */
+  function board(all, today) {
+    var hidden = { loan: 0, letting: 0, oldForecast: 0, closed: 0, notConsult: 0, award: 0, planning: 0, noDate: 0, dupes: 0 };
+    var nowRecs = [], soonRecs = [], monthNow = monthOf(today);
+    (all || []).forEach(function (r) {
+      var nl = NOT_LEADS[r.src]; if (nl) { hidden[nl]++; return; }
+      if (r.stage === 'awarded') { hidden.award++; return; }
+      if (r.stage === 'closed') { hidden.closed++; return; }
+      if (r.stage === 'pipeline') { hidden.planning++; return; }
+      if (!isConsult(r)) { hidden.notConsult++; return; }
+      var nk = noticeKind(r); if (nk === 'award') { hidden.award++; return; }
+      if (r.stage === 'open') {
+        if (r.due) { if (r.due >= today) nowRecs.push(r); else hidden.closed++; return; }
+        var posted = (r.raw && r.raw.dates && r.raw.dates.posted) || (r.dateLabel === 'Posted' ? r.date : null);
+        var age = posted ? daysBetween(posted, today) : null;
+        if (age !== null && age <= NO_DUE_WINDOW) soonRecs.push(r); else hidden.noDate++;
+        return;
+      }
+      if (r.stage === 'forecast') {
+        if (!r.date) { hidden.noDate++; return; }
+        if (monthOf(r.date) < monthNow) { hidden.oldForecast++; return; }
+        soonRecs.push(r);
+      }
+    });
+    var nowG = group(nowRecs), soonG = group(soonRecs);
+    hidden.dupes = nowRecs.length - nowG.length + soonRecs.length - soonG.length;
+    var now = nowG.map(function (g) { return itemOf(g, today); }).sort(function (a, b) { return a.days - b.days || (b.money.v - a.money.v); });
+    var soon = soonG.map(function (g) { var it = itemOf(g, today); it.announced = it.rec.stage === 'open'; return it; })
+      .sort(function (a, b) { return (a.announced ? 0 : 1) - (b.announced ? 0 : 1) || (a.date < b.date ? -1 : a.date > b.date ? 1 : b.money.v - a.money.v); });
+    return { now: now, soon: soon, hidden: hidden, today: today };
+  }
+
+  /** Split the open list into time buckets for display. */
+  var BUCKETS = [
+    { id: 'week', label: 'Due this week', max: 7 },
+    { id: 'two', label: 'Due in the next 3 weeks', max: 21 },
+    { id: 'later', label: 'Due later', max: 365 },
+    { id: 'pool', label: 'Always open: prequalification pools', max: Infinity }
+  ];
+  function buckets(items) {
+    return BUCKETS.map(function (b, i) {
+      var lo = i ? BUCKETS[i - 1].max : -1;
+      return { id: b.id, label: b.label, items: items.filter(function (it) { return it.days > lo && it.days <= b.max; }) };
+    }).filter(function (b) { return b.items.length; });
+  }
+  function months(items) {
+    var out = [], by = {};
+    items.forEach(function (it) {
+      var k = it.announced ? 'ann' : monthOf(it.date);
+      if (!by[k]) { by[k] = { id: k, label: k === 'ann' ? 'Announced, no deadline listed yet' : monthLabel(k), items: [] }; out.push(by[k]); }
+      by[k].items.push(it);
+    });
+    return out;
+  }
+  function monthLabel(ym) { var m = /^(\d{4})-(\d{2})/.exec(ym); return m ? new Date(Date.UTC(+m[1], +m[2] - 1, 1)).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }) : ym; }
+
+  /** Plain sentence for what was left out. */
+  function hiddenText(h0) {
+    var parts = [], h = {};
+    Object.keys(h0).forEach(function (k) { h[k] = h0[k] ? Number(h0[k]).toLocaleString('en-US') : 0; });
+    if (h.loan) parts.push(h.loan + ' EPA loan-list entries (funding, not solicitations)');
+    if (h.oldForecast) parts.push(h.oldForecast + ' forecasts dated in past months');
+    if (h.dupes) parts.push(h.dupes + ' repeat postings of the same bid');
+    if (h.notConsult) parts.push(h.notConsult + ' bids that are not consultant work');
+    if (h.letting) parts.push(h.letting + ' TxDOT construction lettings (design is usually already under contract)');
+    if (h.closed) parts.push(h.closed + ' with a deadline already passed');
+    if (h.planning) parts.push(h.planning + ' local projects still in planning');
+    if (h.award) parts.push(h.award + ' past awards');
+    if (h.noDate) parts.push(h.noDate + ' older notices with no date');
+    return parts;
+  }
+
+  /** A calendar file (.ics) for a response date, so the deadline lands on the phone's calendar. */
+  function ics(it, nowIso) {
+    var d = String(it.due || it.date || '').replace(/-/g, ''); if (!/^\d{8}$/.test(d)) return '';
+    var esc = function (s) { return String(s || '').replace(/[\\,;]/g, function (c) { return '\\' + c; }).replace(/\n/g, '\\n'); };
+    var stamp = String(nowIso || '').replace(/[-:]/g, '').replace(/\.\d+/, '').slice(0, 15) + 'Z';
+    var link = it.links[0] ? it.links[0].url : '';
+    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Radars//Radar//EN', 'BEGIN:VEVENT', 'UID:' + esc(it.id) + '@radars', 'DTSTAMP:' + stamp,
+      'DTSTART;VALUE=DATE:' + d, 'SUMMARY:' + esc('Due: ' + it.title), 'DESCRIPTION:' + esc(it.agency + (link ? '\n' + link : '')), link ? 'URL:' + link : '',
+      'BEGIN:VALARM', 'TRIGGER:-P3D', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc('Due in 3 days: ' + it.title), 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).join('\r\n');
+  }
+
+  return { TYPES: TYPES, typeOf: typeOf, isConsult: isConsult, noticeKind: noticeKind, moneyOf: moneyOf, money: money, titleKey: titleKey, group: group, board: board, buckets: buckets, months: months, monthLabel: monthLabel, hiddenText: hiddenText, daysBetween: daysBetween, ics: ics };
+});

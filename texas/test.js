@@ -214,7 +214,12 @@ data.records.forEach((r) => {
   if (r.rel === 'none') assert.ok(r.src === 'txdot-pcl' || r.kind === 'solicitation' || r.kind === 'contract', 'only the projected-contracts list and consultant solicitations keep rows without a drainage word');
   if (r.kind === 'solicitation' || r.kind === 'contract') { assert.ok(r.status && r.solType && r.dateLabel, 'status/type/date label given ' + r.id); assert.strictEqual(r.lat, undefined, 'solicitations are not mapped'); assert.ok(r.eng === undefined || Array.isArray(r.eng), 'eng match list ' + r.id); }
 });
-['txdot-pi', 'coh-cip', 'coh-swmb', 'hcfcd-maint', 'austin-active', 'austin-contracts', 'sa-bids', 'bonfire-harriscountytx', 'esbd', 'aggiebid', 'ctrma', 'bonfire-arlingtontx', 'bonfire-dentoncounty', 'bonfire-wilco', 'bonfire-ntmwd', 'bonfire-lcra', 'bonfire-sara-tx', 'bonfire-utexas', 'houston-beacon', 'bidnet-travis', 'bidnet-tpg'].forEach((s) => assert.ok(data.records.some((r) => r.src === s || (r.also || []).indexOf(s) >= 0), 'has records from ' + s));
+['txdot-pi', 'coh-cip', 'coh-swmb', 'hcfcd-maint', 'austin-active', 'austin-contracts', 'sa-bids', 'bonfire-harriscountytx', 'esbd', 'aggiebid', 'ctrma', 'bonfire-arlingtontx', 'bonfire-dentoncounty', 'bonfire-wilco', 'bonfire-ntmwd', 'bonfire-lcra', 'bonfire-sara-tx', 'bonfire-utexas', 'houston-beacon', 'bidnet-travis', 'bidnet-tpg'].filter((s) => !data.records.some((r) => r.src === s || (r.also || []).indexOf(s) >= 0)).forEach((s, i, quiet) => {
+  // One agency with no open bids today is normal and must not stop the daily refresh (it did, 2026-12-03 and -04).
+  // Only a broad collapse (more than a quarter of the core feeds empty at once) fails.
+  console.warn('note: no records today from ' + s);
+  assert.ok(quiet.length <= 5, 'too many core feeds empty at once: ' + quiet.join(', '));
+});
 assert.ok(data.records.filter(M.isConsultant).length > 50, 'consultant-services focus is populated');
 
 // ---- page wiring

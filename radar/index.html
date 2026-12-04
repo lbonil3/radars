@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default" id="sbStyle">
   <meta name="apple-mobile-web-app-title" content="Radar">
-  <meta name="theme-color" content="#f5f7fb" id="themeColor">
+  <meta name="theme-color" content="#f3f5f9" id="themeColor">
   <script>
 (function(){
   var p='day';
@@ -15,7 +15,7 @@
   if(p!=='night'&&p!=='auto'&&p!=='day')p='day';
   var t=p==='night'?'night':(p==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'night':'day');
   var d=document.documentElement;d.setAttribute('data-theme',t);d.setAttribute('data-theme-pref',p);d.style.colorScheme=t==='night'?'dark':'light';
-  var m=document.getElementById('themeColor');if(m)m.setAttribute('content',t==='night'?'#0a1020':'#f5f7fb');
+  var m=document.getElementById('themeColor');if(m)m.setAttribute('content',t==='night'?'#0a0f1c':'#f3f5f9');
   var b=document.getElementById('sbStyle');if(b)b.setAttribute('content',t==='night'?'black-translucent':'default');
 })();
 </script>
@@ -33,118 +33,78 @@ window.RadarLoadError=function(name){
   <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
   <link rel="icon" type="image/png" href="../icons/icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <title>Radar – consultant engineering opportunities, nationwide and Texas</title>
+  <title>Radar – engineering pursuits worth your time</title>
   <link rel="stylesheet" href="../shared/design.css" onerror="RadarLoadError(this.href)">
   <link rel="stylesheet" href="style.css" onerror="RadarLoadError(this.href)">
 </head>
 <body class="shell radar" data-app="radar">
-<a class="skip" href="#list">Skip to the list</a>
+<a class="skip" href="#views">Skip to the list</a>
 
 <header class="rtop">
   <div class="brand">
     <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2" opacity=".35"/><circle cx="16" cy="16" r="8.5" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/><path d="M16 16 L27 9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="16" r="2.6" fill="currentColor"/></svg>
-    <div><h1>Radar</h1><p class="fresh" id="fresh"><span class="dot" id="freshDot"></span><span id="freshTxt">Loading data…</span></p></div>
+    <div><h1>Radar</h1><p class="fresh" id="fresh">Loading data…</p></div>
   </div>
-  <div class="tools">
-    <span class="themes" role="group" aria-label="Theme"><button type="button" data-theme-set="day" title="Day">Day</button><button type="button" data-theme-set="night" title="Night">Night</button><button type="button" data-theme-set="auto" title="Match the device">Auto</button></span>
-    <details class="menu"><summary aria-label="More">⋯</summary>
-      <div class="menupop">
-        <a href="../?home">Home and data status</a>
-      </div>
-    </details>
-  </div>
+  <button type="button" class="iconbtn" id="btnSettings" aria-label="Settings">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+  </button>
 </header>
 
 <div id="staleAlert"></div>
 
 <nav class="tabs" role="tablist" aria-label="Views">
-  <button type="button" role="tab" data-tab="list" class="on" aria-selected="true">List</button>
-  <button type="button" role="tab" data-tab="map" aria-selected="false">Map</button>
-  <button type="button" role="tab" data-tab="watch" aria-selected="false">Watchlist <span class="tcount" id="watchCount"></span></button>
-  <button type="button" role="tab" data-tab="insights" aria-selected="false">Insights</button>
+  <button type="button" role="tab" data-tab="now" class="on" aria-selected="true">Open now <span class="tcount" id="cNow"></span></button>
+  <button type="button" role="tab" data-tab="soon" aria-selected="false">Coming up <span class="tcount" id="cSoon"></span></button>
+  <button type="button" role="tab" data-tab="mine" aria-selected="false">My pursuits <span class="tcount" id="cMine"></span></button>
 </nav>
 
-<main>
-  <section id="vList" class="view">
-    <section id="brief" class="brief" hidden aria-label="Today"></section>
-
-    <div class="filterbar">
-      <div class="searchrow">
-        <input id="q" type="search" placeholder="Search title, agency, city, county…" aria-label="Search" autocomplete="off">
-        <button type="button" class="btn" id="btnMore" aria-controls="adv">Filters <span class="fbadge" id="fbadge" hidden></span></button>
-      </div>
-      <div class="seg" role="group" aria-label="Which data" id="origin">
-        <button type="button" data-origin="all">Everywhere</button>
-        <button type="button" data-origin="national">Nationwide</button>
-        <button type="button" data-origin="texas">Texas local</button>
-      </div>
-      <div class="stages" id="stages" role="group" aria-label="Stage"></div>
-      <div class="qrow">
-        <button type="button" class="qchip" id="qConsult" aria-pressed="true" title="Hide construction bids and other work that is not consultant / A/E services">Consultant work only</button>
-        <button type="button" class="qchip qfit" id="qFit" aria-pressed="false">Best fit first</button>
-        <label class="sortl">Sort <select id="sort" aria-label="Sort">
-          <option value="soon">Due soonest</option>
-          <option value="fit">Best fit</option>
-          <option value="fee">Largest stated fee</option>
-          <option value="newest">Newest date</option>
-          <option value="agency">Agency A–Z</option>
-        </select></label>
-      </div>
+<main id="views">
+  <div class="controls" id="controls">
+    <div class="seg" role="group" aria-label="Where" id="where">
+      <button type="button" data-where="all" class="on" aria-pressed="true">Everywhere</button>
+      <button type="button" data-where="texas" aria-pressed="false">Texas</button>
+      <button type="button" data-where="national" aria-pressed="false">Other states</button>
     </div>
+    <input id="q" type="search" placeholder="Search title, agency, city…" aria-label="Search" autocomplete="off">
+  </div>
 
-    <p class="count" id="count" aria-live="polite"></p>
-    <div id="list" class="cards"></div>
-    <button type="button" class="btn wide" id="moreRows" hidden>Show more</button>
+  <section id="vNow" class="view" aria-label="Open now">
+    <div id="nowHead" class="summary"></div>
+    <div id="nowList"></div>
   </section>
 
-  <section id="vMap" class="view" hidden>
-    <div class="mapwrap">
-      <div class="mapbox"><svg id="map" viewBox="0 0 975 610" role="img" aria-label="Map of the United States: records per state in the current filters"></svg>
-        <div class="maplegend" id="mapLegend"></div></div>
-      <aside class="mapside" id="mapSide"></aside>
-    </div>
+  <section id="vSoon" class="view" hidden aria-label="Coming up">
+    <div id="soonHead" class="summary"></div>
+    <div id="soonList"></div>
   </section>
 
-  <section id="vWatch" class="view" hidden>
-    <div class="vhead"><h2>Watchlist</h2><p class="hint" id="watchHint"></p>
-      <div class="vtools">
-        <button type="button" class="btn small" id="btnCsv">Export CSV</button>
-        <button type="button" class="btn small" id="btnBackup">Save backup</button>
-        <label class="btn small">Restore backup<input type="file" id="fileRestore" accept=".json,application/json" hidden></label>
-      </div>
-    </div>
-    <div id="watchList" class="cards"></div>
+  <section id="vMine" class="view" hidden aria-label="My pursuits">
+    <div id="mineHead" class="summary"></div>
+    <div id="mineList"></div>
   </section>
 
-  <section id="vInsights" class="view" hidden>
-    <div id="insights"></div>
-  </section>
+  <details class="leftout" id="leftout"><summary>What Radar leaves out, and why</summary><div id="leftoutBody"></div></details>
 </main>
 
-<div id="adv" class="drawer" hidden role="dialog" aria-modal="true" aria-label="Filters">
-  <div class="drawerbg" data-close-adv></div>
-  <div class="drawercard">
-    <div class="dhead"><h2>Filters</h2><button type="button" class="btn small" id="advClose">Done</button></div>
-    <h3>Closing within</h3>
-    <div class="chips" id="dueChips"></div>
-    <h3>Minimum fit</h3>
-    <div class="chips" id="fitChips"></div>
-    <h3>States <span class="hint">tap to pick one or more</span></h3>
-    <div class="chips" id="stateChips"></div>
-    <h3>Saved views</h3>
-    <div class="chips" id="setChips"></div>
-    <div class="saverow"><input id="setName" placeholder="Name this view" aria-label="Name for the saved view" maxlength="40"><button type="button" class="btn small" id="setSave">Save</button></div>
-    <h3>Your settings</h3>
-    <div class="fitbar"><div><b>My firm</b> <span class="hint" id="fitSummary"></span></div><button type="button" class="btn small" id="btnFit">Edit</button></div>
-    <div class="fitbar"><div><b>Past projects</b> <span class="hint" id="firmSummary"></span></div><button type="button" class="btn small" id="btnFirm">Edit</button></div>
-    <div class="syncbar" id="syncBar"></div>
-    <div class="dfoot"><button type="button" class="linkbtn" id="btnReset">Reset filters</button></div>
-  </div>
+<div id="sheet" class="rsheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="rsheetbg" data-close></div>
+  <article class="rsheetcard" id="sheetBody"></article>
 </div>
 
-<div id="sheet" class="rsheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-  <div class="rsheetbg" data-close-sheet></div>
-  <article class="rsheetcard" id="sheetBody"></article>
+<div id="settings" class="rsheet" hidden role="dialog" aria-modal="true" aria-label="Settings">
+  <div class="rsheetbg" data-close></div>
+  <article class="rsheetcard">
+    <div class="shead"><h2>Settings</h2><button type="button" class="btn small" data-close>Done</button></div>
+    <h3>Look</h3>
+    <div class="themes" role="group" aria-label="Theme"><button type="button" data-theme-set="day">Day</button><button type="button" data-theme-set="night">Night</button><button type="button" data-theme-set="auto">Match device</button></div>
+    <h3>Your pursuits</h3>
+    <div class="syncbar" id="syncBar"></div>
+    <div class="setrow"><button type="button" class="btn small" id="btnCsv">Export CSV</button><button type="button" class="btn small" id="btnBackup">Save backup</button><label class="btn small">Restore backup<input type="file" id="fileRestore" accept=".json,application/json" hidden></label></div>
+    <h3>Your firm</h3>
+    <div class="setrow"><span class="hint" id="firmSummary"></span><button type="button" class="btn small" id="btnFirm">Edit firm and past projects</button></div>
+    <h3>Data</h3>
+    <div id="health" class="health"></div>
+  </article>
 </div>
 
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
@@ -152,19 +112,16 @@ window.RadarLoadError=function(name){
 <script src="../shared/storage.js" onerror="RadarLoadError(this.src)"></script>
 <script src="../shared/theme.js" onerror="RadarLoadError(this.src)"></script>
 <script src="../shared/format.js" onerror="RadarLoadError(this.src)"></script>
-<script src="../shared/briefing.js" onerror="RadarLoadError(this.src)"></script>
 <script src="../shared/fit.js" onerror="RadarLoadError(this.src)"></script>
-<script src="../shared/fit-ui.js" onerror="RadarLoadError(this.src)"></script>
 <script src="../shared/sync.js" onerror="RadarLoadError(this.src)"></script>
 <script src="../shared/sync-ui.js" onerror="RadarLoadError(this.src)"></script>
 <script src="../shared/compete.js" onerror="RadarLoadError(this.src)"></script>
 <script src="../shared/capture.js" onerror="RadarLoadError(this.src)"></script>
-<script src="../national/us-geo.js" onerror="RadarLoadError(this.src)"></script>
 <script src="../national/combined.js" onerror="RadarLoadError(this.src)"></script>
 <script src="../texas/model.js" onerror="RadarLoadError(this.src)"></script>
 <script src="model.js" onerror="RadarLoadError(this.src)"></script>
+<script src="pursue.js" onerror="RadarLoadError(this.src)"></script>
 <script src="watch.js" onerror="RadarLoadError(this.src)"></script>
-<script src="map.js" onerror="RadarLoadError(this.src)"></script>
 <script src="gonogo.js" onerror="RadarLoadError(this.src)"></script>
 <script src="firm.js" onerror="RadarLoadError(this.src)"></script>
 <script src="tools-ui.js" onerror="RadarLoadError(this.src)"></script>
