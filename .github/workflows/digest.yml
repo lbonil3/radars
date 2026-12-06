@@ -1,11 +1,19 @@
-# Daily digest of both radars, posted as a comment on the "Radars daily digest" issue (GitHub emails it to the owner).
-# Runs after the morning refreshes (Texas 10:17 UTC, National 10:41 UTC, which can take up to ~45 min).
+# Daily email: what is new on Radar and what is due this week, posted as a comment on the "Radars daily digest" issue
+# (GitHub emails it to the owner). It uses the same lists as the app (scripts/digest.js builds the board with radar/pursue.js).
+#
+# It follows the data, not a clock. GitHub starts scheduled runs many hours late on this repository, so a fixed time sent
+# the email mid-afternoon. Now it starts when a data refresh finishes, and scripts/digest.js sends it once per US Central day,
+# as soon as both data sets (Texas and other states) are fresh. In practice that is the first refresh after midnight.
+# The scheduled run below is only a safety net for a day when no refresh finished: it sends whatever data there is.
 # Close the digest issue to switch it off; scripts/digest.js never reopens a closed one.
 name: Daily digest
 on:
+  workflow_run:
+    workflows: ['Refresh Texas Opportunity data', 'Refresh National Radar data']
+    types: [completed]
   schedule:
-    - cron: '20 12 * * *'   # 12:20 UTC = 6:20 AM CST / 7:20 AM CDT
-  workflow_dispatch: {}
+    - cron: '20 13 * * *'   # safety net: 13:20 UTC = 7:20 AM CST. Sends nothing if today's email already went out.
+  workflow_dispatch: {}     # by hand: always sends
 permissions:
   contents: read
   issues: write
@@ -26,7 +34,8 @@ jobs:
       - name: Build and post the digest
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node scripts/digest.js --post
+        # after a refresh: wait for both data sets. By hand: send even if today's email already went out.
+        run: node scripts/digest.js --post ${{ github.event_name == 'workflow_run' && '--after-refresh' || '' }} ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}
       - name: Open or update the failure alert
         if: failure()
         env:

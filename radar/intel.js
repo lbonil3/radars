@@ -212,7 +212,10 @@
           var r = it.rec || {}, raw = r.raw || {}, c = opts.comp.forAgency(raw.agency || it.agency, raw.subagency || '', 6);
           if (c && c.firms.length) out.awards = c;
         }
-        if (localFor) { var lo = localFor(it); if (lo) out.local = lo; }
+        if (localFor) {
+          var lo = localFor(it);
+          if (lo) { out.local = lo; var mk = key(opts.firmName); if (mk && lo.winners) lo.you = lo.winners.filter(function (w) { return key(w.firm) === mk; })[0] || null; }
+        }
         out.contacts = contactsOf(it);
         return out;
       }

@@ -1,10 +1,15 @@
-# Daily refresh of texas/data/opportunities.json.
+# Refresh of texas/data/opportunities.json, twice a day.
+# Why two slots: GitHub starts scheduled runs late on this repository, usually 8 to 13 hours and sometimes a full day
+# (measured Nov 23 to Dec 5, 2026: the old single 10:17 UTC slot started around 12:30 PM Central, and one day was skipped).
+# With an evening slot and an early-morning slot, one of them lands overnight whether the delay is long or short,
+# so the data is fresh by morning. The daily email follows the refresh (digest.yml), not a clock.
 # Paid sources are not used. A free API key or login, if a source needs one, is a GitHub Actions secret and is not written into the repo.
 # A robots.txt Disallow for every crawler, HTTP 401 or 403, or a human-verification page is status "blocked by site" and is not retried.
 name: Refresh Texas Opportunity data
 on:
   schedule:
-    - cron: '17 10 * * *'   # 10:17 UTC daily = 5:17 AM CDT / 4:17 AM CST
+    - cron: '17 23 * * *'   # 23:17 UTC = 5:17 PM CST. With the usual delay it starts around 1 to 6 AM Central.
+    - cron: '17 7 * * *'    # 07:17 UTC = 1:17 AM CST. Covers the days the scheduler is on time.
   workflow_dispatch: {}
 permissions:
   contents: write
