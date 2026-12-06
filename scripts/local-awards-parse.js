@@ -10,7 +10,7 @@ var NOT_AE = /janitor|uniform|vehicle|software|legal services|audit|insurance|me
 
 function fam(t) {
   t = String(t || '').toLowerCase();
-  if (/inspection|construction management|materials testing|construction phase services only/.test(t)) return 'cei';
+  if (/inspection|construction management|materials testing|construction phase services only|\bce&i\b|\bcei\b/.test(t)) return 'cei';
   if (/geotechnical|materials/.test(t)) return 'mat';
   if (/drain|flood|storm|detention|channel|bayou|watershed|creek|sediment|hydraul|hydrolog|levee|reservoir/.test(t)) return 'hh';
   if (/water|wastewater|sewer|lift station|treatment plant|\bwwtp\b|\bwtp\b|utility|utilities/.test(t)) return 'water';
@@ -70,15 +70,21 @@ function harrisMatter(m) {
 // A firm is kept only when the item's own wording names it: "contract with X for", "agreement between the County and X", "award ... to X, in an amount",
 // or Dallas's "- X, most advantageous proposer of nine". A name must read as a name (capitalised words); public bodies and railroads are not firms.
 var AE2 = /engineering|architect|surveying|geotechnical|materials testing|inspection services|construction (?:management|administration|phase services)|program management|project management services|hydraulic|hydrolog|drainage (?:study|design|master)|design (?:services|phase|contract|of\b|and)|\bdesign,|master plan|feasibility study|environmental (?:consulting|services|assessment|engineering)|traffic (?:study|signal design)|\ba\/e\b|\ba&e\b/i;
-var NOT_AE2 = /janitor|uniform|vehicle|software|legal services|\baudit|insurance|medical|food|security guard|elevator|police|promotional|staffing services|landscap(?:e|ing) maintenance|mowing|operating engineer|stationary engineer|television engineering|clinical engineering|sound engineering|grant agreement|subrecipient|sponsorship|micromobility|design procurement agreement|community facilities agreement|city participation|developer|graphic design|web ?site design|furniture|printing/i;
+var NOT_AE2 = /janitor|uniform|vehicle|software|legal services|\baudit|insurance|medical|food|security guard|elevator|police|promotional|staffing services|landscap(?:e|ing) maintenance|mowing|operating engineer|stationary engineer|television engineering|clinical engineering|sound engineering|grant agreement|subrecipient|sponsorship|micromobility|design procurement agreement|community facilities agreement|city participation|developer|graphic design|web ?site design|furniture|printing|training materials|leadership architect|rescind|artwork|public art\b|\bartist|mural|sculpture|database|web-based|public (?:engagement|relations)|electrical repairs|repair services|digital logging|nonprofit|non-profit|not-for-profit/i;
 var ORG_WORDS = /\b(?:engineering|design|architecture|architectural|inspections?|construction management|project management)\s+(?:department|division|committee|office|staff|standards|manual|section|bureau)\b|(?:department|office|division|bureau) of [\w &,]*(?:engineering|construction management|design|architecture)|\b(?:county|city|district|chief|town|state)\s+(?:engineer|architect)\b|director of [\w ]*engineering|engineering and (?:construction|capital projects) (?:department|division)|professional engineer\b|engineering firm of record/gi;
-var NOT_FIRM = /^(?:the\s+)?(?:city|county|state|town|village|district|united states|u\.?s\.?|federal|texas|florida|ohio|nevada|arizona|missouri|pennsylvania|illinois|michigan|wisconsin|north carolina|kentucky)\b|\b(?:city of|county of|state of|town of|department of|university|college|school district|independent school|authority|commission|council of governments|association of|railroad|railway|csx|csxt|bnsf|union pacific|norfolk southern|amtrak|foundation|chamber of commerce|conservancy|housing|hospital|project no|program|plan|fund|\bcounty\b(?!.*\b(?:inc|llc|llp|ltd|corp)\b)|\bdistrict$)/i;
+var NOT_FIRM = /^(?:the\s+)?(?:city|county|state|town|village|district|united states|u\.?s\.?|federal|texas|florida|ohio|nevada|arizona|missouri|pennsylvania|illinois|michigan|wisconsin|north carolina|kentucky)\b|\b(?:city of|county of|state of|town of|department of|university|college|school district|independent school|authority|commission|council of governments|association of|railroad|railway|csx|csxt|bnsf|union pacific|norfolk southern|amtrak|foundation|chamber of commerce|conservancy|housing|hospital|project no|program|plan|fund|txdot|\bisd\b|township|\bzone\b|league\b|\bcenter$|soccer|interfaith|staff recommendation|\bcounty\b(?!.*\b(?:inc|llc|llp|ltd|corp)\b)|\bdistrict$)/i;
 var CONNECT = /^(?:and|of|the|de|del|la|van|von|dba|d\/b\/a|&|\+|for|in|at)$/i;
-var STOP = '(?=\\s+(?:for|to|formally|formerly|previously|in the|in an|in a|in connection|on the basis|related to|relating|regarding|that|which|under|as|pursuant|by|providing|increasing|extending|through|not to exceed|at a|on behalf|most advantageous|most qualified)\\b|\\s+of\\s+[A-Z][A-Za-z .]+,\\s+[A-Z][a-z]+\\b|\\s*[;:(]|,\\s*(?:in|for|to|as|a|an|the|by|through|increasing|extending|with|and to|and authoriz|related|relating|regarding|which|on behalf|pursuant|most)\\b|\\s+[-–]\\s+|\\.?$)';
+var STOP = '(?=\\s+(?:for|to|formally|formerly|previously|in the|in an|in a|in connection|on the basis|related to|relating|regarding|that|which|under|as|pursuant|by|providing|increasing|extending|through|not to exceed|at a|on behalf|most advantageous|most qualified)\\b|\\s+of\\s+[A-Z][A-Za-z .]+,\\s+(?!Inc|LLC|LLP|Ltd|PLLC|Corp|L\\.)[A-Z][a-z]+\\b|\\s*[;:(]|,\\s*(?:in|for|to|as|a|an|the|by|through|increasing|extending|with|and to|and authoriz|related|relating|regarding|which|on behalf|pursuant|most)\\b|\\s+[-–]\\s+|\\.?$)';
 var NOT_BEFORE_WITH = /(?:associated|accordance|connection|conjunction|compliance|along|together|coordination|consistent|partnership|cooperation|alignment|conformance|keeping|comply|assist|working|filed|line|deal|combined|compatible|familiar|experience|consultation|collaboration|concurrent|coincide|begin(?:ning)?|start(?:ing)?|end(?:ing)?|period)\s*$/i;
 var LEGAL_ANY = /\b(?:Inc|Incorporated|LLC|L\.L\.C|LLP|L\.L\.P|PLLC|Ltd|L\.P|LP|Corp|Corporation|Company|Co|P\.C|PC|P\.A|PA|Associates|Engineers|Engineering|Consultants|Consulting|Group|Partners|Architects|Architecture|Surveying|Surveyors|International|JV|Joint Venture)\b\.?/i;
+// a road is not a firm ("between Dean Martin Drive and Arville Street"), unless the name carries a legal form
+var STREET = /\b(?:streets?|avenue|ave|road|rd|drive|boulevard|blvd|lane|parkway|pkwy|highway|hwy|freeway|expressway|trail|loop|interstate)\b\.?(?:\s+\d+)?$|^(?:interstate|i-?\d|us \d|sh \d|fm \d)/i;
+var SUFFIX_STRICT = /\b(?:Inc|Incorporated|LLC|L\.L\.C|LLP|L\.L\.P|PLLC|Ltd|L\.P|LP|Corp|Corporation|P\.C|PC|P\.A)\b\.?$/i;
 function looksLikeFirm(f) {
   if (!f || NOT_FIRM.test(f)) return false;
+  if (STREET.test(f) && !SUFFIX_STRICT.test(f)) return false;
+  // one bare word is a firm only when it reads like a name: all capitals (AECOM) or six letters and more (Parkhill); "Trust", "Code", "Heart" are cut-off phrases
+  if (!/\s/.test(f.trim()) && !LEGAL_ANY.test(f) && !/^[A-Z0-9&]{2,}$/.test(f) && f.replace(/[^A-Za-z]/g, '').length < 6) return false;
   var words = f.replace(/[.,]/g, ' ').split(/\s+/).filter(Boolean);
   if (!words.length || words.length > 9) return false;
   if (!/^[A-Z0-9]/.test(words[0])) return false;
@@ -102,6 +108,8 @@ function countWord(w) {
   var parts = w.split(/[-\s]+/), n = 0; for (var i = 0; i < parts.length; i++) { if (!(parts[i] in NUM_WORD)) return null; n += NUM_WORD[parts[i]]; }
   return n || null;
 }
+// a run of capitalised words, with the small words a name can hold, up to the first legal form
+var LONG_NAME = /^(?:(?:[A-Z0-9][\w.&'+\/-]*|and|of|for|the|de|la|del|&|[-–]),?\s+){1,9}?(?:Inc|Incorporated|LLC|L\.L\.C|LLP|L\.L\.P|PLLC|Ltd|L\.P|LP|Corp|Corporation|P\.C|PC|P\.A)\b\.?/;
 function firmsIn(t) {
   var firms = [], hits = [], first = -1, m, re;
   function add(raw, at) {
@@ -120,12 +128,14 @@ function firmsIn(t) {
     if (/construction (?:contract|agreement|services (?:contract|agreement))\s*$/i.test(before) || /terminat\w*[^;]{0,70}$/i.test(t.slice(Math.max(0, m.index - 90), m.index))) continue;
     // a bare name needs a contract word right before "with"; a name with a legal form (Inc., LLC, Engineers ...) stands on its own
     if (!LEGAL_ANY.test(m[1]) && !/(?:contracts?|agreements?|amendments?|supplement\w*|change order|order|authorization|services|negotiat\w+)(?:\s+no\.?\s*[\w-]+)?(?:\s*\([^)]*\))?,?\s*$/i.test(before)) continue;
-    if (!add(m[1], m.index)) continue;
+    var nameAt = m.index + m[0].length - m[1].length, lm = LONG_NAME.exec(t.slice(nameAt)), raw = m[1];
+    if (lm && lm[0].length > raw.length && !/\b(?:for|of)\s+(?:the|a|an)\b/i.test(lm[0])) { raw = lm[0].replace(/\s+[-–]\s+/g, '-'); re.lastIndex = nameAt + lm[0].length; }
+    if (!add(raw, m.index)) continue;
     var rest = t.slice(re.lastIndex), more = /^\s*;\s*(?:and\s+)?([^;]{3,80}?)(?=\s*;|\s*,?\s+(?:for|to|in the|in an)\b|\.\s|\.?$)/, x;
     while ((x = more.exec(rest)) && firmName(x[1])) { add(x[1], m.index); rest = rest.slice(x[0].length); }
   }
   re = new RegExp('\\bbetween\\s+[^,;]{3,70}?\\s+and\\s+(.+?)' + STOP, 'g');
-  while ((m = re.exec(t))) add(m[1], m.index);
+  while ((m = re.exec(t))) { if (/(?:agreements?|contracts?|amendments?|supplement\w*|change order|memorandum of understanding)(?:\s+no\.?\s*[\w-]+)?(?:\s*\([^)]*\))?[^;,]{0,60}$/i.test(t.slice(Math.max(0, m.index - 110), m.index))) add(m[1], m.index); }
   re = /\b(?:award(?:ing)?|awarded)\b[^;]{0,260}?,?\s+to\s+(?:the\s+(?:low(?:est)?|most|best)[^,]{0,60},\s+)?([A-Z][^;]{2,80}?)(?=,?\s+(?:in an?|in the|for an?|at a)\s+(?:total\s+)?(?:contract\s+)?(?:award\s+)?(?:amount|cost|sum|price)|,?\s+not to exceed)/g;
   while ((m = re.exec(t))) { if (!/construction contract|low(?:est)? (?:responsive|responsible|bid)/i.test(m[0])) add(m[1], m.index); }
   // Orange County, Florida: "Selection of Avcon, Inc. to provide Design Services for ..."
@@ -156,7 +166,7 @@ function legistarMatter(m, cfg) {
   // names in brackets are dropped before reading: "(TBG)", "(Jack Sjostrom, P.E., Secretary)", a trailing "([Public Works Department Traffic Engineering Division] Procurement Division)"
   var read = t.replace(/\s*\((?!dba|d\/b\/a)[^()]{0,110}\)/gi, '').replace(/\s*\(\[[^\]]*\][^)]*\)/g, '');
   if (NOT_AE2.test(read)) return null;
-  if (/design.?build|construction manager at risk|\bcmar\b|job order|low(?:est)? (?:responsive|responsible|bid)|low bidder|invitation (?:for|to) bids?|railroad|interlocal|joint participation|local agency program|reimbursement agreement|utility work by highway contractor|flow monitoring agreement|easement|license agreement|\blease\b/i.test(read) && !/professional (?:engineering|architect|surveying|services)/i.test(read)) return null;
+  if (/design.?build|construction manager at risk|\bcmar\b|job order|low(?:est)? (?:responsive|responsible|bid)|low bidder|invitation (?:for|to) bids?|railroad|interlocal|intergovernmental|development agreement|funding agreement|use agreement|advance funding|cost participation|encroachment|cooperative agreement|financial assistance|community engagement|joint participation|local agency program|reimbursement agreement|utility work by highway contractor|flow monitoring agreement|easement|license agreement|\blease\b/i.test(read) && !/professional (?:engineering|architect|surveying|services)/i.test(read)) return null;
   var date = String(m.MatterPassedDate || m.MatterAgendaDate || m.MatterIntroDate || '').slice(0, 10) || null;
   var url = 'https://' + cfg.site + '/LegislationDetail.aspx?ID=' + m.MatterId + '&GUID=' + m.MatterGuid;
   // a short list the board picks from: the firms that competed are named, the winner is not ("Selection of one firm and an alternate ... from the following two firms, listed alphabetically: - A - B")

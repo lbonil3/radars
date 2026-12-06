@@ -104,7 +104,7 @@
     var e = null;
     (it.rec ? [r.src] : []).concat(it.srcs || []).some(function (x) { e = x && reg.bySrc[x] ? reg.bySrc[x] : null; return !!e; });
     if (!e) for (i = 0; i < reg.byName.length; i++) if (!reg.byName[i][2] && reg.byName[i][0].test(a)) { e = reg.byName[i][1]; break; }
-    if (!e && r.origin === 'national' && (raw.subagency || raw.agency)) e = reg.fed[agencyKey(raw.subagency)] || reg.fed[agencyKey(raw.agency)] || null;
+    if (!e && r.origin === 'national' && (raw.subagency || raw.agency)) e = reg.fed[agencyKey(raw.subagency)] || reg.fed[agencyKey(String(raw.subagency || '').split('/')[0])] || reg.fed[agencyKey(raw.agency)] || null;   // the DHS forecast writes "USCG/CG-SHORE"
     if (!e) return null;
     var s = e.src, dept = null, label = null;
     if (s.offices) {   // a federal contracting office: the first six characters of its solicitation and contract numbers
@@ -139,8 +139,9 @@
       if (hit.dept) { var d = all.filter(function (a) { return a.d === hit.dept; }); if (d.length >= (src.officeOnly ? 1 : 3)) { list = d; scope.push(hit.deptLabel || hit.dept); } }
       // a large federal department is shown office by office only: its other offices' awards say nothing about this one
       if (src.officeOnly && !scope.length) return null;
-      var fam = LOCAL_FAM[it.type], byFam = fam ? list.filter(function (a) { return a.w === fam; }) : [];
-      if (fam && byFam.length >= 3) { list = byFam; scope.push(LOCAL_FAM_LABEL[fam]); }
+      // the same kind of work, when it holds at least three records and two of them are new awards, selections or short lists (amendments alone say little about who wins next)
+      var fam = src.oneKind ? null : LOCAL_FAM[it.type], byFam = fam ? list.filter(function (a) { return a.w === fam; }) : [];
+      if (fam && byFam.length >= 3 && byFam.filter(function (a) { return a.k !== 'amendment' && a.k !== 'renewal'; }).length >= 2) { list = byFam; scope.push(LOCAL_FAM_LABEL[fam]); }
       if (!list.length) return { id: c, client: client, court: court, unit: unit, n: 0, source: src };
       var W = {};
       list.forEach(function (a) {
@@ -159,7 +160,9 @@
         a.b.forEach(function (i) { var x = F[i] || (F[i] = { firm: firms[i], times: 0, won: 0 }); x.times++; });
       });
       var field = Object.keys(F).map(function (k) { return F[k]; }).sort(function (x, y) { return y.times - x.times || y.won - x.won || (x.firm < y.firm ? -1 : 1); });
-      var winners = Object.keys(W).map(function (k) { var w = W[k]; w.txdot = pepsWins ? pepsWins(w.firm) : 0; return w; })
+      // "also a TxDOT prime" is worth a chip on Texas work only
+      var inTexas = !!(it.rec && (it.rec.origin === 'texas' || it.rec.state === 'TX'));
+      var winners = Object.keys(W).map(function (k) { var w = W[k]; w.txdot = pepsWins && inTexas ? pepsWins(w.firm) : 0; return w; })
         .sort(function (x, y) { return y.awards - x.awards || (y.awards + y.amend) - (x.awards + x.amend) || y.total - x.total || (x.last < y.last ? 1 : -1); });
       var dates = list.map(function (a) { return a.t; }).filter(Boolean).sort();
       var recent = list.slice().sort(function (x, y) { return (x.t || '') < (y.t || '') ? 1 : -1; }).slice(0, 6)

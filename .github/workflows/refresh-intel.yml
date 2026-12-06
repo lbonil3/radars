@@ -1,6 +1,10 @@
-# Daily refresh of the Intel room data: radar/data/peps.json (TxDOT PEPS selection results: who submitted, who won, their subs)
-# and radar/data/local-awards.json (Harris County Commissioners Court and Houston City Council engineering approvals).
-# Only the selections page and results from the last 120 days are fetched; older results are kept from radar/data/peps-raw.json.
+# Daily refresh of the Intel room data:
+#   radar/data/peps.json            TxDOT PEPS selection results: who submitted, who won, their subs
+#   radar/data/local-awards.json    engineering approvals by councils and boards (Harris County, Houston and 18 Legistar clients)
+#   radar/data/federal-awards.json  architect-engineer awards by the federal offices with a notice on the board (USAspending.gov)
+#   radar/data/state-awards.json    DC contract awards, TxDOT Aviation, Colorado DOT and Louisiana DOTD consultant selections
+# Each reader keeps what it had when a source does not answer, so one quiet or broken site never fails the refresh.
+# Only new or changed records are fetched after the first read (TxDOT: the last 120 days; councils: items changed in 45 days).
 name: Refresh Intel room data
 on:
   schedule:
@@ -15,7 +19,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -27,8 +31,12 @@ jobs:
         run: |
           node scripts/build-peps.js
           node scripts/build-local-awards.js
+          node scripts/build-federal-awards.js
+          node scripts/build-state-awards.js
       - name: Re-run tests on the new data
-        run: node radar/test-intel.js
+        run: |
+          node radar/test-intel.js
+          node radar/test-local.js
       - name: Commit if changed
         run: |
           if git diff --quiet -- radar/data/; then
@@ -37,7 +45,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -A radar/data/
-            git commit -m "data(intel): TxDOT selection results refresh"
+            git commit -m "data(intel): selection and award records refresh"
             git pull --rebase origin main
             git push origin HEAD:main
           fi

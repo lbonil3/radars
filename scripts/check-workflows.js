@@ -12,6 +12,13 @@ for (const [f, build, data, min] of [['refresh-national.yml', 'scripts/build-nat
   assert.ok(!/--force|-f\b|push\s+-f|\+HEAD/.test(y.replace(/curl -fsSL/g, '')), f + ' never force-pushes');
   assert.ok(/git pull --rebase origin main/.test(y), f + ' rebases before push');
 }
+// The Intel room refresh runs every award reader, and re-tests the data they wrote before committing it
+{
+  const y = fs.readFileSync(path.join(W, 'refresh-intel.yml'), 'utf8');
+  for (const b of ['build-local-awards.js', 'build-federal-awards.js', 'build-state-awards.js']) assert.ok(y.includes('node scripts/' + b), 'refresh-intel runs ' + b);
+  assert.ok(y.includes('node radar/test-local.js') && y.includes('node radar/test-intel.js'), 'refresh-intel tests the new data');
+  assert.ok(y.indexOf('node radar/test-local.js') < y.indexOf('git commit'), 'tests run before the commit');
+}
 // Failure alerts on every scheduled data workflow, and the daily digest
 for (const f of ['refresh-national.yml', 'refresh-opportunities.yml', 'refresh-intel.yml', 'digest.yml']) {
   const y = fs.readFileSync(path.join(W, f), 'utf8');

@@ -3,8 +3,8 @@
      dc     District of Columbia contract awards (the city's open data: "PASS Contracts", one row per contract period)
      txavn  TxDOT Aviation Division "Selected Consultant" notices (one page per airport project, names the firm)
      cdot   Colorado DOT Consultant Award Summary (one table per year)
-     ladotd Louisiana DOTD consultant selections (the department's own selection list)
-   Every firm name is copied from the client's record. These lists name the firms selected; none lists the other firms that submitted.
+     ladotd Louisiana DOTD consultant selections (one page per selection, and the short list posted for the same contract)
+   Every firm name is copied from the client's record. These lists name the firms selected; only Louisiana also names the short-listed firms that were not.
    Run in GitHub Actions (the build container cannot reach these sites; the aviation notices need pdftotext).
    A source that fails keeps its previous records.
    Offline: `node scripts/build-state-awards.js --from <dir>` reads <dir>/dc-contracts.json, <dir>/pages2.json and <dir>/ladotd.json. */
@@ -97,7 +97,7 @@ async function txavn(from, prev) {
     if (text === undefined && !from) { try { text = pdfText(await get(row.url, 'buf')); } catch (e) { text = ''; } await sleep(400); }
     const firms = avnFirms(text);
     if (!firms.length) continue;
-    awards.push({ c: 'txavn', client: 'TxDOT Aviation Division', dept: null, date: row.date, firms, kind: 'selected', amount: null, fam: 'design', title: row.airport + ' (' + row.project + ')', url: row.url, id });
+    awards.push({ c: 'txavn', client: 'TxDOT Aviation Division', dept: null, date: row.date, firms, kind: 'selected', amount: null, fam: 'engr', title: row.airport + ' (' + row.project + ')', url: row.url, id });
   }
   return { read: index.length, awards };
 }
@@ -138,40 +138,84 @@ async function cdot(from, prev) {
 }
 
 // ---------- Louisiana DOTD
-const LADOTD = 'https://wwwapps3.dotd.la.gov/Engineering/Contracts/Home/Selection/';
-/** The selection list -> records. Filled in by ladotdRows once the list's layout is known; an unknown layout yields nothing. */
-function ladotdRows(html) {
-  const out = [], rows = String(html || '').match(/<tr[\s\S]*?<\/tr>/gi) || [];
-  let head = null;
-  rows.forEach((tr) => {
-    const th = (tr.match(/<th[\s\S]*?<\/th>/gi) || []).map((h) => cellText(h).toLowerCase());
-    if (th.length >= 3) { head = th; return; }
-    const td = (tr.match(/<td[\s\S]*?<\/td>/gi) || []).map(cellText);
-    if (!head || td.length < 3) return;
-    const col = (re) => { const i = head.findIndex((h) => re.test(h)); return i >= 0 ? td[i] || '' : ''; };
-    const firmCell = col(/consultant|firm|selected|awarded/), desc = col(/description|project name|title|contract name/).replace(/\n/g, ' '), no = col(/contract no|contract number|contract #|^contract$|s\.?p\.? ?no|project no/).replace(/\n/g, ' '), date = isoDate(col(/date/));
-    const firms = [];
-    firmCell.split('\n').forEach((line) => LP.splitFirms(line.replace(/[;,]\s*$/, '')).forEach((p) => { const f = LP.firmName(p); if (f && firms.indexOf(f) < 0) firms.push(f); }));
-    if (!firms.length || !desc) return;
-    const link = /href="([^"]+)"/i.exec(tr);
-    out.push({ c: 'ladotd', client: 'Louisiana DOTD', dept: null, date, firms, kind: 'selected', amount: null, fam: LP.fam(desc), title: desc + (no ? ' (' + no + ')' : ''), url: link ? new URL(link[1].replace(/&amp;/g, '&'), LADOTD).href : LADOTD, id: 'ladotd:' + (no || desc).toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 48) });
+const LA = 'https://wwwapps3.dotd.la.gov/Engineering/Contracts/Home/';
+const LA_PER_RUN = 700;        // pages asked in one run; a selection page, once read, is not asked again
+/** A DOTD list page (selections or short lists) -> one row per posting: date, contract number, page number and link, project name, parish. */
+function ladotdList(html) {
+  const out = [];
+  (String(html || '').match(/<tr[\s\S]*?<\/tr>/gi) || []).forEach((tr) => {
+    const td = tr.match(/<td[\s\S]*?<\/td>/gi) || [], link = /href="([^"]*\/(?:Selection|ShortList)Document\/(\d+))"/i.exec(tr);
+    if (td.length < 4 || !link) return;
+    const date = isoDate(cellText(td[0])), no = cellText(td[1]).replace(/\s+/g, ''), title = cellText(td[3]).replace(/\s+/g, ' ').trim(), where = cellText(td[4] || '').replace(/\s+/g, ' ').trim();
+    if (!date || !title) return;
+    out.push({ date, no, doc: link[2], url: new URL(link[1].replace(/&amp;/g, '&'), LA).href, title, where });
   });
   return out;
 }
-async function ladotd(from) {
-  let html = null;
-  if (from) { const f = path.join(from, 'ladotd.json'); if (!fs.existsSync(f)) throw new Error('no saved Louisiana list'); html = J(f).selection; }
-  else html = await get(LADOTD);
-  const awards = ladotdRows(html);
-  if (!awards.length) throw new Error('the selection list could not be read (its layout is not the one expected)');
-  return { read: awards.length, awards };
+/** A selection or short-list page -> the firm names of its "Rank / Consultant Name" table, in the order given. */
+function ladotdFirms(html) {
+  const out = [], add = (n) => { n = String(n || '').replace(/\s+/g, ' ').trim(); if (n && /[a-z]/i.test(n) && !/^consultant name$/i.test(n) && out.indexOf(n) < 0) out.push(n); };
+  (String(html || '').match(/<tr[\s\S]*?<\/tr>/gi) || []).forEach((tr) => {
+    const td = (tr.match(/<td[\s\S]*?<\/td>/gi) || []).map(cellText);
+    if (td.length >= 2 && /^\d{1,2}$/.test(td[0])) add(td[1]);
+  });
+  if (out.length) return out;
+  // not a table: read the lines between the "Consultant Name" heading and the "Documents" heading
+  const lines = cellText(String(html || '').replace(/<\/(?:td|th|tr|h\d|span|label)>/gi, '\n')).split('\n');
+  let on = false;
+  for (let i = 0; i < lines.length; i++) {
+    const l = lines[i];
+    if (/consultant name/i.test(l)) { on = true; continue; }
+    if (!on) continue;
+    if (/^documents?:?$/i.test(l)) break;
+    const m = /^(\d{1,2})[.)]?\s+(\S.*)$/.exec(l);
+    if (m) add(m[2]); else if (/^\d{1,2}$/.test(l) && lines[i + 1] && !/^\d{1,2}$/.test(lines[i + 1])) add(lines[++i]);
+  }
+  return out;
+}
+/** A selection posting and, where the same contract has one, its short list -> one record: the firms selected, and the short-listed firms that were not. */
+function ladotdRecord(row, firms, shortFirms) {
+  if (!firms.length) return null;
+  const key = (n) => n.toLowerCase().replace(/[^a-z0-9]/g, ''), won = firms.map(key);
+  const also = (shortFirms || []).filter((n) => won.indexOf(key(n)) < 0);
+  return { c: 'ladotd', client: 'Louisiana DOTD', dept: null, date: row.date, firms, also: also.length ? also : undefined, kind: 'selected', amount: null, fam: LP.fam(row.title), sol: row.no || undefined,
+    title: row.title + (row.where && !/^statewide$/i.test(row.where) ? ' (' + row.where + ')' : ''), url: row.url, id: 'ladotd:' + row.doc };
+}
+async function ladotd(from, prev) {
+  const saved = from ? (fs.existsSync(path.join(from, 'ladotd.json')) ? J(path.join(from, 'ladotd.json')) : null) : null;
+  if (from && !saved) throw new Error('no saved Louisiana list');
+  const docs = from ? (saved.docs || {}) : null;
+  const sel = ladotdList(from ? saved.selection : await get(LA + 'Selection/'));
+  if (!sel.length) throw new Error('the selection list could not be read (its layout is not the one expected)');
+  let short = [];
+  try { short = ladotdList(from ? saved.shortlist : await get(LA + 'Shortlist/')); } catch (e) { short = []; }
+  const shortOf = {}; short.forEach((r) => { if (r.no && (!shortOf[r.no] || shortOf[r.no].date < r.date)) shortOf[r.no] = r; });
+  const kept = {}; BL.unpack(prev, 'ladotd').forEach((r) => { kept[r.id] = r; });
+  const page = async (r) => { if (from) return docs[r.url.split('/Home/')[1]] || ''; await sleep(250); return get(r.url); };
+  const awards = [];
+  let asked = 0, failed = 0;
+  for (const row of sel) {
+    const id = 'ladotd:' + row.doc;
+    if (kept[id]) { awards.push(kept[id]); continue; }
+    if (asked >= LA_PER_RUN) continue;
+    try {
+      asked++;
+      const firms = ladotdFirms(await page(row));
+      let listed = [];
+      if (firms.length && shortOf[row.no]) { asked++; try { listed = ladotdFirms(await page(shortOf[row.no])); } catch (e) { listed = []; } }
+      const rec = ladotdRecord(row, firms, listed);
+      if (rec) awards.push(rec);
+    } catch (e) { failed++; }
+  }
+  if (!awards.length) throw new Error('no selection page could be read' + (failed ? ' (' + failed + ' failed)' : ''));
+  return { read: sel.length, awards };
 }
 
 const SOURCES = {
   dc: { run: dc, meta: { name: 'DC contract awards (Office of Contracting and Procurement)', client: 'District of Columbia', unit: 'contract award', srcs: ['dc-pass'], page: 'https://contracts.ocp.dc.gov/contracts/search' } },
-  txavn: { run: txavn, meta: { name: 'TxDOT Aviation selected consultants', client: 'TxDOT Aviation Division', unit: 'consultant selection', agency: 'texas department of transportation|txdot', title: 'aviation|airport|airfield|runway|taxiway', page: AVN } },
+  txavn: { run: txavn, meta: { name: 'TxDOT Aviation selected consultants', client: 'TxDOT Aviation Division', unit: 'consultant selection', agency: 'texas department of transportation|txdot', title: 'aviation|airport|airfield|runway|taxiway', oneKind: true, page: AVN } },
   cdot: { run: cdot, meta: { name: 'Colorado DOT Consultant Award Summary', client: 'Colorado DOT', unit: 'consultant selection', srcs: ['cdot-sched'], page: CDOT + new Date().getUTCFullYear() } },
-  ladotd: { run: ladotd, meta: { name: 'Louisiana DOTD consultant selections', client: 'Louisiana DOTD', unit: 'consultant selection', srcs: ['la-dotd'], page: 'http://wwwapps.dotd.la.gov/engineering/ccs/cppr/Selections.aspx' } }
+  ladotd: { run: ladotd, meta: { name: 'Louisiana DOTD consultant selections and short lists', client: 'Louisiana DOTD', unit: 'consultant selection', srcs: ['la-dotd'], page: LA + 'Selection/' } }
 };
 
 async function main() {
@@ -189,11 +233,11 @@ async function main() {
     if (c === 'dc') { const d = {}; packed.awards.forEach((a) => { if (a.c === 'dc' && a.d) d[a.d] = 1; }); s.depts = Object.keys(d).sort((a, b) => b.length - a.length); }
     if (s.awards) sources[c] = s;
   });
-  const out = { generatedAt: new Date().toISOString(), sources, note: 'Selections and contract awards as each client lists them. Winners only: none of these lists names the other firms that submitted or the subconsultants.', problems, firms: packed.firms, awards: packed.awards };
+  const out = { generatedAt: new Date().toISOString(), sources, note: 'Selections and contract awards as each client lists them. Louisiana DOTD also posts its short lists, so its records name the short-listed firms that were not selected; the other lists name winners only. None lists subconsultants.', problems, firms: packed.firms, awards: packed.awards };
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, JSON.stringify(out));
   console.log('state awards:', Object.keys(SOURCES).map((c) => c + ' ' + (sources[c] ? sources[c].awards : 0) + (got[c] ? '' : ' (not read)')).join(', '), problems.length ? '\n  ' + problems.join('\n  ') : '');
 }
 
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
-module.exports = { dcRow, dcTidy, avnIndex, avnFirms, cdotTable, ladotdRows };
+module.exports = { dcRow, dcTidy, avnIndex, avnFirms, cdotTable, ladotdList, ladotdFirms, ladotdRecord };

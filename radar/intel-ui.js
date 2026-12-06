@@ -58,7 +58,7 @@
         (p.email ? '<br><a href="mailto:' + esc(p.email) + '">' + esc(p.email) + '</a>' : '') + (p.phone ? '<br><a href="tel:' + esc(String(p.phone).replace(/[^\d+]/g, '')) + '">' + esc(p.phone) + '</a>' : '') + '</li>';
     }).join('') +
       (c.some(function (p) { return p.email || p.phone; }) ? '' : '<li><span class="hint">Buyer contact</span>The notice names who to contact; it is not in the data feed. ' + (noticeUrl ? '<a href="' + esc(noticeUrl) + '" target="_blank" rel="noopener">Open the notice</a>' : '') + '</li>') +
-      '<li><span class="hint">Partner firms</span>Each firm above has a <b>Find contact</b> link: a web search for its Texas office. No partner contact is stored here.</li></ul>';
+      (x.kind === 'txdot' ? '<li><span class="hint">Partner firms</span>Each firm above has a <b>Find contact</b> link: a web search for its Texas office. No partner contact is stored here.</li>' : '') + '</ul>';
   }
 
   // the three calls the evidence points to first: two subs (one HUB/DBE when there is one) and one prime
@@ -92,8 +92,8 @@
     var field = (L.field || []).slice(0, 10);
     return '<h4>Who wins at ' + esc(L.client) + '</h4>' +
       '<p class="ibasis">From <b>' + plural(L.n, esc(unit)) + '</b>' + (L.scope.length ? ' for <b>' + esc(L.scope.join(', ')) + '</b>' : ' for engineering-type work') + (span ? ', ' + esc(span) : '') + '.' +
-      (L.wide ? ' Fewer than 3 matched this kind of work, so this is all of the client\'s engineering ' + esc(unit) + 's.' : '') +
-      (lists ? ' ' + (lists === L.n ? 'They' : lists + ' of them') + ' also list the firms that competed.' : ' These records name the winner only.') + '</p>' +
+      (L.wide ? ' Too few matched this kind of work, so this is all of the client\'s engineering ' + esc(unit) + 's.' : '') +
+      (lists ? ' ' + (lists === L.n ? (lists === 1 ? 'It also lists' : 'They also list') : lists === 1 ? 'One of them also lists' : lists + ' of them also list') + ' the firms that competed.' : ' These records name the winner only.') + '</p>' +
       '<div class="istats' + (cells.length === 4 ? ' four' : cells.length === 2 ? ' two' : '') + '">' + cells.join('') + '</div>' +
       (top.length ? '<ol class="clist">' + top.map(function (w) {
         return '<li class="crow"><div class="cname"><b>' + esc(short(w.firm)) + '</b>' + (w.txdot ? '<span class="chip" title="Times this firm was selected as prime in TxDOT results since FY2022">TxDOT prime ' + w.txdot + '</span>' : '') + '</div>' +

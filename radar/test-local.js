@@ -54,8 +54,14 @@ assert.ok(few.local.wide && few.local.n === 4, 'too few for the kind of work: al
 assert.strictEqual(X.forItem(Object.assign({}, it, { agency: 'City of Dallas', rec: { src: 'bonfire-dallascityhall', origin: 'texas', raw: {} } }), {}).local, undefined, 'no local records for other clients');
 assert.strictEqual(I.clientOf({ agency: 'City of Houston', rec: { src: 'beacon' } }).c, 'hou');
 
-// ---- committed snapshot
+// ---- committed snapshot: every record belongs to a listed source, names known firms, and has a link
 const snap = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'local-awards.json'), 'utf8'));
-assert.ok(snap.sources.hc.awards >= 300 && snap.sources.hou.awards >= 50, 'both clients have records');
-snap.awards.forEach((a) => { assert.ok(/^(hc|hou)$/.test(a.c) && a.f.every((i) => snap.firms[i]) && /^https:\/\//.test(a.u)); });
+assert.ok(snap.sources.hc.awards >= 300 && snap.sources.hou.awards >= 50, 'Harris County and Houston have records');
+snap.awards.forEach((a) => {
+  const src = snap.sources[a.c];
+  assert.ok(src && a.f.every((i) => snap.firms[i]) && (a.b || []).every((i) => snap.firms[i]), 'known client and firms: ' + a.c);
+  assert.ok(a.f.length || (a.b && a.b.length), 'a record names at least one firm');
+  assert.ok(/^https:\/\//.test(a.u || '') || (a.g && src.site && a.id), 'a link to the record: ' + a.c);
+});
+require('./test-awards.js');
 console.log('local award tests passed');

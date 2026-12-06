@@ -564,8 +564,9 @@
     if (!$('settings').hidden) renderSettings();
     openFromLink();
     if (window.RadarSync) window.RadarSync.init({ app: 'radar', getText: function () { return JSON.stringify(W.backup()); }, applyText: function (t) { W.restore(t, 'replace'); render(); }, onStatus: function (st) { if (window.RadarSyncUI) window.RadarSyncUI.render(st); } });
-    return Promise.all([soft('data/peps.json'), soft('data/local-awards.json')]).then(function (y) {
-      try { S.intel = INTEL ? INTEL.build(y[0], y[1]) : null; } catch (e) { S.intel = null; }
+    // the Intel room's evidence: TxDOT selection results, then each client's own award records (councils and boards, federal offices, state agencies)
+    return Promise.all([soft('data/peps.json'), soft('data/local-awards.json'), soft('data/federal-awards.json'), soft('data/state-awards.json')]).then(function (y) {
+      try { S.intel = INTEL ? INTEL.build(y[0], [y[1], y[2], y[3]].filter(Boolean)) : null; } catch (e) { S.intel = null; }
       S.deep = true; fillDeep();
     });
   }).catch(function (e) {

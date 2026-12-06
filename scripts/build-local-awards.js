@@ -7,7 +7,7 @@
    Dallas the number of responses). Nothing is inferred.
    Run in GitHub Actions (the build container cannot reach these sites). A client that fails keeps its previous records.
    Offline: `node scripts/build-local-awards.js --from <dir>` reads <dir>/hc/*.json, <dir>/hou3/*.html, <dir>/legistar/<api>.json and
-   <dir>/legistar-texts.json instead of the web. */
+   <dir>/legistar-texts.json instead of the web. A live run with `--save-texts <file>` writes the item texts it read in that format. */
 'use strict';
 const fs = require('fs'), path = require('path');
 const LP = require('./local-awards-parse.js'), BP = require('./build-peps.js');
@@ -44,6 +44,7 @@ const CLIENTS = [
   { c: 'clark', api: 'clark', client: 'Clark County, Nevada', court: 'County Commission', srcs: ['bonfire-clarkcountynv'] }
 ];
 const MODIFIED_DAYS = 45;      // after the first full read, only items changed in this window are read again
+const READER = 2;              // raise this when the reading rules change: the next run then reads every client's items again in full
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function json(url) { const r = await fetch(url, { headers: UA }); if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + url.slice(0, 100)); return r.json(); }
 async function text(url) { const r = await fetch(url, { headers: UA }); if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + url.slice(0, 100)); return r.text(); }
@@ -69,9 +70,9 @@ async function harris(from) {
 
 /** One Legistar client. First read: every engineering-type item since SINCE. Later reads: items changed in the last MODIFIED_DAYS,
     merged over the previous records by item id (an item that no longer qualifies is dropped). */
-async function legistar(cl, from, prev) {
+async function legistar(cl, from, prev, keep) {
   const base = 'https://webapi.legistar.com/v1/' + cl.api, cfg = { c: cl.c, client: cl.client, site: cl.api + '.legistar.com', dept: false, accept: cl.accept, today: new Date().toISOString().slice(0, 10) };
-  const old = !from && prev && prev.sources && prev.sources[cl.c] && !prev.sources[cl.c].stale && prev.sources[cl.c].full ? unpack(prev, cl.c) : null;
+  const old = !from && prev && prev.reader === READER && prev.sources && prev.sources[cl.c] && prev.sources[cl.c].full ? unpack(prev, cl.c) : null;
   const byId = {};
   let texts = {};
   if (from) {
@@ -104,6 +105,7 @@ async function legistar(cl, from, prev) {
           const v = Array.isArray(vs) && vs.length ? vs[vs.length - 1] : null;
           const tx = v ? await json(base + '/matters/' + m.MatterId + '/texts/' + v.Key) : null; await sleep(120);
           plain = tx && tx.MatterTextPlain || ''; asked++;
+          if (keep) (keep[cl.api] = keep[cl.api] || []).push({ id: m.MatterId, plain });
         } catch (e) { plain = ''; }
       }
       rec = plain ? LP.legistarText(m, plain, cfg) : null;
@@ -187,6 +189,7 @@ function span(awards, c) { const d = awards.filter((a) => a.c === c).map((a) => 
 async function main() {
   const from = process.argv.indexOf('--from') > 0 ? process.argv[process.argv.indexOf('--from') + 1] : null;
   const only = process.argv.indexOf('--only') > 0 ? process.argv[process.argv.indexOf('--only') + 1].split(',') : null;
+  const saveTexts = process.argv.indexOf('--save-texts') > 0 ? process.argv[process.argv.indexOf('--save-texts') + 1] : null, keep = saveTexts ? {} : null;
   const prev = fs.existsSync(OUT) && (!from || only) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : null;
   const problems = [], want = (c) => !only || only.indexOf(c) >= 0;
   let hc = null, hou = null, list = [];
@@ -196,7 +199,7 @@ async function main() {
   list = (hc ? hc.awards : unpack(prev, 'hc')).concat(hou ? hou.awards : unpack(prev, 'hou'));
   const got = {};
   for (const cl of CLIENTS) {
-    if (want(cl.c)) { try { got[cl.c] = await legistar(cl, from, prev); } catch (e) { problems.push(cl.client + ': ' + e.message); } }
+    if (want(cl.c)) { try { got[cl.c] = await legistar(cl, from, prev, keep); } catch (e) { problems.push(cl.client + ': ' + e.message); } }
     list = list.concat(got[cl.c] ? got[cl.c].awards : unpack(prev, cl.c));
   }
   if (!list.length) throw new Error('No local awards read: ' + problems.join('; '));
@@ -208,16 +211,17 @@ async function main() {
   CLIENTS.forEach((cl) => {
     const g = got[cl.c], was = prev && prev.sources && prev.sources[cl.c];
     sources[cl.c] = Object.assign({ name: cl.client + ' ' + cl.court, client: cl.client, court: cl.court, srcs: cl.srcs, agency: cl.agency || undefined,
-      site: cl.api + '.legistar.com', page: 'https://' + cl.api + '.legistar.com/Legislation.aspx', api: 'https://webapi.legistar.com/v1/' + cl.api, read: g ? g.matters : null, stale: !g, full: g ? g.full : !!(was && was.full) }, span(packed.awards, cl.c));
+      site: cl.api + '.legistar.com', page: 'https://' + cl.api + '.legistar.com/Legislation.aspx', api: 'https://webapi.legistar.com/v1/' + cl.api, read: g ? g.matters : null, stale: !g, full: g ? g.full : !!(was && was.full && prev.reader === READER) }, span(packed.awards, cl.c));
   });
   const out = {
-    generatedAt: new Date().toISOString(),
+    generatedAt: new Date().toISOString(), reader: READER,
     sources,
     note: 'Approved engineering-type contracts, amendments and selections, read from the items\' own wording. Most name the winner only; where a record lists the firms that competed, they are kept as written. No record lists subconsultants.',
     problems, firms: packed.firms, awards: packed.awards, houstonDocs: hou ? hou.docs.filter((d) => d && d.id) : (prev && prev.houstonDocs) || []
   };
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, JSON.stringify(out));
+  if (saveTexts) fs.writeFileSync(saveTexts, JSON.stringify(keep));
   console.log('local awards:', Object.keys(sources).map((c) => c + ' ' + sources[c].awards + (sources[c].stale ? ' (kept)' : '')).join(', '), problems.length ? '\n  ' + problems.join('\n  ') : '');
 }
 

@@ -43,6 +43,8 @@ function wanted() {
   });
   return { subs, offices };
 }
+// firm names that are initials, so a name written in capitals keeps them: "GEI CONSULTANTS INC" is GEI Consultants, not Gei
+const ACRONYM = /\b(?:gei|hntb|wsp|stv|aecom|hdr|cdm|gft|kci|trc|swca|erm|hga|dlr|ssoe|ecs|psi|nv5|cha|aei|brph|lja|dowl|kpff|hks|som|crb|imeg|wgi|gai|rs&h|rk&k|emh&t|jmt|vhb|seh|ksa|bge|rjn|mwh|ghd|aptim|usa|jv|llc|llp|pllc|pc|ae)\b/gi;
 const ALIAS = { 'coast guard': ['USCG'] };   // the DHS forecast writes the Coast Guard as "USCG/CG-SHORE"
 
 async function post(url, body) {
@@ -129,7 +131,7 @@ async function main() {
   // USAspending writes names in capitals: where the TxDOT or council records already hold the same firm, use that spelling
   const spelled = {};
   ['peps.json', 'local-awards.json'].forEach((f) => { let d = null; try { d = J(path.join(ROOT, 'radar', 'data', f)); } catch (e) { d = null; } ((d && d.firms) || []).forEach((x) => { const n = typeof x === 'string' ? x : x && (x.n || x.name); const k = n && BP.firmKey(String(n).replace(/\./g, '')); if (k && !spelled[k]) spelled[k] = n; }); });
-  packed.firms = packed.firms.map((n) => spelled[BP.firmKey(String(n).replace(/\./g, ''))] || n);
+  packed.firms = packed.firms.map((n) => spelled[BP.firmKey(String(n).replace(/\./g, ''))] || n.replace(ACRONYM, (w) => w.toUpperCase()));
   const sources = {};
   Object.keys(srcOf).forEach((c) => {
     const s = srcOf[c], offices = {};

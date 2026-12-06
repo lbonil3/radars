@@ -29,7 +29,8 @@ jobs:
           : > probe-out/build-log.txt
           for s in build-local-awards build-federal-awards build-state-awards; do
             echo "== $s $(date -u +%H:%M:%S)" | tee -a probe-out/build-log.txt
-            node scripts/$s.js 2>&1 | tail -40 | tee -a probe-out/build-log.txt || true
+            if [ "$s" = build-local-awards ]; then extra="--save-texts probe-out/legistar-texts-live.json"; else extra=""; fi
+            node scripts/$s.js $extra 2>&1 | tail -40 | tee -a probe-out/build-log.txt || true
             echo "== exit ${PIPESTATUS[0]} $(date -u +%H:%M:%S)" | tee -a probe-out/build-log.txt
           done
       - name: Commit the answers to this branch
