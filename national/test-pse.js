@@ -127,4 +127,35 @@ if (fs.existsSync(fp)) {
   assert.strictEqual(PS.filterPse(D.records, {}, {}).length, gt);
   assert.strictEqual(PS.filterPse(D.records, {}, {}).filter((r) => r.lens !== 'fee').length, 0);
 }
+// ---- federal architect-engineer (A-E) contracts on SAM.gov: kept without a stated fee or a discipline word, by their product-service code
+{
+  const sam = (over) => cand(Object.assign({ src: 'sam', status: 'open', amounts: [], desc: '', dates: { posted: '2026-10-01', due: '2026-12-15' } }, over));
+  // a general A-E umbrella contract (codes C211 / C219) is kept and labelled; nothing is estimated
+  const idiq = rec(sam({ title: 'AE IDIQ 2027 Request for Qualifications Davis Monthan Air Force Base', psc: 'C219' }));
+  assert.ok(idiq && idiq.lens === 'fee' && idiq.amt == null, 'general federal A-E IDIQ is kept with no amount');
+  assert.ok(idiq.badges.indexOf('General A-E contract') >= 0 && idiq.badges.indexOf('Fee/amount not stated') >= 0 && idiq.badges.indexOf('Inferred sector') < 0);
+  assert.ok(/federal architect-engineer notice/.test(idiq.rules.map((r) => r.t).join(' ')) && /names no discipline/.test(idiq.rules.map((r) => r.t).join(' ')));
+  assert.ok(rec(sam({ title: 'Indefinite-Delivery, Indefinite-Quantity (IDIQ) for Architect-Engineer (A-E) Design and Related Services', psc: 'C219' })));
+  assert.ok(rec(sam({ title: 'SYNOPSIS for Indefinite Delivery Contract (IDC) for Architect Engineer Services - Geotechnical Services', psc: 'C211' })));
+  // A-E work on a civil facility (roads and bridges C1LB, dams C1KA, water supply C1NE...) is kept when the title has an engineering or design word
+  assert.ok(rec(sam({ title: 'C--Disaster Recovery Architecture & Engineering IDIQ', psc: 'C1LB' })));
+  assert.ok(rec(sam({ title: 'Engineering services, spillway gates', psc: 'C1KA' })));
+  // ...and not otherwise: a miscoded notice with no engineering word, buildings, hospitals, weapons, ships
+  assert.strictEqual(rec(sam({ title: 'Biomedical Lab Consultant', psc: 'C1LA' })), null);
+  assert.strictEqual(rec(sam({ title: 'Architect-Engineer IDIQ for fall protection', psc: 'C1JA' })), null);
+  assert.strictEqual(rec(sam({ title: 'Architect-Engineering (AE) Indefinite Delivery Contract (IDC) in Support of the Defense Health Agency', psc: 'C219' })), null);
+  assert.strictEqual(rec(sam({ title: 'A-E IDIQ, Hospital Renovation Design', psc: 'C219' })), null);
+  assert.strictEqual(rec(sam({ title: 'Architect & Engineer Services for Modernization of Nuclear Weapons Instructional Facility IDIQ', psc: 'C211' })), null);
+  // a general code without an umbrella contract, or without A-E wording, stays out (single small jobs, sole-source notices)
+  assert.strictEqual(rec(sam({ title: 'SPECIAL NOTICE: NOTICE OF INTENT TO SOLE SOURCE', psc: 'C219' })), null);
+  assert.strictEqual(rec(sam({ title: 'Architect-Engineering firms for surveying project', psc: 'C219' })), null);
+  // other engineering codes (R425 support services) are not A-E contracts: the old rules still decide
+  assert.strictEqual(rec(sam({ title: 'Engineering and Logistics Support (ELS) Follow-on IDIQ Contract', psc: 'R425' })), null);
+  // only federal notices, only before award, and a passed deadline without a fee is still dropped
+  assert.strictEqual(rec(sam({ src: 'nyc', title: 'AE IDIQ 2027 Request for Qualifications', psc: 'C219' })), null);
+  assert.strictEqual(rec(sam({ title: 'AE IDIQ 2027 Request for Qualifications', psc: 'C219', dates: { posted: '2026-08-01', due: '2026-10-01' } })), null);
+  // a notice that already matched by its scope words is unchanged (no "General A-E contract" badge)
+  const flood = rec(sam({ title: 'A-E IDIQ for Flood Risk Management and Hydraulic Design', psc: 'C219' }));
+  assert.ok(flood && flood.badges.indexOf('General A-E contract') < 0);
+}
 console.log('national-radar PS&E tests passed');

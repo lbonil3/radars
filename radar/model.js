@@ -4,8 +4,8 @@
    "fee" and "project cost".
 
    Record shape:
-     id        'n:<id>' or 't:<id>' (stable; watchlists are keyed by it)
-     origin    'national' | 'texas'      src / srcLabel   feed id and its plain name
+     id        'n:<id>', 't:<id>' or 's:<id>' (stable; watchlists are keyed by it)
+     origin    'national' | 'texas' | 'state' (an agency bid portal outside Texas)      src / srcLabel   feed id and its plain name
      title, agency, sub, state, place    place = city or county, as stated
      stage     'open' | 'forecast' | 'pipeline' | 'awarded' | 'closed'
      consult   true when it is consultant (A/E) work
@@ -97,16 +97,28 @@
     };
   }
 
+  /** A row from an agency bid portal outside Texas (national/data/portals.json). It has the Texas record shape, because the same
+      two portal systems are read the same way, plus the state and city of the portal's owner. */
+  function fromPortal(r, today) {
+    var u = fromTexas(r, today, null);
+    u.id = 's:' + r.id; u.origin = 'state'; u.state = r.state || ''; u.place = r.place || '';
+    u.srcLabel = (r.agency || 'Agency') + ' bid portal';
+    if (u.facts) u.facts.state = u.state;
+    return u;
+  }
+
   function normKey(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
   /** Short source names from the Texas snapshot's source list: "City of Austin (Socrata …)" -> "City of Austin". */
   function sourceNames(sources) {
     var o = {}; (sources || []).forEach(function (s) { if (s && s.id) o[s.id] = String(s.name || s.id).replace(/\s*[(:,].*$/, '').trim() || s.id; }); return o;
   }
   /** Build the combined record list. Texas wins a duplicate (it has the county and the local source).
-      txSources (optional) is the Texas snapshot's source list, for plain source names. */
-  function build(nat, tx, today, txSources) {
+      txSources (optional) is the Texas snapshot's source list, for plain source names.
+      portals (optional) are the rows from agency bid portals outside Texas. */
+  function build(nat, tx, today, txSources, portals) {
     var out = [], seen = {}, names = sourceNames(txSources);
     (tx || []).forEach(function (r) { var u = fromTexas(r, today, names); out.push(u); if (u.due || u.stage === 'open') seen[normKey(u.title) + '|' + normKey(u.agency).slice(0, 12)] = u.id; });
+    (portals || []).forEach(function (r) { if (r && r.id && r.title) out.push(fromPortal(r, today)); });
     (nat || []).forEach(function (r) {
       var u = fromNational(r, today), k = normKey(u.title) + '|' + normKey(u.agency).slice(0, 12);
       if (u.state === 'TX' && seen[k]) return; // same notice already listed from a Texas feed
@@ -154,5 +166,5 @@
   /** Map an old watchlist id to the combined id. */
   function migrateId(app, id) { return (app === 'texas' ? 't:' : 'n:') + id; }
 
-  return { STAGES: STAGES, build: build, fromNational: fromNational, fromTexas: fromTexas, freshFilters: freshFilters, sourceNames: sourceNames, filter: filter, sort: sort, countBy: countBy, fmtMoney: fmtMoney, fmtDate: fmtDate, migrateId: migrateId, searchText: searchText };
+  return { STAGES: STAGES, build: build, fromNational: fromNational, fromTexas: fromTexas, fromPortal: fromPortal, freshFilters: freshFilters, sourceNames: sourceNames, filter: filter, sort: sort, countBy: countBy, fmtMoney: fmtMoney, fmtDate: fmtDate, migrateId: migrateId, searchText: searchText };
 });

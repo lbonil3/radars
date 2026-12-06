@@ -31,6 +31,12 @@ for (const f of ['refresh-national.yml', 'refresh-opportunities.yml', 'refresh-i
   }
   assert.ok(/types: \[completed\]/.test(y) && /--after-refresh/.test(y) && /schedule:\s*\n\s*- cron: '\d+ \d+ \* \* \*'/.test(y), 'digest waits for both data sets and keeps a scheduled safety net');
 }
+{
+  // The portals outside Texas ride along with the national refresh and can never fail it.
+  const y = fs.readFileSync(path.join(W, 'refresh-national.yml'), 'utf8');
+  assert.ok(/continue-on-error: true\s*\n\s*timeout-minutes: \d+\s*\n\s*run: node scripts\/build-opportunities\.js states/.test(y), 'the portals step cannot fail the national refresh');
+  assert.ok(y.indexOf('node scripts/build-national.js') < y.indexOf('node scripts/build-opportunities.js states'), 'the portals are read after the federal data');
+}
 const sw = fs.readFileSync(path.join(__dirname, '..', 'radar', 'sw.js'), 'utf8');
 assert.ok(/e\.respondWith\(fetch\(req\)/.test(sw), 'radar sw is network-first so refreshed data reaches installed users');
 console.log('check-workflows ok');

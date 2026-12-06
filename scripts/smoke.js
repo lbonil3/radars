@@ -91,7 +91,7 @@ function serve() {
       must(await cards('mineList') >= 1 && /Pursuing/.test(await p.textContent('#mineList')), 'my pursuits');
       must(id && (await p.textContent('#cMine')) !== '', 'pursuit count');
       await p.click('#btnSettings'); await p.waitForTimeout(150);
-      must(await p.isVisible('#settings') && await p.isVisible('#syncBar') && await p.locator('#health .hrow').count() === 2, 'settings');
+      must(await p.isVisible('#settings') && await p.isVisible('#syncBar') && await p.locator('#health .hrow').count() === 3, 'settings');
       await p.goBack(); await p.waitForTimeout(250);
       must(!(await p.isVisible('#settings')) && /\/radar\/$/.test(new URL(p.url()).pathname), 'Back did not close Settings');
       await p.click('#btnSettings'); await p.waitForTimeout(150);

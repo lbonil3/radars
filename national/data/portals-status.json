@@ -1,0 +1,12 @@
+{
+ "generatedAt": null,
+ "group": "states",
+ "counts": {
+  "fresh": 0,
+  "stale": 0,
+  "failing": 0,
+  "skipped": 0,
+  "disabled": 0
+ },
+ "sources": []
+}

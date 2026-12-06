@@ -57,7 +57,7 @@
   function isConsult(r) {
     var raw = r.raw || {};
     if (NOT_CONSULT.test(String(r.title || '').toLowerCase())) return false;
-    if (r.origin === 'texas') return !!r.consult;
+    if (r.origin === 'texas' || r.origin === 'state') return !!r.consult;   // agency portals, in Texas or not, carry the feed's own test
     if (r.src === 'sam') return /^5413/.test(raw.naics || '') || /^C/.test(raw.psc || '') || /architect|engineer/i.test(r.title);
     return true;
   }
@@ -100,6 +100,10 @@
   }
   function sameListing(a, b) {
     if (titleKey(a.title) !== titleKey(b.title)) return false;
+    // "On-call engineering services" is advertised by many agencies. In two states, or on the own portals of two agencies outside
+    // Texas, the same title is two jobs. (Texas rows are still matched across feeds: BidNet and ESBD repeat an agency's bid.)
+    if (a.state && b.state && a.state !== b.state) return false;
+    if ((a.origin === 'state' || b.origin === 'state') && a.agency && b.agency && a.agency !== b.agency) return false;
     var d = daysBetween(a.due || a.date, b.due || b.date);
     if (d !== null && Math.abs(d) > 3) return false;   // same title, different dates: different jobs (e.g. one notice per airport)
     var an = numOf(a), bn = numOf(b);
