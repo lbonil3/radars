@@ -40,7 +40,7 @@
     if (!where(it)) return false;
     if (S.type && it.type !== S.type) return false;
     if (!S.q) return true;
-    var t = (it.title + ' ' + it.agency + ' ' + it.place + ' ' + it.typeLabel + ' ' + it.detail).toLowerCase();
+    var t = (it.title + ' ' + it.agency + ' ' + it.place + ' ' + it.typeLabel + ' ' + it.detail + ' ' + (it.num || '')).toLowerCase();
     return S.q.toLowerCase().split(/\s+/).filter(Boolean).every(function (w) { return t.indexOf(w) >= 0; });
   }
   function fmtDate(iso) { return M.fmtDate(iso); }
@@ -65,11 +65,18 @@
     if (m.kind === 'estimate') return '<span class="tag est" title="' + esc(m.long) + '">' + esc(m.short) + ' est. fee</span>';
     return '';
   }
+  // Who is buying, where, and (when several notices share one title) the solicitation number that tells them apart.
+  function whoLine(it, short) {
+    var bits = [it.clientUnknown ? '<span class="noclient">' + esc(it.agency) + '</span>' : esc(it.agency)];
+    if (it.place) bits.push(esc(it.place));
+    if (it.num && (it.twin || !short)) bits.push('<span class="num">No. ' + esc(it.num) + '</span>');
+    return '<p class="who">' + bits.filter(Boolean).join(' · ') + '</p>';
+  }
   function card(it, mode) {
     var d = decOf(it), saved = d && d.dec !== 'No-go';
     var link = it.links[0];
     return '<article class="opp" style="--tc:' + (TYPE_COLOR[it.type] || '#888') + '" data-open="' + esc(it.id) + '">' + whenBlock(it, mode) +
-      '<div class="obody"><h3>' + esc(it.title) + '</h3><p class="who">' + esc(it.agency) + (it.place ? ' · ' + esc(it.place) : '') + '</p>' +
+      '<div class="obody"><h3>' + esc(it.title) + '</h3>' + whoLine(it, true) +
       '</div><div class="ofoot"><p class="tags"><span class="tag type"><i></i>' + esc(it.typeLabel) + '</span>' + moneyTag(it.money) +
       (it.early ? '<span class="tag warn" title="Market research: answering it gets you on the list before the real solicitation">Sources sought</span>' : '') +
       (it.designBuild ? '<span class="tag warn" title="Design and construction in one contract: you would team with a contractor">Design-build</span>' : '') +
@@ -152,8 +159,8 @@
       var it = x.it || x, d = decOf(it), saved = d && d.dec !== 'No-go', link = it.links[0];
       return '<tr data-open="' + esc(it.id) + '" tabindex="0" style="--tc:' + (TYPE_COLOR[it.type] || '#888') + '">' +
         '<td class="due">' + dueCell(it, mode) + '</td>' +
-        '<td class="ttl"><b>' + esc(it.title) + '</b>' + (it.early ? ' <span class="tag warn">Sources sought</span>' : '') + (it.designBuild ? ' <span class="tag warn">Design-build</span>' : '') + (x.cap && x.cap.next ? '<br><span class="hint">Next: ' + esc(x.cap.next) + '</span>' : '') + '</td>' +
-        '<td>' + esc(it.agency) + '</td><td>' + esc(it.place) + '</td>' +
+        '<td class="ttl"><b>' + esc(it.title) + '</b>' + (it.twin && it.num ? ' <span class="num">No. ' + esc(it.num) + '</span>' : '') + (it.early ? ' <span class="tag warn">Sources sought</span>' : '') + (it.designBuild ? ' <span class="tag warn">Design-build</span>' : '') + (x.cap && x.cap.next ? '<br><span class="hint">Next: ' + esc(x.cap.next) + '</span>' : '') + '</td>' +
+        '<td>' + (it.clientUnknown ? '<span class="noclient">' + esc(it.agency) + '</span>' : esc(it.agency)) + '</td><td>' + esc(it.place) + '</td>' +
         '<td><span class="tag type"><i></i>' + esc(it.typeLabel) + '</span></td>' +
         '<td class="num">' + (it.money.kind === 'stated' ? '<span class="money">' + esc(it.money.short) + '</span>' : it.money.kind === 'estimate' ? '<span class="hint" title="' + esc(it.money.long) + '">' + esc(it.money.short) + ' est.</span>' : '') + '</td>' +
         '<td class="hint">' + esc(link ? link.label : '') + (it.copies > 1 ? ' +' + (it.copies - 1) : '') + '</td>' +
@@ -254,12 +261,13 @@
     var stat = [['Undecided', 'Save'], ['Go', 'Pursue'], ['No-go', 'Pass']].map(function (s) { return '<button type="button" class="seg1' + (cur === s[0] ? ' on' : '') + '" data-dec="' + s[0] + '" aria-pressed="' + (cur === s[0]) + '">' + s[1] + '</button>'; }).join('');
     $('sheetBody').innerHTML =
       '<div class="shead"><span class="tag type" style="--tc:' + (TYPE_COLOR[it.type] || '#888') + '"><i></i>' + esc(it.typeLabel) + '</span><button type="button" class="btn small" data-close>Close</button></div>' +
-      '<h2 id="sheetTitle">' + esc(it.title) + '</h2><p class="who">' + esc(it.agency) + (it.place ? ' · ' + esc(it.place) : '') + '</p>' + due +
+      '<h2 id="sheetTitle">' + esc(it.title) + '</h2>' + whoLine(it, false) + due +
       '<div class="sacts">' + it.links.slice(0, 1).map(function (l) { return '<a class="btn pri" href="' + esc(l.url) + '" target="_blank" rel="noopener">Open the notice ' + ICON.ext + '</a>'; }).join('') +
       (it.due && cd >= 0 && cd <= 365 ? '<button type="button" class="btn" data-ics="' + esc(it.id) + '">Add deadline to calendar</button>' : '') + '</div>' +
       '<div class="decide" role="group" aria-label="Your decision">' + stat + '</div>' +
       (it.early ? '<p class="note">This is a <b>sources sought</b> notice: market research before the real solicitation. A short capabilities reply puts you on the agency\'s radar.</p>' : '') +
       (it.designBuild ? '<p class="note"><b>Design-build:</b> design and construction in one contract. You would join a contractor\'s team.</p>' : '') +
+      (it.clientUnknown ? '<p class="note"><b>Who is buying?</b> BidNet\'s public list gives the title and dates only, and shows the buying agency to signed-in members. So the client is not filled in here. Open the notice and sign in to BidNet to see who it is.</p>' : '') +
       '<dl class="facts"><dt>Money</dt><dd' + (it.money.kind === 'estimate' ? ' class="est"' : '') + '>' + esc(it.money.long) + '</dd>' +
       (it.detail && it.detail !== it.title ? '<dt>What it is</dt><dd>' + esc(F.clip(it.detail, 600)) + '</dd>' : '') +
       (it.why ? '<dt>Why it\'s here</dt><dd>' + esc(it.why) + '</dd>' : '') +
@@ -277,7 +285,7 @@
     if (!INTEL_UI || !S.intel) return '';
     var firm = window.RadarFirm ? window.RadarFirm.load(store).firm : '';
     var x = S.intel.forItem(it, { firmName: firm, comp: S.comp && S.comp.size ? S.comp : null });
-    return INTEL_UI.html(x, { noticeUrl: (it.links[0] || {}).url, agency: it.agency });
+    return INTEL_UI.html(x, { noticeUrl: (it.links[0] || {}).url, agency: it.clientUnknown ? '' : it.agency, clientUnknown: !!it.clientUnknown });
   }
   function closeSheets() {
     ['sheet', 'settings'].forEach(function (k) { $(k).hidden = true; }); document.body.classList.remove('sheet-open');

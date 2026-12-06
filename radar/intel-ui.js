@@ -97,7 +97,7 @@
       }).join('') + '</ul><p class="hint">Source: ' + esc((L.source && L.source.name) || L.court) + ', read daily. Firm names as written in each item.</p></details>';
   }
 
-  /** x: RadarIntel.forItem() result. o: { noticeUrl, agency } */
+  /** x: RadarIntel.forItem() result. o: { noticeUrl, agency, clientUnknown } */
   function html(x, o) {
     o = o || {};
     var s = x.scope || {}, parts = [];
@@ -107,7 +107,7 @@
     if (x.kind === 'txdot') {
       var span = x.from && x.to ? (x.from === x.to ? 'FY' + x.from : 'FY' + x.from + ' to FY' + x.to) : '';
       parts.push('<p class="ibasis">' + (s.proxy
-        ? (x.local ? esc(x.local.client) + '\'s records do not say who else submitted or who subbed. TxDOT\'s do. Below is who goes after' : '<b>No award records for ' + esc(o.agency || s.client) + ' in the data yet.</b> Below is who goes after')+ ' <b>' + esc(s.label) + '</b> work at TxDOT (' + plural(x.n, 'selection result') + ', ' + span + '). Firms that chase it there are likely to chase it here too, but this is TxDOT evidence, not this client\'s.'
+        ? (x.local ? esc(x.local.client) + '\'s records do not say who else submitted or who subbed. TxDOT\'s do. Below is who goes after' : (o.clientUnknown ? '<b>BidNet does not name the client, so there is no award history to match.</b> Below is who goes after' : '<b>No award records for ' + esc(o.agency || s.client) + ' in the data yet.</b> Below is who goes after'))+ ' <b>' + esc(s.label) + '</b> work at TxDOT (' + plural(x.n, 'selection result') + ', ' + span + '). Firms that chase it there are likely to chase it here too, but this is TxDOT evidence, not this client\'s.'
         : 'Based on <b>' + plural(x.n, 'TxDOT selection result') + '</b> for <b>' + esc(s.label) + '</b>, ' + span + '.' + (s.widened ? ' Fewer than 3 results matched more closely, so the scope is wider.' : '') + (x.n < 3 ? ' That is thin evidence: treat it as a lead, not a pattern.' : '')) + '</p>');
       parts.push('<div class="istats"><div><b>' + x.typical + '</b><span>firms typically submit</span></div><div><b>' + x.typicalWon + '</b><span>typically selected</span></div><div><b>' + x.firmCount + '</b><span>different firms tried</span></div></div>');
       parts.push(fieldChart(x));
@@ -118,7 +118,7 @@
     } else if (x.awards && x.awards.firms.length) {
       parts.push('<p class="ibasis">' + (x.note ? esc(x.note) + ' ' : '') + 'The data has past federal awards at <b>' + esc(x.awards.scope) + '</b> (' + plural(x.awards.awards, 'award') + '), but no list of who submitted. The winners below are the firms to expect; nothing else is filled in.</p>');
     } else {
-      parts.push('<p class="ibasis">' + (x.note ? esc(x.note) + ' ' : '') + 'No selection or award records for <b>' + esc(o.agency || s.client || 'this client') + '</b> in the data. Nothing is filled in. Once the client posts a shortlist or award, ask for the list of firms that responded: that is the best market research for the next one.</p>');
+      parts.push('<p class="ibasis">' + (x.note ? esc(x.note) + ' ' : '') + 'No selection or award records for <b>' + esc(o.clientUnknown ? 'this client' : (o.agency || s.client || 'this client')) + '</b> in the data. Nothing is filled in. Once the client posts a shortlist or award, ask for the list of firms that responded: that is the best market research for the next one.</p>');
     }
     if (x.awards && x.awards.firms.length) {
       parts.push('<h4>Past awardees at ' + esc(x.awards.scope) + '</h4><ul class="plist">' + x.awards.firms.map(function (f) { return '<li><div class="cname"><b>' + esc(short(f.firm)) + '</b></div><p>' + plural(f.wins, 'award') + ' in the federal records here. ' + lookup(f.firm) + '</p></li>'; }).join('') + '</ul>');

@@ -79,7 +79,8 @@
     var sol = r.kind === 'solicitation';
     return {
       id: 't:' + r.id, origin: 'texas', src: r.src, srcLabel: (names && names[r.src]) || r.src,
-      title: F.tidyTitle(r.title), agency: r.agency || '', sub: '', state: 'TX', place: r.county ? r.county + ' County' : '',
+      // the Texas Purchasing Group is BidNet's portal, not a client: its public list does not name the buying agency
+      title: F.tidyTitle(r.title), agency: r.src === 'bidnet-tpg' ? '' : (r.agency || ''), noClient: r.src === 'bidnet-tpg', sub: '', state: 'TX', place: r.county ? r.county + ' County' : '',
       stage: txStage(r, today), consult: !!TXM.isConsultant(r),
       due: sol && r.date ? r.date : null, date: r.date || null, dateLabel: r.dateLabel || '',
       fee: null, value: r.cost ? { v: r.cost, label: (r.costLabel || 'Cost') + ' (not a fee)' } : null,

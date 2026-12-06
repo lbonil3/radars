@@ -63,6 +63,45 @@ assert.strictEqual(P.months(b.soon)[0].label, 'January 2027');
 const cal = P.ics(dal, '2026-12-04T15:00:00.000Z');
 assert.ok(/DTSTART;VALUE=DATE:20261204/.test(cal) && /TRIGGER:-P3D/.test(cal) && /URL:https:\/\/dallas/.test(cal));
 
+// ---- who is buying, and telling same-title notices apart
+{
+  const sol = (o) => Object.assign({ kind: 'solicitation', svc: true, rel: 'none', eng: ['engineering'] }, o);
+  const tx2 = [
+    // BidNet's Texas Purchasing Group list does not name the buyer
+    sol({ id: 'bn:only', src: 'bidnet-tpg', title: 'Transportation Engineering On-Call Services', agency: 'Texas Purchasing Group', solType: 'Type not stated', work: 'Type not stated', date: '2026-12-08', url: 'https://bidnet.example.com/only' }),
+    // the same bid on the state bulletin (number in front of the title) and on BidNet (no number): one item, with the real client
+    sol({ id: 'es:cdbg', src: 'esbd', title: 'C2360-27-002- 2027 Texas Community Development Block Grant Fund Program-RFQ for Engineering/Architecture/Surveying Services', agency: 'Walker County', solNum: 'C2360-27-002', date: '2026-12-09', url: 'https://esbd.example.gov/cdbg' }),
+    sol({ id: 'bn:cdbg', src: 'bidnet-tpg', title: '2027 Texas Community Development Block Grant Fund Program-RFQ for Engineering/Architecture/Surveying Services', agency: 'Texas Purchasing Group', date: '2026-12-09', url: 'https://bidnet.example.com/cdbg' }),
+    sol({ id: 'es:ttu', src: 'esbd', title: 'RFQ 2027-1200 Design Professional Services', agency: 'Texas Tech University', solNum: '2027-1200', date: '2027-01-08', url: 'https://esbd.example.gov/ttu' }),
+    sol({ id: 'bn:ttu', src: 'bidnet-tpg', title: 'Design Professional Services', agency: 'Texas Purchasing Group', date: '2027-01-08', url: 'https://bidnet.example.com/ttu' }),
+    // two airports, one title, the same due date: the solicitation number keeps them apart
+    sol({ id: 'es:gw', src: 'esbd', title: 'TxDOT Aviation Division- Notice to Consultants', agency: 'Texas Department of Transportation', solNum: 'RFQ2616GWEST00018', solType: 'Request for qualifications', date: '2027-01-14', url: 'https://esbd.example.gov/gw' }),
+    sol({ id: 'es:el', src: 'esbd', title: 'TxDOT Aviation Division- Notice to Consultants', agency: 'Texas Department of Transportation', solNum: 'RFQ2623ESTLD00097', solType: 'Request for qualifications', date: '2027-01-14', url: 'https://esbd.example.gov/el' }),
+    // a construction manager at risk is a contractor, whatever the feed's flag says
+    sol({ id: 'bf:cmar', src: 'bonfire-mckinneytexas', title: 'Aquatics Center - Construction Manager at Risk', agency: 'City of McKinney', solNum: '27-26RFQ', date: '2026-12-20', url: 'https://mck.example.gov/1' })
+  ];
+  const nat2 = [{ id: 'sam:ship', src: 'sam', _ln: 'water', status: 'upcoming', naics: '541330', psc: 'C216', title: 'IDIQ for Inland and Coastal Vessels Engineering Services, Naval Architecture, and Marine Engineering', agency: 'DEPT OF DEFENSE', dates: { responseDue: '2026-12-18' } }];
+  const b2 = P.board(M.build(nat2, tx2, TODAY, []), TODAY), get = (id) => b2.now.find((it) => it.ids.indexOf(id) >= 0);
+  assert.strictEqual(b2.now.length, 5, 'CMAR and ship engineering are left out; two pairs are merged');
+  assert.strictEqual(get('t:bn:only').agency, P.NO_CLIENT); assert.strictEqual(get('t:bn:only').clientUnknown, true);
+  assert.strictEqual(get('t:bn:only').rec.agency, '', 'the portal name is not passed on as the client (letter, checklist, saved row)');
+  assert.strictEqual(get('t:bn:only').detail, '', '"Type not stated" is not a description');
+  const cdbg = get('t:bn:cdbg');
+  assert.strictEqual(cdbg.id, 't:es:cdbg'); assert.strictEqual(cdbg.copies, 2); assert.strictEqual(cdbg.agency, 'Walker County'); assert.strictEqual(cdbg.clientUnknown, false); assert.strictEqual(cdbg.num, 'C2360-27-002');
+  assert.strictEqual(get('t:bn:ttu').agency, 'Texas Tech University'); assert.strictEqual(get('t:bn:ttu').copies, 2);
+  assert.notStrictEqual(get('t:es:gw'), get('t:es:el'), 'two solicitation numbers on one feed are two jobs');
+  assert.ok(get('t:es:gw').twin && get('t:es:el').twin && !cdbg.twin, 'same-title notices are flagged so the list can show the number');
+  assert.strictEqual(get('t:es:el').num, 'RFQ2623ESTLD00097');
+  assert.ok(!get('t:bf:cmar') && !get('n:sam:ship'));
+  assert.strictEqual(P.titleKey('C2360-27-002- 2027 Texas Community Development Block Grant'), P.titleKey('2027 Texas Community Development Block Grant'));
+  assert.notStrictEqual(P.titleKey('2027 Traffic Study'), '', 'a short title keeps its year');
+  // architecture with no engineering in the title is building work, and a jail is not a detention basin
+  assert.strictEqual(P.typeOf({ title: 'Architectural Services for Potential Future County Jail Expansion', raw: {} }).id, 'bldg');
+  assert.strictEqual(P.typeOf({ title: 'Juvenile Detention Center Needs Assessment', raw: {} }).id, 'civil');
+  assert.strictEqual(P.typeOf({ title: 'Regional Detention Basin Design', raw: {} }).id, 'drain');
+  assert.strictEqual(P.typeOf({ title: 'Professional Architectural and/or Engineering Services for Halls Aldine Westfield South Stormwater Detention Basin', raw: {} }).id, 'drain');
+}
+
 // ---- shipped data: the lists are short and real
 const comb = NRC.merge(JSON.parse(fs.readFileSync(path.join(ROOT, 'national/data/pse.json'))), JSON.parse(fs.readFileSync(path.join(ROOT, 'national/data/national.json'))), JSON.parse(fs.readFileSync(path.join(ROOT, 'national/data/roadway.json'))));
 const txd = JSON.parse(fs.readFileSync(path.join(ROOT, 'texas/data/opportunities.json')));

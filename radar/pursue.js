@@ -20,16 +20,16 @@
     { id: 'geo', label: 'Geotech & materials', core: false, re: /geotech|materials (engineering|testing)|\(mat\)|\(geo\)/ },
     { id: 'pm', label: 'Program management', core: false, re: /program management|pm support|procurement engineer|staff augmentation|\bgec\b|general engineering consultant/ },
     { id: 'lab', label: 'Testing & sampling', core: false, re: /\blab\b|laborator|sampling|testing services/ },
-    { id: 'drain', label: 'Drainage & flood', core: true, re: /drain|flood|storm ?water|hydraul|hydrolog|\bh&h\b|detention|channel|culvert|levee|\bdams?\b|watershed|erosion|coastal|resilien|outfall|\blid\b|green infrastructure|\bgi\b|natural and hybrid|nature.based|natural infrastructure/ },
+    { id: 'drain', label: 'Drainage & flood', core: true, re: /drain|flood|storm ?water|hydraul|hydrolog|\bh&h\b|detention(?! (center|facilit|officer|services))|channel|culvert|levee|\bdams?\b|watershed|erosion|coastal|resilien|outfall|\blid\b|green infrastructure|\bgi\b|natural and hybrid|nature.based|natural infrastructure/ },
     { id: 'water', label: 'Water & wastewater', core: true, re: /water|sewer|wastewater|utilit|\bwtp\b|\bwwtp\b|lift station|pipeline/ },
     { id: 'road', label: 'Roads & bridges', core: true, re: /\broads?\b|roadway|street|highway|bridge|paving|ps&e|plans, specifications|interchange|\b(ih|us|sh|fm|sl|rm|i)[ -]?\d|traffic|transportation|sidewalk|\btrails?\b|quiet zone|\brail|airport|aviation|tunnel|mobility|ped\/bike/ },
     { id: 'env', label: 'Environmental', core: false, re: /environmental|remediation|ecolog/ },
-    { id: 'bldg', label: 'Buildings & architecture', core: false, re: /roof|hvac|\bmep\b|building|facilit|landscape|interior|campus|school|housing|museum|library/ },
+    { id: 'bldg', label: 'Buildings & architecture', core: false, re: /roof|hvac|\bmep\b|building|facilit|landscape|interior|campus|school|housing|museum|library|\bjail\b|courthouse|fire station|^(?!.*engineer).*architectur/ },
     { id: 'survey', label: 'Surveying', core: false, re: /^(?!.*engineer).*survey/ },
     { id: 'civil', label: 'General engineering', core: true, re: /civil|engineering|architect.?engineer|\ba\/?e\b|idiq|indefinite delivery|professional services/ }
   ];
   // not consultant work, whatever the feed says
-  var NOT_CONSULT = /\brental\b|supplies|janitor|mowing|furnish(ing)? and install|purchase of|\bdemolition\b|^replace |\brepairs? (of|to)\b|uniforms|vehicles?\b|catering|security guard/;
+  var NOT_CONSULT = /\brental\b|supplies|janitor|mowing|furnish(ing)? and install|purchase of|\bdemolition\b|^replace |\brepairs? (of|to)\b|uniforms|vehicles?\b|catering|security guard|construction manager[- ]at[- ]risk|\bcmar\b|job order contract|\belevators?\b|vertical transportation|naval architecture|\bvessels? engineering/;
   var NOT_SOLICITATION = /award|intent to award|justification|sole source|modification/i;
   var EARLY_NOTICE = /sources sought|request for information|\brfi\b/i;  // A/E presolicitations with an SF330 date are real solicitations
   // feeds that are lists of funded loans or construction lettings, not consultant opportunities
@@ -87,11 +87,18 @@
 
   // ---- one listing, many feeds: the same bid often appears on the agency portal, BidNet and ESBD
   var NOISE = /\b(rfq|rfp|rfsq|rfi|request for (qualifications|proposals|statements? of qualifications)|notice to consultants|solicitation|the|for|of|and|services?|no|number)\b/g;
-  function titleKey(t) { return String(t || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').replace(NOISE, ' ').replace(/\s+/g, ' ').trim().slice(0, 70); }
+  function titleKey(t) {
+    var k = String(t || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').replace(NOISE, ' ').replace(/\s+/g, ' ').trim();
+    // a solicitation number or year in front ("C2360-27-002- 2027 Texas ...", "RFQ 2027-1200 Design ...") is not part of the name: one portal adds it, another does not
+    var bare = k.replace(/^(?:\S*\d\S*\s+)+/, '');
+    return (bare.length >= 12 ? bare : k).slice(0, 70);
+  }
   function sameListing(a, b) {
     if (titleKey(a.title) !== titleKey(b.title)) return false;
     var d = daysBetween(a.due || a.date, b.due || b.date);
     if (d !== null && Math.abs(d) > 3) return false;   // same title, different dates: different jobs (e.g. one notice per airport)
+    var an = numOf(a), bn = numOf(b);
+    if (a.src === b.src && an && bn && an !== bn) return false;   // one feed, two solicitation numbers: two jobs (TxDOT Aviation posts one notice per airport under the same title)
     var ad = a.raw && a.raw.desc, bd = b.raw && b.raw.desc;
     return !(ad && bd && a.src === b.src && ad !== bd);
   }
@@ -110,18 +117,29 @@
     });
   }
 
+  // BidNet's public list for the Texas Purchasing Group names the portal, not the buyer: the buying agency is shown to registered members only.
+  var NO_CLIENT = 'Client not named on BidNet';
+  function clientHidden(r) { return !!r.noClient || r.src === 'bidnet-tpg' || /^texas purchasing group$/i.test(r.agency || ''); }
+  function numOf(r) {
+    var raw = r.raw || {}, n = String(raw.solNum || '').trim();
+    return n && !/^(not listed|n\/a|x)$/i.test(n) ? n : '';
+  }
   function itemOf(g, today) {
     var r = g.rec, ty = typeOf(r), m = moneyOf(r);
+    var named = g.all.filter(function (x) { return !clientHidden(x) && (x.agency || (x.raw && x.raw.agency)); })[0];
+    var agency = named ? (named.agency || named.raw.agency) : (clientHidden(r) ? NO_CLIENT : (r.agency || (r.raw && r.raw.agency) || ''));
+    var num = ''; g.all.some(function (x) { num = numOf(x); return !!num; });
+    var detail = (r.raw && (r.raw.desc || r.raw.work)) || ''; if (/^type not stated$/i.test(detail)) detail = '';
     g.all.forEach(function (x) { var mm = moneyOf(x); if (mm.kind === 'stated' && (m.kind !== 'stated' || mm.v > m.v)) m = mm; });
     var date = r.due || r.date || null;
     var links = [], seen = {};
     g.all.forEach(function (x) { if (x.url && !seen[x.url]) { seen[x.url] = 1; links.push({ label: x.srcLabel, url: x.url }); } });
     return {
       id: r.id, ids: g.all.map(function (x) { return x.id; }), rec: r,
-      title: r.title, agency: r.agency || (r.raw && r.raw.agency) || '', place: [r.place, r.state].filter(Boolean).join(', '),
+      title: r.title, agency: agency, clientUnknown: !named && clientHidden(r), num: num, place: [r.place, r.state].filter(Boolean).join(', '),
       origin: r.origin, due: r.due || null, date: date, days: date ? daysBetween(today, date) : null, dateLabel: r.dateLabel || '',
       type: ty.id, typeLabel: ty.label, core: ty.core, designBuild: isDesignBuild(r), early: noticeKind(r) === 'early',
-      money: m, links: links, copies: g.all.length, detail: (r.raw && (r.raw.desc || r.raw.work)) || '', why: r.why || ''
+      money: m, links: links, copies: g.all.length, detail: detail, why: r.why || ''
     };
   }
 
@@ -154,7 +172,14 @@
     var now = nowG.map(function (g) { return itemOf(g, today); }).sort(function (a, b) { return a.days - b.days || (b.money.v - a.money.v); });
     var soon = soonG.map(function (g) { var it = itemOf(g, today); it.announced = it.rec.stage === 'open'; return it; })
       .sort(function (a, b) { return (a.announced ? 0 : 1) - (b.announced ? 0 : 1) || (a.date < b.date ? -1 : a.date > b.date ? 1 : b.money.v - a.money.v); });
+    markTwins(now); markTwins(soon);
     return { now: now, soon: soon, hidden: hidden, today: today };
+  }
+  /** Several notices can carry the very same title (TxDOT Aviation posts one per airport). Flag them so the list shows the solicitation number. */
+  function markTwins(items) {
+    var n = {};
+    items.forEach(function (it) { var k = it.title.toLowerCase() + '|' + it.agency.toLowerCase(); n[k] = (n[k] || 0) + 1; });
+    items.forEach(function (it) { it.twin = n[it.title.toLowerCase() + '|' + it.agency.toLowerCase()] > 1; });
   }
 
   /** Split the open list into time buckets for display. */
@@ -188,7 +213,7 @@
     if (h.loan) parts.push(h.loan + ' EPA loan-list entries (funding, not solicitations)');
     if (h.oldForecast) parts.push(h.oldForecast + ' forecasts dated in past months');
     if (h.dupes) parts.push(h.dupes + ' repeat postings of the same bid');
-    if (h.notConsult) parts.push(h.notConsult + ' bids that are not consultant work');
+    if (h.notConsult) parts.push(h.notConsult + ' bids that are not consultant work: construction (bids, sealed proposals, construction manager at risk), maintenance, supplies, software');
     if (h.letting) parts.push(h.letting + ' TxDOT construction lettings (design is usually already under contract)');
     if (h.closed) parts.push(h.closed + ' with a deadline already passed');
     if (h.planning) parts.push(h.planning + ' local projects still in planning');
@@ -208,5 +233,5 @@
       'BEGIN:VALARM', 'TRIGGER:-P3D', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc('Due in 3 days: ' + it.title), 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).join('\r\n');
   }
 
-  return { TYPES: TYPES, typeOf: typeOf, isConsult: isConsult, noticeKind: noticeKind, moneyOf: moneyOf, money: money, titleKey: titleKey, group: group, board: board, buckets: buckets, months: months, monthLabel: monthLabel, hiddenText: hiddenText, daysBetween: daysBetween, ics: ics };
+  return { TYPES: TYPES, typeOf: typeOf, isConsult: isConsult, noticeKind: noticeKind, moneyOf: moneyOf, money: money, titleKey: titleKey, group: group, board: board, NO_CLIENT: NO_CLIENT, buckets: buckets, months: months, monthLabel: monthLabel, hiddenText: hiddenText, daysBetween: daysBetween, ics: ics };
 });
