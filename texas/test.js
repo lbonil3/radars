@@ -87,6 +87,14 @@ assert.strictEqual(pcl.length, 3);
 assert.strictEqual(pcl[0].rel, 'direct'); assert.strictEqual(pcl[0].date, '2099-03-01'); assert.strictEqual(pcl[0].cost, 5000000); assert.strictEqual(pcl[0].district, 'Houston District');
 assert.strictEqual(pcl[1].rel, 'direct', 'PS&E with drainage words in the description'); assert.strictEqual(pcl[1].county, 'Hamilton');
 assert.strictEqual(pcl[2].rel, 'none'); assert.strictEqual(pcl[2].cost, null, 'TBD value stays unknown');
+// the FY2027 sheet repeats its column names in a second header row: that row is not a contract
+{
+  const withHeader = rows.slice(); const hi = withHeader.findIndex((r) => /estimated date/i.test(String(r[0] || '')));
+  const second = []; second[0] = 'Estimated Date of Advertisement'; second[1] = 'Discipline of Procurement'; second[7] = 'Description of Procurement (Location, project limits, type of work, unique services, etc.)';
+  withHeader.splice(hi + 1, 0, second);
+  const again = M.parseProjectedContracts(withHeader, 'https://example.test/pcl.xlsx', 'FY2099');
+  assert.strictEqual(again.length, 3, 'the repeated header row is skipped'); assert.ok(again.every((r) => !/^Discipline of Procurement/.test(r.title)));
+}
 
 // ---- TWDB FIF
 const fif = M.normFif({ Project_ID: 61000438, Name: 'Greens Bayou Drainage Mitigation', Project_Sponsor: 'Harris County', FIF_Project_Type: 'FME', Estimated_Costs: 30000, TWDB_Flood_Planning_Region: 6, Community_Cost_Share_Estimate: 7500 });

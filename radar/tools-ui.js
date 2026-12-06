@@ -20,8 +20,14 @@
     proxy: function (sc) { return 'wins in ' + sc + ' selections, not this client\'s records'; },
     awards: function (sc) { return 'past winners at ' + sc; }
   };
-  function gonogoHtml(r, o) {
+  /** The check for one record: the panel markup, plus the verdict and the count of signals for and against (for the folded summary line). */
+  function gonogo(r, o) {
     var a = G.assess(r, Object.assign({ related: related(r) }, o));
+    var n = function (tone) { return a.rows.filter(function (x) { return x.tone === tone; }).length; };
+    return { html: panel(r, a), verdict: a.verdict, plus: n('plus'), minus: n('minus') };
+  }
+  function gonogoHtml(r, o) { return gonogo(r, o).html; }
+  function panel(r, a) {
     var comp = a.competitors;
     return '<section class="gng gng-' + a.verdict.id + '" aria-label="Go / no-go check">' +
       '<div class="gnghead"><div><span class="gngk">Go / no-go check</span><b class="gngv">' + esc(a.verdict.label) + '</b><span class="gngl">' + esc(a.verdict.line) + '</span></div>' +
@@ -43,6 +49,7 @@
     return el;
   }
   function closeAll() { ['letterSheet', 'firmSheet'].forEach(function (id) { var el = document.getElementById(id); if (el) el.hidden = true; }); document.body.classList.remove('fit-open'); }
+  function isOpen() { return ['letterSheet', 'firmSheet'].some(function (id) { var el = document.getElementById(id); return !!el && !el.hidden; }); }
 
   // ---------- proposal starter ----------
   var current = null;
@@ -107,7 +114,7 @@
     };
     rd.readAsText(file);
   });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && (document.getElementById('letterSheet') || document.getElementById('firmSheet'))) { var open = ['letterSheet', 'firmSheet'].some(function (id) { var el = document.getElementById(id); return el && !el.hidden; }); if (open) { e.stopImmediatePropagation(); closeAll(); } } }, true);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) { e.stopImmediatePropagation(); closeAll(); } }, true);
 
-  window.RadarTools = { get: get, hasProjects: hasProjects, related: related, gonogoHtml: gonogoHtml, openLetter: openLetter, openFirm: openFirm, onChange: function (fn) { listeners.push(fn); }, close: closeAll };
+  window.RadarTools = { get: get, hasProjects: hasProjects, related: related, gonogo: gonogo, gonogoHtml: gonogoHtml, isOpen: isOpen, openLetter: openLetter, openFirm: openFirm, onChange: function (fn) { listeners.push(fn); }, close: closeAll };
 })();

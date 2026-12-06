@@ -16,7 +16,10 @@
 
   var W = window.RadarWatch.open(store, new Date().toISOString());
   var S = { tab: pref('radar.view', 'now'), where: pref('radar.where', 'all'), q: '', type: '', more: { now: false, soon: false },
-    today: todayCentral(), layout: pref('radar.layout', 'table'), sortBy: { k: 'date', dir: 1 }, board: null, items: {}, recs: {}, gen: {}, status: {}, comp: null, intel: null, known: null, since: null, onlyNew: false };
+    today: todayCentral(), layout: pref('radar.layout', 'table'), sortBy: { k: 'date', dir: 1 }, board: null, items: {}, recs: {}, gen: {}, status: {}, comp: null, intel: null, known: null, since: null, onlyNew: false,
+    home: pref('radar.home', 'tx') === 'off' ? 'off' : 'tx',   // Coming up: Texas first, or by date only
+    full: false,    // today's data has loaded (until then the lists may be the copy saved on the last visit)
+    deep: false };  // the Intel room's records have loaded (they come after the lists)
   if (['now', 'soon', 'mine'].indexOf(S.tab) < 0) S.tab = 'now';
 
   var TYPE_COLOR = { drain: '#1f6fd1', water: '#0f9aa8', road: '#d9822b', civil: '#6b5bd6', cei: '#8a8f99', geo: '#8d6e4f', pm: '#8a8f99', lab: '#8a8f99', env: '#3f9a4d', bldg: '#b0558f', survey: '#8a8f99' };
@@ -29,6 +32,9 @@
     clearTimeout(t._h); t._h = setTimeout(function () { t.hidden = true; }, 5000);
   }
   function syncSoon() { if (window.RadarSync) window.RadarSync.soon(); }
+  // write a list only when it changed: when today's data replaces the saved copy and nothing moved, the screen does not flicker
+  function put(el, html) { if (el._html !== html) { el.innerHTML = html; el._html = html; } }
+  function addDays(iso, n) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3] + n)).toISOString().slice(0, 10) : ''; }
   function download(name, type, text) {
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type })); a.download = name; document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
@@ -60,6 +66,9 @@
   function whenBlock(it, mode) {
     if (mode === 'soon') {
       if (it.announced) return '<div class="when w-ann"><b>New</b><span>no date</span></div>';
+      if (it.undated || !it.date) return '<div class="when w-soon"><b class="nd">–</b><span class="nd">no date</span></div>';
+      var qt = /^(\d)\w* Quarter (\d{4})$/.exec(it.dateText || '');   // the source states a quarter: show the quarter, not a day
+      if (qt) return '<div class="when w-soon"><b>Q' + qt[1] + '</b><span>' + qt[2] + '</span></div>';
       var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(it.date), monthOnly = m && m[3] === '01' && /wave|month|est/i.test(it.dateLabel);
       var dt = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
       return '<div class="when w-soon"><b>' + dt.toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' }) + '</b><span>' + (monthOnly ? m[1] : dt.getUTCDate()) + '</span></div>';
@@ -105,16 +114,19 @@
   // ---------- graphics ----------
   /** Next 30 days as a strip: one dot per open solicitation, colored by type of work. */
   function timeline(items) {
-    var Wd = 340, x0 = 14, x1 = 326, span = 30, cols = {}, later = 0;
+    // drawn at the width it will be shown at, so the dots and labels keep their size on a wide screen instead of being stretched
+    var vw = window.innerWidth || 390, wide = vw >= 900, Wd = wide ? 1000 : vw >= 600 ? 620 : 340, x0 = 14, x1 = Wd - 14, span = 30, cols = {}, later = 0, most = 1;
     var X = function (d) { return x0 + (x1 - x0) * d / span; };
-    var dots = '';
+    items.forEach(function (it) { if (it.days > span) { later++; return; } cols[it.days] = (cols[it.days] || 0) + 1; most = Math.max(most, cols[it.days]); });
+    var step = Math.min(9, 40 / Math.max(1, most - 1)), at = {}, dots = '';
     items.forEach(function (it) {
-      if (it.days > span) { later++; return; }
-      var c = cols[it.days] = (cols[it.days] || 0) + 1;
-      dots += '<circle cx="' + X(it.days).toFixed(1) + '" cy="' + (52 - (c - 1) * 9) + '" r="3.8" fill="' + (TYPE_COLOR[it.type] || '#888') + '"><title>' + esc(it.title) + '</title></circle>';
+      if (it.days > span) return;
+      var c = at[it.days] = (at[it.days] || 0) + 1;
+      dots += '<circle cx="' + X(it.days).toFixed(1) + '" cy="' + (52 - (c - 1) * step).toFixed(1) + '" r="3.8" fill="' + (TYPE_COLOR[it.type] || '#888') + '"><title>' + esc(it.title) + '</title></circle>';
     });
     var ticks = [[0, 'Today'], [7, '1 wk'], [14, '2 wk'], [21, '3 wk'], [28, '4 wk']].map(function (t) {
-      return '<line x1="' + X(t[0]) + '" x2="' + X(t[0]) + '" y1="58" y2="63" class="tk"/><text x="' + X(t[0]) + '" y="75" text-anchor="' + (t[0] ? 'middle' : 'start') + '">' + t[1] + '</text>';
+      var lab = t[0] && Wd > 340 ? shortDate(addDays(S.today, t[0])) : t[1];
+      return '<line x1="' + X(t[0]) + '" x2="' + X(t[0]) + '" y1="58" y2="63" class="tk"/><text x="' + X(t[0]) + '" y="75" text-anchor="' + (t[0] ? 'middle' : 'start') + '">' + lab + '</text>';
     }).join('');
     return '<svg class="tline" viewBox="0 0 ' + Wd + ' 80" role="img" aria-label="Deadlines over the next 30 days">' +
       '<rect x="' + X(0) + '" y="12" width="' + (X(7) - X(0)) + '" height="46" class="wk"/>' +
@@ -123,10 +135,10 @@
   }
   function monthBars(items) {
     var by = {}, keys = [];
-    items.forEach(function (it) { var k = it.announced ? 'New' : String(it.date).slice(0, 7); if (!by[k]) { by[k] = 0; keys.push(k); } by[k]++; });
+    items.forEach(function (it) { var k = it.announced ? 'New' : it.undated || !it.date ? 'None' : String(it.date).slice(0, 7); if (!by[k]) { by[k] = 0; keys.push(k); } by[k]++; });
     keys = keys.slice(0, 7); var max = Math.max.apply(null, keys.map(function (k) { return by[k]; }).concat([1]));
     return '<div class="mbars" role="img" aria-label="Upcoming work by month">' + keys.map(function (k) {
-      var lab = k === 'New' ? 'New' : P.monthLabel(k).replace(/ \d{4}$/, '').slice(0, 3);
+      var lab = k === 'New' ? 'New' : k === 'None' ? 'No date' : P.monthLabel(k).replace(/ \d{4}$/, '').slice(0, 3);
       return '<div class="mb"><span class="mbv">' + by[k] + '</span><i style="height:' + Math.max(6, Math.round(56 * by[k] / max)) + 'px"></i><span class="mbl">' + lab + '</span></div>';
     }).join('') + '</div>';
   }
@@ -156,16 +168,20 @@
     return items.slice().sort(function (a, b) { var x = c.v(a), y = c.v(b); return (x < y ? -1 : x > y ? 1 : 0) * d || (a.date < b.date ? -1 : 1); });
   }
   function dueCell(it, mode) {
+    if ((mode === 'soon' || !it.due) && (it.undated || (!it.date && !it.announced))) return '<span class="hint">No date given</span>';
+    if ((mode === 'soon' || !it.due) && it.dateText) return esc(it.dateText);
     if (mode === 'soon' || !it.due) return it.announced ? '<span class="hint">Announced</span>' : esc(/-01$/.test(it.date || '') && /wave|est/i.test(it.dateLabel) ? P.monthLabel(it.date) : fmtDate(it.date)) ;
     var d = it.days, tone = d <= 2 ? 'hot' : d <= 7 ? 'warm' : '';
     return '<b class="' + tone + '">' + (d > 365 ? 'All year' : d === 0 ? 'Today' : d + ' d') + '</b><br><span class="hint">' + esc(shortDate(it.due)) + '</span>';
   }
-  function table(items, mode, extra) {
+  /** groups (optional): [{ label, items }] drawn one after the other under a divider row each (Coming up, Texas first). */
+  function table(items, mode, extra, groups) {
     var head = COLS.map(function (c) {
-      var on = S.sortBy.k === c.k;
-      return '<th scope="col"' + (c.num ? ' class="num"' : '') + ' aria-sort="' + (on ? (S.sortBy.dir > 0 ? 'ascending' : 'descending') : 'none') + '"><button type="button" data-sort="' + c.k + '">' + c.label + (on ? (S.sortBy.dir > 0 ? ' ▲' : ' ▼') : '') + '</button></th>';
+      var on = S.sortBy.k === c.k, label = c.k === 'date' && mode === 'soon' ? 'Expected' : c.label;   // a forecast has an expected month, not a due date
+      return '<th scope="col"' + (c.num ? ' class="num"' : '') + ' aria-sort="' + (on ? (S.sortBy.dir > 0 ? 'ascending' : 'descending') : 'none') + '"><button type="button" data-sort="' + c.k + '">' + label + (on ? (S.sortBy.dir > 0 ? ' ▲' : ' ▼') : '') + '</button></th>';
     }).join('') + (extra ? '<th scope="col">Status</th>' : '') + '<th scope="col"><span class="sr">Actions</span></th>';
-    var rows = sorted(items).map(function (x) {
+    var ncol = COLS.length + (extra ? 2 : 1);
+    var row = function (x) {
       var it = x.it || x, d = decOf(it), saved = d && d.dec !== 'No-go', link = it.links[0];
       return '<tr data-open="' + esc(it.id) + '" tabindex="0" style="--tc:' + (TYPE_COLOR[it.type] || '#888') + '">' +
         '<td class="due">' + dueCell(it, mode) + '</td>' +
@@ -178,7 +194,8 @@
         '<td class="tacts">' + (link ? '<a class="act" href="' + esc(link.url) + '" target="_blank" rel="noopener" aria-label="Open the notice">' + ICON.ext + '</a>' : '') +
         '<button type="button" class="act' + (saved ? ' on' : '') + '" data-save="' + esc(it.id) + '" aria-label="' + (saved ? 'Saved' : 'Save') + '">' + (saved ? ICON.starOn : ICON.star) + '</button>' +
         (mode !== 'mine' ? '<button type="button" class="act" data-pass="' + esc(it.id) + '" aria-label="Pass: hide it">' + ICON.x + '</button>' : '') + '</td></tr>';
-    }).join('');
+    };
+    var rows = groups ? groups.map(function (g) { return '<tr class="rdiv"><th colspan="' + ncol + '" scope="rowgroup">' + esc(g.label) + ' <span>' + g.items.length + '</span></th></tr>' + sorted(g.items).map(row).join(''); }).join('') : sorted(items).map(row).join('');
     return '<div class="twrap"><table class="otable"><thead><tr>' + head + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
   }
 
@@ -196,21 +213,49 @@
     var v = visible(S.board.now, 'now'), its = v.shown;
     var week = its.filter(function (it) { return it.days <= 7; }).length;
     $('cNow').textContent = v.core.length;
-    $('nowHead').innerHTML = '<p class="lead"><b>' + its.length + ' open solicitation' + (its.length === 1 ? '' : 's') + '</b> ' + (S.more.now || S.type ? 'shown' : 'for civil work') +
-      (week ? ', <b class="hot">' + week + ' due this week</b>' : '') + '.</p>' + newLine(S.board.now) + timeline(its) + typeChips(v.all);
+    put($('nowHead'), '<p class="lead"><b>' + its.length + ' open solicitation' + (its.length === 1 ? '' : 's') + '</b> ' + (S.more.now || S.type ? 'shown' : 'for civil work') +
+      (week ? ', <b class="hot">' + week + ' due this week</b>' : '') + '.</p>' + newLine(S.board.now) + timeline(its) + typeChips(v.all) + coverNote());
     var html = useTable() ? (its.length ? table(its, 'now') : '') : P.buckets(its).map(function (b) {
       return '<section class="grp"><h2>' + esc(b.label) + ' <span>' + b.items.length + '</span></h2>' + b.items.map(function (it) { return card(it, 'now'); }).join('') + '</section>';
     }).join('');
-    $('nowList').innerHTML = (html || empty('Nothing open matches.')) + moreBtn(v, 'now');
+    put($('nowList'), (html || empty('Nothing open matches.')) + moreBtn(v, 'now'));
+  }
+  // What "Other states" is made of. Texas is read portal by portal; elsewhere only federal notices and a few forecast lists are,
+  // so a short list there is a limit of the coverage, not of the market. The screen says so.
+  var FORECAST_LISTS = { 'dc-pass': 'Washington, DC', 'cdot-sched': 'Colorado DOT', 'la-dotd': 'Louisiana DOTD', 'wsdot-proj': 'Washington State DOT', 'caltrans': 'Caltrans', 'sd-forecast': 'San Diego County', 'wssc': 'WSSC Water (Maryland)', 'dhs-apfs': 'Homeland Security', 'ag-forecast': 'the federal Acquisition Gateway' };
+  function forecastLists() {
+    var src = (S.status.national && S.status.national.sources) || [], names = [];
+    src.forEach(function (x) { if (FORECAST_LISTS[x.id] && x.health !== 'disabled') names.push(FORECAST_LISTS[x.id]); });
+    return names;
+  }
+  function coverNote() {
+    if (S.where === 'texas') return '';
+    var names = forecastLists(), ntx = ((S.status.texas || {}).counts || {}).fresh;
+    return '<details class="cover"><summary><b>Other states are covered thinly:</b> federal notices and a few forecast lists only.</summary>' +
+      '<p>In Texas, Radar reads ' + (ntx ? ntx + ' agency sites' : 'each agency\'s own site') + ' every day. In the other states it reads <b>federal notices on SAM.gov</b>' +
+      (names.length ? ' and the forecast lists of <b>' + esc(names.join(', ')) + '</b>' : ' and a few forecast lists') + '. ' +
+      'City, county, flood district and state bid sites outside Texas are not read, and that is where most drainage work is advertised. So this is not every opportunity in the country.</p></details>';
+  }
+  // Coming up, Texas first: the federal and other-state forecasts outnumber the Texas ones, so Texas is listed first unless you switch it off.
+  function orderCtl(txFirst) {
+    return '<div class="order" role="group" aria-label="Order"><span>Order</span>' + [['tx', 'Texas first', txFirst], ['off', 'By date', !txFirst]].map(function (o) {
+      return '<button type="button" data-home="' + o[0] + '"' + (o[2] ? ' class="on"' : '') + ' aria-pressed="' + o[2] + '">' + o[1] + '</button>';
+    }).join('') + '</div>';
   }
   function renderSoon() {
     var v = visible(S.board.soon, 'soon'), its = v.shown;
     $('cSoon').textContent = v.core.length;
-    $('soonHead').innerHTML = '<p class="lead"><b>' + its.length + ' coming up</b>: forecasts and announcements, not advertised yet. A head start to talk to the client and line up a team.</p>' + newLine(S.board.soon) + monthBars(its) + typeChips(v.all);
-    var html = useTable() ? (its.length ? table(its, 'soon') : '') : P.months(its).map(function (g) {
-      return '<section class="grp"><h2>' + esc(g.label) + ' <span>' + g.items.length + '</span></h2>' + g.items.map(function (it) { return card(it, 'soon'); }).join('') + '</section>';
-    }).join('');
-    $('soonList').innerHTML = (html || empty('No forecasts match.')) + moreBtn(v, 'soon');
+    var parts = S.where === 'all' ? P.regions(its) : [], both = parts.length === 2;
+    var txFirst = both && S.home === 'tx' && (!useTable() || (S.sortBy.k === 'date' && S.sortBy.dir > 0));
+    put($('soonHead'), '<p class="lead"><b>' + its.length + ' coming up</b>: forecasts and announcements, not advertised yet. A head start to talk to the client and line up a team.</p>' + newLine(S.board.soon) + monthBars(its) + (both ? orderCtl(txFirst) : '') + typeChips(v.all) + coverNote());
+    var byMonth = function (list) {
+      return P.months(list).map(function (g) {
+        return '<section class="grp"><h2>' + esc(g.label) + ' <span>' + g.items.length + '</span></h2>' + g.items.map(function (it) { return card(it, 'soon'); }).join('') + '</section>';
+      }).join('');
+    };
+    var html = useTable() ? (its.length ? table(its, 'soon', false, txFirst ? parts : null) : '')
+      : txFirst ? parts.map(function (g) { return '<div class="region"><h2 class="rhead">' + esc(g.label) + ' <span>' + g.items.length + '</span></h2>' + byMonth(g.items) + '</div>'; }).join('') : byMonth(its);
+    put($('soonList'), (html || empty('No forecasts match.')) + moreBtn(v, 'soon'));
   }
   function mineRows() {
     return W.ids().map(function (id) {
@@ -229,24 +274,27 @@
     var live = rows.filter(function (x) { return x.cap.decision !== 'No-go'; });
     $('cMine').textContent = live.length || '';
     var next = live.filter(function (x) { return x.it.days !== null && x.it.days >= 0 && x.it.due; }).sort(function (a, b) { return a.it.days - b.it.days; })[0];
-    $('mineHead').innerHTML = rows.length ? '<div class="mstats">' + groups.map(function (g) { var n = rows.filter(function (x) { return x.cap.decision === g[0]; }).length; return '<div class="ms ms-' + g[0].toLowerCase().replace('-', '') + '"><b>' + n + '</b><span>' + g[1] + '</span></div>'; }).join('') + '</div>' +
-      (next ? '<p class="lead">Next deadline: <b>' + esc(next.it.title) + '</b>, ' + (next.it.days === 0 ? '<b class="hot">today</b>' : 'in <b>' + next.it.days + ' day' + (next.it.days === 1 ? '' : 's') + '</b>') + '.</p>' : '') : '';
-    if (!rows.length) { $('mineList').innerHTML = empty('Nothing saved yet. Tap the star on anything in Open now or Coming up, and it lands here with your notes.'); return; }
-    if (useTable()) { $('mineList').innerHTML = table(rows.filter(function (x) { return x.cap.decision !== 'No-go'; }), 'mine', true) + (rows.some(function (x) { return x.cap.decision === 'No-go'; }) ? '<details class="grp"><summary><h2>Passed <span>' + rows.filter(function (x) { return x.cap.decision === 'No-go'; }).length + '</span></h2></summary>' + table(rows.filter(function (x) { return x.cap.decision === 'No-go'; }), 'mine', true) + '</details>' : ''); return; }
-    $('mineList').innerHTML = groups.map(function (g) {
+    put($('mineHead'), rows.length ? '<div class="mstats">' + groups.map(function (g) { var n = rows.filter(function (x) { return x.cap.decision === g[0]; }).length; return '<div class="ms ms-' + g[0].toLowerCase().replace('-', '') + '"><b>' + n + '</b><span>' + g[1] + '</span></div>'; }).join('') + '</div>' +
+      (next ? '<p class="lead">Next deadline: <b>' + esc(next.it.title) + '</b>, ' + (next.it.days === 0 ? '<b class="hot">today</b>' : 'in <b>' + next.it.days + ' day' + (next.it.days === 1 ? '' : 's') + '</b>') + '.</p>' : '') : '');
+    if (!rows.length) { put($('mineList'), empty('Nothing saved yet. Tap the star on anything in Open now or Coming up, and it lands here with your notes.')); return; }
+    if (useTable()) { put($('mineList'), table(rows.filter(function (x) { return x.cap.decision !== 'No-go'; }), 'mine', true) + (rows.some(function (x) { return x.cap.decision === 'No-go'; }) ? '<details class="grp"><summary><h2>Passed <span>' + rows.filter(function (x) { return x.cap.decision === 'No-go'; }).length + '</span></h2></summary>' + table(rows.filter(function (x) { return x.cap.decision === 'No-go'; }), 'mine', true) + '</details>' : '')); return; }
+    put($('mineList'), groups.map(function (g) {
       var list = rows.filter(function (x) { return x.cap.decision === g[0]; }).sort(function (a, b) { return (a.it.days === null ? 9e9 : a.it.days) - (b.it.days === null ? 9e9 : b.it.days); });
       if (!list.length) return '';
       var body = list.map(function (x) {
-        return card(x.it, 'mine').replace('</h3>', '</h3>' + (x.it.gone || x.it.closed ? '<p class="gone">No longer listed as open. Kept from when you saved it.</p>' : '')) +
+        // "no longer listed" is only said once today's data is in: the saved copy of the lists cannot tell
+        return card(x.it, 'mine').replace('</h3>', '</h3>' + (S.full && (x.it.gone || x.it.closed) ? '<p class="gone">No longer listed as open. Kept from when you saved it.</p>' : '')) +
           (x.cap.next ? '<p class="nextstep"><b>Next:</b> ' + esc(x.cap.next) + '</p>' : '');
       }).join('');
       return g[0] === 'No-go' ? '<details class="grp"><summary><h2>Passed <span>' + list.length + '</span></h2></summary>' + body + '</details>' : '<section class="grp"><h2>' + g[1] + ' <span>' + list.length + '</span></h2>' + body + '</section>';
-    }).join('');
+    }).join(''));
   }
   function empty(t) { return '<p class="empty">' + esc(t) + '</p>'; }
   function renderLeftout() {
+    if (!S.board || !S.board.hidden) return;
     var parts = P.hiddenText(S.board.hidden);
     $('leftoutBody').innerHTML = '<p>Radar reads about ' + Object.keys(S.recs).length.toLocaleString('en-US') + ' public records a day. Most are not something you can respond to, so they stay off these lists:</p><ul>' + parts.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' +
+      '<p><b>Other states.</b> Texas is read agency by agency. Outside Texas, Radar reads federal notices (SAM.gov)' + (forecastLists().length ? ' and the forecast lists of ' + esc(forecastLists().join(', ')) : ' and a few forecast lists') + '. City, county, flood district and state bid sites in other states are not read.</p>' +
       '<p><b>Core civil work</b> means drainage and flood, water and wastewater, roads and bridges, and general engineering on-calls. The button under each list shows the rest of the A/E work too.</p>' +
       '<p><b>Fees.</b> A dollar amount without "est." is what the source states (a fee, a contract cap, or TxDOT\'s estimated consultant contract value). "est. fee" is 5 to 10% of a stated project cost, as a rough design fee. Nothing is estimated from a design-build value.</p>';
   }
@@ -261,37 +309,68 @@
   }
 
   // ---------- detail sheet ----------
-  function openSheet(id) {
-    var it = S.items[id] || (mineRows().filter(function (x) { return x.id === id; })[0] || {}).it; if (!it) return;
+  // Top to bottom: what it is and when, the two actions, your decision and notes, then the facts. The go / no-go check and the
+  // Intel room sit under a one-line summary each, so the screen is about a phone screen and a half instead of five.
+  function openSheet(id, fromHistory) {
+    var it = itemById(id); if (!it) return;
     var d = decOf(it), cap = d ? W.cap(d.id) : CP.blank(), cur = d ? d.dec : '';
-    var r = it.rec, cd = it.days, raw = r.raw || {};
+    var cd = it.days;
     var due = it.due ? '<div class="bigdue ' + (cd <= 2 ? 'hot' : cd <= 7 ? 'warm' : '') + '"><b>' + (cd === 0 ? 'Due today' : cd === 1 ? 'Due tomorrow' : cd > 365 ? 'Open all year' : cd !== null && cd >= 0 ? cd + ' days left' : 'Deadline passed') + '</b><span>' + esc(fmtDate(it.due)) + (it.dateLabel ? ' · ' + esc(it.dateLabel) : '') + '</span></div>'
-      : it.date ? '<div class="bigdue"><b>' + esc(/wave|est/i.test(it.dateLabel) && /-01$/.test(it.date) ? P.monthLabel(it.date) : fmtDate(it.date)) + '</b><span>' + esc(it.dateLabel || 'Expected') + '</span></div>' : '';
-    var comp = S.comp && S.comp.size ? S.comp.forAgency(raw.agency || it.agency, raw.subagency || '', 3) : null;
-    var intel = intelFor(it);   // one read of the evidence, used by the Intel room and by the go / no-go checklist
+      : it.undated ? '<div class="bigdue"><b>No date given</b><span>On the agency\'s forecast list, with no expected date</span></div>'
+      : it.date ? '<div class="bigdue"><b>' + esc(it.dateText || (/wave|est/i.test(it.dateLabel) && /-01$/.test(it.date) ? P.monthLabel(it.date) : fmtDate(it.date))) + '</b><span>' + esc(it.dateLabel || 'Expected') + '</span></div>' : '';
     var stat = [['Undecided', 'Save'], ['Go', 'Pursue'], ['No-go', 'Pass']].map(function (s) { return '<button type="button" class="seg1' + (cur === s[0] ? ' on' : '') + '" data-dec="' + s[0] + '" aria-pressed="' + (cur === s[0]) + '">' + s[1] + '</button>'; }).join('');
+    var same = !$('sheet').hidden && $('sheet').getAttribute('data-id') === it.id, open = same ? foldsOpen() : null;   // redrawn after a decision: keep what was unfolded
+    var what = it.detail && it.detail !== it.title ? F.clip(it.detail, 600) : '';
     $('sheetBody').innerHTML =
       '<div class="shead"><span class="tag type" style="--tc:' + (TYPE_COLOR[it.type] || '#888') + '"><i></i>' + esc(it.typeLabel) + '</span><button type="button" class="btn small" data-close>Close</button></div>' +
       '<h2 id="sheetTitle">' + esc(it.title) + '</h2>' + whoLine(it, false) + due +
       '<div class="sacts">' + it.links.slice(0, 1).map(function (l) { return '<a class="btn pri" href="' + esc(l.url) + '" target="_blank" rel="noopener">Open the notice ' + ICON.ext + '</a>'; }).join('') +
-      (it.due && cd >= 0 && cd <= 365 ? '<button type="button" class="btn" data-ics="' + esc(it.id) + '">Add deadline to calendar</button>' : '') + '</div>' +
+      (it.due && cd >= 0 && cd <= 365 ? '<button type="button" class="btn" data-ics="' + esc(it.id) + '">Add to calendar</button>' : '') + '</div>' +
       '<div class="decide" role="group" aria-label="Your decision">' + stat + '</div>' +
+      '<section class="notes" aria-label="Your notes"><label>Next step<input id="capNext" maxlength="500" value="' + esc(cap.next) + '" placeholder="Call the PM, find a survey sub…"></label>' +
+      '<label>Notes<textarea id="capNotes" rows="2" maxlength="5000" placeholder="Contacts, incumbent, teaming…">' + esc(cap.notes) + '</textarea></label>' +
+      '<div class="nrow"><span class="hint" id="capMsg">' + (window.RadarSync && window.RadarSync.status().on ? 'Synced to your other devices.' : 'Saved on this device.') + '</span><button type="button" class="btn small" data-savenotes="' + esc(it.id) + '">Save notes</button></div></section>' +
       (it.early ? '<p class="note">This is a <b>sources sought</b> notice: market research before the real solicitation. A short capabilities reply puts you on the agency\'s radar.</p>' : '') +
       (it.designBuild ? '<p class="note"><b>Design-build:</b> design and construction in one contract. You would join a contractor\'s team.</p>' : '') +
       (it.clientUnknown ? '<p class="note"><b>Who is buying?</b> BidNet\'s public list gives the title and dates only, and shows the buying agency to signed-in members. So the client is not filled in here. Open the notice and sign in to BidNet to see who it is.</p>' : '') +
       '<dl class="facts"><dt>Money</dt><dd' + (it.money.kind === 'estimate' ? ' class="est"' : '') + '>' + esc(it.money.long) + '</dd>' +
-      (it.detail && it.detail !== it.title ? '<dt>What it is</dt><dd>' + esc(F.clip(it.detail, 600)) + '</dd>' : '') +
+      (what ? '<dt>What it is</dt><dd>' + (what.length > 200 ? '<span class="long">' + esc(what) + '</span><button type="button" class="linkbtn more" data-unclamp>Show all</button>' : esc(what)) + '</dd>' : '') +
       (it.why ? '<dt>Why it\'s here</dt><dd>' + esc(it.why) + '</dd>' : '') +
       '<dt>Posted on</dt><dd>' + it.links.map(function (l) { return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + '</a>'; }).join('<br>') + (it.links.length > 1 ? '<br><span class="hint">The same bid on ' + it.links.length + ' sites, shown once.</span>' : '') + '</dd></dl>' +
-      intelHtml(it, intel) +
-      '<section class="notes"><h3>Your notes</h3><label>Next step<input id="capNext" maxlength="500" value="' + esc(cap.next) + '" placeholder="Call the PM, find a survey sub…"></label>' +
-      '<label>Notes<textarea id="capNotes" rows="3" maxlength="5000" placeholder="Contacts, incumbent, teaming…">' + esc(cap.notes) + '</textarea></label>' +
-      '<div class="nrow"><span class="hint" id="capMsg">' + (window.RadarSync && window.RadarSync.status().on ? 'Synced to your other devices.' : 'Saved on this device.') + '</span><button type="button" class="btn small" data-savenotes="' + esc(it.id) + '">Save notes</button></div></section>' +
-      '<details class="tools"><summary>Go / no-go checklist</summary>' + (TOOLS ? TOOLS.gonogoHtml(r, { today: S.today, winners: comp, intel: intel, core: it.core, typeLabel: it.typeLabel, client: it.agency, clientUnknown: !!it.clientUnknown }) : '') + '</details>' +
+      '<div id="sheetDeep">' + deepHtml(it, open) + '</div>' +
       '<div class="sacts"><button type="button" class="btn" data-draft="' + esc(it.id) + '">Draft a qualifications letter</button></div>';
-    $('sheet').hidden = false; $('sheet').setAttribute('data-id', it.id); document.body.classList.add('sheet-open');
-    try { history.replaceState(null, '', '#' + encodeURIComponent(it.id)); } catch (e) { /* file:// */ }
+    $('settings').hidden = true; $('sheet').hidden = false; $('sheet').setAttribute('data-id', it.id); document.body.classList.add('sheet-open');
+    if (!same) $('sheetBody').scrollTop = 0;
+    if (!fromHistory) histOpen(it.id);
   }
+  // The two folded sections. Each says its headline in the summary line; the pref remembers which ones you like open.
+  function foldsOpen() { var o = {}; document.querySelectorAll('#sheetDeep details[data-fold]').forEach(function (el) { if (el.hasAttribute('data-ready')) o[el.getAttribute('data-fold')] = el.open; }); return o; }
+  function fold(key, cls, label, value, body, open) {
+    var on = open && key in open ? open[key] : pref('radar.fold.' + key, '0') === '1';
+    return '<details class="fold ' + cls + '" data-fold="' + key + '"' + (body ? ' data-ready' : '') + (on && body ? ' open' : '') + '><summary><span class="fk">' + label + '</span><span class="fv">' + value + '</span></summary>' + (body || '<p class="hint">Still loading. It fills in by itself.</p>') + '</details>';
+  }
+  function deepHtml(it, open) {
+    if (!S.full || !S.deep || it.rec.slim) {   // the lists can show before today's data is in; these two need the full records
+      var wait = '<span class="hint">Loading today\'s data…</span>';
+      return fold('gng', 'tools', 'Go / no-go check', wait, '', open) + (INTEL_UI ? fold('intel', 'intelfold', 'Intel room', wait, '', open) : '');
+    }
+    var r = it.rec, raw = r.raw || {};
+    var comp = S.comp && S.comp.size ? S.comp.forAgency(raw.agency || it.agency, raw.subagency || '', 3) : null;
+    var intel = intelFor(it);   // one read of the evidence, used by the Intel room and by the go / no-go check
+    var g = TOOLS ? TOOLS.gonogo(r, { today: S.today, winners: comp, intel: intel, core: it.core, typeLabel: it.typeLabel, client: it.agency, clientUnknown: !!it.clientUnknown }) : null;
+    return (g ? fold('gng', 'tools', 'Go / no-go check', '<b class="v-' + esc(g.verdict.id) + '">' + esc(g.verdict.label) + '</b> <span class="hint">' + g.plus + ' for · ' + g.minus + ' against</span>', g.html, open) : '') +
+      (INTEL_UI && intel ? fold('intel', 'intelfold', 'Intel room', esc(INTEL_UI.summary(intel)), intelHtml(it, intel), open) : '');
+  }
+  /** Fill the two folded sections of the open detail screen once their data is in, without touching the notes being typed above them. */
+  function fillDeep() {
+    if ($('sheet').hidden || !$('sheetDeep')) return;
+    var it = itemById($('sheet').getAttribute('data-id'));
+    $('sheetDeep').innerHTML = it ? deepHtml(it, foldsOpen()) : '<p class="note">This listing is not on today\'s lists any more.</p>';
+  }
+  document.addEventListener('toggle', function (e) {   // remember which sections you keep unfolded
+    var el = e.target, k = el && el.getAttribute && el.getAttribute('data-fold');
+    if (k && el.hasAttribute('data-ready') && el.closest('#sheetDeep')) setPref('radar.fold.' + k, el.open ? '1' : '0');
+  }, true);
   function intelFor(it) {
     if (!S.intel) return null;
     var firm = window.RadarFirm ? window.RadarFirm.load(store).firm : '';
@@ -301,9 +380,44 @@
     if (!INTEL_UI || !x) return '';
     return INTEL_UI.html(x, { noticeUrl: (it.links[0] || {}).url, agency: it.clientUnknown ? '' : it.agency, clientUnknown: !!it.clientUnknown });
   }
+
+  // ---------- Back button ----------
+  // An open detail screen (or Settings) is one step in the browser's history, so the phone's Back button closes it instead of leaving the app.
+  function histState() { try { return history.state && history.state.sheet ? String(history.state.sheet) : ''; } catch (e) { return ''; } }
+  function histOpen(key) {
+    var url = key === 'settings' ? location.pathname + location.search : '#' + encodeURIComponent(key);
+    try { if (histState()) history.replaceState({ sheet: key }, '', url); else history.pushState({ sheet: key }, '', url); } catch (e) { /* file:// */ }
+  }
+  function hideSheets() { ['sheet', 'settings'].forEach(function (k) { $(k).hidden = true; }); document.body.classList.remove('sheet-open'); }
   function closeSheets() {
-    ['sheet', 'settings'].forEach(function (k) { $(k).hidden = true; }); document.body.classList.remove('sheet-open');
-    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* file:// */ }
+    var was = !$('sheet').hidden || !$('settings').hidden;
+    hideSheets();
+    if (histState()) { try { history.back(); return; } catch (e) { /* file:// */ } }
+    if (was || location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* file:// */ } }
+  }
+  window.addEventListener('popstate', function (e) {
+    var key = e.state && e.state.sheet ? String(e.state.sheet) : '';
+    if (TOOLS && TOOLS.isOpen()) {   // Back closes the letter or the firm screen first, and stays on the screen under it
+      TOOLS.close();
+      var under = !$('sheet').hidden ? $('sheet').getAttribute('data-id') : !$('settings').hidden ? 'settings' : '';
+      if (under && !key) { histOpen(under); return; }
+    }
+    if (key === 'settings') { openSettings(true); return; }
+    if (key && itemById(key)) { openSheet(key, true); return; }
+    hideSheets();
+  });
+  function openSettings(fromHistory) {
+    renderSettings(); $('sheet').hidden = true; $('settings').hidden = false; document.body.classList.add('sheet-open');
+    if (!fromHistory) histOpen('settings');
+  }
+  /** A link that names a listing (from the daily email, or a reload with a detail screen open) opens it. */
+  function openFromLink() {
+    var h = ''; try { h = decodeURIComponent((location.hash || '').slice(1)); } catch (e) { h = ''; }
+    if (!$('sheet').hidden) return;
+    if (h && itemById(h)) {
+      if (!histState()) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* file:// */ } }   // the list stays one step back
+      openSheet(h);
+    } else if (S.full && histState()) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* file:// */ } }
   }
 
   // ---------- actions ----------
@@ -329,6 +443,8 @@
     if ((b = t.closest('[data-sort]'))) { var sk = b.getAttribute('data-sort'); S.sortBy = { k: sk, dir: S.sortBy.k === sk ? -S.sortBy.dir : (sk === 'money' ? -1 : 1) }; render(); return; }
     if ((b = t.closest('[data-onlynew]'))) { S.onlyNew = !S.onlyNew; S.more.now = S.more.soon = S.onlyNew; render(); return; }   // new items of every work type, not only core civil
     if ((b = t.closest('[data-more]'))) { var k = b.getAttribute('data-more'); S.more[k] = !S.more[k]; render(); return; }
+    if ((b = t.closest('[data-home]'))) { S.home = b.getAttribute('data-home') === 'off' ? 'off' : 'tx'; setPref('radar.home', S.home); S.sortBy = { k: 'date', dir: 1 }; render(); return; }
+    if ((b = t.closest('[data-unclamp]'))) { var lg = b.parentNode.querySelector('.long'); if (lg) lg.classList.remove('long'); b.remove(); return; }
     if ((b = t.closest('[data-save]'))) { var it = itemById(b.getAttribute('data-save')), d = it && decOf(it); if (!it) return; if (d && d.dec !== 'No-go') unsave(it); else setDecision(it, 'Undecided'); return; }
     if ((b = t.closest('[data-pass]'))) { var ip = itemById(b.getAttribute('data-pass')); if (ip) setDecision(ip, 'No-go'); return; }
     if ((b = t.closest('[data-dec]'))) { var id = $('sheet').getAttribute('data-id'), is = itemById(id); if (is) { setDecision(is, b.getAttribute('data-dec')); openSheet(id); } return; }
@@ -339,7 +455,7 @@
       return;
     }
     if ((b = t.closest('[data-ics]'))) { var ic = itemById(b.getAttribute('data-ics')); download('due-' + ic.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40) + '.ics', 'text/calendar;charset=utf-8', P.ics(ic, new Date().toISOString())); toast('Calendar file saved. Open it to add the deadline, with a reminder 3 days before.'); return; }
-    if ((b = t.closest('[data-draft]'))) { var il = itemById(b.getAttribute('data-draft')); if (il && TOOLS) TOOLS.openLetter(il.rec, S.today); return; }
+    if ((b = t.closest('[data-draft]'))) { var il = itemById(b.getAttribute('data-draft')); if (il && il.rec.slim) toast('Still loading today\'s data. Try again in a moment.'); else if (il && TOOLS) TOOLS.openLetter(il.rec, S.today); return; }
     if ((b = t.closest('[data-gng-save]'))) { var ig = itemById($('sheet').getAttribute('data-id')); if (ig) { setDecision(ig, b.getAttribute('data-gng-dec')); openSheet(ig.id); } return; }
     if (t.closest('a, button, input, textarea, label, summary, details')) return;
     if ((b = t.closest('[data-open]'))) openSheet(b.getAttribute('data-open'));
@@ -350,7 +466,7 @@
   });
   if (window.matchMedia) { var mq = window.matchMedia('(min-width: 900px)'); var onMq = function () { render(); }; if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq); }
   var qT; $('q').addEventListener('input', function () { clearTimeout(qT); qT = setTimeout(function () { S.q = $('q').value.trim(); render(); }, 150); });
-  $('btnSettings').addEventListener('click', function () { renderSettings(); $('settings').hidden = false; document.body.classList.add('sheet-open'); });
+  $('btnSettings').addEventListener('click', function () { openSettings(); });
   $('btnFirm').addEventListener('click', function () { if (TOOLS) TOOLS.openFirm(); });
   $('btnCsv').addEventListener('click', function () {
     var ids = W.ids(); if (!ids.length) { toast('Nothing saved yet.'); return; }
@@ -366,17 +482,31 @@
   if (TOOLS) TOOLS.onChange(function () { renderSettings(); });
   if (window.RadarTheme) window.RadarTheme.bind(document, store);
 
+  // Which feeds are not working, by name, so "1 failing" is not a mystery.
+  function feedName(x) { return String(x.name || x.id || '').split(/[:(,.]/)[0].replace(/\s+(open solicitations|current bids|solicitations|public project listings)\b.*$/i, '').trim(); }
+  function feedNotes(st) {
+    var src = (st && st.sources) || [], out = [], day = function (iso) { return shortDate(String(iso || '').slice(0, 10)); };
+    src.filter(function (x) { return x.health === 'failing' || x.health === 'stale'; }).forEach(function (x) {
+      out.push('<li><b>' + esc(feedName(x)) + '</b> ' + (x.health === 'failing' ? 'has not answered' : 'has not updated') + (x.failingSince ? ' since ' + esc(day(x.failingSince)) : '') + (x.error ? ' (' + esc(F.clip(x.error, 90)) + ')' : '') + '. ' +
+        (x.lastSuccess ? 'Last read ' + esc(day(x.lastSuccess)) + '. ' : '') + 'Nothing new comes from it until it answers again.</li>');
+    });
+    var blocked = src.filter(function (x) { return x.health === 'blocked by site'; });
+    if (blocked.length) out.push('<li><b>' + esc(blocked.map(feedName).join(', ')) + '</b>: ' + (blocked.length === 1 ? 'this site does' : 'these sites do') + ' not allow automated reading, so ' + (blocked.length === 1 ? 'it is' : 'they are') + ' not read. Check ' + (blocked.length === 1 ? 'it' : 'them') + ' by hand.</li>');
+    return out.length ? '<ul class="feednotes">' + out.join('') + '</ul>' : '';
+  }
   function renderSettings() {
     var f = TOOLS ? TOOLS.get() : null;
     $('firmSummary').textContent = f ? (f.firm ? f.firm + ' · ' : '') + f.projects.length + ' past project' + (f.projects.length === 1 ? '' : 's') + ' (used by the letter starter and the checklist)' : '';
     if (window.RadarSyncUI) window.RadarSyncUI.render();
     $('health').innerHTML = [['national', 'Other states (SAM.gov, state DOT forecasts)'], ['texas', 'Texas (about 40 agency portals)']].map(function (x) {
       var fr = F.freshness(S.gen[x[0]], Date.now(), 36), st = S.status[x[0]] || {}, c = st.counts || {};
-      return '<div class="hrow"><span class="dot ' + (fr.stale ? 'bad' : 'ok') + '"></span><div><b>' + x[1] + '</b><br><span class="hint">Updated ' + esc(fr.text) + (c.fresh !== undefined ? ' · ' + c.fresh + ' feeds working' + (c.failing ? ', ' + c.failing + ' failing' : '') + (c['blocked by site'] ? ', ' + c['blocked by site'] + ' blocked by the site' : '') : '') + '</span></div></div>';
+      return '<div class="hrow"><span class="dot ' + (fr.stale ? 'bad' : 'ok') + '"></span><div><b>' + x[1] + '</b><br><span class="hint">Updated ' + esc(fr.text) + (c.fresh !== undefined ? ' · ' + c.fresh + ' feeds working' + (c.failing ? ', ' + c.failing + ' failing' : '') + (c['blocked by site'] ? ', ' + c['blocked by site'] + ' blocked by the site' : '') : '') + '</span>' + feedNotes(st) + '</div></div>';
     }).join('');
   }
-  function freshLine() {
+  /** checking: the lists on screen are the copy saved on the last visit, and today's data is still downloading. */
+  function freshLine(checking) {
     var n = F.freshness(S.gen.national, Date.now(), 36), t = F.freshness(S.gen.texas, Date.now(), 36);
+    if (checking) { $('fresh').innerHTML = '<span class="dot"></span>Updated: Texas ' + esc(t.text) + ' · other states ' + esc(n.text) + ' · checking for newer…'; return; }
     $('fresh').innerHTML = '<span class="dot ' + (n.stale || t.stale ? 'bad' : 'ok') + '"></span>Updated: Texas ' + esc(t.text) + ' · other states ' + esc(n.text);
     var warn = [];
     if (t.stale) warn.push('<b>Texas listings are ' + esc(t.text.replace(' ago', '')) + ' old.</b> The daily update has not run since then, so newer Texas bids are missing and some dates may have changed.');
@@ -385,16 +515,28 @@
   }
 
   // ---------- load ----------
+  // 1. Draw the lists saved on the last visit, at once. 2. Download today's data and replace them. 3. Then the Intel room's records,
+  //    which only the detail screen needs. The list never waits for step 3, and on a return visit it does not wait for step 2 either.
   function getJ(u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }); }
   function soft(u) { return getJ(u).catch(function () { return null; }); }
+  function indexItems() { S.items = {}; S.board.now.concat(S.board.soon).forEach(function (it) { it.ids.forEach(function (id) { S.items[id] = it; }); }); }
+  function quickStart() {
+    var snap = null; try { snap = JSON.parse(pref('radar.board', 'null')); } catch (e) { snap = null; }
+    var b = P.revive(snap, S.today); if (!b || !(b.now.length + b.soon.length)) return false;
+    S.board = b; S.gen = snap.gen || {}; indexItems();
+    freshLine(true);
+    return true;
+  }
+  if (histState() === 'settings') { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* file:// */ } }
+  var quick = false; try { quick = quickStart(); } catch (e) { quick = false; S.board = null; S.items = {}; }
   render();
-  Promise.all([getJ('../national/data/national.json'), soft('../national/data/roadway.json'), soft('../national/data/pse.json'), getJ('../texas/data/opportunities.json'), soft('../national/data/source-status.json'), soft('../texas/data/source-status.json'), soft('data/peps.json'), soft('data/local-awards.json')]).then(function (x) {
+  if (quick) openFromLink();
+  Promise.all([getJ('../national/data/national.json'), soft('../national/data/roadway.json'), soft('../national/data/pse.json'), getJ('../texas/data/opportunities.json'), soft('../national/data/source-status.json'), soft('../texas/data/source-status.json')]).then(function (x) {
     var comb = NRC.merge(x[2], x[0], x[1]), tx = x[3];
     S.today = todayCentral();
     var all = M.build(comb.records, tx.records || [], S.today, tx.sources);
-    all.forEach(function (r) { S.recs[r.id] = r; });
-    S.board = P.board(all, S.today);
-    S.board.now.concat(S.board.soon).forEach(function (it) { it.ids.forEach(function (id) { S.items[id] = it; }); });
+    S.recs = {}; all.forEach(function (r) { S.recs[r.id] = r; });
+    S.board = P.board(all, S.today); indexItems();
     // what is new since the last visit: compare with the ids saved then, and save today's for next time (this device only)
     var was = null; try { was = JSON.parse(pref('radar.seen', 'null')); } catch (e) { was = null; }
     var vis = P.visit(was, Object.keys(S.items), Date.now());
@@ -402,11 +544,23 @@
     S.gen = { national: comb.generatedAt, texas: tx.generatedAt };
     S.status = { national: x[4], texas: x[5] };
     S.comp = COMP ? COMP.build(COMP.nationalAwards(comb.records)) : null;
-    S.intel = INTEL ? INTEL.build(x[6], x[7]) : null;
+    S.full = true;
+    try { setPref('radar.board', JSON.stringify(P.snapshot(S.board, { gen: S.gen }))); } catch (e) { /* storage full or blocked: the next visit simply waits for the data */ }
     freshLine(); renderLeftout(); render();
-    var h = decodeURIComponent((location.hash || '').slice(1)); if (h && itemById(h)) openSheet(h);
+    if (!$('settings').hidden) renderSettings();
+    openFromLink();
     if (window.RadarSync) window.RadarSync.init({ app: 'radar', getText: function () { return JSON.stringify(W.backup()); }, applyText: function (t) { W.restore(t, 'replace'); render(); }, onStatus: function (st) { if (window.RadarSyncUI) window.RadarSyncUI.render(st); } });
+    return Promise.all([soft('data/peps.json'), soft('data/local-awards.json')]).then(function (y) {
+      try { S.intel = INTEL ? INTEL.build(y[0], y[1]) : null; } catch (e) { S.intel = null; }
+      S.deep = true; fillDeep();
+    });
   }).catch(function (e) {
+    if (S.full) return;
+    if (quick) {   // offline or the download failed: the saved lists stay up, and say so
+      freshLine();
+      $('staleAlert').innerHTML = '<div class="stale" role="alert"><b>Could not download today\'s data.</b> These are the lists saved on this device at your last visit. Check the notice before you rely on a date.</div>';
+      return;
+    }
     $('fresh').textContent = 'Could not load the data (' + e.message + '). Open the page once while online so it can be saved for offline use.';
   });
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(function () {});

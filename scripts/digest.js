@@ -35,7 +35,7 @@ function md(s) { return String(s || '').replace(/[[\]|]/g, ' ').replace(/\s+/g, 
 /** One line per opportunity: title (linked to the notice), client, place, kind of work, date, stated money. */
 function line(it, app) {
   const when = it.due ? (it.days > 365 ? 'open all year' : '**due ' + dayText(it.due) + '**' + (it.days === 0 ? ' (today)' : it.days === 1 ? ' (tomorrow)' : ''))
-    : it.announced ? 'announced, no date yet' : it.date ? 'expected ' + (/-01$/.test(it.date) ? P.monthLabel(it.date) : dayText(it.date)) : '';
+    : it.announced ? 'announced, no date yet' : it.undated ? 'on a forecast list, no date given' : it.date ? 'expected ' + (it.dateText || (/-01$/.test(it.date) ? P.monthLabel(it.date) : dayText(it.date))) : '';
   return '- [' + md(it.title) + '](' + ((it.links[0] || {}).url || app) + ') · ' + [md(it.agency), md(it.place), it.twin && it.num ? 'No. ' + md(it.num) : '', it.typeLabel, when,
     it.money.kind === 'stated' ? it.money.short : '', it.early ? 'sources sought' : '', it.designBuild ? 'design-build' : ''].filter(Boolean).join(' · ');
 }

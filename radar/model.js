@@ -37,10 +37,17 @@
     return s === 'forecast' ? 'forecast' : 'open';
   }
   function natDue(r) { var d = r.dates || {}; return d.due || d.responseDue || null; }
+  // Some forecast lists state a quarter, not a day ("4th Quarter 2026", Louisiana DOTD: calendar quarters). The quarter's last month
+  // is used to sort it and to tell when it has passed; the screen shows the source's own words, never a made-up day.
+  function quarterOf(text) {
+    var m = /\b([1-4])(?:st|nd|rd|th)\s+quarter\s+(\d{4})\b/i.exec(text || '');
+    return m ? { end: m[2] + '-' + ('0' + (+m[1] * 3)).slice(-2) + '-01', text: m[1] + ['st', 'nd', 'rd', 'th'][+m[1] - 1] + ' Quarter ' + m[2] } : null;
+  }
   function natDate(r) {
     var d = r.dates || {};
     if (natDue(r)) return [natDue(r), 'Response due'];
     if (d.est) return [d.est, d.estLabel || 'Forecast date'];
+    var q = quarterOf(d.estText); if (q) return [q.end, d.estLabel || 'Projected quarter', q.text];
     if (d.award) return [d.award, 'Awarded'];
     if (d.posted) return [d.posted, 'Posted'];
     return [null, ''];
@@ -64,7 +71,7 @@
       id: 'n:' + r.id, origin: 'national', src: r.src, srcLabel: NAT_SRC[r.src] || r.src,
       title: F.tidyTitle(r.title), agency: F.tidyTitle(r.agency || ''), sub: r.subagency && r.subagency !== r.agency ? F.tidyTitle(r.subagency) : '',
       state: r.state || '', place: r.city || '', stage: natStage(r, today), consult: true,
-      due: natDue(r), date: d[0], dateLabel: d[1], fee: m.fee || null, value: m.value || null,
+      due: natDue(r), date: d[0], dateLabel: d[1], dateText: d[2] || '', fee: m.fee || null, value: m.value || null,
       awardee: r.awardee || '', url: r.url || '', why: F.whyNational(r), facts: FIT.nationalFacts(r), raw: r
     };
   }

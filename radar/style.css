@@ -101,7 +101,7 @@ details.grp summary h2::after{content:" ▸"}details.grp[open] summary h2::after
 .ofoot{grid-area:acts;display:flex;align-items:center;justify-content:space-between;gap:6px}
 .ofoot .tags{margin:4px 0 0;min-width:0}
 .acts{display:flex;flex:none;gap:0}
-.act{width:38px;height:40px;border-radius:12px;border:0;background:transparent;display:grid;place-items:center;color:var(--dim)}
+.act{width:44px;height:44px;border-radius:12px;border:0;background:transparent;display:grid;place-items:center;color:var(--dim)}
 .act svg{width:20px;height:20px}
 .act:hover{background:var(--panel2);color:var(--ink)}
 .act.on{color:#e0a100}
@@ -135,7 +135,7 @@ details.grp summary h2::after{content:" ▸"}details.grp[open] summary h2::after
 .bigdue b{font-size:22px;letter-spacing:-.02em;color:var(--cool)}.bigdue span{font-size:13px;color:var(--dim)}
 .bigdue.hot b{color:var(--hot)}.bigdue.warm b{color:var(--warm)}
 .sacts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.sacts .btn{flex:1 1 200px}
+.sacts .btn{flex:1 1 140px}
 .decide{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 14px}
 .seg1{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-weight:700;color:var(--dim)}
 .seg1.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
@@ -147,9 +147,45 @@ details.grp summary h2::after{content:" ▸"}details.grp[open] summary h2::after
 .notes label{display:grid;gap:4px;font-size:12.5px;color:var(--dim);margin-bottom:8px}
 .notes input,.notes textarea{min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);padding:8px 10px;font-size:15px;color:var(--ink)}
 .nrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
-details.tools{margin:16px 0 6px;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
-details.tools summary{font-weight:700;cursor:pointer}
-details.tools .gng{margin:10px 0 0}
+/* folded sections of the detail screen: the go / no-go check and the Intel room, each under a one-line summary */
+details.fold{margin:12px 0 0;border:1px solid var(--line);border-radius:14px;padding:0 12px;background:var(--panel)}
+details.fold>summary{display:grid;grid-template-columns:1fr 18px;gap:1px 10px;align-items:center;min-height:56px;padding:9px 0;cursor:pointer;list-style:none}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"";grid-column:2;grid-row:1/3;justify-self:center;width:9px;height:9px;border-right:2px solid var(--dim);border-bottom:2px solid var(--dim);transform:translateY(-3px) rotate(45deg);transition:transform .15s}
+details.fold[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+.fk{grid-column:1;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.fv{grid-column:1;font-size:14.5px;line-height:1.3}
+.fv b{font-weight:750;font-size:15.5px}
+.fv .v-go{color:var(--ok)}.fv .v-nogo{color:var(--bad)}.fv .v-maybe{color:var(--warn)}.fv .v-track{color:var(--acc)}
+details.fold[open]{padding-bottom:12px}
+details.fold>p.hint{margin:0 0 4px}
+details.fold .gng{margin:2px 0 0}
+details.fold .gngk{display:none}
+details.fold.intelfold{border-color:color-mix(in srgb,var(--acc) 30%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 8%,var(--panel)),var(--panel) 90px)}
+.intelfold .fk{color:var(--acc);display:inline-flex;align-items:center;gap:7px}
+.intelfold .fk::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
+details.fold .intel{margin:2px 0 0;padding:0;border:0;border-radius:0;box-shadow:none;background:none}
+details.fold .intel .eyebrow{display:none}
+#sheetDeep+.sacts{margin-top:14px}
+.rsheetcard .notes{margin:0 0 12px}
+.facts .long{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.facts .more{display:block;margin-top:2px;font-size:13px;color:var(--acc)}
+/* Coming up: Texas first */
+.order{display:flex;align-items:center;gap:6px;margin:10px 2px 0;font-size:13px;color:var(--dim)}
+.order button{min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:13px;font-weight:650;color:var(--dim)}
+.order button.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.rhead{font-size:18px;font-weight:800;letter-spacing:-.01em;margin:20px 2px -6px;display:flex;align-items:baseline;gap:8px}
+.rhead span{font-size:13px;font-weight:650;color:var(--dim)}
+.region+.region{margin-top:10px;padding-top:2px;border-top:1px solid var(--line)}
+.otable tr.rdiv th{position:static;background:color-mix(in srgb,var(--acc) 7%,var(--panel));color:var(--ink);font-size:13px;letter-spacing:0;text-transform:none;font-weight:800;padding:8px 12px}
+.otable tr.rdiv th span{color:var(--dim);font-weight:650;margin-left:4px}
+.otable tbody tr.rdiv{cursor:default}
+.cover{margin:10px 0 0;padding:9px 12px;border-radius:12px;background:var(--panel2);font-size:13px;line-height:1.45;color:var(--dim)}
+.cover summary{cursor:pointer}.cover summary b{color:var(--ink);font-weight:650}
+.cover p{margin:8px 0 2px}.cover p b{color:var(--ink)}
+.when .nd{color:var(--faint)}
+.feednotes{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.45;color:var(--dim)}
+.feednotes b{color:var(--ink)}
 .setrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .themes{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--panel);padding:2px}
 .themes button{border:0;background:transparent;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600;color:var(--dim)}

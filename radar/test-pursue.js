@@ -128,6 +128,75 @@ assert.ok(/DTSTART;VALUE=DATE:20261204/.test(cal) && /TRIGGER:-P3D/.test(cal) &&
   assert.deepStrictEqual(P.visit({ junk: 1 }, ['a'], t0).state.cur, ['a'], 'unreadable saved state starts over');
 }
 
+// ---- forecasts that state a quarter, or no date at all (other states' forecast lists)
+{
+  const natQ = [
+    { id: 'la:1', src: 'la-dotd', _ln: 'pse', stage: 'forecast', title: 'IDIQ for Public Works Engineering', agency: 'Louisiana DOTD', state: 'LA', dates: { posted: '2026-06-26', estText: '4th Quarter 2026', estLabel: 'Projected advertisement quarter (DOTD)' } },
+    { id: 'la:2', src: 'la-dotd', _ln: 'pse', stage: 'forecast', title: 'IDIQ for Flood Insurance Mapping Engineering', agency: 'Louisiana DOTD', state: 'LA', dates: { posted: '2026-01-08', estText: '1st Quarter 2027', estLabel: 'Projected advertisement quarter (DOTD)' } },
+    { id: 'la:old', src: 'la-dotd', _ln: 'pse', stage: 'forecast', title: 'IDIQ for Bridge Design Engineering', agency: 'Louisiana DOTD', state: 'LA', dates: { posted: '2026-01-08', estText: '3rd Quarter 2026', estLabel: 'Projected advertisement quarter (DOTD)' } },
+    { id: 'co:1', src: 'cdot-sched', _ln: 'pse', stage: 'forecast', title: 'R1 Bridge Replacement Design Support', agency: 'Colorado DOT', state: 'CO', dates: {} },
+    { id: 'co:2', src: 'cdot-sched', _ln: 'pse', stage: 'forecast', title: 'R4 US 34 Roadway Design Services', agency: 'Colorado DOT', state: 'CO', dates: { posted: '2026-03-02' } }
+  ];
+  const txQ = [{ id: 'pcl:h', src: 'txdot-pcl', kind: 'procurement', phase: 'procure', rel: 'none', title: 'Discipline of Procurement · Description of Procurement (Location, project limits, type of work, unique services, etc.)', work: 'Discipline of Procurement', agency: 'TxDOT', stage: 'Projected A/E contract (Estimated Date of Advertisement)' }];
+  const allQ = M.build(natQ, txQ, TODAY, []), bq = P.board(allQ, TODAY), get = (id) => bq.soon.find((it) => it.id === id);
+  const q4 = get('n:la:1');
+  assert.ok(q4, 'a forecast for the current quarter is listed, whatever day its row was posted');
+  assert.strictEqual(q4.dateText, '4th Quarter 2026', 'the source\'s own words are kept'); assert.strictEqual(q4.date, '2026-12-01', 'sorted by the last month of the quarter'); assert.ok(!q4.undated);
+  assert.strictEqual(get('n:la:2').date, '2027-03-01');
+  assert.ok(!get('n:la:old'), 'a quarter that has fully passed is left out'); assert.strictEqual(bq.hidden.oldForecast, 1);
+  assert.ok(get('n:co:1').undated && get('n:co:1').date === null && get('n:co:1').days === null, 'on a forecast list with no date: listed, with no date');
+  assert.ok(get('n:co:2').undated, 'a posting date is not an expected date');
+  assert.ok(!bq.soon.some((it) => /^Discipline of Procurement/.test(it.title)), 'a spreadsheet header row is not a forecast');
+  assert.deepStrictEqual(bq.soon.map((it) => it.undated), [false, false, true, true], 'undated forecasts come last');
+  assert.deepStrictEqual(P.months(bq.soon).map((g) => g.label), ['December 2026', 'March 2027', 'On a forecast list, no date given']);
+  const back = P.revive(JSON.parse(JSON.stringify(P.snapshot(bq))), '2027-02-01');
+  assert.deepStrictEqual(back.soon.map((it) => it.id).sort(), ['n:co:1', 'n:co:2', 'n:la:2'], 'the saved copy keeps undated forecasts and drops the passed quarter');
+}
+// ---- work types: a crossing is road work; a multi-discipline A/E contract is general engineering
+{
+  const t = (title, desc) => P.typeOf({ title: title, raw: { desc: desc || '' } }).id;
+  assert.strictEqual(t('FY27-DDOT-IPMA-Southwest Freeway over Washington Channel (Bridge 1113 = Case Bridge)'), 'road');
+  assert.strictEqual(t('Bridge & Structures, Dam Design and Investigation Studies AE'), 'drain', 'dam design stays water work');
+  assert.strictEqual(t('Channel Drainage Improvements at the Street Bridge over Brays Bayou'), 'drain', 'drainage words still win');
+  assert.strictEqual(t('RFQ SF330 - NOAA Eastern Region Architect and Engineering IDIQ', 'Design of facilities and buildings at several campuses'), 'civil');
+  assert.strictEqual(t('Professional Engineering Services', 'Drainage study for the east side'), 'drain', 'a plain title is still typed by its description');
+}
+
+// ---- Texas first: the split keeps each part's order and leaves empty parts out
+{
+  const items = [{ id: '1', origin: 'national', rec: { state: 'DC' } }, { id: '2', origin: 'texas', rec: {} }, { id: '3', origin: 'national', rec: { state: 'TX' } }, { id: '4', origin: 'national', rec: { state: 'LA' } }];
+  const g = P.regions(items);
+  assert.deepStrictEqual(g.map((x) => [x.id, x.items.map((it) => it.id).join('')]), [['tx', '23'], ['rest', '14']], 'Texas first, order kept; a federal job in Texas counts as Texas');
+  assert.deepStrictEqual(P.regions([items[0]]).map((x) => x.id), ['rest'], 'no empty Texas part');
+  assert.deepStrictEqual(P.regions([]), []);
+}
+
+// ---- the saved copy of the lists: small, and read back honestly on a later day
+{
+  const snap = JSON.parse(JSON.stringify(P.snapshot(b, { gen: { texas: 'x' } })));
+  assert.strictEqual(snap.gen.texas, 'x');
+  assert.strictEqual(snap.now.length, b.now.length); assert.strictEqual(snap.soon.length, b.soon.length);
+  const one = snap.now.find((it) => it.id === 't:b:1');
+  assert.ok(one.rec.slim && !one.rec.raw && one.rec.title && one.rec.srcLabel, 'the full record is not kept, only what a saved pursuit needs');
+  assert.deepStrictEqual(one.links.map((l) => l.url), dal.links.map((l) => l.url)); assert.strictEqual(one.copies, 2);
+  assert.ok(JSON.stringify(snap).length < 2500 * (snap.now.length + snap.soon.length), 'a few KB per item at most');
+  // same day: the same lists, in the same order
+  const same = P.revive(snap, TODAY);
+  assert.ok(same.saved && same.hidden === null);
+  assert.deepStrictEqual(same.now.map((it) => it.id), b.now.map((it) => it.id)); assert.deepStrictEqual(same.soon.map((it) => it.id), b.soon.map((it) => it.id));
+  assert.deepStrictEqual(same.now.map((it) => it.days), b.now.map((it) => it.days));
+  // a later day: day counts move, and what is past due is gone
+  const later = P.revive(JSON.parse(JSON.stringify(snap)), '2026-12-10');
+  assert.ok(later.now.length < b.now.length && later.now.every((it) => it.due >= '2026-12-10'), 'past-due items are dropped');
+  const e2 = later.now.find((it) => it.id === 't:e:2'); assert.strictEqual(e2.days, 19, 'days are counted from the day it is read');
+  // months later: forecasts for past months are gone too
+  const far = P.revive(JSON.parse(JSON.stringify(snap)), '2027-02-10');
+  assert.ok(far.soon.every((it) => it.announced || it.date.slice(0, 7) >= '2027-02') && far.soon.length < b.soon.length, 'old forecast months are dropped');
+  // nothing usable: no board
+  assert.strictEqual(P.revive(null, TODAY), null); assert.strictEqual(P.revive({ v: 99, now: [], soon: [] }, TODAY), null); assert.strictEqual(P.revive({ v: 1, now: 'x' }, TODAY), null);
+  assert.deepStrictEqual(P.revive({ v: 1, now: [{ junk: 1 }, null], soon: [] }, TODAY).now, [], 'broken entries are skipped');
+}
+
 // ---- shipped data: the lists are short and real
 const comb = NRC.merge(JSON.parse(fs.readFileSync(path.join(ROOT, 'national/data/pse.json'))), JSON.parse(fs.readFileSync(path.join(ROOT, 'national/data/national.json'))), JSON.parse(fs.readFileSync(path.join(ROOT, 'national/data/roadway.json'))));
 const txd = JSON.parse(fs.readFileSync(path.join(ROOT, 'texas/data/opportunities.json')));

@@ -97,6 +97,16 @@
       }).join('') + '</ul><p class="hint">Source: ' + esc((L.source && L.source.name) || L.court) + ', read daily. Firm names as written in each item.</p></details>';
   }
 
+  /** One line for the folded Intel room: what the evidence is, before you open it. */
+  function summary(x) {
+    var bits = [];
+    if (!x) return '';
+    if (x.local && x.local.n) bits.push(plural(x.local.winners.length, 'firm') + ' with awards at ' + x.local.client);
+    if (x.kind === 'txdot') bits.push((x.scope && x.scope.proxy ? 'similar TxDOT work: ' : '') + 'about ' + plural(x.typical, 'firm') + ' submit, ' + x.typicalWon + ' selected');
+    else if (x.awards && x.awards.firms.length) bits.push(plural(x.awards.firms.length, 'past winner') + ' at ' + x.awards.scope);
+    return bits.join(' · ') || 'No selection or award records for this client yet';
+  }
+
   /** x: RadarIntel.forItem() result. o: { noticeUrl, agency, clientUnknown } */
   function html(x, o) {
     o = o || {};
@@ -130,5 +140,5 @@
     return '<section class="intel" aria-label="Intel room">' + head + parts.join('') + '</section>';
   }
 
-  return { html: html, short: short };
+  return { html: html, summary: summary, short: short };
 });

@@ -28,8 +28,9 @@
     { id: 'survey', label: 'Surveying', core: false, re: /^(?!.*engineer).*survey/ },
     { id: 'civil', label: 'General engineering', core: true, re: /civil|engineering|architect.?engineer|\ba\/?e\b|idiq|indefinite delivery|professional services/ }
   ];
+  var TYPE_BY = {}; TYPES.forEach(function (t) { TYPE_BY[t.id] = t; });
   // not consultant work, whatever the feed says
-  var NOT_CONSULT = /\brental\b|supplies|janitor|mowing|furnish(ing)? and install|purchase of|\bdemolition\b|^replace |\brepairs? (of|to)\b|uniforms|vehicles?\b|catering|security guard|construction manager[- ]at[- ]risk|\bcmar\b|job order contract|\belevators?\b|vertical transportation|naval architecture|\bvessels? engineering/;
+  var NOT_CONSULT = /\brental\b|supplies|janitor|mowing|furnish(ing)? and install|purchase of|\bdemolition\b|^replace |\brepairs? (of|to)\b|uniforms|vehicles?\b|catering|security guard|construction manager[- ]at[- ]risk|\bcmar\b|job order contract|\belevators?\b|vertical transportation|naval architecture|\bvessels? engineering|^discipline of procurement\b/;   // the last one is a spreadsheet header row that an older data file still carries
   var NOT_SOLICITATION = /award|intent to award|justification|sole source|modification/i;
   var EARLY_NOTICE = /sources sought|request for information|\brfi\b/i;  // A/E presolicitations with an SF330 date are real solicitations
   // feeds that are lists of funded loans or construction lettings, not consultant opportunities
@@ -44,7 +45,11 @@
   function typeOf(r) {
     var raw = r.raw || {}, head = [r.title, raw.work].filter(Boolean).join(' ').toLowerCase(), body = String(raw.desc || '').toLowerCase().slice(0, 600);
     var last = TYPES.length - 1, i;
+    // a road or bridge "over" a channel or a creek is a crossing: road work, not drainage
+    if (/\b(bridge|freeway|highway|road|street|avenue|ave|blvd|boulevard|parkway)\b[^,;()]{0,40}\bover\b/.test(head) && !/drain|flood|storm ?water|hydraul|hydrolog|culvert/.test(head)) return TYPE_BY.road;
     for (i = 0; i < last; i++) if (TYPES[i].re.test(head)) return TYPES[i];
+    // a multi-discipline A/E contract is general engineering, whatever its long description happens to mention first
+    if (/\bidiq\b|indefinite[- ]delivery|multiple[- ]award/.test(head) && /architect|engineer|\ba[-\/ ]?e\b/.test(head)) return TYPES[last];
     for (i = 0; i < last; i++) if (TYPES[i].re.test(body)) return TYPES[i];
     return TYPES[last];
   }
@@ -131,13 +136,15 @@
     var num = ''; g.all.some(function (x) { num = numOf(x); return !!num; });
     var detail = (r.raw && (r.raw.desc || r.raw.work)) || ''; if (/^type not stated$/i.test(detail)) detail = '';
     g.all.forEach(function (x) { var mm = moneyOf(x); if (mm.kind === 'stated' && (m.kind !== 'stated' || mm.v > m.v)) m = mm; });
-    var date = r.due || r.date || null;
+    // a forecast whose only date is the day the row was posted has no expected date: it is listed, with no date
+    var undated = r.stage === 'forecast' && !r.due && (!r.date || r.dateLabel === 'Posted');
+    var date = undated ? null : (r.due || r.date || null);
     var links = [], seen = {};
     g.all.forEach(function (x) { if (x.url && !seen[x.url]) { seen[x.url] = 1; links.push({ label: x.srcLabel, url: x.url }); } });
     return {
       id: r.id, ids: g.all.map(function (x) { return x.id; }), rec: r,
       title: r.title, agency: agency, clientUnknown: !named && clientHidden(r), num: num, place: [r.place, r.state].filter(Boolean).join(', '),
-      origin: r.origin, due: r.due || null, date: date, days: date ? daysBetween(today, date) : null, dateLabel: r.dateLabel || '',
+      origin: r.origin, due: r.due || null, date: date, days: date ? daysBetween(today, date) : null, dateLabel: undated ? '' : (r.dateLabel || ''), dateText: undated ? '' : (r.dateText || ''), undated: undated,
       type: ty.id, typeLabel: ty.label, core: ty.core, designBuild: isDesignBuild(r), early: noticeKind(r) === 'early',
       money: m, links: links, copies: g.all.length, detail: detail, why: r.why || ''
     };
@@ -162,7 +169,8 @@
         return;
       }
       if (r.stage === 'forecast') {
-        if (!r.date) { hidden.noDate++; return; }
+        // on an agency's current forecast list with no expected date: still a lead, shown last under "no date given"
+        if (!r.date || r.dateLabel === 'Posted') { soonRecs.push(r); return; }
         if (monthOf(r.date) < monthNow) { hidden.oldForecast++; return; }
         soonRecs.push(r);
       }
@@ -171,7 +179,7 @@
     hidden.dupes = nowRecs.length - nowG.length + soonRecs.length - soonG.length;
     var now = nowG.map(function (g) { return itemOf(g, today); }).sort(function (a, b) { return a.days - b.days || (b.money.v - a.money.v); });
     var soon = soonG.map(function (g) { var it = itemOf(g, today); it.announced = it.rec.stage === 'open'; return it; })
-      .sort(function (a, b) { return (a.announced ? 0 : 1) - (b.announced ? 0 : 1) || (a.date < b.date ? -1 : a.date > b.date ? 1 : b.money.v - a.money.v); });
+      .sort(function (a, b) { return (a.announced ? 0 : 1) - (b.announced ? 0 : 1) || (a.undated ? 1 : 0) - (b.undated ? 1 : 0) || (a.date < b.date ? -1 : a.date > b.date ? 1 : b.money.v - a.money.v); });
     markTwins(now); markTwins(soon);
     return { now: now, soon: soon, hidden: hidden, today: today };
   }
@@ -197,6 +205,42 @@
   }
   function isNewItem(it, known) { return !!known && !it.ids.some(function (id) { return known[id]; }); }
 
+  /** Texas first: split a list into Texas and everything else, each part keeping its order. Parts with nothing in them are left out. */
+  function inTexas(it) { return it.origin === 'texas' || !!(it.rec && it.rec.state === 'TX'); }
+  function regions(items) {
+    var tx = [], rest = [];
+    (items || []).forEach(function (it) { (inTexas(it) ? tx : rest).push(it); });
+    return [{ id: 'tx', label: 'Texas', items: tx }, { id: 'rest', label: 'Other states', items: rest }].filter(function (g) { return g.items.length; });
+  }
+
+  /** A small copy of the two lists, kept on the device so the next visit can draw them at once, before today's data has downloaded.
+      Each item keeps what a card and the top of the detail screen show; the full record is swapped for the few fields a saved pursuit needs. */
+  var SNAP_V = 1;
+  function slimRec(r) {
+    return { id: r.id, title: r.title, agency: r.agency, state: r.state, stage: r.stage, srcLabel: r.srcLabel, url: r.url, origin: r.origin, due: r.due || null, date: r.date || null, fee: r.fee || null, value: r.value || null, slim: true };
+  }
+  function snapshot(b, extra) {
+    function slim(it) {
+      var o = {}; Object.keys(it).forEach(function (k) { if (k !== 'rec') o[k] = it[k]; });
+      o.detail = String(it.detail || '').slice(0, 700); o.rec = slimRec(it.rec || {});
+      return o;
+    }
+    var out = { v: SNAP_V, today: b.today, now: b.now.map(slim), soon: b.soon.map(slim) };
+    Object.keys(extra || {}).forEach(function (k) { out[k] = extra[k]; });
+    return out;
+  }
+  /** Read a saved copy back for today: day counts are worked out again, and anything whose deadline or forecast month has passed is dropped.
+      Returns a board ({ now, soon, saved: true }) or null when there is no usable copy. */
+  function revive(snap, today) {
+    if (!snap || snap.v !== SNAP_V || !Array.isArray(snap.now) || !Array.isArray(snap.soon)) return null;
+    var ok = function (it) { return it && typeof it.id === 'string' && typeof it.title === 'string' && Array.isArray(it.ids) && Array.isArray(it.links) && it.money && it.rec && typeof it.agency === 'string' && typeof it.place === 'string'; };
+    var fix = function (it) { it.days = it.date ? daysBetween(today, it.date) : null; return it; };
+    var monthNow = monthOf(today);
+    var now = snap.now.filter(ok).map(fix).filter(function (it) { return it.due && it.due >= today; });
+    var soon = snap.soon.filter(ok).map(fix).filter(function (it) { return it.announced || it.undated || (it.date && monthOf(it.date) >= monthNow); });
+    return { now: now, soon: soon, hidden: null, today: today, saved: true };
+  }
+
   /** Split the open list into time buckets for display. */
   var BUCKETS = [
     { id: 'week', label: 'Due this week', max: 7 },
@@ -213,8 +257,8 @@
   function months(items) {
     var out = [], by = {};
     items.forEach(function (it) {
-      var k = it.announced ? 'ann' : monthOf(it.date);
-      if (!by[k]) { by[k] = { id: k, label: k === 'ann' ? 'Announced, no deadline listed yet' : monthLabel(k), items: [] }; out.push(by[k]); }
+      var k = it.announced ? 'ann' : it.undated ? 'nodate' : monthOf(it.date);
+      if (!by[k]) { by[k] = { id: k, label: k === 'ann' ? 'Announced, no deadline listed yet' : k === 'nodate' ? 'On a forecast list, no date given' : monthLabel(k), items: [] }; out.push(by[k]); }
       by[k].items.push(it);
     });
     return out;
@@ -248,5 +292,5 @@
       'BEGIN:VALARM', 'TRIGGER:-P3D', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc('Due in 3 days: ' + it.title), 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).join('\r\n');
   }
 
-  return { TYPES: TYPES, typeOf: typeOf, isConsult: isConsult, noticeKind: noticeKind, moneyOf: moneyOf, money: money, titleKey: titleKey, group: group, board: board, NO_CLIENT: NO_CLIENT, visit: visit, isNewItem: isNewItem, VISIT_GAP_H: VISIT_GAP_H, buckets: buckets, months: months, monthLabel: monthLabel, hiddenText: hiddenText, daysBetween: daysBetween, ics: ics };
+  return { TYPES: TYPES, typeOf: typeOf, isConsult: isConsult, noticeKind: noticeKind, moneyOf: moneyOf, money: money, titleKey: titleKey, group: group, board: board, NO_CLIENT: NO_CLIENT, visit: visit, isNewItem: isNewItem, VISIT_GAP_H: VISIT_GAP_H, inTexas: inTexas, regions: regions, snapshot: snapshot, revive: revive, buckets: buckets, months: months, monthLabel: monthLabel, hiddenText: hiddenText, daysBetween: daysBetween, ics: ics };
 });
