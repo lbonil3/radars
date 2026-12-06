@@ -15,7 +15,7 @@ The live pages intentionally carry no links to this repository; data-source cita
 | [`national/`](national/) | Nationwide feed logic and data: `model.js` rules, `pse.js`, `roadway.js`, `srf.js`, `advance.js`, `cost.js`, `v2.js`/`v4.js` helpers, `combined.js` (merges the three snapshot files), `us-geo.js` map outlines, `data/*.json`. |
 | [`texas/`](texas/) | Texas feed logic and data: `model.js` (normalizers, consultant rule, A/E status), `texas-geo.js` county outlines used by the build, `data/opportunities.json`. |
 | [`shared/`](shared/) | Design tokens (`design.css`), briefing, format helpers, fit score, gist sync, who-wins, capture-file model, theme, storage, PWA cache lists. |
-| [`scripts/`](scripts/) | Data builds, failure alerts, daily digest, checks, browser smoke test. |
+| [`scripts/`](scripts/) | Data builds, failure alerts, weekly digest, checks, browser smoke test. |
 
 `national/index.html` and `texas/index.html` are only forwarding pages to `radar/` (the two old apps were merged into
 Radar on 2026-12-03), and their `sw.js` files remove the old service workers. Stars from the old apps are copied into
@@ -38,7 +38,7 @@ hides construction and supply bids (Pipeline projects pass it: no consultant is 
 consultant fee counts as a fee; project costs and design-build values are labeled as not fees. Display only: nothing
 changes a record or a stated amount.
 
-Shared pieces: Today briefing (`shared/briefing.js`), stale-data alert (over 36 hours), countdown pills and "why it's
+Shared pieces: Today briefing (`shared/briefing.js`), stale-data alert (data over ten days old; the refresh is weekly), countdown pills and "why it's
 here" lines (`shared/format.js`), fit score and My firm (`shared/fit.js`, `fit-ui.js`), watchlist sync through a
 private GitHub Gist (`shared/sync.js`, `sync-ui.js`, file `radar.json`), who usually wins (`shared/compete.js`).
 
@@ -54,10 +54,11 @@ private GitHub Gist (`shared/sync.js`, `sync-ui.js`, file `radar.json`), who usu
 
 `bid-cost/prices.json` is a copy of the TxDOT low-bid averages from hydraulics-tools, used for the roadway cost base.
 
-Refresh workflows in `.github/workflows/` (refresh-national.yml and refresh-opportunities.yml twice a day, refresh-intel.yml daily;
-all can be run by hand) open a GitHub issue that @-mentions the owner when a run fails and close it after a good run
-(`scripts/alert.js`). GitHub starts scheduled runs hours late on this repository, so the two data refreshes have an evening and an
-early-morning slot, and `digest.yml` posts the daily email when a refresh finishes (once per US Central day) instead of at a fixed time.
+Refresh workflows in `.github/workflows/` (refresh-opportunities.yml, refresh-national.yml and refresh-intel.yml, each once a week
+on Sunday night US Central; all can be run by hand on any day) open a GitHub issue that @-mentions the owner when a run fails and
+close it after a good run (`scripts/alert.js`). GitHub starts scheduled runs hours late on this repository and sometimes skips one,
+so each refresh has a second, backup slot eight hours later that does nothing when the data is under two days old
+(`scripts/refresh-due.js`). `digest.yml` posts the weekly email when the scheduled refreshes finish instead of at a fixed time.
 The email is built from the same board as the app (`radar/pursue.js`). Optional secret `SAM_API_KEY` for a SAM.gov API path (not written; the
 public extract is used). Paid sources are not used. A site that disallows every crawler in robots.txt, or that answers
 with a human-verification page, is marked blocked by site and is not retried.

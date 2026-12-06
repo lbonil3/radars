@@ -1,24 +1,42 @@
-# Refresh of texas/data/opportunities.json, twice a day.
-# Why two slots: GitHub starts scheduled runs late on this repository, usually 8 to 13 hours and sometimes a full day
-# (measured Nov 23 to Dec 5, 2026: the old single 10:17 UTC slot started around 12:30 PM Central, and one day was skipped).
-# With an evening slot and an early-morning slot, one of them lands overnight whether the delay is long or short,
-# so the data is fresh by morning. The daily email follows the refresh (digest.yml), not a clock.
+# Refresh of texas/data/opportunities.json, once a week (Sunday night, US Central), so the lists are fresh on Monday morning.
+# Why two slots: GitHub starts scheduled runs late on this repository, usually 8 to 13 hours and sometimes a full day,
+# and now and then it skips one (measured Nov 23 to Dec 5, 2026). The first slot is the weekly refresh. The second is a backup
+# eight hours later: it does nothing when the first one ran (job "due", scripts/refresh-due.js), and it refreshes when the
+# first one was skipped or failed. The weekly email follows the refresh (digest.yml), not a clock.
+# Any day in between, the refresh can be started by hand (Run workflow), and that always refreshes.
 # Paid sources are not used. A free API key or login, if a source needs one, is a GitHub Actions secret and is not written into the repo.
 # A robots.txt Disallow for every crawler, HTTP 401 or 403, or a human-verification page is status "blocked by site" and is not retried.
 name: Refresh Texas Opportunity data
 on:
   schedule:
-    - cron: '17 23 * * *'   # 23:17 UTC = 5:17 PM CST. With the usual delay it starts around 1 to 6 AM Central.
-    - cron: '17 7 * * *'    # 07:17 UTC = 1:17 AM CST. Covers the days the scheduler is on time.
+    - cron: '17 23 * * 0'   # Sunday 23:17 UTC = Sunday 5:17 PM CST. With the usual delay it starts around 1 to 6 AM Central on Monday.
+    - cron: '17 7 * * 1'    # Monday 07:17 UTC = Monday 1:17 AM CST. Backup: skipped when the data is under two days old.
   workflow_dispatch: {}
 permissions:
   contents: write
   issues: write      # failure alerts (scripts/alert.js)
-concurrency:
-  group: refresh-data
-  cancel-in-progress: false
 jobs:
+  # A scheduled start does nothing when this week's refresh already ran (scripts/refresh-due.js). Started by hand: always runs.
+  due:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.due.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main            # the data as it is now, not as it was when this run was queued
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - id: due
+        run: node scripts/refresh-due.js texas/data/opportunities.json "${{ github.event_name }}" >> "$GITHUB_OUTPUT"
   refresh:
+    needs: due
+    if: ${{ !cancelled() && needs.due.outputs.run != 'false' }}   # runs unless the check above said "already done"
+    concurrency:               # one data refresh at a time (Texas, other states, Intel room), so two never push at the same moment
+      group: refresh-data
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -40,7 +58,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -A texas/data/
-            git commit -m "data(texas): daily snapshot refresh"
+            git commit -m "data(texas): weekly snapshot refresh"
             git pull --rebase origin main
             git push origin HEAD:main
           fi

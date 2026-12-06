@@ -81,7 +81,7 @@
   function localBlock(L) {
     var span = L.from && L.to ? fmtDate(L.from) + ' to ' + fmtDate(L.to) : '', unit = L.unit || ((L.court ? L.court + ' ' : '') + 'approval');
     var srcName = (L.source && L.source.name) || L.court || L.client;
-    if (!L.n) return '<h4>Who wins at ' + esc(L.client) + '</h4><p class="ibasis">' + esc(srcName) + ' is read every day, and it holds no engineering-type ' + esc(unit) + ' for ' + esc(L.client) + ' yet.</p>';
+    if (!L.n) return '<h4>Who wins at ' + esc(L.client) + '</h4><p class="ibasis">' + esc(srcName) + ' is read every week, and it holds no engineering-type ' + esc(unit) + ' for ' + esc(L.client) + ' yet.</p>';
     var top = L.winners.slice(0, 8), max = Math.max.apply(null, top.map(function (w) { return w.awards + w.amend; }).concat([1]));
     var lists = L.fieldN || 0, amend = L.n - L.newAwards - (L.shortLists || 0);
     var cells = ['<div><b>' + L.newAwards + '</b><span>new awards or selections</span></div>'];
@@ -110,7 +110,7 @@
         var who = a.firms.length ? '<b>' + esc(a.firms.map(short).join(', ')) + '</b>' : '';
         var others = a.also && a.also.length ? ' <span class="hint">' + (a.firms.length ? 'also competed: ' : 'short-listed: ') + esc(a.also.map(short).join(', ')) + '</span>' : '';
         return '<li><a href="' + esc(a.url) + '" target="_blank" rel="noopener">' + esc(fmtDate(a.date)) + ' · ' + esc(KIND[a.kind] || a.kind) + '</a> ' + who + (a.amount ? ' <span class="hint">' + money(a.amount) + '</span>' : '') + (a.offers ? ' <span class="hint">' + plural(a.offers, 'firm') + ' submitted</span>' : '') + others + '<br><span class="hint">' + esc(String(a.title).slice(0, 180)) + '</span></li>';
-      }).join('') + '</ul><p class="hint">Source: ' + esc(srcName) + ', read daily' + (L.court ? ' (approved items and consent-agenda items)' : '') + '. Firm names as written in each record.</p></details>';
+      }).join('') + '</ul><p class="hint">Source: ' + esc(srcName) + ', read weekly' + (L.court ? ' (approved items and consent-agenda items)' : '') + '. Firm names as written in each record.</p></details>';
   }
 
   /** One line for the folded Intel room: what the evidence is, before you open it. */

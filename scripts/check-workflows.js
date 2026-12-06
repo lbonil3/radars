@@ -1,13 +1,20 @@
 #!/usr/bin/env node
-// Data refresh workflows: installed, scheduled + manual, long timeout, contents: write, commit-only-when-changed, never force-push.
+// Data refresh workflows: installed, scheduled once a week + manual, long timeout, contents: write, commit-only-when-changed, never force-push.
 const fs = require('fs'), path = require('path'), assert = require('assert');
 const W = path.join(__dirname, '..', '.github', 'workflows');
-for (const [f, build, data, min] of [['refresh-national.yml', 'scripts/build-national.js', 'national/data/', 45], ['refresh-opportunities.yml', 'scripts/build-opportunities.js', 'texas/data/', 15], ['refresh-intel.yml', 'scripts/build-peps.js', 'radar/data/', 15]]) {
+const WEEKLY = /- cron: '\d+ \d+ \* \* [0-6]'/g;   // minute, hour, any day of the month, any month, one day of the week
+for (const [f, build, data, min, stamp] of [['refresh-national.yml', 'scripts/build-national.js', 'national/data/', 45, 'national/data/pse.json'], ['refresh-opportunities.yml', 'scripts/build-opportunities.js', 'texas/data/', 15, 'texas/data/opportunities.json'], ['refresh-intel.yml', 'scripts/build-peps.js', 'radar/data/', 15, 'radar/data/state-awards.json']]) {
   const y = fs.readFileSync(path.join(W, f), 'utf8');
-  assert.ok(/schedule:\s*\n\s*- cron: '\d+ \d+ \* \* \*'/.test(y), f + ' daily cron');
+  // Once a week: a weekly slot and one backup slot. The backup does nothing when the first one ran, so it is still one refresh a week.
+  const crons = y.match(/- cron: '[^']+'/g) || [];
+  assert.ok(crons.length === 2 && (y.match(WEEKLY) || []).length === 2, f + ' has a weekly slot and one backup slot, and no daily one');
+  assert.ok(y.includes('node scripts/refresh-due.js ' + stamp + ' "${{ github.event_name }}" >> "$GITHUB_OUTPUT"'), f + ' asks refresh-due.js whether this week\'s refresh already ran');
+  assert.ok(/outputs:\s*\n\s*run: \$\{\{ steps\.due\.outputs\.run \}\}/.test(y) && /refresh:\s*\n\s*needs: due\s*\n\s*if: \$\{\{ !cancelled\(\) && needs\.due\.outputs\.run != 'false' \}\}/.test(y), f + ' skips the refresh only when the check says it is done');
+  assert.ok(/ref: main/.test(y.slice(y.indexOf('  due:'), y.indexOf('  refresh:'))), f + ' checks the data as it is now');
+  assert.ok(/refresh:[\s\S]*?concurrency:[^\n]*\n\s*group: refresh-data\s*\n\s*cancel-in-progress: false/.test(y) && !/^concurrency:/m.test(y), f + ' one refresh at a time, and a skipped backup never waits in that line');
   assert.ok(/workflow_dispatch/.test(y), f + ' manual trigger');
   assert.ok(/contents: write/.test(y), f + ' contents: write');
-  assert.ok(+y.match(/timeout-minutes: (\d+)/)[1] >= min, f + ' timeout >= ' + min);
+  assert.ok(Math.max.apply(null, y.match(/timeout-minutes: (\d+)/g).map((t) => +t.replace(/\D/g, ''))) >= min, f + ' timeout >= ' + min);
   assert.ok(y.includes('node ' + build) && y.includes('git diff --quiet -- ' + data), f + ' builds and commits only on change');
   assert.ok(!/--force|-f\b|push\s+-f|\+HEAD/.test(y.replace(/curl -fsSL/g, '')), f + ' never force-pushes');
   assert.ok(/git pull --rebase origin main/.test(y), f + ' rebases before push');
@@ -19,7 +26,7 @@ for (const [f, build, data, min] of [['refresh-national.yml', 'scripts/build-nat
   assert.ok(y.includes('node radar/test-local.js') && y.includes('node radar/test-intel.js'), 'refresh-intel tests the new data');
   assert.ok(y.indexOf('node radar/test-local.js') < y.indexOf('git commit'), 'tests run before the commit');
 }
-// Failure alerts on every scheduled data workflow, and the daily digest
+// Failure alerts on every scheduled data workflow, and the weekly digest
 for (const f of ['refresh-national.yml', 'refresh-opportunities.yml', 'refresh-intel.yml', 'digest.yml']) {
   const y = fs.readFileSync(path.join(W, f), 'utf8');
   assert.ok(/issues: write/.test(y), f + ' may open alert issues');
@@ -28,15 +35,17 @@ for (const f of ['refresh-national.yml', 'refresh-opportunities.yml', 'refresh-i
 }
 {
   const y = fs.readFileSync(path.join(W, 'digest.yml'), 'utf8');
-  assert.ok(/fetch-depth: 0/.test(y) && /node scripts\/digest\.js --post/.test(y), 'digest reads yesterday from full history');
+  assert.ok(/fetch-depth: 0/.test(y) && /node scripts\/digest\.js --post/.test(y), 'digest reads last week from full history');
   // The email follows the data, not a clock: it starts when a refresh finishes. Each name must match a refresh workflow's own name.
   const names = (y.match(/workflow_run:\s*\n\s*workflows: \[([^\]]+)\]/) || [])[1] || '';
   for (const f of ['refresh-opportunities.yml', 'refresh-national.yml']) {
     const r = fs.readFileSync(path.join(W, f), 'utf8'), name = (r.match(/^name: (.+)$/m) || [])[1];
     assert.ok(name && names.includes("'" + name + "'"), 'digest starts after "' + name + '"');
-    assert.ok((r.match(/- cron: '\d+ \d+ \* \* \*'/g) || []).length >= 2, f + ' has two daily slots, so one lands overnight when GitHub starts runs late');
   }
-  assert.ok(/types: \[completed\]/.test(y) && /--after-refresh/.test(y) && /schedule:\s*\n\s*- cron: '\d+ \d+ \* \* \*'/.test(y), 'digest waits for both data sets and keeps a scheduled safety net');
+  assert.ok(/types: \[completed\]/.test(y) && /--after-refresh/.test(y), 'digest waits for both data sets');
+  assert.ok((y.match(/- cron: '[^']+'/g) || []).length === 1 && (y.match(WEEKLY) || []).length === 1, 'digest keeps one weekly safety-net slot');
+  assert.ok(y.includes("if: github.event_name != 'workflow_run' || github.event.workflow_run.event == 'schedule'"), 'a refresh started by hand sends no email');
+  assert.ok(/^name: Weekly digest$/m.test(y) && y.includes('node scripts/alert.js fail "Weekly digest"'), 'the email workflow is named for what it does');
 }
 {
   // The portals outside Texas ride along with the national refresh and can never fail it.

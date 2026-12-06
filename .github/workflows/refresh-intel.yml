@@ -1,23 +1,43 @@
-# Daily refresh of the Intel room data:
+# Weekly refresh of the Intel room data (Sunday night, US Central, after the two data refreshes):
 #   radar/data/peps.json            TxDOT PEPS selection results: who submitted, who won, their subs
 #   radar/data/local-awards.json    engineering approvals by councils and boards (Harris County, Houston and 18 Legistar clients)
 #   radar/data/federal-awards.json  architect-engineer awards by the federal offices with a notice on the board (USAspending.gov)
 #   radar/data/state-awards.json    DC contract awards, TxDOT Aviation, Colorado DOT and Louisiana DOTD consultant selections
 # Each reader keeps what it had when a source does not answer, so one quiet or broken site never fails the refresh.
-# Only new or changed records are fetched after the first read (TxDOT: the last 120 days; councils: items changed in 45 days).
+# Only new or changed records are fetched after the first read (TxDOT: the last 120 days; councils: items changed in 45 days),
+# so a weekly run misses nothing. Two slots, the weekly one and a backup that does nothing when the first one ran: see
+# refresh-opportunities.yml. Started by hand (Run workflow), it always refreshes.
 name: Refresh Intel room data
 on:
   schedule:
-    - cron: '11 0 * * *'    # 00:11 UTC daily = 6:11 PM CST, after the evening data refresh. Selection results change a few times a month, so once a day is plenty.
+    - cron: '41 1 * * 1'    # Monday 01:41 UTC = Sunday 7:41 PM CST, two hours after the national refresh: the federal award reader looks up the offices that have a notice on the board.
+    - cron: '41 9 * * 1'    # Monday 09:41 UTC = Monday 3:41 AM CST. Backup: skipped when the data is under two days old.
   workflow_dispatch: {}
 permissions:
   contents: write
   issues: write      # failure alerts (scripts/alert.js)
-concurrency:
-  group: refresh-data
-  cancel-in-progress: false
 jobs:
+  # A scheduled start does nothing when this week's refresh already ran (scripts/refresh-due.js). Started by hand: always runs.
+  due:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.due.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main            # the data as it is now, not as it was when this run was queued
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - id: due
+        run: node scripts/refresh-due.js radar/data/state-awards.json "${{ github.event_name }}" >> "$GITHUB_OUTPUT"
   refresh:
+    needs: due
+    if: ${{ !cancelled() && needs.due.outputs.run != 'false' }}   # runs unless the check above said "already done"
+    concurrency:               # one data refresh at a time (Texas, other states, Intel room), so two never push at the same moment
+      group: refresh-data
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
