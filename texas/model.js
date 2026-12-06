@@ -490,6 +490,8 @@
   function isContractorWork(title, type) {
     var t = dropBuyerNames(title);
     if (CONTRACTOR_RE.test(t) || hasCode(t, 'CMAR|CMR|JOC|CSP')) return true;
+    // "Continuing Construction Services - Water Resources Repair and Rehabilitation": a contractor pool, even when it is selected by qualifications
+    if (/\bconstruction services\b/i.test(t) && !/engineer|\bdesign|architect|survey|inspection|management|testing|administration|observation|consult/i.test(t)) return true;
     return !(type && type.cls === 'qual') && UPKEEP_RE.test(t) && !DESIGN_RE.test(t);
   }
   // A title with no stated type still reads as consultant work when it names the service itself ("Traffic Engineering Services",
@@ -510,6 +512,9 @@
   function typeOfRecord(r) {
     var lab = String((r && r.solType) || '');
     if (/^bid \/ construction|price quote/i.test(lab)) return { code: 'Bid', label: lab, cls: 'bid' };
+    // The portal's own type label wins over letters in the number: a "STANDARD BID" numbered "RFQ-90495" is a bid (RFQ there is a
+    // request for quotation, for chemicals and the like), not a request for qualifications.
+    if (/\b(bids?|quotes?|quotations?)\b/i.test(lab) && !/qualif|proposal/i.test(lab)) return { code: 'Bid', label: lab, cls: 'bid' };
     return solType([lab, r && r.title, r && r.solNum].filter(Boolean).join(' '));
   }
   function isAeRequest(r, text) {
