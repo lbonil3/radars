@@ -236,7 +236,7 @@
   function coverNote() {
     if (S.where === 'texas') return '';
     var names = forecastLists(), ntx = ((S.status.texas || {}).counts || {}).fresh, ag = statePortals();
-    var texas = '<p>In Texas, Radar reads ' + (ntx ? ntx + ' agency sites' : 'each agency\'s own site') + ' every day. In the other states it reads <b>federal notices on SAM.gov</b>';
+    var texas = '<p>In Texas, Radar reads ' + (ntx ? ntx + ' agency sites' : 'each agency\'s own site') + ' once a week. In the other states it reads <b>federal notices on SAM.gov</b>';
     var lists = names.length ? 'the forecast lists of <b>' + esc(names.join(', ')) + '</b>' : 'a few forecast lists';
     if (!ag.length) return '<details class="cover"><summary><b>Other states are covered thinly:</b> federal notices and a few forecast lists only.</summary>' +
       texas + ' and ' + lists + '. ' +
@@ -419,7 +419,7 @@
     renderSettings(); $('sheet').hidden = true; $('settings').hidden = false; document.body.classList.add('sheet-open');
     if (!fromHistory) histOpen('settings');
   }
-  /** A link that names a listing (from the daily email, or a reload with a detail screen open) opens it. */
+  /** A link that names a listing (from the weekly email, or a reload with a detail screen open) opens it. */
   function openFromLink() {
     var h = ''; try { h = decodeURIComponent((location.hash || '').slice(1)); } catch (e) { h = ''; }
     if (!$('sheet').hidden) return;
@@ -512,19 +512,19 @@
     $('firmSummary').textContent = f ? (f.firm ? f.firm + ' · ' : '') + f.projects.length + ' past project' + (f.projects.length === 1 ? '' : 's') + ' (used by the letter starter and the checklist)' : '';
     if (window.RadarSyncUI) window.RadarSyncUI.render();
     $('health').innerHTML = [['texas', 'Texas (about 50 agency sites)'], ['states', 'Other states: bid portals of large cities, counties and districts'], ['national', 'Other states: federal notices (SAM.gov) and forecast lists']].map(function (x) {
-      var fr = F.freshness(S.gen[x[0]], Date.now(), 36), st = S.status[x[0]] || {}, c = st.counts || {};
-      if (x[0] === 'states' && !S.gen.states) return '<div class="hrow"><span class="dot"></span><div><b>' + x[1] + '</b><br><span class="hint">Not read yet. The first daily update fills this in.</span>' + feedNotes(st) + '</div></div>';
+      var fr = F.freshness(S.gen[x[0]], Date.now()), st = S.status[x[0]] || {}, c = st.counts || {};
+      if (x[0] === 'states' && !S.gen.states) return '<div class="hrow"><span class="dot"></span><div><b>' + x[1] + '</b><br><span class="hint">Not read yet. The next weekly update fills this in.</span>' + feedNotes(st) + '</div></div>';
       return '<div class="hrow"><span class="dot ' + (fr.stale ? 'bad' : 'ok') + '"></span><div><b>' + x[1] + '</b><br><span class="hint">Updated ' + esc(fr.text) + (c.fresh !== undefined ? ' · ' + c.fresh + ' feeds working' + (c.failing ? ', ' + c.failing + ' failing' : '') + (c['blocked by site'] ? ', ' + c['blocked by site'] + ' blocked by the site' : '') : '') + '</span>' + feedNotes(st) + '</div></div>';
     }).join('');
   }
   /** checking: the lists on screen are the copy saved on the last visit, and today's data is still downloading. */
   function freshLine(checking) {
-    var n = F.freshness(S.gen.national, Date.now(), 36), t = F.freshness(S.gen.texas, Date.now(), 36);
+    var n = F.freshness(S.gen.national, Date.now()), t = F.freshness(S.gen.texas, Date.now());
     if (checking) { $('fresh').innerHTML = '<span class="dot"></span>Updated: Texas ' + esc(t.text) + ' · other states ' + esc(n.text) + ' · checking for newer…'; return; }
     $('fresh').innerHTML = '<span class="dot ' + (n.stale || t.stale ? 'bad' : 'ok') + '"></span>Updated: Texas ' + esc(t.text) + ' · other states ' + esc(n.text);
     var warn = [];
-    if (t.stale) warn.push('<b>Texas listings are ' + esc(t.text.replace(' ago', '')) + ' old.</b> The daily update has not run since then, so newer Texas bids are missing and some dates may have changed.');
-    if (n.stale) warn.push('<b>Listings for other states are ' + esc(n.text.replace(' ago', '')) + ' old.</b> The daily update has not run since then.');
+    if (t.stale) warn.push('<b>Texas listings are ' + esc(t.text.replace(' ago', '')) + ' old.</b> The weekly update has not run since then, so newer Texas bids are missing and some dates may have changed.');
+    if (n.stale) warn.push('<b>Listings for other states are ' + esc(n.text.replace(' ago', '')) + ' old.</b> The weekly update has not run since then.');
     $('staleAlert').innerHTML = warn.length ? '<div class="stale" role="alert">' + warn.join(' ') + ' Check the notice before you rely on a date.</div>' : '';
   }
 

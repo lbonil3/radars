@@ -1,13 +1,14 @@
 #!/usr/bin/env node
-// Daily email: what is new since yesterday and what is due this week, on the same lists the app shows.
+// Weekly email: what is new since last week and what is due this week, on the same lists the app shows.
 // It builds the board with radar/pursue.js (consultant work only, repeats merged, core civil work first), so the
-// email and the app never disagree. Posted as a comment on the "Radars daily digest" issue, which GitHub emails
+// email and the app never disagree. Posted as a comment on the "Radars weekly digest" issue, which GitHub emails
 // to the owner (who is @-mentioned in the issue and therefore subscribed).
 //   node scripts/digest.js                         print the email (dry run)
 //   node scripts/digest.js --post                  also post it (needs GITHUB_TOKEN, GITHUB_REPOSITORY)
 //   node scripts/digest.js --post --after-refresh  post only if both data sets were just refreshed (see digest.yml)
-// One email per US Central day: a second run on the same day posts nothing, unless it was started by hand.
-// "Yesterday" is the newest commit at least 20 hours old, read with git (the workflow checks out full history).
+// One email a week, after the weekly data refresh: a run posts nothing when a digest went out in the last 4 days,
+// unless it was started by hand. "Last week" is the newest commit at least 5 days old, read with git (the workflow
+// checks out full history), so a refresh started by hand in the middle of the week does not hide anything from the email.
 'use strict';
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const ROOT = path.join(__dirname, '..');
@@ -15,8 +16,11 @@ const NRC = require('../national/combined.js');
 const F = require('../shared/format.js');
 const M = require('../radar/model.js'), P = require('../radar/pursue.js');
 const SITE = 'https://lbonil3.github.io/radars/';
-const LABEL = 'daily-digest', TITLE = 'Radars daily digest';
-const MAX = 12, FRESH_HOURS = 10;
+// The label and the old title are kept so the issue opened when the email was daily is found, renamed and reused.
+const LABEL = 'daily-digest', TITLE = 'Radars weekly digest', OLD_TITLE = 'Radars daily digest';
+// FRESH_HOURS: both data sets count as "just refreshed" within this time. QUIET_DAYS: no second email within this time.
+// PREV_DAYS: how far back "last week" is at least.
+const MAX = 12, FRESH_HOURS = 36, QUIET_DAYS = 4, PREV_DAYS = 5;
 
 function todayCentral(now) { return new Date(now || Date.now()).toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }); }
 function readNow(rel) { try { return JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8')); } catch (e) { return null; } }
@@ -67,8 +71,8 @@ function compose(o) {
   const d = new Date(Date.parse(o.today + 'T12:00:00Z')).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
   out.push('## ' + d, '');
   (o.stale || []).forEach((t) => out.push('> ⚠️ ' + t, ''));
-  out.push('**' + fresh.length + ' new** since yesterday · **' + week.length + ' due this week** · ' + o.cur.now.length + ' open now · ' + o.cur.soon.length + ' coming up', '');
-  if (!o.prev) out.push('_No earlier snapshot to compare with, so nothing is marked new today._', '');
+  out.push('**' + fresh.length + ' new** since last week · **' + week.length + ' due this week** · ' + o.cur.now.length + ' open now · ' + o.cur.soon.length + ' coming up', '');
+  if (!o.prev) out.push('_No earlier snapshot to compare with, so nothing is marked new this week._', '');
   list('New', fresh);
   list('Due this week', week);
   list('New on Coming up', freshSoon, 'Not open yet: forecasts and early notices.');
@@ -77,17 +81,17 @@ function compose(o) {
 }
 
 function build(now) {
-  const today = todayCentral(now), rev = revBefore(20);
+  const today = todayCentral(now), rev = revBefore(PREV_DAYS * 24);
   const natFiles = ['national/data/pse.json', 'national/data/national.json', 'national/data/roadway.json'];
   const tx = readNow('texas/data/opportunities.json'), nat = natFiles.map(readNow);
   const txPrev = readAt(rev, 'texas/data/opportunities.json'), natPrev = natFiles.map((f) => readAt(rev, f));
   const portals = readNow('national/data/portals.json'), portalsPrev = readAt(rev, 'national/data/portals.json');
-  const age = (g) => { const f = F.freshness(g, now, 36); return f.stale ? f.text.replace(' ago', '') : null; };
+  const age = (g) => { const f = F.freshness(g, now); return f.stale ? f.text.replace(' ago', '') : null; };
   const stale = [];
-  if (tx && age(tx.generatedAt)) stale.push('Texas listings are ' + age(tx.generatedAt) + ' old. The daily update may be failing; see any open "Refresh failing" issue.');
-  if (nat[0] && age(nat[0].generatedAt)) stale.push('Listings for other states are ' + age(nat[0].generatedAt) + ' old. The daily update may be failing; see any open "Refresh failing" issue.');
+  if (tx && age(tx.generatedAt)) stale.push('Texas listings are ' + age(tx.generatedAt) + ' old. The weekly update may be failing; see any open "Refresh failing" issue.');
+  if (nat[0] && age(nat[0].generatedAt)) stale.push('Listings for other states are ' + age(nat[0].generatedAt) + ' old. The weekly update may be failing; see any open "Refresh failing" issue.');
   const cur = boardOf(tx, nat, today, portals) || { now: [], soon: [] };
-  // yesterday's data on today's rules and today's date, so a rule change or a passed deadline is never reported as "new"
+  // last week's data on today's rules and today's date, so a rule change or a passed deadline is never reported as "new"
   const prev = txPrev || natPrev[0] ? boardOf(txPrev, natPrev, today, portalsPrev) : null;
   const out = compose({ today, cur, prev, app: SITE + 'radar/', stale });
   const hours = (g) => (Date.parse(g) ? ((now || Date.now()) - Date.parse(g)) / 36e5 : Infinity);
@@ -104,33 +108,34 @@ async function gh(method, url, body) {
   return r.json();
 }
 
-async function post(md, today, force) {
+async function post(md, force) {
   const user = process.env.ALERT_USER || process.env.GITHUB_REPOSITORY.split('/')[0];
   const open = await gh('GET', '/issues?state=open&labels=' + LABEL + '&per_page=10');
-  let issue = open.find((i) => i.title === TITLE);
+  let issue = open.find(isDigestIssue);
   if (!issue) {
     issue = await gh('POST', '/issues', { title: TITLE, labels: [LABEL], body: issueBody(user) });
     console.log('opened digest issue #' + issue.number);
-  } else if (/about 6 AM Central/.test(issue.body || '')) {
-    await gh('PATCH', '/issues/' + issue.number, { body: issueBody(user) });   // the old text promised a time GitHub's scheduler did not keep
+  } else if (issue.title !== TITLE || !/once a week/.test(issue.body || '')) {
+    await gh('PATCH', '/issues/' + issue.number, { title: TITLE, body: issueBody(user) });   // the issue from the daily email: same issue, new name and text
   }
-  if (!force && await postedToday(issue.number, today)) { console.log('Today\'s digest is already posted; nothing sent.'); return; }
+  if (!force && await postedLately(issue.number)) { console.log('This week\'s digest is already posted; nothing sent.'); return; }
   await gh('POST', '/issues/' + issue.number + '/comments', { body: md });
   console.log('posted digest to #' + issue.number);
 }
 function issueBody(user) {
-  return '@' + user + ' once a day, right after the overnight data update, a comment here lists what is new on Radar and what is due this week. It uses the same lists as the app. GitHub emails each comment to you. Unsubscribe from this issue to stop the emails; close it to stop the digest.';
+  return '@' + user + ' once a week, right after the weekly data update (Sunday night, US Central), a comment here lists what is new on Radar since last week and what is due this week. It uses the same lists as the app. GitHub emails each comment to you. Unsubscribe from this issue to stop the emails; close it to stop the digest.';
 }
-/** Was a digest already posted on this US Central day? A digest comment starts with a "## Weekday, Month D" heading. */
-function isDigestOn(comment, today) { return /^## /.test(comment.body || '') && todayCentral(Date.parse(comment.created_at)) === today; }
-async function postedToday(number, today) {
-  const since = new Date(Date.now() - 30 * 36e5).toISOString();
+function isDigestIssue(i) { return i.title === TITLE || i.title === OLD_TITLE; }
+/** Is this comment a digest posted in the last `days` days? A digest comment starts with a "## Weekday, Month D" heading. */
+function isRecentDigest(comment, now, days) { const t = Date.parse(comment.created_at); return /^## /.test(comment.body || '') && now - t < days * 864e5; }
+async function postedLately(number) {
+  const now = Date.now(), since = new Date(now - QUIET_DAYS * 864e5).toISOString();
   const list = await gh('GET', '/issues/' + number + '/comments?per_page=100&since=' + encodeURIComponent(since));
-  return list.some((c) => isDigestOn(c, today));
+  return list.some((c) => isRecentDigest(c, now, QUIET_DAYS));
 }
 
 async function main() {
-  const { md, quiet, today, justRefreshed } = build();
+  const { md, quiet, justRefreshed } = build();
   console.log(md);
   if (!process.argv.includes('--post')) return;
   if (quiet) { console.log('Nothing new or due this week; no digest posted.'); return; }
@@ -139,9 +144,9 @@ async function main() {
   if (!process.env.GITHUB_TOKEN || !process.env.GITHUB_REPOSITORY) { console.log('::warning::no GITHUB_TOKEN; digest not posted'); return; }
   // a closed digest issue means "stop": do not reopen or recreate it
   const closed = await gh('GET', '/issues?state=closed&labels=' + LABEL + '&per_page=10');
-  if (closed.some((i) => i.title === TITLE)) { const open = await gh('GET', '/issues?state=open&labels=' + LABEL + '&per_page=10'); if (!open.some((i) => i.title === TITLE)) { console.log('Digest issue was closed; digest is switched off.'); return; } }
-  await post(md, today, process.argv.includes('--force'));
+  if (closed.some(isDigestIssue)) { const open = await gh('GET', '/issues?state=open&labels=' + LABEL + '&per_page=10'); if (!open.some(isDigestIssue)) { console.log('Digest issue was closed; digest is switched off.'); return; } }
+  await post(md, process.argv.includes('--force'));
 }
 
 if (require.main === module) main().catch((e) => { console.log('::warning::digest not posted: ' + e.message); });
-module.exports = { compose, line, build, boardOf, todayCentral, isDigestOn };
+module.exports = { compose, line, build, boardOf, todayCentral, isRecentDigest, isDigestIssue, issueBody, QUIET_DAYS, PREV_DAYS, FRESH_HOURS };

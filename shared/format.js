@@ -79,15 +79,18 @@
   }
 
   /** Age of a snapshot and whether it is stale (older than maxHours, default 36). */
+  // The data is refreshed once a week (Sunday night, US Central). GitHub can start that run a day late, and a refresh started by
+  // hand on a weekend stands in for the weekly one, so the normal age tops out near nine days. Past ten days a refresh was missed.
+  var STALE_HOURS = 10 * 24;
   function freshness(generatedAt, now, maxHours) {
     var t = Date.parse(generatedAt), n = typeof now === 'number' ? now : Date.now();
     if (isNaN(t)) return { stale: true, hours: null, text: 'unknown age' };
-    var h = Math.max(0, (n - t) / 3600000), lim = maxHours || 36;
+    var h = Math.max(0, (n - t) / 3600000), lim = maxHours || STALE_HOURS;
     var text = h < 1 ? 'less than an hour ago' : h < 36 ? Math.round(h) + ' hour' + (Math.round(h) === 1 ? '' : 's') + ' ago' : Math.round(h / 24) + ' days ago';
     return { stale: h > lim, hours: h, days: Math.floor(h / 24), text: text };
   }
 
-  var api = { tidyTitle: tidyTitle, countdown: countdown, whyNational: whyNational, whyTexas: whyTexas, freshness: freshness, dayNum: dayNum, clip: clip };
+  var api = { tidyTitle: tidyTitle, countdown: countdown, whyNational: whyNational, whyTexas: whyTexas, freshness: freshness, STALE_HOURS: STALE_HOURS, dayNum: dayNum, clip: clip };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.RadarFormat = api;
 })(typeof window !== 'undefined' ? window : this);

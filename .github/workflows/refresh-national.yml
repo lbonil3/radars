@@ -1,21 +1,39 @@
-# Refresh of national/data/{national,roadway,pse,cost-prices,portals}.json from public feeds, twice a day
-# (an evening slot and an early-morning slot, because GitHub starts scheduled runs hours late: see refresh-opportunities.yml).
+# Refresh of national/data/{national,roadway,pse,cost-prices,portals}.json from public feeds, once a week (Sunday night, US Central).
+# Two slots, the weekly one and a backup that does nothing when the first one ran, because GitHub starts scheduled runs hours late
+# and sometimes skips one: see refresh-opportunities.yml. Started by hand (Run workflow), it always refreshes.
 # Each source is isolated in scripts/build-national.js: a failed source keeps its previous records marked "stale".
 # Optional repository secret SAM_API_KEY (the public SAM.gov daily extract is used without it).
 name: Refresh National Radar data
 on:
   schedule:
-    - cron: '41 23 * * *'   # 23:41 UTC = 5:41 PM CST
-    - cron: '41 7 * * *'    # 07:41 UTC = 1:41 AM CST
+    - cron: '41 23 * * 0'   # Sunday 23:41 UTC = Sunday 5:41 PM CST
+    - cron: '41 7 * * 1'    # Monday 07:41 UTC = Monday 1:41 AM CST. Backup: skipped when the data is under two days old.
   workflow_dispatch: {}
 permissions:
   contents: write
   issues: write      # failure alerts (scripts/alert.js)
-concurrency:
-  group: refresh-data        # shared with the Texas refresh so the two never push at the same time
-  cancel-in-progress: false
 jobs:
+  # A scheduled start does nothing when this week's refresh already ran (scripts/refresh-due.js). Started by hand: always runs.
+  due:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.due.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main            # the data as it is now, not as it was when this run was queued
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - id: due
+        run: node scripts/refresh-due.js national/data/pse.json "${{ github.event_name }}" >> "$GITHUB_OUTPUT"
   refresh:
+    needs: due
+    if: ${{ !cancelled() && needs.due.outputs.run != 'false' }}   # runs unless the check above said "already done"
+    concurrency:               # one data refresh at a time (Texas, other states, Intel room), so two never push at the same moment
+      group: refresh-data
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 60      # the SAM.gov extract alone can take ~16 min; the portals outside Texas get up to 12 more
     steps:
@@ -54,7 +72,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add national/data/*.json bid-cost/prices.json
-            git commit -m "data(national): daily snapshot refresh"
+            git commit -m "data(national): weekly snapshot refresh"
             git pull --rebase origin main
             git push origin HEAD:main
           fi

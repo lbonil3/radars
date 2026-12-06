@@ -28,9 +28,12 @@ assert.strictEqual(F.whyNational({}), '');
 assert.strictEqual(F.whyTexas({ eng: ['engineering', 'design'], kw: ['drainage'] }), 'Mentions “engineering”, “design” · drainage terms “drainage”');
 assert.strictEqual(F.whyTexas({ rel: 'likely' }), 'type of work is usually drainage (inferred)');
 
-// ---- freshness: stale after 36 hours
+// ---- freshness: the refresh is weekly, so data is stale once it is more than ten days old
 const now = Date.parse('2026-12-03T12:00:00Z');
 assert.strictEqual(F.freshness('2026-12-03T06:00:00Z', now).stale, false);
+assert.strictEqual(F.freshness('2026-11-24T12:00:00Z', now).stale, false, 'nine days: a weekly refresh that started a day late is still normal');
+assert.strictEqual(F.freshness('2026-11-22T12:00:00Z', now).stale, true, 'eleven days: a weekly refresh was missed');
+assert.strictEqual(F.STALE_HOURS, 240);
 assert.strictEqual(F.freshness('2026-11-16T20:36:05Z', now).stale, true);
 assert.strictEqual(F.freshness('2026-11-16T20:36:05Z', now).text, '17 days ago');
 assert.strictEqual(F.freshness('garbage', now).stale, true);

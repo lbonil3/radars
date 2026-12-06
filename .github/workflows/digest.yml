@@ -1,18 +1,18 @@
-# Daily email: what is new on Radar and what is due this week, posted as a comment on the "Radars daily digest" issue
-# (GitHub emails it to the owner). It uses the same lists as the app (scripts/digest.js builds the board with radar/pursue.js).
+# Weekly email: what is new on Radar since last week and what is due this week, posted as a comment on the "Radars weekly digest"
+# issue (GitHub emails it to the owner). It uses the same lists as the app (scripts/digest.js builds the board with radar/pursue.js).
 #
-# It follows the data, not a clock. GitHub starts scheduled runs many hours late on this repository, so a fixed time sent
-# the email mid-afternoon. Now it starts when a data refresh finishes, and scripts/digest.js sends it once per US Central day,
-# as soon as both data sets (Texas and other states) are fresh. In practice that is the first refresh after midnight.
-# The scheduled run below is only a safety net for a day when no refresh finished: it sends whatever data there is.
+# It follows the data, not a clock. The data refreshes run once a week (Sunday night, US Central), and GitHub starts scheduled
+# runs many hours late on this repository. So the email starts when a scheduled refresh finishes, and scripts/digest.js sends it
+# as soon as both data sets (Texas and other states) are fresh, at most once in four days. A refresh started by hand sends no email.
+# The scheduled run below is only a safety net for a week when the refreshes did not finish: it sends whatever data there is.
 # Close the digest issue to switch it off; scripts/digest.js never reopens a closed one.
-name: Daily digest
+name: Weekly digest
 on:
   workflow_run:
     workflows: ['Refresh Texas Opportunity data', 'Refresh National Radar data']
     types: [completed]
   schedule:
-    - cron: '20 13 * * *'   # safety net: 13:20 UTC = 7:20 AM CST. Sends nothing if today's email already went out.
+    - cron: '20 13 * * 2'   # safety net: Tuesday 13:20 UTC = 7:20 AM CST. Sends nothing if this week's email already went out.
   workflow_dispatch: {}     # by hand: always sends
 permissions:
   contents: read
@@ -22,23 +22,25 @@ concurrency:
   cancel-in-progress: false
 jobs:
   digest:
+    # After a refresh: only the weekly scheduled one leads to an email. By the safety-net schedule or by hand: always considered.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.event == 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0       # yesterday's snapshot is read from history
+          fetch-depth: 0       # last week's snapshot is read from history
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
       - name: Build and post the digest
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        # after a refresh: wait for both data sets. By hand: send even if today's email already went out.
+        # after a refresh: wait for both data sets. By hand: send even if this week's email already went out.
         run: node scripts/digest.js --post ${{ github.event_name == 'workflow_run' && '--after-refresh' || '' }} ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}
       - name: Open or update the failure alert
         if: failure()
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: node scripts/alert.js fail "Daily digest"
+        run: node scripts/alert.js fail "Weekly digest"

@@ -96,10 +96,10 @@
 
   /** Stale-data alert HTML: empty when the snapshot is fresh. */
   function staleHtml(generatedAt, now, what) {
-    var f = F.freshness(generatedAt, now, 36);
+    var f = F.freshness(generatedAt, now);
     if (!f.stale) return '';
     return '<div class="stale" role="alert"><b>This data is ' + esc(f.text === 'unknown age' ? 'of unknown age' : f.text.replace(' ago', ' old')) + '.</b> ' +
-      esc(what || 'The automatic daily refresh has not finished since then') + ', so new bids and date changes after that are missing. Every record still links to its source, so check the source before you rely on a date.</div>';
+      esc(what || 'The automatic weekly refresh has not finished since then') + ', so new bids and date changes after that are missing. Every record still links to its source, so check the source before you rely on a date.</div>';
   }
 
   var api = { visit: visit, pick: pick, headline: headline, html: html, render: render, staleHtml: staleHtml, HOLD_MS: HOLD_MS };

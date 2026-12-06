@@ -18,7 +18,7 @@ function plan(mode, what, openIssues, ctx) {
     return {
       action: 'create', title, labels: [LABEL],
       body: user + 'the scheduled **' + what + '** failed on ' + ctx.date + ', so the live data is not being updated.\n\n' +
-        'Run log: ' + ctx.runUrl + '\n\nThe app keeps showing the last good snapshot and shows a red "data is old" banner after 36 hours. ' +
+        'Run log: ' + ctx.runUrl + '\n\nThe app keeps showing the last good snapshot and shows a red "data is old" banner once the data is more than ten days old. ' +
         'This issue gets a comment on each further failure and closes itself after the next successful run.'
     };
   }

@@ -1,6 +1,7 @@
-// Tests for scripts/alert.js (failure alerts), scripts/digest.js (daily email) and shared/fit.js (fit score). Run: node scripts/test-alert-digest.js
+// Tests for scripts/alert.js (failure alerts), scripts/digest.js (weekly email), scripts/refresh-due.js (weekly refresh gate)
+// and shared/fit.js (fit score). Run: node scripts/test-alert-digest.js
 const assert = require('assert');
-const A = require('./alert.js'), D = require('./digest.js'), FIT = require('../shared/fit.js');
+const A = require('./alert.js'), D = require('./digest.js'), DUE = require('./refresh-due.js'), FIT = require('../shared/fit.js');
 
 // ---- alert plan: open once, comment on repeats, close on recovery, ignore other workflows' issues
 const ctx = { date: '2026-12-03', runUrl: 'https://x/run/1', user: 'owner' };
@@ -13,7 +14,29 @@ p = A.plan('ok', 'Texas refresh', [{ number: 7, title: 'Refresh failing: Texas r
 assert.deepStrictEqual([p.action, p.number], ['close', 7], 'recovery closes only its own issue');
 assert.strictEqual(A.plan('ok', 'Texas refresh', [], ctx).action, 'none', 'a good run with no open alert does nothing');
 
-// ---- daily email: built from the app's own board (radar/pursue.js), so the two never disagree
+// ---- weekly refresh gate: a scheduled start refreshes only when this week's refresh has not run yet
+{
+  const now = Date.parse('2026-12-14T15:20:00Z'), ago = (h) => new Date(now - h * 36e5).toISOString();
+  assert.strictEqual(DUE.due(ago(7 * 24), 'schedule', now).run, true, 'a week-old snapshot is refreshed');
+  assert.strictEqual(DUE.due(ago(8), 'schedule', now).run, false, 'the backup slot does nothing when the Sunday slot ran eight hours ago');
+  assert.strictEqual(DUE.due(ago(30), 'schedule', now).run, false, 'nor when the two slots started more than a day apart');
+  assert.strictEqual(DUE.due(ago(49), 'schedule', now).run, true, 'past two days the scheduled refresh runs');
+  assert.strictEqual(DUE.due(ago(8), 'workflow_dispatch', now).run, true, 'started by hand, it always refreshes');
+  assert.strictEqual(DUE.due(undefined, 'schedule', now).run, true, 'an unreadable time never blocks a refresh');
+  assert.strictEqual(DUE.due(ago(-5), 'schedule', now).run, true, 'nor does a time in the future');
+  assert.ok(/already done/.test(DUE.due(ago(8), 'schedule', now).why) && /0\.3 days/.test(DUE.due(ago(8), 'schedule', now).why), 'the run log says why');
+  // the command line prints run=... on stdout only (the workflow appends stdout to $GITHUB_OUTPUT), for each file a workflow passes
+  const { spawnSync } = require('child_process'), path = require('path'), root = path.join(__dirname, '..');
+  for (const f of ['texas/data/opportunities.json', 'national/data/pse.json', 'radar/data/state-awards.json']) {
+    assert.ok(Date.parse(require(path.join(root, f)).generatedAt), f + ' carries the time of its last refresh');
+    const r = spawnSync(process.execPath, [path.join(__dirname, 'refresh-due.js'), f, 'workflow_dispatch'], { cwd: root, encoding: 'utf8' });
+    assert.strictEqual(r.stdout, 'run=true\n', f); assert.ok(/^Refreshing: /.test(r.stderr));
+  }
+  const miss = spawnSync(process.execPath, [path.join(__dirname, 'refresh-due.js'), 'no/such/file.json', 'schedule'], { cwd: root, encoding: 'utf8' });
+  assert.strictEqual(miss.stdout, 'run=true\n', 'a missing file means refresh'); assert.strictEqual(miss.status, 0);
+}
+
+// ---- weekly email: built from the app's own board (radar/pursue.js), so the two never disagree
 {
   const today = '2026-12-03';
   const item = (o) => Object.assign({ id: o.ids ? o.ids[0] : 'x', ids: ['x'], title: 'T', agency: 'City', place: 'Collin County, TX', core: true, typeLabel: 'Drainage & flood', due: null, date: null, days: null,
@@ -24,10 +47,10 @@ assert.strictEqual(A.plan('ok', 'Texas refresh', [], ctx).action, 'none', 'a goo
   const f = item({ ids: ['t:f'], title: 'Hydraulics forecast', date: '2027-03-01', links: [] });
   const twin = item({ ids: ['t:w'], title: 'Notice to Consultants', twin: true, num: 'RFQ2603OLNEY00019', due: '2026-12-29', date: '2026-12-29', days: 26 });
   const cur = { now: [c, a, b, twin], soon: [f] };
-  // new = on today's lists and on neither of yesterday's; a bid that only moved portals (one shared id) is not new
+  // new = on today's lists and on neither of last week's; a bid that only moved portals (one shared id) is not new
   let s = D.compose({ today, cur, prev: { now: [a, item({ ids: ['t:b2'] })], soon: [] }, app: 'https://app/' });
   assert.ok(s.md.startsWith('## Thursday, December 3'), 'dated heading');
-  assert.ok(s.md.includes('**2 new** since yesterday · **2 due this week** · 4 open now · 1 coming up'), s.md.split('\n')[2]);
+  assert.ok(s.md.includes('**2 new** since last week · **2 due this week** · 4 open now · 1 coming up'), s.md.split('\n')[2]);
   const newPart = s.md.split('### Due this week')[0];
   assert.ok(/### New\n/.test(newPart) && newPart.includes('Materials Testing') && newPart.includes('Notice to Consultants') && !newPart.includes('Storm Drain Design') && !newPart.includes('Old Drainage One'));
   assert.ok(s.md.includes('- [Old Drainage One](https://city.example.gov/1) · City · Collin County, TX · Drainage & flood · **due Sat, Dec 5**'), 'a line names client, place, work and the due date');
@@ -46,10 +69,18 @@ assert.strictEqual(A.plan('ok', 'Texas refresh', [], ctx).action, 'none', 'a goo
   // stale data is called out at the top
   s = D.compose({ today, cur, prev: null, app: 'u', stale: ['Texas listings are 16 days old.'] });
   assert.ok(s.stale && s.md.indexOf('16 days old') < s.md.indexOf('due this week'));
-  // one email per Central day
-  assert.ok(D.isDigestOn({ body: '## Thursday, December 3\n\n…', created_at: '2026-12-03T10:30:00Z' }, today));
-  assert.ok(!D.isDigestOn({ body: '## Wednesday, December 2\n\n…', created_at: '2026-12-03T04:30:00Z' }, today), '10:30 PM Central the evening before is yesterday');
-  assert.ok(!D.isDigestOn({ body: 'thanks!', created_at: '2026-12-03T10:30:00Z' }, today), 'a reply on the issue is not a digest');
+  // one email a week: nothing is sent when a digest went out in the last four days
+  const at = Date.parse('2026-12-14T15:20:00Z');
+  assert.ok(D.isRecentDigest({ body: '## Monday, December 14\n\n…', created_at: '2026-12-14T07:50:00Z' }, at, D.QUIET_DAYS), 'the backup slot finds this week\'s email');
+  assert.ok(D.isRecentDigest({ body: '## Friday, December 11\n\n…', created_at: '2026-12-11T15:00:00Z' }, at, D.QUIET_DAYS), 'three days ago is still this week\'s');
+  assert.ok(!D.isRecentDigest({ body: '## Monday, December 7\n\n…', created_at: '2026-12-07T07:50:00Z' }, at, D.QUIET_DAYS), 'last week\'s email does not stop this week\'s');
+  assert.ok(!D.isRecentDigest({ body: '## Tuesday, December 8\n\n…', created_at: '2026-12-09T02:00:00Z' }, at, D.QUIET_DAYS), 'nor does last week\'s safety-net email, sent late on Tuesday');
+  assert.ok(!D.isRecentDigest({ body: 'thanks!', created_at: '2026-12-14T10:30:00Z' }, at, D.QUIET_DAYS), 'a reply on the issue is not a digest');
+  assert.ok(D.QUIET_DAYS < D.PREV_DAYS && D.PREV_DAYS < 6, '"last week" is read from a snapshot older than any email of this week, and newer than the refresh before it');
+  assert.ok(D.FRESH_HOURS >= 24 && D.FRESH_HOURS <= 48, 'the two data sets may finish most of a day apart and still share one email');
+  // the issue from the daily email is found, renamed and reused; its text says how often the email comes
+  assert.ok(D.isDigestIssue({ title: 'Radars daily digest' }) && D.isDigestIssue({ title: 'Radars weekly digest' }) && !D.isDigestIssue({ title: 'Refresh failing: Weekly digest' }));
+  assert.ok(/^@owner once a week/.test(D.issueBody('owner')) && !/once a day|overnight/.test(D.issueBody('owner')));
   // the shipped data builds, on the same board as the app
   const built = D.build();
   assert.ok(typeof built.md === 'string' && /open now · \d+ coming up/.test(built.md), 'digest builds from the shipped data');

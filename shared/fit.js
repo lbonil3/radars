@@ -1,7 +1,7 @@
 /* Fit score: how well a record matches "my firm" (browser global RadarFit; Node module for tests and the digest).
    0 to 100, with plain-language reasons. It ranks; it never hides a record, and it never changes a stated amount.
    The profile is editable in each app (My firm, saved on this device); DEFAULT_PROFILE is used until then and by the
-   daily digest. */
+   weekly digest. */
 (function (root) {
   'use strict';
   var WORK = {

@@ -5,7 +5,7 @@
    skipped/disabled = not attempted by design. lastSuccess is carried from the previous file. */
 'use strict';
 const fs = require('fs');
-const FAIL_DAYS = 7;
+const FAIL_DAYS = 10;   // the refresh is weekly: one missed read (7 to 9 days since the last good one) is "stale", two in a row is "failing"
 function classify(st, lastSuccess, now) {
   if (st.status === 'ok') return 'fresh';
   if (st.status === 'blocked by site') return 'blocked by site';
