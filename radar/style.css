@@ -82,6 +82,9 @@ details.grp summary h2::after{content:" ▸"}details.grp[open] summary h2::after
 .obody{min-width:0}
 .obody h3{font-size:15.5px;line-height:1.3;font-weight:700;letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .who{margin:3px 0 0;font-size:13px;color:var(--dim)}
+.who .noclient{font-style:italic}
+.who .num,.ttl .num{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:var(--ink);background:var(--panel2);padding:1px 6px;border-radius:6px;white-space:nowrap;font-weight:500}
+.otable .noclient{font-style:italic;color:var(--dim)}
 .tags{display:flex;flex-wrap:wrap;gap:5px}
 .tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:650;padding:2px 8px;border-radius:999px;background:var(--panel2);color:var(--ink);white-space:nowrap}
 .tag.type i{width:8px;height:8px;border-radius:50%;background:var(--tc)}
@@ -261,8 +264,8 @@ html[data-theme] body.radar .btn.pri{background:var(--acc);border-color:var(--ac
 .plist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .plist p{margin:2px 0 0;font-size:12.5px;color:var(--dim);line-height:1.4}
 .ilook{font-weight:650;white-space:nowrap}
-.who{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px;font-size:13.5px;line-height:1.4}
-.who .hint{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
+ul.who{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px;font-size:13.5px;line-height:1.4}
+ul.who .hint{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
 .imore{margin:10px 0 4px}.imore summary{cursor:pointer;font-size:13.5px;font-weight:650;color:var(--acc)}
 .docs{list-style:none;padding:0;margin:8px 0;display:grid;gap:4px;font-size:13px}
 .istart{margin:8px 0 10px;padding:10px 12px;border-radius:12px;background:var(--panel);border:1px solid color-mix(in srgb,var(--acc) 35%,var(--line))}

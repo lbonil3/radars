@@ -450,12 +450,14 @@
   }
   function engLabel(id) { for (var i = 0; i < ENG_KEYWORDS.length; i++) if (ENG_KEYWORDS[i].id === id) return ENG_KEYWORDS[i].label; return id; }
   // Solicitation type as written in the title / reference / type column. RFQ "t" (Fort Worth "RFQt") means a price quote, not qualifications.
+  // A type code can be glued to a number ("27-16RFQ", "26RFP90", "26IFB89"), so the test is "no letter on either side", not a word boundary.
+  function hasCode(t, codes) { return new RegExp('(^|[^A-Za-z])(' + codes + ')(?![A-Za-z])', 'i').test(t); }
   function solType(text) {
     var t = String(text || '');
-    if (/\bRFQt\b/.test(t)) return { code: 'RFQt', label: 'Request for quote (price quote)', cls: 'bid' };
-    if (/request for (statements? of )?qualifications?|\bRFQS\b|\bRFQ[uU]?\b|\bRFSQ\b|\bSOQ\b|statements? of qualifications?|\bRFQ\b/i.test(t) && !/\bRFQt\b/.test(t)) return { code: 'RFQ', label: 'Request for qualifications', cls: 'qual' };
-    if (/request for (competitive sealed )?proposals?|\bRFC?SP\b|\bRFP\b/i.test(t)) return { code: 'RFP', label: 'Request for proposals', cls: 'prop' };
-    if (/\bIFB\b|\bITB\b|invitation (for|to) bids?|\bIFQ\b|\bCSP\b|\bCB-\d|\bCMAR\b/i.test(t)) return { code: 'Bid', label: 'Bid / construction-type', cls: 'bid' };
+    if (/(^|[^A-Za-z])RFQt(?![A-Za-z])/.test(t)) return { code: 'RFQt', label: 'Request for quote (price quote)', cls: 'bid' };
+    if (/request for (statements? of )?qualifications?|statements? of qualifications?/i.test(t) || hasCode(t, 'RFQS|RFQU?|RFSQ|SOQ')) return { code: 'RFQ', label: 'Request for qualifications', cls: 'qual' };
+    if (/request for (competitive sealed )?proposals?/i.test(t) || hasCode(t, 'RFC?SP|RFP')) return { code: 'RFP', label: 'Request for proposals', cls: 'prop' };
+    if (/invitation (for|to) bids?|\bCB-\d/i.test(t) || hasCode(t, 'IFB|ITB|IFQ|CSP|CMAR')) return { code: 'Bid', label: 'Bid / construction-type', cls: 'bid' };
     return { code: null, label: 'Type not stated', cls: 'unk' };
   }
   // The rule behind the "Consultant services" focus. Stated, not a judgment of fit:
@@ -464,31 +466,64 @@
   //   (c) the source itself categorizes it as professional services / consultant procurement (Austin contracts "Professional Services",
   //       TxDOT Projected Contracts List, TxDOT PEPS, HCFCD "Request for Qualifications" table).
   // Clear non-engineering work stays out of the A/E view even when the source called it an RFQ or RFP.
-  var NON_ENG_RE = /\b(bond underwrit|underwriting|investment banking|financial advis|web\s*page design|website design|graphic design|logo design|software\b|janitorial|custodial|substance[- ]abuse|behavioral health|medical services|legal services|attorneys?\b|insurance brokerage|staffing services|temporary staffing|oracle\b|primavera\b|\bunifier\b|business process)\b/i;
+  var NON_ENG_RE = /\b(bond underwrit|underwriting|investment banking|financial advis|web\s*page design|website design|graphic design|logo design|instructional design|curriculum|software\b|janitorial|custodial|substance[- ]abuse|behavioral health|medical services|legal services|attorneys?\b|insurance brokerage|staffing services|temporary staffing|oracle\b|primavera\b|\bunifier\b|business process|fleet management|management information system|enterprise resource|vertical transportation|elevators?\b|escalators?\b|network (design|engineering)|wireless network|data ?center|audio[- ]?visual|exhibit design|naval architecture)\b/i;
   function isClearNonEng(text) { return NON_ENG_RE.test(String(text || '')); }
+  // "Office of the County Engineer" or "Engineering Department" names who is buying, not what is bought.
+  function dropBuyerNames(text) {
+    return String(text || '').replace(/\b(office of the )?(county|city|district|state) engineer(?:'s)?( office)?\b/ig, ' ').replace(/\b(engineering|public works) (department|division|office)\b|\bdepartment of (engineering|transportation)\b|\bcorps of engineers\b|\btransportation services is\b/ig, ' ');
+  }
   function hasAeWording(text) {
-    var t = String(text || '').replace(/\bhydraulic cement\b/ig, ' ');
-    if (/\b(web\s*page design|website design|graphic design|logo design)\b/i.test(t)) return false;
-    if (/\b(engineers?|engineering|architects?|architectural|architecture|survey(?:ing|or|ors)?|\bcivil\b|drainage|hydraul(?:ic|ics)|hydrolog(?:y|ical)|wastewater|storm\s*water|stormwater|\bwater\b|transportation|roadway|\bbridges?\b|structural|geotech(?:nical)?|environmental|schematic|PS&E|flood mitigation|flood risk)\b/i.test(t)) return true;
+    var t = dropBuyerNames(String(text || '').replace(/\bhydraulic cement\b/ig, ' '));
+    if (/\b(web\s*page design|website design|graphic design|logo design|instructional design)\b/i.test(t)) return false;
+    if (/\b(engineers?|engineering|architects?|architectural|architecture|survey(?:ing|or|ors)?|\bcivil\b|drainage|hydraul(?:ic|ics)|hydrolog(?:y|ical)|wastewater|storm\s*water|stormwater|\bwater\b|transportation|roadway|\bbridges?\b|structural|geotech(?:nical)?|environmental|schematic|PS&E|flood mitigation|flood risk|floodplain)\b/i.test(t)) return true;
     if (/\belevated storage\b|\bstorage tank\b|\bMG\b/i.test(t) && /tank|reservoir|water/i.test(t)) return true;
     if (/\bdesign\b/i.test(t) && !/\bdesign[- ]build\b/i.test(t)) return true;
     if (/redesign/i.test(t)) return true;
     return false;
   }
+  // Work a contractor does, whatever the solicitation is called: a construction manager at risk, a job-order or sealed-proposal
+  // construction contract, or upkeep (maintenance, repair, installation...) with no design, study or inspection in the title.
+  var CONTRACTOR_RE = /construction manager[- ]at[- ]risk|\bCM[- ]at[- ]risk\b|job order contract|\bcontractor services\b|competitive sealed proposals? for (the )?construction/i;
+  var UPKEEP_RE = /\b(maintenance|repairs?|installation|replacement|refurbishment|painting|mowing|cleaning|hauling|disposal|demolition|removal|rental|leas(e|ing)|supplies|equipment|parts|training|construction of)\b/i;
+  var DESIGN_RE = /engineer|\bdesign|architect|survey|\bstud(y|ies)\b|\bplan(s|ning)?\b|consult|inspection|assessment|evaluation|professional services|program management/i;
+  function isContractorWork(title, type) {
+    var t = dropBuyerNames(title);
+    if (CONTRACTOR_RE.test(t) || hasCode(t, 'CMAR|CMR|JOC|CSP')) return true;
+    return !(type && type.cls === 'qual') && UPKEEP_RE.test(t) && !DESIGN_RE.test(t);
+  }
+  // A title with no stated type still reads as consultant work when it names the service itself ("Traffic Engineering Services",
+  // "... IH-35E Design"), or names a study or a management / testing service for drainage, water, road or structural work.
+  var SERVICE_STRONG = /\b(engineering|architectural|architecture|surveying|geotechnical|design|planning|consulting|consultant) services\b|\bdesign review\b|\b(design|engineering)\s*$/i;
+  var SERVICE_WEAK = /\b(inspection|testing|management|oversight|review) services\b|\bstud(y|ies)\b|\bmaster plan\b|\bfeasibility\b/i;
+  var CORE_SUBJECT = /drainage|flood|storm ?water|storm sewer|hydraul|hydrolog|wastewater|water (treatment|system|supply|lines?|mains?|plant|reclamation)|roadway|\bbridges?\b|traffic|structural|geotech|materials testing|\bcivil\b|engineer|architect|survey/i;
+  function namesAService(title) {
+    var t = dropBuyerNames(String(title || '').replace(/\s*[-(]\s*re-?(bid|advertis\w*)\)?\s*$/i, ''));
+    if (SERVICE_WEAK.test(t) && CORE_SUBJECT.test(t)) return 'core';   // a study, plan, inspection or testing service on an engineering subject
+    return SERVICE_STRONG.test(t) ? 'service' : '';
+  }
   function recordText(r) {
     return [r && r.title, r && r.work, r && r.desc, r && r.solType, r && r.stage, r && r.dept].filter(Boolean).join(' ');
   }
   function isPepsDept(name) { return /professional engineering\s*\(\s*peps\s*\)|\bPEPS\b/i.test(String(name || '')); }
+  // The type as the record states it: the label set when the record was built (it saw the reference number), then the title and the number.
+  function typeOfRecord(r) {
+    var lab = String((r && r.solType) || '');
+    if (/^bid \/ construction|price quote/i.test(lab)) return { code: 'Bid', label: lab, cls: 'bid' };
+    return solType([lab, r && r.title, r && r.solNum].filter(Boolean).join(' '));
+  }
   function isAeRequest(r, text) {
-    if (r && (r.src === 'txdot-pcl' || r.src === 'txdot-peps' || r.nigpAe)) return true;
+    if (r && (r.src === 'txdot-pcl' || r.src === 'txdot-peps')) return true;
     if (r && isPepsDept(r.dept)) return true;
-    var type = solType((r && r.solType ? r.solType + ' ' : '') + text);
+    var type = typeOfRecord(r);
+    if (type.cls === 'bid') return false;          // an invitation for bids or a sealed construction proposal is never an A/E selection
+    if (r && r.nigpAe) return true;
     if (type.cls === 'qual' || type.cls === 'prop') return true;
     if (/on[- ]call|as[- ]needed|rotation list|indefinite[- ]delivery|\bIDIQ\b|professional services/i.test(text)) return true;
     if (/pre[- ]?qualif/i.test(text)) return true;
     if (r && r.src === 'hcfcd-bids' && /request for qualifications|\brfq\b/i.test(r.stage || '')) return true;
     if (r && r.src === 'ctrma' && /engineering|PS&E|architect|survey/i.test(text)) return true;
-    return false;
+    // an open listing whose title names the service ("Traffic Engineering Services", "... Siting Study"); a planned project or a funding row with "study" in its name is not a request
+    return !!r && (!r.kind || r.kind === 'solicitation') && !!namesAService(r.title);
   }
   function isConsultant(r) {
     if (!r) return false;
@@ -498,8 +533,11 @@
     var titleBits = [r.title, r.solType, r.work].filter(Boolean).join(' ');
     if (r.src === 'esbd' && /texas department of transportation/i.test(r.agency || '') && /notice to consultants/i.test(r.title || '')) return true;
     if (isClearNonEng(titleBits)) return false;
+    var type = typeOfRecord(r);
+    if (isContractorWork(r.title, type)) return false;
     if (!isAeRequest(r, titleBits)) return false;
-    return hasAeWording(titleBits);
+    if (type.cls === 'qual' && /\b(program|construction|project) management\b/i.test(r.title || '')) return true;   // a qualifications request for management services
+    return hasAeWording(titleBits) || namesAService(r.title) === 'core';
   }
   // Open is still accepting submittals. Forecast is a plan. Past is awarded, selected, closed, or the due date has passed.
   function aeStatus(r, today) {
@@ -514,17 +552,23 @@
     if (/^(open|posted|addendum posted|active)\b/i.test(r.status || '') || /open \(listed\)/i.test(r.status || '')) return 'open';
     return 'past';
   }
-  function svcRule(type, eng, srcCat, text) {
-    text = text || '';
+  /** Build-time flag for one listing. text = title plus department; title (optional) = the title alone. Same rule as isConsultant. */
+  function svcRule(type, eng, srcCat, text, title) {
+    text = text || ''; title = title || text;
     if (srcCat && /projected contracts|\bpeps\b/i.test(srcCat)) return { svc: true, basis: 'Source category: ' + srcCat };
     if (isClearNonEng(text)) return { svc: false, basis: '' };
+    if (type && type.cls === 'bid') return { svc: false, basis: '' };
+    if (isContractorWork(title, type)) return { svc: false, basis: '' };
     var qual = type && (type.cls === 'qual' || type.cls === 'prop');
     var onCall = /on[- ]call|as[- ]needed|rotation list|indefinite[- ]delivery|\bIDIQ\b|professional services/i.test(text);
-    if (!qual && !onCall) return { svc: false, basis: '' };
-    var strong = (eng || []).filter(function (e) { return ['engineering', 'architect', 'civil', 'survey', 'geotech', 'design'].indexOf(e) >= 0; });
-    if (!hasAeWording(text) && !strong.length) return { svc: false, basis: '' };
+    var service = namesAService(title), named = !qual && !onCall && !!service;
+    if (!qual && !onCall && !named) return { svc: false, basis: '' };
+    if (type && type.cls === 'qual' && /\b(program|construction|project) management\b/i.test(title)) return { svc: true, basis: 'Qualifications-type solicitation (' + type.code + ') for management services' };
+    var strong = matchEng(dropBuyerNames(title)).filter(function (e) { return ['engineering', 'architect', 'civil', 'survey', 'geotech', 'design'].indexOf(e) >= 0; });
+    if (!hasAeWording(text) && !strong.length && service !== 'core') return { svc: false, basis: '' };
     if (type && type.cls === 'qual') return { svc: true, basis: 'Qualifications-type solicitation (' + type.code + ') with engineering, architecture, surveying, or design wording' };
     if (type && type.cls === 'prop') return { svc: true, basis: 'Proposal-type solicitation (' + type.code + ') with engineering, architecture, surveying, or design wording' };
+    if (named) return { svc: true, basis: 'The title names an engineering, design, study or testing service' };
     return { svc: true, basis: 'On-call or professional-services request with engineering, architecture, surveying, or design wording' };
   }
   function isoFromSerial(n) { n = Number(n); if (!isFinite(n) || n < 20000) return null; var d = new Date(Math.round((Math.floor(n) - 25569) * 86400000)); return isNaN(d) ? null : d.toISOString().slice(0, 10); }
@@ -605,7 +649,7 @@
     var title = str(p.ProjectName).replace(/\s*-\s*\*\d+\s*$/, ''), ref = str(p.ReferenceID);
     var dept = bonfireDeptName(departments, p.DepartmentID);
     var type = solType(title + ' ' + (ref || '')), eng = matchEng(title), kw = matchKeywords(title);
-    var rule = svcRule(type, eng, isPepsDept(dept) ? 'TxDOT PEPS' : null, title + ' ' + dept);
+    var rule = svcRule(type, eng, isPepsDept(dept) ? 'TxDOT PEPS' : null, title + ' ' + dept, title);
     var close = str(p.DateClose);
     var url = 'https://' + portal.sub + '.bonfirehub.com/opportunities/' + p.ProjectID;
     var agency = portal.agency;
@@ -632,7 +676,7 @@
     for (i = hdr + 1; i < rows.length; i++) {
       var r = rows[i], sid = str(r[0]), no = str(r[1]), desc = str(r[2]);
       if (!sid || !no || !desc) continue;
-      var type = solType(no), eng = matchEng(desc), kw = matchKeywords(desc), rule = svcRule(type, eng, null, desc);
+      var type = solType(no), eng = matchEng(desc), kw = matchKeywords(desc), rule = svcRule(type, eng, null, desc, desc);
       var pub = isoFromSerial(r[3]), due = isoFromSerial(r[4]);
       out.push({
         id: 'austin-sol:' + sid, src: 'austin-active', agency: 'City of Austin', kind: 'solicitation', phase: 'procure',
@@ -687,7 +731,7 @@
         var m = /(?:content\.aspx\?id=)(\d+)/i.exec(r.href), idn = m ? m[1] : null; if (!idn) return;
         var type = solType((typeTxt || '') + ' ' + title); if (/request for offer/i.test(typeTxt || '')) type = { code: 'Offer', label: 'Request for offer', cls: 'bid' };
         if (/competitive sealed proposals/i.test(typeTxt || '')) type = { code: 'RFCSP', label: 'Request for competitive sealed proposals', cls: 'prop' };
-        var eng = matchEng(title), kw = matchKeywords(title), rule = svcRule(type, eng, null, (typeTxt || '') + ' ' + title);
+        var eng = matchEng(title), kw = matchKeywords(title), rule = svcRule(type, eng, null, (typeTxt || '') + ' ' + title, title);
         out.push({
           id: 'sa-sol:' + idn, src: 'sa-bids', agency: 'City of San Antonio', kind: 'solicitation', phase: 'procure',
           title: title, stage: 'Listed on City of San Antonio Bidding & Contracting', status: 'Open (listed)', solType: typeTxt || type.label, svc: rule.svc, eng: eng, county: 'Bexar',
@@ -1205,7 +1249,7 @@
   var api = {
     KEYWORDS: KEYWORDS, PHASES: PHASES, AGENCIES: AGENCIES, HOUSTON_AREA: HOUSTON_AREA, TXDOT_KEEP_STAGES: TXDOT_KEEP_STAGES, TXDOT_SELECT: TXDOT_SELECT, TXDOT_DATASET: TXDOT_DATASET, TRACKER_FIELDS: TRACKER_FIELDS,
     COH_LAYERS: COH_LAYERS, COH_BASE: COH_BASE, COH_SWMB_BASE: COH_SWMB_BASE, HCFCD_LJA: HCFCD_LJA, HCFCD_PAGE: HCFCD_PAGE, HCFCD_BIDS_PAGE: HCFCD_BIDS_PAGE, PEPS_SELECTED_PAGE: PEPS_SELECTED_PAGE, PEPS_MEETINGS_PAGE: PEPS_MEETINGS_PAGE, FIF_URL: FIF_URL, FIF_PAGE: FIF_PAGE,
-    matchKeywords: matchKeywords, kwLabel: kwLabel, ENG_KEYWORDS: ENG_KEYWORDS, matchEng: matchEng, engLabel: engLabel, solType: solType, isConsultant: isConsultant, aeStatus: aeStatus, hasAeWording: hasAeWording, isClearNonEng: isClearNonEng, svcRule: svcRule, isoFromSerial: isoFromSerial, BONFIRE_PORTALS: BONFIRE_PORTALS, bonfireRecord: bonfireRecord, AUSTIN_SOL_PAGE: AUSTIN_SOL_PAGE, AUSTIN_SOL_XLSX: AUSTIN_SOL_XLSX, parseAustinActive: parseAustinActive, AUSTIN_CONTRACTS_URL: AUSTIN_CONTRACTS_URL, AUSTIN_CONTRACTS_PAGE: AUSTIN_CONTRACTS_PAGE, normAustinContracts: normAustinContracts, SA_PAGE: SA_PAGE, parseSanAntonio: parseSanAntonio, ESBD_PAGE: ESBD_PAGE, ESBD_CSV_URL: ESBD_CSV_URL, parseEsbdCsv: parseEsbdCsv, AGGIE_PAGE: AGGIE_PAGE, parseAggieBid: parseAggieBid, CTRMA_PAGE: CTRMA_PAGE, parseCtrma: parseCtrma, isSiteChallenge: isSiteChallenge, robotsDisallowAll: robotsDisallowAll, NTTA_PAGE: NTTA_PAGE, parseNtta: parseNtta, parseBeaconOpen: parseBeaconOpen, parseBidNet: parseBidNet, parseOpenGovPublic: parseOpenGovPublic, mergeDuplicates: mergeDuplicates, classify: classify, phaseLabel: phaseLabel, phaseColor: phaseColor, agencyColor: agencyColor,
+    matchKeywords: matchKeywords, kwLabel: kwLabel, ENG_KEYWORDS: ENG_KEYWORDS, matchEng: matchEng, engLabel: engLabel, solType: solType, isConsultant: isConsultant, aeStatus: aeStatus, hasAeWording: hasAeWording, isClearNonEng: isClearNonEng, svcRule: svcRule, isContractorWork: isContractorWork, namesAService: namesAService, typeOfRecord: typeOfRecord, isoFromSerial: isoFromSerial, BONFIRE_PORTALS: BONFIRE_PORTALS, bonfireRecord: bonfireRecord, AUSTIN_SOL_PAGE: AUSTIN_SOL_PAGE, AUSTIN_SOL_XLSX: AUSTIN_SOL_XLSX, parseAustinActive: parseAustinActive, AUSTIN_CONTRACTS_URL: AUSTIN_CONTRACTS_URL, AUSTIN_CONTRACTS_PAGE: AUSTIN_CONTRACTS_PAGE, normAustinContracts: normAustinContracts, SA_PAGE: SA_PAGE, parseSanAntonio: parseSanAntonio, ESBD_PAGE: ESBD_PAGE, ESBD_CSV_URL: ESBD_CSV_URL, parseEsbdCsv: parseEsbdCsv, AGGIE_PAGE: AGGIE_PAGE, parseAggieBid: parseAggieBid, CTRMA_PAGE: CTRMA_PAGE, parseCtrma: parseCtrma, isSiteChallenge: isSiteChallenge, robotsDisallowAll: robotsDisallowAll, NTTA_PAGE: NTTA_PAGE, parseNtta: parseNtta, parseBeaconOpen: parseBeaconOpen, parseBidNet: parseBidNet, parseOpenGovPublic: parseOpenGovPublic, mergeDuplicates: mergeDuplicates, classify: classify, phaseLabel: phaseLabel, phaseColor: phaseColor, agencyColor: agencyColor,
     normTxdotPI: normTxdotPI, mergeTracker: mergeTracker, normCohCip: normCohCip, normSwmb: normSwmb, normHcfcdMaint: normHcfcdMaint, normFif: normFif, geomCenter: geomCenter,
     htmlTables: htmlTables, decodeHtml: decodeHtml, parseHcfcdBids: parseHcfcdBids, parsePepsSelected: parsePepsSelected, parsePepsMeetings: parsePepsMeetings, parseProjectedContracts: parseProjectedContracts,
     countyCentroids: countyCentroids, applyApprox: applyApprox, inHoustonArea: inHoustonArea,

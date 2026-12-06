@@ -157,7 +157,9 @@ assert.strictEqual(bf3.svc, false, 'RFP without engineering words is out');
 const bf4 = M.bonfireRecord({ ProjectID: '3', ReferenceID: 'z', ProjectName: 'RFP - Engineering and Design Services for Roadway', DateClose: '2026-11-09 20:00:00' }, bfP);
 assert.strictEqual(bf4.svc, true, 'RFP with engineering words is in');
 const bf5 = M.bonfireRecord({ ProjectID: '4', ReferenceID: 'Q26-063', ProjectName: 'Architectural, Engineering & Environmental Review Services for Federally Funded Residential Projects', DateClose: '2026-11-17 20:00:00' }, bfP);
-assert.strictEqual(bf5.svc, false, 'an untyped title is not A/E unless it is on-call, professional services, or an RFQ/RFP'); assert.ok(/Not in the Consultant services focus/.test(bf5.why));
+assert.strictEqual(bf5.svc, true, 'an untyped title that names an engineering service is in'); assert.ok(/The title names an engineering, design, study or testing service/.test(bf5.why));
+const bf5b = M.bonfireRecord({ ProjectID: '41', ReferenceID: 'Q26-070', ProjectName: 'Bridge Deck Repairs at Various Locations', DateClose: '2026-11-17 20:00:00' }, bfP);
+assert.strictEqual(bf5b.svc, false, 'an untyped title that names no service is still out'); assert.ok(/Not in the Consultant services focus/.test(bf5b.why));
 assert.strictEqual(M.bonfireRecord({ ProjectID: '5', ReferenceID: 'r', ProjectName: 'Central Hydraulic System Kits', DateClose: '2026-10-27 20:00:00' }, bfP).svc, false);
 assert.strictEqual(M.bonfireRecord({ ProjectID: '', ProjectName: 'x' }, bfP), null);
 assert.strictEqual(M.isoFromSerial(46322.583333), '2026-10-27'); assert.strictEqual(M.isoFromSerial('abc'), null);
@@ -244,4 +246,5 @@ assert.ok(data.records.filter(M.isConsultant).length > 50, 'consultant-services 
 require('./test-wave1.js');
 require('./test-wave2.js');
 require('./test-wave3.js');
+require('./test-rule.js');
 console.log('ok ' + data.records.length + ' records, ' + data.sources.length + ' sources');
