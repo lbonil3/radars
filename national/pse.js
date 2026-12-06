@@ -74,6 +74,24 @@
     return { role: 'sub', label: 'Design-subconsultant to DB team (inferred)', why: 'inferred: design-build contracts like this are normally awarded to contractor-led teams' + (naics ? ' (NAICS ' + naics + ')' : '') + ', and the engineering firm is typically the team\'s design subconsultant. Not stated by the owner.' };
   }
 
+  // Federal architect-engineer (A-E) contracts on SAM.gov. They carry a product-service code that starts with C, rarely state a fee
+  // and often name no discipline in the title ("A-E IDIQ, Davis-Monthan AFB"), so the scope and fee rules below would drop them.
+  //   civil facility codes (dams, canals, roads and bridges, runways, tunnels, sewage, water supply, other non-building work): kept
+  //     when the title has an engineering or design word;
+  //   general A-E codes (C211, C219): kept only for an umbrella contract (IDIQ / indefinite delivery / multiple award) for A-E services.
+  // Buildings, hospitals and the other exclusions of the fee lens still apply. Nothing is estimated: the record says no fee is stated.
+  var AE_CIVIL_PSC = /^C1(?:K[A-Z]|L[A-Z]|ND|NE|P[ACDZ])$/, AE_GENERAL_PSC = /^C2(?:11|19)$/;
+  var AE_WORD_RE = /architect|engineer|\bA\s?[-\/&]\s?E\b|\bAE\b|design|survey/i, AE_UMBRELLA_RE = /\bIDIQ\b|\bIDCs?\b|indefinite[- ]delivery|multiple[- ]award|\bMATOC\b|\bSATOC\b/i;
+  var AE_NAME_RE = /architect\w*[- ,&\/and]*engineer|\bA\s?[-\/&]\s?E\b|\bAE\b/i, AE_NOT_CIVIL_RE = /health|medical|hospital|museum|fall protection|weapon|radar|missile|aircraft|vessel|\bship/i;
+  function federalAe(cand, title) {
+    if (cand.src !== 'sam' || cand.status === 'awarded') return null;
+    var psc = String(cand.psc || '').toUpperCase();
+    if (AE_NOT_CIVIL_RE.test(title)) return null;
+    if (AE_CIVIL_PSC.test(psc) && AE_WORD_RE.test(title)) return 'architect-engineer work on a civil facility (product service code ' + psc + ')';
+    if (AE_GENERAL_PSC.test(psc) && AE_NAME_RE.test(title) && AE_UMBRELLA_RE.test(title)) return 'a general architect-engineer contract (product service code ' + psc + ')';
+    return null;
+  }
+
   function evaluatePse(cand, opts) {
     opts = opts || {}; var asOf = opts.asOf || new Date().toISOString().slice(0, 10);
     var title = cand.title || '', desc = String(cand.desc || '').slice(0, 3000), text = title + '\n' + desc;
@@ -111,16 +129,17 @@
     // ---------------- fee lens ----------------
     if (cand.titleSuggestsConstruction && eng.level !== 'strong') excl.push('construction'); // IFB / construction-contract titles stay out
     var t600 = title + ' ' + desc.slice(0, 1500), tDesign = DESIGN_WORD_RE.test(title);
+    var aeFed = eng.level === 'strong' ? federalAe(cand, title) : null;   // a federal A-E contract by its product-service code (see federalAe)
     if (BUILDING_RE.test(title) && !hh(title)) excl.push('non-civil-context');
     else if (/software|call center|\bbilling\b|help ?desk|cyber|\bESPC\b|energy savings/i.test(title)) excl.push('not-design-services');
     else if (NOT_DESIGN_RE.test(title) && !tDesign) excl.push('not-design-services');
     else if (CM_RE.test(title) && !tDesign) excl.push('not-design-services');
     else if (TITLE_CONSTR_RE.test(title) && !tDesign && !cand.designStated && !/engineer|architect|\bA[-\/]E\b/i.test(title)) excl.push('construction');
-    else if (!DESIGN_WORD_RE.test(t600) && !/engineer|\bA[-\/]E\b/i.test(t600) && !cand.projectList) excl.push('not-design-services');
+    else if (!DESIGN_WORD_RE.test(t600) && !/engineer|\bA[-\/]E\b/i.test(t600) && !cand.projectList && !aeFed) excl.push('not-design-services');
     if (eng.level === 'construction') excl.push('construction'); else if (eng.level === 'none' && !cand.projectList) excl.push('not-engineering');
     if (sc.blocked && sc.level !== 'title') excl.push('non-civil-context');
     var hasScope = !!(sc.hh || ((sc.pse || DESIGN_WORD_RE.test(title) || /engineer/i.test(title)) && (sc.road || sc.sec.ids.length || sc.domains.length)) || sc.sec.level === 'title' || sc.sec.level === 'strong');
-    if (!hasScope) excl.push('no-scope-match');
+    if (!hasScope && !aeFed) excl.push('no-scope-match');
     if (cand.nonDesign) excl.push('not-design-services');
     var best = null; fees.forEach(function (a) { var rk = M.AMOUNT_KINDS[a.kind].rank; if (!best || rk > M.AMOUNT_KINDS[best.kind].rank || (rk === M.AMOUNT_KINDS[best.kind].rank && a.v > best.v)) best = a; });
     var bestCost = null; costs.forEach(function (a) { if (!bestCost || a.v > bestCost.v) bestCost = a; });
@@ -129,7 +148,7 @@
     // advance notices (agency forecasts / projected advertisements) with no stated fee, or a stated value below the $5M data floor, go to their own lens. They never reach a fee filter.
     if (cand.advance && !hardNonFee && (!best || best.v < 5000000) && (stage === 'forecast' || stage === 'open')) return advanceResult(cand, sc, eng, stage, best, rules, why);
     var waterScope = !!(sc.hh || sc.sec.ids.some(function (i) { return WATER_SECT.indexOf(i) >= 0; }));
-    if (!best) { if (bestCost && !hardNonFee && bestCost.v >= PIPE_FLOOR && sc.hh && (stage === 'open' || stage === 'forecast')) return pipelineResult(cand, sc, eng, stage, bestCost, rules); if (!(waterScope && !hardNonFee && (stage === 'open' || stage === 'forecast'))) excl.push(bestCost ? 'project-cost-only' : 'no-stated-fee'); }
+    if (!best) { if (bestCost && !hardNonFee && bestCost.v >= PIPE_FLOOR && sc.hh && (stage === 'open' || stage === 'forecast')) return pipelineResult(cand, sc, eng, stage, bestCost, rules); if (!((waterScope || aeFed) && !hardNonFee && (stage === 'open' || stage === 'forecast'))) excl.push(bestCost ? 'project-cost-only' : 'no-stated-fee'); }
     else if (best.v < FEE_FLOOR) excl.push('fee-below-5m');
     if (excl.length) return { lens: null, excl: excl, stage: stage, flags: flags, scope: sc, eng: eng, amt: best || null };
 
@@ -137,7 +156,8 @@
     flags.exact5 = false; flags.textParsed = textParsed; if (!best) { flags.noAmount = true; badges.push('Fee/amount not stated'); }
     if (textParsed) { badges.push('Text-parsed'); why.push('The fee comes from free text in the notice, not a structured field'); }
     if (eng.level === 'weak') why.push('Engineering status is unclear: ' + eng.why);
-    if (sc.level !== 'title') { badges.push('Inferred sector'); why.push('Scope keywords appear only in the description (' + (sc.hh || sc.pse || 'sector words') + '), not the title'); }
+    if (aeFed && !hasScope) { flags.aeFederal = true; badges.push('General A-E contract'); why.push('The notice names no discipline: it is ' + aeFed); }
+    else if (sc.level !== 'title') { badges.push('Inferred sector'); why.push('Scope keywords appear only in the description (' + (sc.hh || sc.pse || 'sector words') + '), not the title'); }
     if (best && best.kind === 'range') { badges.push('Range lower bound'); why.push('The figure is the lower bound of a forecast dollar range'); }
     if (stage === 'unclear') { badges.push('Status unclear'); why.push('The source status is not open, upcoming or awarded'); }
     if (stage === 'closed') { badges.push('Closed'); why.push('Response date already passed'); }
@@ -147,8 +167,9 @@
     var conf = (eng.level === 'strong' && sc.level === 'title' && !textParsed && (!best || best.kind !== 'range') && (stage === 'open' || stage === 'forecast' || stage === 'awarded') && !why.length) ? 'confirmed' : 'unconfirmed';
     badges.unshift(conf === 'confirmed' ? 'Confirmed' : 'Unconfirmed');
     rules.push({ k: 'eng', t: 'Engineering services: ' + eng.why });
-    rules.push({ k: 'scope', t: 'Scope: ' + [sc.pse ? 'PS&E / design wording "' + sc.pse + '"' : null, sc.hh ? 'H&H wording "' + sc.hh + '"' : null, sc.sec.ids.length ? 'sector ' + sc.sec.ids.join(', ') : null].filter(Boolean).join('; ') + ' (' + (sc.level === 'title' ? 'in the title' : 'description only') + '; keyword match, inferred)' });
-    rules.push({ k: 'fee', t: best ? M.AMOUNT_KINDS[best.kind].label + ' = ' + fmt(best.v) + ' (source field: ' + best.field + '); no value floor' : 'Fee/amount not stated by the source. Kept because it is an open or forecast water / wastewater / stormwater / flood engineering notice; nothing is estimated.' });
+    if (aeFed && !hasScope) rules.push({ k: 'scope', t: 'Scope: ' + aeFed + '; the title names no discipline' });
+    else rules.push({ k: 'scope', t: 'Scope: ' + [sc.pse ? 'PS&E / design wording "' + sc.pse + '"' : null, sc.hh ? 'H&H wording "' + sc.hh + '"' : null, sc.sec.ids.length ? 'sector ' + sc.sec.ids.join(', ') : null].filter(Boolean).join('; ') + ' (' + (sc.level === 'title' ? 'in the title' : 'description only') + '; keyword match, inferred)' });
+    rules.push({ k: 'fee', t: best ? M.AMOUNT_KINDS[best.kind].label + ' = ' + fmt(best.v) + ' (source field: ' + best.field + '); no value floor' : 'Fee/amount not stated by the source. Kept because it is an open or forecast ' + (waterScope ? 'water / wastewater / stormwater / flood engineering notice' : 'federal architect-engineer notice') + '; nothing is estimated.' });
     return { lens: 'fee', excl: [], stage: stage, rules: rules, badges: badges, why: why, conf: conf, flags: flags, scope: sc, eng: eng, amt: best, projectCost: bestCost };
   }
   function advanceResult(cand, sc, eng, stage, val, rules, why) {
