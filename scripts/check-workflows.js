@@ -25,6 +25,7 @@ for (const [f, build, data, min, stamp] of [['refresh-national.yml', 'scripts/bu
   for (const b of ['build-local-awards.js', 'build-federal-awards.js', 'build-state-awards.js']) assert.ok(y.includes('node scripts/' + b), 'refresh-intel runs ' + b);
   assert.ok(y.includes('node radar/test-local.js') && y.includes('node radar/test-intel.js'), 'refresh-intel tests the new data');
   assert.ok(y.indexOf('node radar/test-local.js') < y.indexOf('git commit'), 'tests run before the commit');
+  assert.ok(/ref: \$\{\{ github\.ref \}\}/.test(y.slice(y.indexOf('  refresh:'))), 'the Intel refresh reads the data as it is when the job starts, so it sees what the national refresh has just written');
 }
 // Failure alerts on every scheduled data workflow, and the weekly digest
 for (const f of ['refresh-national.yml', 'refresh-opportunities.yml', 'refresh-intel.yml', 'digest.yml']) {

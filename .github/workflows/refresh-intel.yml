@@ -42,6 +42,10 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The branch as it is when this job starts, not as it was when the run was queued. This job can wait in line behind the
+          # national refresh, and the federal award reader must then see the notices that refresh has just written.
+          ref: ${{ github.ref }}
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
