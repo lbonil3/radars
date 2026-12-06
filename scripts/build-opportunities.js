@@ -9,8 +9,11 @@ const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
 const M = require('../texas/model.js');
+const SP = require('../national/portals.js');
 
 const OUT = path.join(__dirname, '..', 'texas', 'data', 'opportunities.json');
+// `node scripts/build-opportunities.js states` reads the bid portals of large agencies outside Texas instead (national/portals.js)
+const STATES_OUT = path.join(__dirname, '..', 'national', 'data', 'portals.json');
 const GEO = path.join(__dirname, '..', 'texas', 'texas-geo.js');
 const UA = 'Mozilla/5.0 (compatible; radars-opportunity/1.1; daily public-data refresh; +https://lbonil3.github.io/radars/)';
 
@@ -181,6 +184,13 @@ async function ionwaveBoard(origin, agency) {
   if (responseBlocked(page)) return { status: 'blocked by site', note: blockedNote(agency + ' IonWave', M.isSiteChallenge(page.text) ? 'verification page' : 'HTTP ' + page.status) + ' The bid list was not requested.' };
   if (M.robotsDisallowAll(page.text)) return { status: 'blocked by site', note: agency + ' IonWave robots.txt is User-agent: * / Disallow: /. The bid list was not requested.' };
   throw new Error(agency + ' IonWave robots.txt does not disallow the host. The bid list was not requested.');
+}
+/** A Bonfire portal's own public list of open opportunities (the JSON its portal page loads). */
+async function bonfireList(sub) {
+  const j = JSON.parse(await get('https://' + sub + '.bonfirehub.com/PublicPortal/getOpenPublicOpportunitiesSectionData', { accept: 'application/json' }));
+  if (!j || !j.success || !j.payload) throw new Error('unexpected Bonfire response');
+  const list = Array.isArray(j.payload.projects) ? j.payload.projects : Object.keys(j.payload.projects || {}).map((k) => j.payload.projects[k]);
+  return { list: list, departments: j.payload.departments };
 }
 async function getJson(url) {
   const body = await get(url, { accept: 'application/json' });
@@ -443,21 +453,45 @@ const SOURCES = [
     run: () => ionwaveBoard('https://elpasotexas.ionwave.net', 'City of El Paso') }
 ].concat(M.BONFIRE_PORTALS.map((p) => ({ id: 'bonfire-' + p.sub, name: p.agency + ' open solicitations (Bonfire portal ' + p.sub + '.bonfirehub.com, the portal\'s own public JSON list)', agency: p.agency, type: 'Snapshot (undocumented public JSON the portal page itself loads; robots.txt allows; no login)', page: 'https://' + p.sub + '.bonfirehub.com/portal/?tab=openOpportunities',
   run: async () => {
-    const j = JSON.parse(await get('https://' + p.sub + '.bonfirehub.com/PublicPortal/getOpenPublicOpportunitiesSectionData', { accept: 'application/json' }));
-    if (!j || !j.success || !j.payload) throw new Error('unexpected Bonfire response');
-    const list = Array.isArray(j.payload.projects) ? j.payload.projects : Object.keys(j.payload.projects || {}).map((k) => j.payload.projects[k]);
-    const recs = list.map((x) => M.bonfireRecord(x, p, j.payload.departments)).filter(Boolean);
+    const got = await bonfireList(p.sub), list = got.list;
+    const recs = list.map((x) => M.bonfireRecord(x, p, got.departments)).filter(Boolean);
     const hctra = recs.filter((r) => r.agency === 'HCTRA').length;
     const peps = recs.filter((r) => r.dept && /PEPS/i.test(r.dept)).length;
     return { fetched: list.length, recs, note: 'All open opportunities on the portal (' + list.length + '); ' + recs.filter(M.isConsultant).length + ' are in the Consultant services focus.' + (hctra ? ' ' + hctra + ' are labeled HCTRA because the title or department names the Harris County Toll Road Authority.' : '') + (p.sub === 'txdot' ? ' Department names come from the list. A department named Professional Engineering (PEPS) is A/E; internal codes such as PRO_Services are not. This run: ' + peps + ' PEPS.' : '') + ' Close times are not labeled with a time zone by the portal, so only the date is used. Bonfire opportunity pages return HTTP 403 to scripts but open in a browser.' };
   } })));
 
 
-async function main() {
-  let prev = null; try { prev = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch (e) { /* first run */ }
+// ---- Large agencies outside Texas: the same two portal systems, read the same way. Only A/E consultant rows are kept, and each
+//      row carries the portal owner's state and city (the portal lists neither).
+function stateRows(recs, p) {
+  return recs.filter((r) => M.isConsultant(r)).map((r) => { r.state = p.state; r.place = p.place || null; r.county = null; return r; });
+}
+const STATE_SOURCES = SP.PORTALS.map((p) => ({
+  id: SP.srcOf(p), agency: p.agency, state: p.state, page: SP.pageOf(p),
+  name: (p.full || p.agency) + ' open solicitations (' + (p.kind === 'bonfire' ? 'Bonfire portal ' + p.key + '.bonfirehub.com' : 'OpenGov Procurement public list') + '; A/E consultant rows only)',
+  type: p.kind === 'bonfire' ? 'Snapshot (public JSON the portal page itself loads; no login)' : 'Snapshot (JSON the public portal script posts; no login). Open, pending, and evaluation only.',
+  run: async () => {
+    if (p.kind === 'opengov') {
+      const r = await openGovBoard(p.key, p.agency, SP.srcOf(p), null);
+      if (r.recs) r.recs = stateRows(r.recs, p);
+      return r;
+    }
+    let got;
+    try { got = await bonfireList(p.key); }
+    catch (e) { if (e && (e.status === 401 || e.status === 403)) return { status: 'blocked by site', note: blockedNote(p.agency + ' on Bonfire', 'HTTP ' + e.status) }; throw e; }
+    const recs = stateRows(got.list.map((x) => M.bonfireRecord(x, { sub: p.key, agency: p.agency, county: null }, got.departments)).filter(Boolean), p);
+    return { fetched: got.list.length, recs: recs, note: 'All open opportunities on the portal (' + got.list.length + '); ' + recs.length + (recs.length === 1 ? ' is' : ' are') + ' A/E consultant work and ' + (recs.length === 1 ? 'is' : 'are') + ' kept. Close times are not labeled with a time zone by the portal, so only the date is used.' };
+  }
+}));
+
+async function main(set) {
+  const states = set === 'states';
+  const OUT_FILE = states ? STATES_OUT : OUT, LIST = states ? STATE_SOURCES : SOURCES;
+  let prev = null; try { prev = JSON.parse(fs.readFileSync(OUT_FILE, 'utf8')); } catch (e) { /* first run */ }
   const ctx = { records: [] }; const statuses = [];
-  for (const s of SOURCES) {
+  for (const s of LIST) {
     const t0 = Date.now(); const st = { id: s.id, name: s.name, agency: s.agency, type: s.type, page: s.page };
+    if (s.state) st.state = s.state;
     try {
       const r = await s.run(ctx);
       if (r && r.status === 'blocked by site') {
@@ -484,12 +518,14 @@ async function main() {
     console.log((st.status + '      ').slice(0, 7), s.id.padEnd(15), 'fetched', String(st.fetched).padStart(6), 'kept', String(st.kept).padStart(5), ((Date.now() - t0) / 1000).toFixed(1) + 's', st.error ? ' ERR ' + st.error : '');
     statuses.push(st);
   }
-  // county-centroid fallback location (inferred), only when a source names a county but gives no coordinates
   let approx = 0;
+  if (!states) {
+  // county-centroid fallback location (inferred), only when a source names a county but gives no coordinates
   try { const g = fs.readFileSync(GEO, 'utf8'); const geo = JSON.parse(g.slice(g.indexOf('{'), g.lastIndexOf('}') + 1)); ctx.records.forEach((r) => { delete r.alat; delete r.alon; }); approx = M.applyApprox(ctx.records, M.countyCentroids(geo)); } catch (e) { console.warn('no county centroids', e.message); }
   // one record when the same solicitation is on two feeds; keep an id the previous snapshot already had
   const prefer = new Set(); if (prev) (prev.records || []).forEach((r) => prefer.add(r.id));
   ctx.records = M.mergeDuplicates(ctx.records, prefer);
+  }
   // stable ordering and id uniqueness
   // A record missing a required field is dropped and logged, so one bad row never blocks the whole refresh.
   const seen = {}; let dropped = 0;
@@ -500,13 +536,22 @@ async function main() {
   if (dropped) console.warn('dropped', dropped, 'incomplete record(s)');
   records.sort((a, b) => (a.agency < b.agency ? -1 : a.agency > b.agency ? 1 : a.id < b.id ? -1 : 1));
   records.forEach((r) => { Object.keys(r).forEach((k) => { if (r[k] === null || r[k] === undefined || (Array.isArray(r[k]) && !r[k].length)) delete r[k]; }); delete r._t; });
-  const out = { generatedAt: new Date().toISOString(), generator: 'scripts/build-opportunities.js', approxLocated: approx, sources: statuses, records };
   const ok = statuses.filter((s) => s.status === 'ok').length;
+  if (states) {
+    // These portals are an addition: a bad day for them must never fail the refresh. The status file is always written, so the
+    // app can name the portals that did not answer; the list is replaced only when at least one portal was read.
+    require('./source-status.js').write(path.join(path.dirname(OUT_FILE), 'portals-status.json'), statuses, 'states');
+    if (ok === 0) { console.error('No portal outside Texas could be read; keeping the existing list.'); return; }
+    fs.writeFileSync(OUT_FILE, JSON.stringify({ generatedAt: new Date().toISOString(), generator: 'scripts/build-opportunities.js states', sources: statuses, records }));
+    console.log('wrote', OUT_FILE, records.length, 'records,', (fs.statSync(OUT_FILE).size / 1024).toFixed(0) + ' KB,', ok + '/' + statuses.length, 'portals read');
+    return;
+  }
+  const out = { generatedAt: new Date().toISOString(), generator: 'scripts/build-opportunities.js', approxLocated: approx, sources: statuses, records };
   if (!records.length || ok === 0) { console.error('Nothing usable fetched; keeping existing file.'); process.exit(1); }
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, JSON.stringify(out));
   require('./source-status.js').write(path.join(path.dirname(OUT), 'source-status.json'), statuses, 'texas');
   console.log('wrote', OUT, records.length, 'records,', (fs.statSync(OUT).size / 1024).toFixed(0) + ' KB,', ok + '/' + statuses.length, 'sources ok');
 }
-if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
-module.exports = { xlsxRows, unzip, SOURCES };
+if (require.main === module) main(process.argv[2]).catch((e) => { console.error(e); process.exit(1); });
+module.exports = { xlsxRows, unzip, SOURCES, STATE_SOURCES, stateRows, HOST_GAP_MS };

@@ -20,14 +20,15 @@ const MAX = 12, FRESH_HOURS = 10;
 
 function todayCentral(now) { return new Date(now || Date.now()).toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }); }
 function readNow(rel) { try { return JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8')); } catch (e) { return null; } }
-function readAt(rev, rel) { if (!rev) return null; try { return JSON.parse(execFileSync('git', ['show', rev + ':' + rel], { cwd: ROOT, maxBuffer: 1 << 28 }).toString()); } catch (e) { return null; } }
+function readAt(rev, rel) { if (!rev) return null; try { return JSON.parse(execFileSync('git', ['show', rev + ':' + rel], { cwd: ROOT, maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] }).toString()); } catch (e) { return null; } }
 function revBefore(hours) { try { return execFileSync('git', ['rev-list', '-1', '--before=' + hours + ' hours ago', 'HEAD'], { cwd: ROOT }).toString().trim() || null; } catch (e) { return null; } }
 
-/** The app's board from raw snapshot files. tx: texas/data/opportunities.json; nat: [pse, national, roadway]. */
-function boardOf(tx, nat, today) {
+/** The app's board from raw snapshot files. tx: texas/data/opportunities.json; nat: [pse, national, roadway];
+    portals (optional): national/data/portals.json, the agency bid portals outside Texas. */
+function boardOf(tx, nat, today, portals) {
   if (!tx && !(nat && nat[0])) return null;
   const comb = NRC.merge(nat[0], nat[1], nat[2]);
-  return P.board(M.build(comb.records, (tx && tx.records) || [], today, (tx && tx.sources) || []), today);
+  return P.board(M.build(comb.records, (tx && tx.records) || [], today, (tx && tx.sources) || [], (portals && portals.records) || []), today);
 }
 
 function dayText(iso) { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }) : ''; }
@@ -49,6 +50,7 @@ function compose(o) {
   const out = [];
   const list = (title, items, note) => {
     if (!items.length) return;
+    items = items.filter(P.inTexas).concat(items.filter((it) => !P.inTexas(it)));   // Texas first, like the app; each part keeps its date order
     const core = items.filter((it) => it.core), rest = items.filter((it) => !it.core);
     out.push('### ' + title, '');
     if (note) out.push(note, '');
@@ -79,13 +81,14 @@ function build(now) {
   const natFiles = ['national/data/pse.json', 'national/data/national.json', 'national/data/roadway.json'];
   const tx = readNow('texas/data/opportunities.json'), nat = natFiles.map(readNow);
   const txPrev = readAt(rev, 'texas/data/opportunities.json'), natPrev = natFiles.map((f) => readAt(rev, f));
+  const portals = readNow('national/data/portals.json'), portalsPrev = readAt(rev, 'national/data/portals.json');
   const age = (g) => { const f = F.freshness(g, now, 36); return f.stale ? f.text.replace(' ago', '') : null; };
   const stale = [];
   if (tx && age(tx.generatedAt)) stale.push('Texas listings are ' + age(tx.generatedAt) + ' old. The daily update may be failing; see any open "Refresh failing" issue.');
   if (nat[0] && age(nat[0].generatedAt)) stale.push('Listings for other states are ' + age(nat[0].generatedAt) + ' old. The daily update may be failing; see any open "Refresh failing" issue.');
-  const cur = boardOf(tx, nat, today) || { now: [], soon: [] };
+  const cur = boardOf(tx, nat, today, portals) || { now: [], soon: [] };
   // yesterday's data on today's rules and today's date, so a rule change or a passed deadline is never reported as "new"
-  const prev = txPrev || natPrev[0] ? boardOf(txPrev, natPrev, today) : null;
+  const prev = txPrev || natPrev[0] ? boardOf(txPrev, natPrev, today, portalsPrev) : null;
   const out = compose({ today, cur, prev, app: SITE + 'radar/', stale });
   const hours = (g) => (Date.parse(g) ? ((now || Date.now()) - Date.parse(g)) / 36e5 : Infinity);
   return { md: out.md, quiet: !out.newCount && !out.weekCount && !out.stale, today,

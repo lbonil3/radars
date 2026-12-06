@@ -1,4 +1,4 @@
-# Refresh of national/data/{national,roadway,pse,cost-prices}.json from public feeds, twice a day
+# Refresh of national/data/{national,roadway,pse,cost-prices,portals}.json from public feeds, twice a day
 # (an evening slot and an early-morning slot, because GitHub starts scheduled runs hours late: see refresh-opportunities.yml).
 # Each source is isolated in scripts/build-national.js: a failed source keeps its previous records marked "stale".
 # Optional repository secret SAM_API_KEY (the public SAM.gov daily extract is used without it).
@@ -17,7 +17,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 45      # the SAM.gov extract alone can take ~16 min
+    timeout-minutes: 60      # the SAM.gov extract alone can take ~16 min; the portals outside Texas get up to 12 more
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -37,6 +37,13 @@ jobs:
         env:
           SAM_API_KEY: ${{ secrets.SAM_API_KEY }}
         run: node scripts/build-national.js
+      # Bid portals of large agencies outside Texas (national/portals.js -> national/data/portals.json). They are an addition to the
+      # federal data, so a bad day for them never fails the refresh: the script keeps the previous list and writes which portals
+      # did not answer (portals-status.json, shown in the app's Settings), and this step may fail or time out without stopping the job.
+      - name: Read the bid portals of large agencies outside Texas
+        continue-on-error: true
+        timeout-minutes: 12
+        run: node scripts/build-opportunities.js states
       - name: Re-run tests on the new data
         run: node test.js
       - name: Commit if changed

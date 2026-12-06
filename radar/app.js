@@ -228,13 +228,22 @@
     src.forEach(function (x) { if (FORECAST_LISTS[x.id] && x.health !== 'disabled') names.push(FORECAST_LISTS[x.id]); });
     return names;
   }
+  /** The large agencies outside Texas whose bid portal answered at the last update, as "Agency (ST)". */
+  function statePortals() {
+    var src = (S.status.states && S.status.states.sources) || [];
+    return src.filter(function (x) { return x.health === 'fresh'; }).map(function (x) { return (x.agency || x.id) + (x.state && String(x.agency).indexOf(',') < 0 ? ' (' + x.state + ')' : ''); });
+  }
   function coverNote() {
     if (S.where === 'texas') return '';
-    var names = forecastLists(), ntx = ((S.status.texas || {}).counts || {}).fresh;
-    return '<details class="cover"><summary><b>Other states are covered thinly:</b> federal notices and a few forecast lists only.</summary>' +
-      '<p>In Texas, Radar reads ' + (ntx ? ntx + ' agency sites' : 'each agency\'s own site') + ' every day. In the other states it reads <b>federal notices on SAM.gov</b>' +
-      (names.length ? ' and the forecast lists of <b>' + esc(names.join(', ')) + '</b>' : ' and a few forecast lists') + '. ' +
+    var names = forecastLists(), ntx = ((S.status.texas || {}).counts || {}).fresh, ag = statePortals();
+    var texas = '<p>In Texas, Radar reads ' + (ntx ? ntx + ' agency sites' : 'each agency\'s own site') + ' every day. In the other states it reads <b>federal notices on SAM.gov</b>';
+    var lists = names.length ? 'the forecast lists of <b>' + esc(names.join(', ')) + '</b>' : 'a few forecast lists';
+    if (!ag.length) return '<details class="cover"><summary><b>Other states are covered thinly:</b> federal notices and a few forecast lists only.</summary>' +
+      texas + ' and ' + lists + '. ' +
       'City, county, flood district and state bid sites outside Texas are not read, and that is where most drainage work is advertised. So this is not every opportunity in the country.</p></details>';
+    return '<details class="cover"><summary><b>Other states are covered in part:</b> federal notices, a few forecast lists and ' + ag.length + ' large agencies.</summary>' +
+      texas + ', ' + lists + ', and the bid portals of <b>' + ag.length + ' large agencies</b>: ' + esc(ag.join(', ')) + '. ' +
+      'Every other city, county, flood district and state bid site outside Texas is not read. So this is not every opportunity in the country.</p></details>';
   }
   // Coming up, Texas first: the federal and other-state forecasts outnumber the Texas ones, so Texas is listed first unless you switch it off.
   function orderCtl(txFirst) {
@@ -483,23 +492,28 @@
   if (window.RadarTheme) window.RadarTheme.bind(document, store);
 
   // Which feeds are not working, by name, so "1 failing" is not a mystery.
-  function feedName(x) { return String(x.name || x.id || '').split(/[:(,.]/)[0].replace(/\s+(open solicitations|current bids|solicitations|public project listings)\b.*$/i, '').trim(); }
+  function feedName(x) { return x.group === 'states' && x.agency ? x.agency : String(x.name || x.id || '').split(/[:(,.]/)[0].replace(/\s+(open solicitations|current bids|solicitations|public project listings)\b.*$/i, '').trim(); }
+  function nameList(xs) { var n = xs.map(feedName); return n.join(n.some(function (t) { return t.indexOf(',') >= 0; }) ? '; ' : ', '); }
   function feedNotes(st) {
     var src = (st && st.sources) || [], out = [], day = function (iso) { return shortDate(String(iso || '').slice(0, 10)); };
-    src.filter(function (x) { return x.health === 'failing' || x.health === 'stale'; }).forEach(function (x) {
+    var bad = src.filter(function (x) { return x.health === 'failing' || x.health === 'stale'; });
+    // many at once (a bad day for one portal system): one line with the names, not a wall of repeats
+    if (bad.length > 3) { out.push('<li><b>' + bad.length + ' did not answer at the last update:</b> ' + esc(nameList(bad)) + '. Nothing new comes from them until they answer again.</li>'); bad = []; }
+    bad.forEach(function (x) {
       out.push('<li><b>' + esc(feedName(x)) + '</b> ' + (x.health === 'failing' ? 'has not answered' : 'has not updated') + (x.failingSince ? ' since ' + esc(day(x.failingSince)) : '') + (x.error ? ' (' + esc(F.clip(x.error, 90)) + ')' : '') + '. ' +
         (x.lastSuccess ? 'Last read ' + esc(day(x.lastSuccess)) + '. ' : '') + 'Nothing new comes from it until it answers again.</li>');
     });
     var blocked = src.filter(function (x) { return x.health === 'blocked by site'; });
-    if (blocked.length) out.push('<li><b>' + esc(blocked.map(feedName).join(', ')) + '</b>: ' + (blocked.length === 1 ? 'this site does' : 'these sites do') + ' not allow automated reading, so ' + (blocked.length === 1 ? 'it is' : 'they are') + ' not read. Check ' + (blocked.length === 1 ? 'it' : 'them') + ' by hand.</li>');
+    if (blocked.length) out.push('<li><b>' + esc(nameList(blocked)) + '</b>: ' + (blocked.length === 1 ? 'this site does' : 'these sites do') + ' not allow automated reading, so ' + (blocked.length === 1 ? 'it is' : 'they are') + ' not read. Check ' + (blocked.length === 1 ? 'it' : 'them') + ' by hand.</li>');
     return out.length ? '<ul class="feednotes">' + out.join('') + '</ul>' : '';
   }
   function renderSettings() {
     var f = TOOLS ? TOOLS.get() : null;
     $('firmSummary').textContent = f ? (f.firm ? f.firm + ' · ' : '') + f.projects.length + ' past project' + (f.projects.length === 1 ? '' : 's') + ' (used by the letter starter and the checklist)' : '';
     if (window.RadarSyncUI) window.RadarSyncUI.render();
-    $('health').innerHTML = [['national', 'Other states (SAM.gov, state DOT forecasts)'], ['texas', 'Texas (about 40 agency portals)']].map(function (x) {
+    $('health').innerHTML = [['texas', 'Texas (about 50 agency sites)'], ['states', 'Other states: bid portals of large cities, counties and districts'], ['national', 'Other states: federal notices (SAM.gov) and forecast lists']].map(function (x) {
       var fr = F.freshness(S.gen[x[0]], Date.now(), 36), st = S.status[x[0]] || {}, c = st.counts || {};
+      if (x[0] === 'states' && !S.gen.states) return '<div class="hrow"><span class="dot"></span><div><b>' + x[1] + '</b><br><span class="hint">Not read yet. The first daily update fills this in.</span>' + feedNotes(st) + '</div></div>';
       return '<div class="hrow"><span class="dot ' + (fr.stale ? 'bad' : 'ok') + '"></span><div><b>' + x[1] + '</b><br><span class="hint">Updated ' + esc(fr.text) + (c.fresh !== undefined ? ' · ' + c.fresh + ' feeds working' + (c.failing ? ', ' + c.failing + ' failing' : '') + (c['blocked by site'] ? ', ' + c['blocked by site'] + ' blocked by the site' : '') : '') + '</span>' + feedNotes(st) + '</div></div>';
     }).join('');
   }
@@ -531,18 +545,18 @@
   var quick = false; try { quick = quickStart(); } catch (e) { quick = false; S.board = null; S.items = {}; }
   render();
   if (quick) openFromLink();
-  Promise.all([getJ('../national/data/national.json'), soft('../national/data/roadway.json'), soft('../national/data/pse.json'), getJ('../texas/data/opportunities.json'), soft('../national/data/source-status.json'), soft('../texas/data/source-status.json')]).then(function (x) {
-    var comb = NRC.merge(x[2], x[0], x[1]), tx = x[3];
+  Promise.all([getJ('../national/data/national.json'), soft('../national/data/roadway.json'), soft('../national/data/pse.json'), getJ('../texas/data/opportunities.json'), soft('../national/data/source-status.json'), soft('../texas/data/source-status.json'), soft('../national/data/portals.json'), soft('../national/data/portals-status.json')]).then(function (x) {
+    var comb = NRC.merge(x[2], x[0], x[1]), tx = x[3], portals = x[6] || {};
     S.today = todayCentral();
-    var all = M.build(comb.records, tx.records || [], S.today, tx.sources);
+    var all = M.build(comb.records, tx.records || [], S.today, tx.sources, portals.records || []);
     S.recs = {}; all.forEach(function (r) { S.recs[r.id] = r; });
     S.board = P.board(all, S.today); indexItems();
     // what is new since the last visit: compare with the ids saved then, and save today's for next time (this device only)
     var was = null; try { was = JSON.parse(pref('radar.seen', 'null')); } catch (e) { was = null; }
     var vis = P.visit(was, Object.keys(S.items), Date.now());
     S.known = vis.known; S.since = vis.since; setPref('radar.seen', JSON.stringify(vis.state));
-    S.gen = { national: comb.generatedAt, texas: tx.generatedAt };
-    S.status = { national: x[4], texas: x[5] };
+    S.gen = { national: comb.generatedAt, texas: tx.generatedAt, states: portals.generatedAt || null };
+    S.status = { national: x[4], texas: x[5], states: x[7] };
     S.comp = COMP ? COMP.build(COMP.nationalAwards(comb.records)) : null;
     S.full = true;
     try { setPref('radar.board', JSON.stringify(P.snapshot(S.board, { gen: S.gen }))); } catch (e) { /* storage full or blocked: the next visit simply waits for the data */ }
