@@ -77,19 +77,72 @@
     if (/harris county/i.test(a) || /harriscounty/.test(r.src || '')) return { c: 'hc' };
     return null;
   }
+  /** A federal agency is named a little differently on SAM.gov and on USAspending ("DEPT OF THE ARMY", "Department of the Army"). */
+  function agencyKey(s) { return String(s || '').toLowerCase().replace(/\bdept\b\.?/g, 'department').replace(/\bu\.?\s?s\.?(?=\s)|\bunited states\b/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim(); }
 
-  /** local: radar/data/local-awards.json (Harris County and Houston approvals). */
+  /** Every client that has its own award records, from the data files themselves. Each file is { sources, firms, awards }; a source says
+      which board items are its client's: by feed id (srcs), by the agency's name (agency, a pattern) or by federal sub-agency (fed). */
+  function registry(sets) {
+    var reg = { byId: {}, bySrc: {}, byName: [], fed: {} };
+    sets.forEach(function (ds) {
+      Object.keys(ds.sources || {}).forEach(function (c) {
+        var s = ds.sources[c] || {}, e = { c: c, ds: ds, src: s }, re = null;
+        reg.byId[c] = e;
+        (s.srcs || []).forEach(function (x) { reg.bySrc[x] = e; });
+        if (s.agency) { try { re = new RegExp(s.agency, 'i'); } catch (err) { re = null; } if (re) reg.byName.push([re, e, s.title ? new RegExp(s.title, 'i') : null]); }
+        [].concat(s.fed || []).forEach(function (n) { reg.fed[agencyKey(n)] = e; });
+      });
+    });
+    return reg;
+  }
+  function entryFor(reg, it) {
+    var r = it.rec || {}, raw = r.raw || {}, who = clientOf(it), i;
+    if (who && reg.byId[who.c]) return { e: reg.byId[who.c], dept: who.dept || null };
+    var a = [it.agency, r.agency, r.sub, raw.agency, raw.dept].filter(Boolean).join(' ');
+    // a pattern with a title test first (TxDOT Aviation is TxDOT, but selects its own consultants)
+    for (i = 0; i < reg.byName.length; i++) if (reg.byName[i][2] && reg.byName[i][0].test(a) && reg.byName[i][2].test(it.title || '')) return { e: reg.byName[i][1], dept: null };
+    var e = null;
+    (it.rec ? [r.src] : []).concat(it.srcs || []).some(function (x) { e = x && reg.bySrc[x] ? reg.bySrc[x] : null; return !!e; });
+    if (!e) for (i = 0; i < reg.byName.length; i++) if (!reg.byName[i][2] && reg.byName[i][0].test(a)) { e = reg.byName[i][1]; break; }
+    if (!e && r.origin === 'national' && (raw.subagency || raw.agency)) e = reg.fed[agencyKey(raw.subagency)] || reg.fed[agencyKey(String(raw.subagency || '').split('/')[0])] || reg.fed[agencyKey(raw.agency)] || null;   // the DHS forecast writes "USCG/CG-SHORE"
+    if (!e) return null;
+    var s = e.src, dept = null, label = null;
+    if (s.offices) {   // a federal contracting office: the first six characters of its solicitation and contract numbers
+      var p = String(raw.solNum || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 6).toUpperCase();
+      if (p.length === 6 && s.offices[p]) { dept = p; label = s.offices[p]; }
+    } else if (s.depts) {
+      var low = a.toLowerCase();
+      s.depts.some(function (d) { if (low.indexOf(String(d).toLowerCase()) >= 0) { dept = d; return true; } return false; });
+    }
+    return { e: e, dept: dept, deptLabel: label };
+  }
+
+  /** The record's own page. Legistar items carry the item id and GUID; the link is rebuilt from the client's site. */
+  function linkOf(src, a) {
+    if (a.u) return a.u;
+    if (a.g && src.site && a.id) return 'https://' + src.site + '/LegislationDetail.aspx?ID=' + String(a.id).split(':').pop() + '&GUID=' + a.g;
+    return src.page || '';
+  }
+
+  /** local: radar/data/local-awards.json, or a list of such files (councils and boards, federal awards, state agencies). */
   function buildLocal(local, pepsWins) {
-    if (!local || !local.awards) return null;
-    var firms = local.firms || [];
+    var sets = (Array.isArray(local) ? local : [local]).filter(function (d) { return d && d.awards; });
+    if (!sets.length) return null;
+    var reg = registry(sets);
     return function (it) {
-      var who = clientOf(it); if (!who) return null;
-      var all = local.awards.filter(function (a) { return a.c === who.c; }), src = (local.sources || {})[who.c] || {};
+      var hit = entryFor(reg, it); if (!hit) return null;
+      var e = hit.e, c = e.c, firms = e.ds.firms || [], src = e.src || {}, base = CLIENTS[c] || {};
+      var client = src.client || base.name || src.name || c, court = src.court || base.court || '';
+      var unit = src.unit || (court ? court + ' approval' : 'award record');
+      var all = e.ds.awards.filter(function (a) { return a.c === c; });
       var list = all, scope = [];
-      if (who.dept) { var d = all.filter(function (a) { return a.d === who.dept; }); if (d.length >= 3) { list = d; scope.push(who.dept); } }
-      var fam = LOCAL_FAM[it.type], byFam = fam ? list.filter(function (a) { return a.w === fam; }) : [];
-      if (fam && byFam.length >= 3) { list = byFam; scope.push(LOCAL_FAM_LABEL[fam]); }
-      if (!list.length) return { client: CLIENTS[who.c].name, court: CLIENTS[who.c].court, n: 0, source: src };
+      if (hit.dept) { var d = all.filter(function (a) { return a.d === hit.dept; }); if (d.length >= (src.officeOnly ? 1 : 3)) { list = d; scope.push(hit.deptLabel || hit.dept); } }
+      // a large federal department is shown office by office only: its other offices' awards say nothing about this one
+      if (src.officeOnly && !scope.length) return null;
+      // the same kind of work, when it holds at least three records and two of them are new awards, selections or short lists (amendments alone say little about who wins next)
+      var fam = src.oneKind ? null : LOCAL_FAM[it.type], byFam = fam ? list.filter(function (a) { return a.w === fam; }) : [];
+      if (fam && byFam.length >= 3 && byFam.filter(function (a) { return a.k !== 'amendment' && a.k !== 'renewal'; }).length >= 2) { list = byFam; scope.push(LOCAL_FAM_LABEL[fam]); }
+      if (!list.length) return { id: c, client: client, court: court, unit: unit, n: 0, source: src };
       var W = {};
       list.forEach(function (a) {
         a.f.forEach(function (i) {
@@ -99,19 +152,33 @@
           if ((a.t || '') > w.last) w.last = a.t || '';
         });
       });
-      var winners = Object.keys(W).map(function (k) { var w = W[k]; w.txdot = pepsWins ? pepsWins(w.firm) : 0; return w; })
+      // records that also name the firms that competed (a ranked list of proposers, or the short list a board picked from)
+      var F = {}, fieldN = 0;
+      list.forEach(function (a) {
+        if (!a.b || !a.b.length) return; fieldN++;
+        a.f.forEach(function (i) { var x = F[i] || (F[i] = { firm: firms[i], times: 0, won: 0 }); x.times++; x.won++; });
+        a.b.forEach(function (i) { var x = F[i] || (F[i] = { firm: firms[i], times: 0, won: 0 }); x.times++; });
+      });
+      var field = Object.keys(F).map(function (k) { return F[k]; }).sort(function (x, y) { return y.times - x.times || y.won - x.won || (x.firm < y.firm ? -1 : 1); });
+      // "also a TxDOT prime" is worth a chip on Texas work only
+      var inTexas = !!(it.rec && (it.rec.origin === 'texas' || it.rec.state === 'TX'));
+      var winners = Object.keys(W).map(function (k) { var w = W[k]; w.txdot = pepsWins && inTexas ? pepsWins(w.firm) : 0; return w; })
         .sort(function (x, y) { return y.awards - x.awards || (y.awards + y.amend) - (x.awards + x.amend) || y.total - x.total || (x.last < y.last ? 1 : -1); });
       var dates = list.map(function (a) { return a.t; }).filter(Boolean).sort();
       var recent = list.slice().sort(function (x, y) { return (x.t || '') < (y.t || '') ? 1 : -1; }).slice(0, 6)
-        .map(function (a) { return { date: a.t, firms: a.f.map(function (i) { return firms[i]; }), kind: a.k, amount: a.a, title: a.x, url: a.u }; });
+        .map(function (a) { return { date: a.t, firms: a.f.map(function (i) { return firms[i]; }), also: (a.b || []).map(function (i) { return firms[i]; }), kind: a.k, amount: a.a, title: a.x, url: linkOf(src, a), offers: a.o || null }; });
+      // how many firms answered, where the record says so (federal "offers received", a council item's "proposer of nine"): one count per solicitation
+      var seenSol = {}, counts = [];
+      list.forEach(function (a) { if (!(a.o > 0)) return; var k = a.s || (a.t + '|' + a.x); if (seenSol[k]) return; seenSol[k] = 1; counts.push(a.o); });
       return {
-        client: CLIENTS[who.c].name, court: CLIENTS[who.c].court, scope: scope, wide: !scope.length && !!fam, n: list.length, from: dates[0], to: dates[dates.length - 1],
-        newAwards: list.filter(function (a) { return a.k !== 'amendment' && a.k !== 'renewal'; }).length, winners: winners, recent: recent, source: src
+        id: c, client: client, court: court, unit: unit, scope: scope, wide: !scope.length && !!fam, n: list.length, from: dates[0], to: dates[dates.length - 1],
+        newAwards: list.filter(function (a) { return a.k !== 'amendment' && a.k !== 'renewal' && a.k !== 'short'; }).length, winners: winners, recent: recent, source: src,
+        offers: counts.length ? { typical: median(counts), n: counts.length } : null, field: field, fieldN: fieldN, shortLists: list.filter(function (a) { return a.k === 'short'; }).length
       };
     };
   }
 
-  /** data: radar/data/peps.json. local: radar/data/local-awards.json (optional). */
+  /** data: radar/data/peps.json. local: radar/data/local-awards.json, or a list of award files (optional). */
   function build(data, local) {
     var firms = (data && data.firms) || [], recs = ((data && data.recs) || []).filter(function (r) { return !r.cancelled && r.teams && r.teams.length; });
     var byKey = {}; firms.forEach(function (n, i) { byKey[key(n)] = i; });
@@ -231,5 +298,5 @@
     return out;
   }
 
-  return { build: build, clientOf: clientOf, codeOf: codeOf, famOf: famOf, scName: scName, key: key, CODES: CODES, FAMILY: FAMILY };
+  return { build: build, clientOf: clientOf, agencyKey: agencyKey, codeOf: codeOf, famOf: famOf, scName: scName, key: key, CODES: CODES, FAMILY: FAMILY };
 });

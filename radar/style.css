@@ -274,6 +274,9 @@ html[data-theme] body.radar .btn.pri{background:var(--acc);border-color:var(--ac
 .intel h5{font-size:13px;margin:10px 0 6px;color:var(--dim);font-weight:700}
 .ibasis{font-size:13.5px;line-height:1.45;margin:0 0 10px}
 .istats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.istats.two{grid-template-columns:repeat(2,1fr)}
+.istats.four{grid-template-columns:repeat(2,1fr)}
+@media (min-width:560px){.istats.four{grid-template-columns:repeat(4,1fr)}}
 .istats div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column}
 .istats b{font-size:24px;letter-spacing:-.03em;line-height:1.1;color:var(--acc)}
 .istats span{font-size:11.5px;color:var(--dim);line-height:1.25}

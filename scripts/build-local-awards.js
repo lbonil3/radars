@@ -1,9 +1,13 @@
 #!/usr/bin/env node
-/* Builds radar/data/local-awards.json: engineering-type awards by Harris County Commissioners Court (Jan 2022 on, from the
-   county's Legistar web API) and by Houston City Council (from the PrimeGov agendas the city publishes, 2024 on).
-   These name the winning firm only: neither source lists the other firms that submitted or the subconsultants.
-   Run in GitHub Actions (the build container cannot reach these sites).
-   Offline: `node scripts/build-local-awards.js --from <dir>` reads <dir>/hc/*.json and <dir>/hou3/*.html instead of the web. */
+/* Builds radar/data/local-awards.json: engineering-type awards approved by the councils and boards of the clients Radar reads.
+     Harris County Commissioners Court (Legistar web API, Jan 2022 on) and Houston City Council (PrimeGov agendas, 2024 on), as before;
+     every other client in CLIENTS below, from its own Legistar records (webapi.legistar.com, open, no key).
+   A firm is recorded only when the item's own wording names it. Most records name the winner only; a few clients also publish the
+   firms that competed (Phoenix lists every proposer by rank, Orange County FL the short list its board picks from, Charlotte and
+   Dallas the number of responses). Nothing is inferred.
+   Run in GitHub Actions (the build container cannot reach these sites). A client that fails keeps its previous records.
+   Offline: `node scripts/build-local-awards.js --from <dir>` reads <dir>/hc/*.json, <dir>/hou3/*.html, <dir>/legistar/<api>.json and
+   <dir>/legistar-texts.json instead of the web. A live run with `--save-texts <file>` writes the item texts it read in that format. */
 'use strict';
 const fs = require('fs'), path = require('path');
 const LP = require('./local-awards-parse.js'), BP = require('./build-peps.js');
@@ -14,9 +18,49 @@ const LEGISTAR = 'https://webapi.legistar.com/v1/harriscountytx';
 const PRIMEGOV = 'https://houstontx.primegov.com';
 const SINCE = '2022-01-01', HOU_FROM_YEAR = 2024, REFETCH_DAYS = 21;
 const WORDS = ['ngineering', 'nspection', 'urvey', 'rchitect', 'esign', 'eotechnical', 'aterials testing'];
+
+/* Councils and boards on Legistar. c: id in the data; api: the Legistar client; srcs: the Radar feeds whose items belong to this client;
+   agency: the client's name as a pattern, for items that reach the board through another feed. text: the item title names no firm, so
+   the item's own text is read (one more request per item, only for new or changed items). accept: this client's label for board items
+   that are never marked approved. */
+const CLIENTS = [
+  { c: 'dal', api: 'cityofdallas', client: 'City of Dallas', court: 'City Council', srcs: ['bonfire-dallascityhall'], agency: '^city of dallas\\b' },
+  { c: 'fw', api: 'fortworthgov', client: 'City of Fort Worth', court: 'City Council', srcs: ['bonfire-fortworthtexas'], agency: '^city of fort worth\\b' },
+  { c: 'aus', api: 'austintexas', client: 'City of Austin', court: 'City Council', srcs: ['austin-active'], agency: '^city of austin\\b' },
+  { c: 'mck', api: 'mckinney', client: 'City of McKinney', court: 'City Council', srcs: ['bonfire-mckinneytexas'], agency: '^city of mckinney\\b' },
+  { c: 'rr', api: 'roundrock', client: 'City of Round Rock', court: 'City Council', srcs: ['bonfire-roundrocktexas'], agency: '^city of round rock\\b' },
+  { c: 'gal', api: 'galvestoncountytx', client: 'Galveston County', court: 'Commissioners Court', srcs: ['bonfire-galvestoncountytx'], agency: '^galveston county\\b' },
+  { c: 'ntmwd', api: 'ntmwd', client: 'North Texas Municipal Water District', court: 'Board of Directors', srcs: ['bonfire-ntmwd'], agency: '^ntmwd\\b|north texas municipal water', text: true, accept: /administrative memorandum|consent/i },
+  { c: 'mwrd', api: 'mwrd', client: 'MWRD of Greater Chicago', court: 'Board of Commissioners', srcs: ['bonfire-mwrd'] },
+  { c: 'mmsd', api: 'mmsd', client: 'Milwaukee Metropolitan Sewerage District', court: 'Commission', srcs: ['bonfire-mmsd'], text: true },
+  { c: 'clt', api: 'charlottenc', client: 'City of Charlotte', court: 'City Council', srcs: ['bonfire-charlottenc'], text: true },
+  { c: 'phx', api: 'phoenix', client: 'City of Phoenix', court: 'City Council', srcs: ['opengov-phoenix'], text: true },
+  { c: 'cmh', api: 'columbus', client: 'City of Columbus', court: 'City Council', srcs: ['bonfire-columbus'] },
+  { c: 'kc', api: 'kansascity', client: 'City of Kansas City', court: 'City Council', srcs: ['bonfire-kcmo'] },
+  { c: 'pit', api: 'pittsburgh', client: 'City of Pittsburgh', court: 'City Council', srcs: ['opengov-pittsburghpa'] },
+  { c: 'bro', api: 'broward', client: 'Broward County', court: 'County Commission', srcs: ['bonfire-broward'] },
+  { c: 'pin', api: 'pinellas', client: 'Pinellas County', court: 'County Commission', srcs: ['opengov-pinellasfl'] },
+  { c: 'orl', api: 'occompt', client: 'Orange County, Florida', court: 'County Commission', srcs: ['opengov-orangecountyfl'] },
+  { c: 'clark', api: 'clark', client: 'Clark County, Nevada', court: 'County Commission', srcs: ['bonfire-clarkcountynv'] }
+];
+const MODIFIED_DAYS = 45;      // after the first full read, only items changed in this window are read again
+const READER = 2;              // raise this when the reading rules change: the next run then reads every client's items again in full
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-async function json(url) { const r = await fetch(url, { headers: UA }); if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + url.slice(0, 100)); return r.json(); }
-async function text(url) { const r = await fetch(url, { headers: UA }); if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + url.slice(0, 100)); return r.text(); }
+/** One request, tried up to three times: a dropped connection or a busy server (5xx) is usually gone a few seconds later. */
+async function ask(url, as) {
+  let last = null;
+  for (let i = 0; i < 3; i++) {
+    if (i) await sleep(2500 * i);
+    try {
+      const r = await fetch(url, { headers: UA });
+      if (r.ok) return as === 'text' ? await r.text() : await r.json();
+      last = new Error('HTTP ' + r.status + ' ' + url.slice(0, 100));
+      if (r.status < 500) break;
+    } catch (e) { last = e; }
+  }
+  throw last;
+}
+const json = (url) => ask(url, 'json'), text = (url) => ask(url, 'text');
 
 async function harris(from) {
   const byId = {};
@@ -35,6 +79,54 @@ async function harris(from) {
   }
   const all = Object.keys(byId).map((k) => byId[k]);
   return { matters: all.length, awards: all.map(LP.harrisMatter).filter(Boolean) };
+}
+
+/** One Legistar client. First read: every engineering-type item since SINCE. Later reads: items changed in the last MODIFIED_DAYS,
+    merged over the previous records by item id (an item that no longer qualifies is dropped). */
+async function legistar(cl, from, prev, keep) {
+  const base = 'https://webapi.legistar.com/v1/' + cl.api, cfg = { c: cl.c, client: cl.client, site: cl.api + '.legistar.com', dept: false, accept: cl.accept, today: new Date().toISOString().slice(0, 10) };
+  const old = !from && prev && prev.reader === READER && prev.sources && prev.sources[cl.c] && prev.sources[cl.c].full ? unpack(prev, cl.c) : null;
+  const byId = {};
+  let texts = {};
+  if (from) {
+    const f = path.join(from, 'legistar', cl.api + '.json'); if (!fs.existsSync(f)) throw new Error('no dump for ' + cl.api);
+    JSON.parse(fs.readFileSync(f, 'utf8')).forEach((m) => { byId[m.MatterId] = m; });
+    const tf = path.join(from, 'legistar-texts.json');
+    if (cl.text && fs.existsSync(tf)) (JSON.parse(fs.readFileSync(tf, 'utf8'))[cl.api] || []).forEach((x) => { texts[x.id] = x.plain; });
+  } else {
+    const since = old ? new Date(Date.now() - MODIFIED_DAYS * 864e5).toISOString().slice(0, 10) : null;
+    for (const w of WORDS) {
+      for (let skip = 0; skip < 30000; skip += 1000) {
+        const q = "$filter=substringof('" + w + "',MatterTitle) and MatterIntroDate ge datetime'" + SINCE + "'" + (since ? " and MatterLastModifiedUtc ge datetime'" + since + "'" : '') + '&$top=1000&$skip=' + skip;
+        const page = await json(base + '/matters?' + encodeURI(q).replace(/'/g, '%27'));
+        page.forEach((m) => { byId[m.MatterId] = m; });
+        await sleep(300);
+        if (page.length < 1000) break;
+      }
+    }
+  }
+  const all = Object.keys(byId).map((k) => byId[k]), fresh = [], reread = {};
+  let asked = 0;
+  for (const m of all) {
+    reread[cl.c + ':' + m.MatterId] = 1;
+    let rec = LP.legistarMatter(m, cfg);
+    if (!rec && cl.text && LP.approved(m, cfg) && LP.textWorthReading(m.MatterTitle)) {
+      let plain = texts[m.MatterId];
+      if (plain === undefined && !from) {
+        try {
+          const vs = await json(base + '/matters/' + m.MatterId + '/versions'); await sleep(120);
+          const v = Array.isArray(vs) && vs.length ? vs[vs.length - 1] : null;
+          const tx = v ? await json(base + '/matters/' + m.MatterId + '/texts/' + v.Key) : null; await sleep(120);
+          plain = tx && tx.MatterTextPlain || ''; asked++;
+          if (keep) (keep[cl.api] = keep[cl.api] || []).push({ id: m.MatterId, plain });
+        } catch (e) { plain = ''; }
+      }
+      rec = plain ? LP.legistarText(m, plain, cfg) : null;
+    }
+    if (rec) fresh.push(rec);
+  }
+  const kept = (old || []).filter((r) => !reread[r.id]);
+  return { matters: all.length, texts: asked, awards: LP.tidyLegistar(kept.concat(fresh)), full: !from, changedOnly: !!old };
 }
 
 async function houston(from, prev) {
@@ -68,11 +160,18 @@ async function houston(from, prev) {
   return { meetings: meetings.length, awards: LP.tidyHouston(recs.filter(Boolean)), docs: meetings };
 }
 
+const NAMES = { hc: 'Harris County', hou: 'City of Houston' };
+// firm names that are initials: a source that writes "Wgi, Inc." or "GEI CONSULTANTS INC" still shows WGI and GEI
+const ACRONYM = /\b(?:gei|hntb|wsp|stv|aecom|hdr|cdm|gft|kci|trc|swca|erm|hga|dlr|ssoe|ecs|psi|nv5|cha|aei|brph|lja|dowl|kpff|hks|som|crb|imeg|wgi|gai|rs&h|rk&k|emh&t|jmt|vhb|seh|ksa|bge|rjn|mwh|ghd|atcs|amt|ntb|ecm|usa|jv|llc|llp|pllc)\b/gi;
 function unpack(prev, c) {
-  return prev ? prev.awards.filter((a) => a.c === c).map((a) => ({ client: c === 'hc' ? 'Harris County' : 'City of Houston', dept: a.d, date: a.t, firms: a.f.map((i) => prev.firms[i]), kind: a.k, amount: a.a, fam: a.w, title: a.x, url: a.u, id: a.id })) : [];
+  if (!prev) return [];
+  const client = NAMES[c] || (prev.sources && prev.sources[c] && prev.sources[c].client) || c;
+  return prev.awards.filter((a) => a.c === c).map((a) => ({ c, client, dept: a.d, date: a.t, firms: a.f.map((i) => prev.firms[i]), also: a.b ? a.b.map((i) => prev.firms[i]) : undefined, kind: a.k, amount: a.a, fam: a.w, offers: a.o, sol: a.s, title: a.x, url: a.u, id: a.id, guid: a.g }));
 }
 
-/** Pack: one firm table (grouped by legal name, like the TxDOT data) and compact awards. */
+/** Pack: one firm table (grouped by legal name, like the TxDOT data) and compact awards.
+    Award: c client, d department or office, t date, f winners, b other firms that competed, k kind, a amount, w kind of work, o firms that answered,
+    s solicitation, x title, u link, id. */
 function pack(list) {
   const byKey = {}, firms = [];
   function idx(n) {
@@ -80,40 +179,66 @@ function pack(list) {
     let e = byKey[k]; if (!e) { e = byKey[k] = { i: firms.length, names: {} }; firms.push(e); }
     e.names[n] = (e.names[n] || 0) + 1; return e.i;
   }
-  const awards = list.map((r) => ({ c: r.client === 'Harris County' ? 'hc' : 'hou', d: r.dept, t: r.date, f: r.firms.map(idx).filter((i) => i >= 0), k: r.kind, a: r.amount, w: r.fam, x: String(r.title || '').slice(0, 180), u: r.url, id: r.client === 'City of Houston' ? r.id : undefined }))
-    .filter((a) => a.f.length);
+  const awards = list.map((r) => {
+    const f = r.firms.map(idx).filter((i) => i >= 0), b = (r.also || []).map(idx).filter((i) => i >= 0 && f.indexOf(i) < 0);
+    const c = r.c || (r.client === 'Harris County' ? 'hc' : 'hou'), own = c === 'hc' || c === 'hou';
+    const a = { c, d: r.dept || null, t: r.date, f, k: r.kind, a: r.amount || null, w: r.fam, x: String(r.title || '').slice(0, own ? 180 : 150) };
+    // a Legistar item's link is rebuilt from the client's site, the item id and this GUID
+    if (r.guid && !own) a.g = r.guid; else a.u = r.url;
+    if (b.length) a.b = b;
+    if (r.offers > 0) a.o = r.offers;
+    if (r.sol) a.s = r.sol;
+    if (r.asked) a.q = 1;
+    if (a.c !== 'hc' && r.id) a.id = r.id;
+    return a;
+  }).filter((a) => a.f.length || (a.b && a.b.length));
   const names = firms.map((e) => {
     const best = Object.keys(e.names).sort((a, b) => (/[a-z]/.test(b) - /[a-z]/.test(a)) || e.names[b] - e.names[a] || a.length - b.length)[0];
-    return BP.nice(best.replace(/\s*,?\s*(?:d\/b\/a|dba)\b.*$/i, '').replace(/,\s*$/, ''));
+    return BP.nice(best.replace(/\s*,?\s*(?:d\/b\/a|dba)\b.*$/i, '').replace(/,\s*$/, '')).replace(ACRONYM, (w) => w.toUpperCase());
   });
   return { firms: names, awards };
 }
+/** from / to / count of one client's packed awards. */
+function span(awards, c) { const d = awards.filter((a) => a.c === c).map((a) => a.t).filter(Boolean).sort(); return { awards: awards.filter((a) => a.c === c).length, from: d[0] || null, to: d[d.length - 1] || null }; }
 
 async function main() {
   const from = process.argv.indexOf('--from') > 0 ? process.argv[process.argv.indexOf('--from') + 1] : null;
-  const prev = !from && fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : null;
-  const problems = [];
-  let hc = null, hou = null;
-  try { hc = await harris(from); } catch (e) { problems.push('Harris County: ' + e.message); }
-  try { hou = await houston(from, prev); } catch (e) { problems.push('Houston: ' + e.message); }
+  const only = process.argv.indexOf('--only') > 0 ? process.argv[process.argv.indexOf('--only') + 1].split(',') : null;
+  const saveTexts = process.argv.indexOf('--save-texts') > 0 ? process.argv[process.argv.indexOf('--save-texts') + 1] : null, keep = saveTexts ? {} : null;
+  const prev = fs.existsSync(OUT) && (!from || only) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : null;
+  const problems = [], want = (c) => !only || only.indexOf(c) >= 0;
+  let hc = null, hou = null, list = [];
+  if (want('hc')) { try { hc = await harris(from && fs.existsSync(path.join(from, 'hc')) ? from : null); hc.awards.forEach((a) => { a.c = 'hc'; }); } catch (e) { problems.push('Harris County: ' + e.message); } }
+  if (want('hou')) { try { hou = await houston(from && fs.existsSync(path.join(from, 'hou3')) ? from : null, prev); hou.awards.forEach((a) => { a.c = 'hou'; }); } catch (e) { problems.push('Houston: ' + e.message); } }
   // a source that fails keeps its previous records
-  const list = (hc ? hc.awards : unpack(prev, 'hc')).concat(hou ? hou.awards : unpack(prev, 'hou'));
+  list = (hc ? hc.awards : unpack(prev, 'hc')).concat(hou ? hou.awards : unpack(prev, 'hou'));
+  const got = {};
+  for (const cl of CLIENTS) {
+    if (want(cl.c)) { try { got[cl.c] = await legistar(cl, from, prev, keep); } catch (e) { problems.push(cl.client + ': ' + e.message); } }
+    list = list.concat(got[cl.c] ? got[cl.c].awards : unpack(prev, cl.c));
+  }
   if (!list.length) throw new Error('No local awards read: ' + problems.join('; '));
   const packed = pack(list);
-  const dates = (c) => packed.awards.filter((a) => a.c === c).map((a) => a.t).filter(Boolean).sort();
+  const sources = {
+    hc: Object.assign({ name: 'Harris County Commissioners Court', page: 'https://harriscountytx.legistar.com/Legislation.aspx', api: LEGISTAR, read: hc ? hc.matters : null, stale: !hc }, span(packed.awards, 'hc')),
+    hou: Object.assign({ name: 'Houston City Council agendas', page: PRIMEGOV + '/public/portal', read: hou ? hou.meetings : null, stale: !hou }, span(packed.awards, 'hou'))
+  };
+  CLIENTS.forEach((cl) => {
+    const g = got[cl.c], was = prev && prev.sources && prev.sources[cl.c];
+    sources[cl.c] = Object.assign({ name: cl.client + ' ' + cl.court, client: cl.client, court: cl.court, srcs: cl.srcs, agency: cl.agency || undefined,
+      site: cl.api + '.legistar.com', page: 'https://' + cl.api + '.legistar.com/Legislation.aspx', api: 'https://webapi.legistar.com/v1/' + cl.api, read: g ? g.matters : null, stale: !g, full: g ? g.full : !!(was && was.full && prev.reader === READER) }, span(packed.awards, cl.c));
+  });
   const out = {
-    generatedAt: new Date().toISOString(),
-    sources: {
-      hc: { name: 'Harris County Commissioners Court', page: 'https://harriscountytx.legistar.com/Legislation.aspx', api: LEGISTAR, read: hc ? hc.matters : null, awards: packed.awards.filter((a) => a.c === 'hc').length, from: dates('hc')[0] || null, to: dates('hc').pop() || null, stale: !hc },
-      hou: { name: 'Houston City Council agendas', page: PRIMEGOV + '/public/portal', read: hou ? hou.meetings : null, awards: packed.awards.filter((a) => a.c === 'hou').length, from: dates('hou')[0] || null, to: dates('hou').pop() || null, stale: !hou }
-    },
-    note: 'Approved engineering-type contracts, amendments and selections, read from the items\' own wording. Winners only: these records do not list the other firms that submitted or the subconsultants.',
+    generatedAt: new Date().toISOString(), reader: READER,
+    sources,
+    note: 'Approved engineering-type contracts, amendments and selections, read from the items\' own wording. Most name the winner only; where a record lists the firms that competed, they are kept as written. No record lists subconsultants.',
     problems, firms: packed.firms, awards: packed.awards, houstonDocs: hou ? hou.docs.filter((d) => d && d.id) : (prev && prev.houstonDocs) || []
   };
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, JSON.stringify(out));
-  console.log('local awards:', JSON.stringify(out.sources), problems.length ? '\n  ' + problems.join('\n  ') : '');
+  if (saveTexts) fs.writeFileSync(saveTexts, JSON.stringify(keep));
+  console.log('local awards:', Object.keys(sources).map((c) => c + ' ' + sources[c].awards + (sources[c].stale ? ' (kept)' : got[c] && got[c].changedOnly ? ' (' + got[c].matters + ' changed items read)' : '')).join(', '), problems.length ? '\n  ' + problems.join('\n  ') : '');
 }
 
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
-module.exports = { pack };
+module.exports = { pack, unpack, span, CLIENTS, ACRONYM };

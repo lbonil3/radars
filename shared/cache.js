@@ -4,7 +4,7 @@
   if (typeof module === 'object' && module.exports) module.exports = api; else root.RadarCache = api;
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VERSION = 40;
+  var VERSION = 41;
   var SHARED = ['storage.js', 'theme.js', 'capture.js', 'cache.js', 'format.js', 'briefing.js', 'design.css', 'fit.js', 'fit-ui.js', 'sync.js', 'sync-ui.js', 'compete.js'];
   function shared(prefix) { return SHARED.map(function (f) { return prefix + f; }); }
   function name(app) {
@@ -16,7 +16,7 @@
       return ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'].concat(shared('./shared/'));
     }
     if (app === 'radar') {
-      return ['./', './index.html', './style.css', './model.js', './pursue.js', './watch.js', './gonogo.js', './firm.js', './tools-ui.js', './intel.js', './intel-ui.js', './data/peps.json', './data/local-awards.json', './app.js', './manifest.webmanifest', '../national/combined.js', '../texas/model.js', '../national/data/national.json', '../national/data/roadway.json', '../national/data/pse.json', '../national/data/source-status.json', '../national/data/portals.json', '../national/data/portals-status.json', '../texas/data/opportunities.json', '../texas/data/source-status.json', '../icons/icon-192.png', '../icons/icon-512.png', '../icons/apple-touch-icon.png'].concat(shared('../shared/'));
+      return ['./', './index.html', './style.css', './model.js', './pursue.js', './watch.js', './gonogo.js', './firm.js', './tools-ui.js', './intel.js', './intel-ui.js', './data/peps.json', './data/local-awards.json', './data/federal-awards.json', './data/state-awards.json', './app.js', './manifest.webmanifest', '../national/combined.js', '../texas/model.js', '../national/data/national.json', '../national/data/roadway.json', '../national/data/pse.json', '../national/data/source-status.json', '../national/data/portals.json', '../national/data/portals-status.json', '../texas/data/opportunities.json', '../texas/data/source-status.json', '../icons/icon-192.png', '../icons/icon-512.png', '../icons/apple-touch-icon.png'].concat(shared('../shared/'));
     }
     return [];
   }
