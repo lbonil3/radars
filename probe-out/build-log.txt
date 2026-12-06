@@ -1,0 +1,10 @@
+== build-local-awards 06:46:28
+local awards: hc 1657, hou 206, dal 274, fw 457, aus 137, mck 105, rr 93, gal 66, ntmwd 83, mwrd 32, mmsd 112, clt 80, phx 222, cmh 183, kc 45, pit 37, bro 52, pin 52, orl 122, clark 208 
+== exit 0 06:54:11
+== build-federal-awards 06:54:11
+federal awards: 8538 read, 1052 kept for 10 sub-agencies; 500 award records asked, 499 known
+== exit 0 06:57:15
+== build-state-awards 06:57:15
+state awards: dc 243, txavn 36, cdot 40, ladotd 0 (not read) 
+  Louisiana DOTD: the selection list could not be read (its layout is not the one expected)
+== exit 0 06:57:38
