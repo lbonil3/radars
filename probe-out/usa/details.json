@@ -1,0 +1,2402 @@
+[
+ {
+  "id": "W91QVN23D0021",
+  "signed": "2023-01-31",
+  "office": "0411 AQ HQ     CONTRACT AUG",
+  "sub": "Department of the Army",
+  "offers": "3",
+  "sol": "W91QVN22R0006",
+  "proc": "NEGOTIATED PROPOSAL/QUOTE",
+  "multi": "SINGLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 26525972.08,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2023-01-31",
+   "end_date": "2026-01-31",
+   "last_modified_date": "2025-01-12",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W91QF519D0001",
+  "signed": "2018-12-18",
+  "office": "W6QM MICC FT LEE",
+  "sub": "Department of the Army",
+  "offers": "11",
+  "sol": "W91QF518R0004",
+  "proc": "NEGOTIATED PROPOSAL/QUOTE",
+  "multi": "SINGLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - TOTAL",
+  "ceiling": 6500000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2019-01-03",
+   "end_date": "2024-07-02",
+   "last_modified_date": "2025-02-28",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W91QF411A0004",
+  "signed": "2011-03-16",
+  "office": "W6QM MICC-FT LEAVENWORTH",
+  "sub": "Department of the Army",
+  "offers": null,
+  "sol": null,
+  "proc": null,
+  "multi": "SINGLE AWARD",
+  "setAside": null,
+  "ceiling": 500000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2011-03-14",
+   "end_date": "2014-03-17",
+   "last_modified_date": "2024-09-06",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W9133L25DA028",
+  "signed": "2025-08-29",
+  "office": "W39L USA NG READINESS CENTER",
+  "sub": "Department of the Army",
+  "offers": "9",
+  "sol": "W9133L21R6010",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - PARTIAL",
+  "ceiling": 45000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2025-08-29",
+   "end_date": "2031-02-28",
+   "last_modified_date": "2026-06-22",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W9133L25DA027",
+  "signed": "2025-08-29",
+  "office": "W39L USA NG READINESS CENTER",
+  "sub": "Department of the Army",
+  "offers": "9",
+  "sol": "W9133L21R6010",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 45000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2025-08-29",
+   "end_date": "2031-02-28",
+   "last_modified_date": "2026-06-22",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912WJ26DA001",
+  "signed": "2026-06-08",
+  "office": "W2SD ENDIST NEW ENGLAND",
+  "sub": "Department of the Army",
+  "offers": "7",
+  "sol": "W912WJ25RA003",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "SINGLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 10000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-06-09",
+   "end_date": "2031-06-08",
+   "last_modified_date": "2026-06-08",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912WJ25D0003",
+  "signed": "2025-07-24",
+  "office": "W2SD ENDIST NEW ENGLAND",
+  "sub": "Department of the Army",
+  "offers": "12",
+  "sol": "W912WJ24R0006",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - TOTAL",
+  "ceiling": 24000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2025-07-01",
+   "end_date": "2030-07-24",
+   "last_modified_date": "2026-07-01",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912UM23D0006",
+  "signed": "2022-12-12",
+  "office": "W2SN ENDIST FAR EAST",
+  "sub": "Department of the Army",
+  "offers": "6",
+  "sol": "W912UM21R0004",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 200000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2022-12-12",
+   "end_date": "2028-06-11",
+   "last_modified_date": "2026-09-01",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912UM23D0005",
+  "signed": "2022-12-12",
+  "office": "W2SN ENDIST FAR EAST",
+  "sub": "Department of the Army",
+  "offers": "6",
+  "sol": "W912UM21R0004",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 200000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2022-12-12",
+   "end_date": "2028-06-11",
+   "last_modified_date": "2025-11-13",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912TF18D5000",
+  "signed": "2018-09-07",
+  "office": "W7NN USPFO ACTIVITY NH ARNG",
+  "sub": "Department of the Army",
+  "offers": "2",
+  "sol": "W912TF17R0506",
+  "proc": "NEGOTIATED PROPOSAL/QUOTE",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 7000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2018-09-07",
+   "end_date": "2022-09-09",
+   "last_modified_date": "2025-01-31",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912QR26DA024",
+  "signed": "2026-04-09",
+  "office": "W072 ENDIST LOUISVILLE",
+  "sub": "Department of the Army",
+  "offers": "4",
+  "sol": null,
+  "proc": "NEGOTIATED PROPOSAL/QUOTE",
+  "multi": "SINGLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 150000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-04-08",
+   "end_date": "2036-04-07",
+   "last_modified_date": "2026-07-20",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912QR26DA022",
+  "signed": "2026-01-30",
+  "office": "W072 ENDIST LOUISVILLE",
+  "sub": "Department of the Army",
+  "offers": "9",
+  "sol": null,
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 75000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-01-30",
+   "end_date": "2031-01-29",
+   "last_modified_date": "2026-09-16",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912PP22D0010",
+  "signed": "2022-07-15",
+  "office": "W075 ENDIST ALBUQUERQUE",
+  "sub": "Department of the Army",
+  "offers": "22",
+  "sol": "W912PP19R0026",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 45000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2022-07-15",
+   "end_date": "2027-07-15",
+   "last_modified_date": "2023-11-01",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912PP22D0009",
+  "signed": "2022-07-15",
+  "office": "W075 ENDIST ALBUQUERQUE",
+  "sub": "Department of the Army",
+  "offers": "22",
+  "sol": "W912PP19R0026",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 45000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2022-07-15",
+   "end_date": "2027-07-15",
+   "last_modified_date": "2026-07-08",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912PM25D0017",
+  "signed": "2025-09-29",
+  "office": "W074 ENDIST WILMINGTON",
+  "sub": "Department of the Army",
+  "offers": "26",
+  "sol": "W912PM24R0019",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - TOTAL",
+  "ceiling": 7700000.02,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2025-10-01",
+   "end_date": "2026-09-30",
+   "last_modified_date": "2025-10-02",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912PM25D0016",
+  "signed": "2025-09-29",
+  "office": "W074 ENDIST WILMINGTON",
+  "sub": "Department of the Army",
+  "offers": "26",
+  "sol": "W912PM24R0019",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - TOTAL",
+  "ceiling": 7700000.02,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2025-10-01",
+   "end_date": "2030-09-30",
+   "last_modified_date": "2026-08-03",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912PL25DA001",
+  "signed": "2025-06-03",
+  "office": "W075 ENDIST LOS ANGELES",
+  "sub": "Department of the Army",
+  "offers": "3",
+  "sol": null,
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "SINGLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - TOTAL",
+  "ceiling": 8000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2025-06-03",
+   "end_date": "2030-06-03",
+   "last_modified_date": "2026-07-17",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912PL25D0021",
+  "signed": "2024-12-27",
+  "office": "W075 ENDIST LOS ANGELES",
+  "sub": "Department of the Army",
+  "offers": "15",
+  "sol": null,
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 46000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2024-12-31",
+   "end_date": "2029-12-26",
+   "last_modified_date": "2026-07-17",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912PF22D0004",
+  "signed": "2022-02-01",
+  "office": "0414 AQ HQ     CONTRACT AUG",
+  "sub": "Department of the Army",
+  "offers": "5",
+  "sol": "W912PF21R0001",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "SINGLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 6000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2022-02-10",
+   "end_date": "2027-01-31",
+   "last_modified_date": "2022-02-01",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912PF22D0003",
+  "signed": "2022-02-01",
+  "office": "0414 AQ HQ     CONTRACT AUG",
+  "sub": "Department of the Army",
+  "offers": "5",
+  "sol": "W912PF21R0001",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "SINGLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 6000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2022-02-10",
+   "end_date": "2027-01-31",
+   "last_modified_date": "2025-02-06",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912P926DA030",
+  "signed": "2026-01-29",
+  "office": "W07V ENDIST ST LOUIS",
+  "sub": "Department of the Army",
+  "offers": "16",
+  "sol": "W912P926RA003",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - TOTAL",
+  "ceiling": 20000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-01-29",
+   "end_date": "2031-01-28",
+   "last_modified_date": "2026-07-20",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912P926DA029",
+  "signed": "2026-01-29",
+  "office": "W07V ENDIST ST LOUIS",
+  "sub": "Department of the Army",
+  "offers": "16",
+  "sol": "W912P926RA003",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - TOTAL",
+  "ceiling": 20000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-01-29",
+   "end_date": "2031-01-28",
+   "last_modified_date": "2026-07-16",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912P826DA003",
+  "signed": "2026-02-19",
+  "office": "W07V ENDIST NEW ORLEANS",
+  "sub": "Department of the Army",
+  "offers": "3",
+  "sol": "W912P824R0001",
+  "proc": "NEGOTIATED PROPOSAL/QUOTE",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 30000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-02-19",
+   "end_date": "2031-02-18",
+   "last_modified_date": "2026-07-23",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912P826DA002",
+  "signed": "2026-02-19",
+  "office": "W07V ENDIST NEW ORLEANS",
+  "sub": "Department of the Army",
+  "offers": "3",
+  "sol": "W912P824R0001",
+  "proc": "NEGOTIATED PROPOSAL/QUOTE",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 30000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-02-19",
+   "end_date": "2031-02-18",
+   "last_modified_date": "2026-07-23",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912P724D0002",
+  "signed": "2024-09-23",
+  "office": "W075 ENDIST SAN FRAN",
+  "sub": "Department of the Army",
+  "offers": "6",
+  "sol": "W912P723R0002",
+  "proc": "TWO STEP",
+  "multi": "SINGLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 9900000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2024-09-23",
+   "end_date": "2029-09-22",
+   "last_modified_date": "2024-12-30",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912P724D0001",
+  "signed": "2024-05-23",
+  "office": "W075 ENDIST SAN FRAN",
+  "sub": "Department of the Army",
+  "offers": "6",
+  "sol": "W912P723R0007",
+  "proc": "TWO STEP",
+  "multi": "SINGLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - TOTAL",
+  "ceiling": 9900000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2024-05-24",
+   "end_date": "2029-05-29",
+   "last_modified_date": "2024-05-31",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912P621D0001",
+  "signed": "2021-09-27",
+  "office": "W072 ENDIST CHICAGO",
+  "sub": "Department of the Army",
+  "offers": "5",
+  "sol": "W912P621R0007",
+  "proc": "NEGOTIATED PROPOSAL/QUOTE",
+  "multi": "SINGLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - TOTAL",
+  "ceiling": 5000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2021-09-27",
+   "end_date": "2026-09-27",
+   "last_modified_date": "2025-06-13",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912P524D0006",
+  "signed": "2024-07-15",
+  "office": "W072 ENDIST NASHVILLE",
+  "sub": "Department of the Army",
+  "offers": "15",
+  "sol": "W912P524R0008",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 25000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2024-07-15",
+   "end_date": "2029-07-14",
+   "last_modified_date": "2026-06-10",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912P524D0005",
+  "signed": "2024-07-15",
+  "office": "W072 ENDIST NASHVILLE",
+  "sub": "Department of the Army",
+  "offers": "15",
+  "sol": "W912P524R0008",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 25000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2024-07-15",
+   "end_date": "2029-07-14",
+   "last_modified_date": "2026-06-15",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912P421D0006",
+  "signed": "2021-09-01",
+  "office": "W072 ENDIST BUFFALO",
+  "sub": "Department of the Army",
+  "offers": "4",
+  "sol": "W912P421R0013",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "SINGLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 70000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2021-09-15",
+   "end_date": "2031-09-14",
+   "last_modified_date": "2026-07-15",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912LR25DA003",
+  "signed": "2025-09-29",
+  "office": "W7PA USPFO ACTIVITY PR ARNG",
+  "sub": "Department of the Army",
+  "offers": "12",
+  "sol": "W912LR22R6000",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 35000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2025-09-29",
+   "end_date": "2031-03-29",
+   "last_modified_date": "2026-05-21",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912LR25DA002",
+  "signed": "2025-09-29",
+  "office": "W7PA USPFO ACTIVITY PR ARNG",
+  "sub": "Department of the Army",
+  "offers": "12",
+  "sol": "W912LR22R6000",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 35000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2025-09-29",
+   "end_date": "2031-03-29",
+   "last_modified_date": "2025-09-29",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912LP22D0001",
+  "signed": "2022-05-16",
+  "office": "W7M8 USPFO ACTIVITY IA ARNG",
+  "sub": "Department of the Army",
+  "offers": "17",
+  "sol": "W912LP21R0001",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "SINGLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - TOTAL",
+  "ceiling": 14000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2022-05-16",
+   "end_date": "2027-05-15",
+   "last_modified_date": "2025-06-25",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912LN18D1000",
+  "signed": "2018-06-19",
+  "office": "W7N4 USPFO ACTIVITY VT ARNG",
+  "sub": "Department of the Army",
+  "offers": "4",
+  "sol": null,
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "SINGLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 20000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2018-06-14",
+   "end_date": "2023-12-21",
+   "last_modified_date": "2023-04-20",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912LM17D0004",
+  "signed": "2017-09-20",
+  "office": "W7NG USPFO ACTIVITY MN ARNG",
+  "sub": "Department of the Army",
+  "offers": "4",
+  "sol": "W912LM15R0002",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "SINGLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 10000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2017-08-28",
+   "end_date": "2023-03-19",
+   "last_modified_date": "2025-01-31",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912LM17D0003",
+  "signed": "2017-09-19",
+  "office": "W7NG USPFO ACTIVITY MN ARNG",
+  "sub": "Department of the Army",
+  "offers": "4",
+  "sol": "W912LM15R0003",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "SINGLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 10000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2017-08-28",
+   "end_date": "2023-03-19",
+   "last_modified_date": "2025-01-31",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912L726DA003",
+  "signed": "2026-06-03",
+  "office": "W7N1 USPFO ACTIVITY TN ARNG",
+  "sub": "Department of the Army",
+  "offers": "5",
+  "sol": "W912L725RA001",
+  "proc": "NEGOTIATED PROPOSAL/QUOTE",
+  "multi": "SINGLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - TOTAL",
+  "ceiling": 10000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-06-04",
+   "end_date": "2031-06-03",
+   "last_modified_date": "2026-06-03",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912L726DA002",
+  "signed": "2026-06-03",
+  "office": "W7N1 USPFO ACTIVITY TN ARNG",
+  "sub": "Department of the Army",
+  "offers": "5",
+  "sol": "W912L725RA001",
+  "proc": "NEGOTIATED PROPOSAL/QUOTE",
+  "multi": "SINGLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - TOTAL",
+  "ceiling": 10000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-06-04",
+   "end_date": "2031-06-03",
+   "last_modified_date": "2026-06-03",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912JC21D5702",
+  "signed": "2021-03-05",
+  "office": "W7M9 USPFO ACTIVITY KS ARNG",
+  "sub": "Department of the Army",
+  "offers": "10",
+  "sol": "W912JC20R5701",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "SINGLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 10000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2021-03-05",
+   "end_date": "2026-03-04",
+   "last_modified_date": "2024-09-06",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912JC21D5701",
+  "signed": "2021-03-01",
+  "office": "W7M9 USPFO ACTIVITY KS ARNG",
+  "sub": "Department of the Army",
+  "offers": "1",
+  "sol": "W912JC20RCH01",
+  "proc": "NEGOTIATED PROPOSAL/QUOTE",
+  "multi": "SINGLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 10000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2021-03-03",
+   "end_date": "2026-03-02",
+   "last_modified_date": "2023-07-11",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912JA21D0001",
+  "signed": "2021-04-28",
+  "office": "W7MT USPFO ACTIVITY AL ARNG",
+  "sub": "Department of the Army",
+  "offers": "7",
+  "sol": "W912JA21R0007",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "SINGLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - TOTAL",
+  "ceiling": 7500000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2021-05-20",
+   "end_date": "2026-10-27",
+   "last_modified_date": "2026-04-15",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912J625DA003",
+  "signed": "2025-08-29",
+  "office": "W7M4 USPFO ACTIVITY HI ARNG",
+  "sub": "Department of the Army",
+  "offers": "15",
+  "sol": "W912J622R0001",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 40000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2025-08-29",
+   "end_date": "2031-02-28",
+   "last_modified_date": "2026-07-14",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912J625DA002",
+  "signed": "2025-08-29",
+  "office": "W7M4 USPFO ACTIVITY HI ARNG",
+  "sub": "Department of the Army",
+  "offers": "15",
+  "sol": "W912J622R0001",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - PARTIAL",
+  "ceiling": 40000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2025-08-29",
+   "end_date": "2031-02-28",
+   "last_modified_date": "2026-10-29",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912HY26DA016",
+  "signed": "2025-12-08",
+  "office": "W076 ENDIST GALVESTON",
+  "sub": "Department of the Army",
+  "offers": "31",
+  "sol": "W912HY23R3601",
+  "proc": "NEGOTIATED PROPOSAL/QUOTE",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 900000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2025-12-08",
+   "end_date": "2033-12-07",
+   "last_modified_date": "2026-07-28",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912HY26DA015",
+  "signed": "2025-12-08",
+  "office": "W076 ENDIST GALVESTON",
+  "sub": "Department of the Army",
+  "offers": "31",
+  "sol": "W912HY23R3601",
+  "proc": "NEGOTIATED PROPOSAL/QUOTE",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 900000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2025-12-08",
+   "end_date": "2033-12-07",
+   "last_modified_date": "2025-12-08",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912HV25D0015",
+  "signed": "2024-10-16",
+  "office": "W2SN ENDIST JAPAN",
+  "sub": "Department of the Army",
+  "offers": "22",
+  "sol": "W912HV24R0003",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 249000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2024-10-15",
+   "end_date": "2031-10-14",
+   "last_modified_date": "2025-12-05",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912HV25D0014",
+  "signed": "2024-10-16",
+  "office": "W2SN ENDIST JAPAN",
+  "sub": "Department of the Army",
+  "offers": "22",
+  "sol": "W912HV24R0003",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 249000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2024-10-15",
+   "end_date": "2031-10-14",
+   "last_modified_date": "2025-12-05",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912HP26DA004",
+  "signed": "2026-05-27",
+  "office": "W074 ENDIST CHARLESTON",
+  "sub": "Department of the Army",
+  "offers": "4",
+  "sol": "W912HP26RA014",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "SINGLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 150000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-05-28",
+   "end_date": "2035-05-28",
+   "last_modified_date": "2026-07-24",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912HP25DA010",
+  "signed": "2025-07-21",
+  "office": "W074 ENDIST CHARLESTON",
+  "sub": "Department of the Army",
+  "offers": "23",
+  "sol": "W912HP25RA014",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 99000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2025-07-21",
+   "end_date": "2030-07-21",
+   "last_modified_date": "2026-06-23",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912HN26DA015",
+  "signed": "2026-07-01",
+  "office": "W074 ENDIST SAVANNAH",
+  "sub": "Department of the Army",
+  "offers": "12",
+  "sol": "W912HN26RA001",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 49000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-07-01",
+   "end_date": "2031-06-30",
+   "last_modified_date": "2026-07-01",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912HN26DA013",
+  "signed": "2026-07-01",
+  "office": "W074 ENDIST SAVANNAH",
+  "sub": "Department of the Army",
+  "offers": "12",
+  "sol": "W912HN26RA001",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 49000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-07-01",
+   "end_date": "2031-06-30",
+   "last_modified_date": "2026-07-01",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912GB26DA046",
+  "signed": "2026-08-20",
+  "office": "W2SD ENDIST EUROPE",
+  "sub": "Department of the Army",
+  "offers": "12",
+  "sol": "W912GB26RA011",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 20000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-08-19",
+   "end_date": "2031-08-19",
+   "last_modified_date": "2026-08-20",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912GB26DA045",
+  "signed": "2026-08-20",
+  "office": "W2SD ENDIST EUROPE",
+  "sub": "Department of the Army",
+  "offers": "12",
+  "sol": "W912GB26RA011",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 20000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-08-20",
+   "end_date": "2031-08-19",
+   "last_modified_date": "2026-08-20",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912ES25DA005",
+  "signed": "2025-08-01",
+  "office": "W07V ENDIST ST PAUL",
+  "sub": "Department of the Army",
+  "offers": "9",
+  "sol": "W912ES24R0004",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 200000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2025-08-01",
+   "end_date": "2030-07-31",
+   "last_modified_date": "2026-05-28",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912ES25DA004",
+  "signed": "2025-07-22",
+  "office": "W07V ENDIST ST PAUL",
+  "sub": "Department of the Army",
+  "offers": "9",
+  "sol": "W912ES24R0004",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 200000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2025-08-01",
+   "end_date": "2030-07-31",
+   "last_modified_date": "2026-05-28",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912ER26DA011",
+  "signed": "2026-06-03",
+  "office": "W076 ENDIST MIDDLE EAS(PROVIS)",
+  "sub": "Department of the Army",
+  "offers": "2",
+  "sol": null,
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "SINGLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 9000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-06-03",
+   "end_date": "2031-06-02",
+   "last_modified_date": "2026-06-03",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912ER26DA009",
+  "signed": "2026-05-08",
+  "office": "W076 ENDIST MIDDLE EAS(PROVIS)",
+  "sub": "Department of the Army",
+  "offers": "1",
+  "sol": null,
+  "proc": "ONLY ONE SOURCE",
+  "multi": "SINGLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 48000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-05-15",
+   "end_date": "2031-05-14",
+   "last_modified_date": "2026-05-08",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912EQ26DA005",
+  "signed": "2025-11-12",
+  "office": "W07V ENDIST MEMPHIS",
+  "sub": "Department of the Army",
+  "offers": "16",
+  "sol": "W912EQ25R0001",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - TOTAL",
+  "ceiling": 25000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2025-11-17",
+   "end_date": "2030-11-18",
+   "last_modified_date": "2026-06-26",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912EQ26DA004",
+  "signed": "2025-11-12",
+  "office": "W07V ENDIST MEMPHIS",
+  "sub": "Department of the Army",
+  "offers": "16",
+  "sol": "W912EQ25R0001",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - TOTAL",
+  "ceiling": 25000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2025-11-17",
+   "end_date": "2030-11-18",
+   "last_modified_date": "2026-06-29",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912EP26DA007",
+  "signed": "2026-08-20",
+  "office": "W074 ENDIST JACKSNVLLE",
+  "sub": "Department of the Army",
+  "offers": "1",
+  "sol": "W912EP24R0019",
+  "proc": "ALTERNATIVE SOURCES",
+  "multi": "SINGLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - TOTAL",
+  "ceiling": 15000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-09-01",
+   "end_date": "2027-08-31",
+   "last_modified_date": "2026-08-20",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912EP25D0023",
+  "signed": "2025-07-15",
+  "office": "W074 ENDIST JACKSNVLLE",
+  "sub": "Department of the Army",
+  "offers": "16",
+  "sol": null,
+  "proc": "ALTERNATIVE SOURCES",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 20000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2025-07-15",
+   "end_date": "2030-07-14",
+   "last_modified_date": "2026-07-22",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912EK26DA010",
+  "signed": "2026-08-28",
+  "office": "W07V ENDIST ROCK ISLAND",
+  "sub": "Department of the Army",
+  "offers": "3",
+  "sol": null,
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "SINGLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 4500000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-08-28",
+   "end_date": "2031-08-27",
+   "last_modified_date": "2026-09-15",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912EK26DA004",
+  "signed": "2026-04-23",
+  "office": "W07V ENDIST ROCK ISLAND",
+  "sub": "Department of the Army",
+  "offers": "3",
+  "sol": "W912EK26RA005",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "SINGLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 85000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-04-23",
+   "end_date": "2036-04-22",
+   "last_modified_date": "2026-08-13",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912EF25D0001",
+  "signed": "2025-05-16",
+  "office": "US ARMY ENGINEER DISTRICT WALLA WAL",
+  "sub": "Department of the Army",
+  "offers": "6",
+  "sol": null,
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "SINGLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - TOTAL",
+  "ceiling": 7000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2025-04-21",
+   "end_date": "2030-04-27",
+   "last_modified_date": "2026-07-22",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912EF24D0004",
+  "signed": "2023-11-30",
+  "office": "US ARMY ENGINEER DISTRICT WALLA WAL",
+  "sub": "Department of the Army",
+  "offers": "2",
+  "sol": "W912EF22R0024",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "SINGLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 7000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2023-11-30",
+   "end_date": "2028-11-29",
+   "last_modified_date": "2026-07-22",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912EE26DA001",
+  "signed": "2025-12-22",
+  "office": "W07V ENDIST VICKSBURG",
+  "sub": "Department of the Army",
+  "offers": "1",
+  "sol": "W912EE25RA014",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "SINGLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - TOTAL",
+  "ceiling": 5000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2025-12-22",
+   "end_date": "2030-12-22",
+   "last_modified_date": "2026-07-15",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912EE25DA011",
+  "signed": "2025-09-08",
+  "office": "W07V ENDIST VICKSBURG",
+  "sub": "Department of the Army",
+  "offers": "3",
+  "sol": null,
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - TOTAL",
+  "ceiling": 15000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2025-09-30",
+   "end_date": "2030-09-29",
+   "last_modified_date": "2026-07-15",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912DY26DA015",
+  "signed": "2026-01-20",
+  "office": "W2V6 USA ENG SPT CTR HUNTSVIL",
+  "sub": "Department of the Army",
+  "offers": "7",
+  "sol": "W912DY25RA034",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 400000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-01-20",
+   "end_date": "2033-01-19",
+   "last_modified_date": "2026-07-24",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912DY26DA014",
+  "signed": "2026-01-20",
+  "office": "W2V6 USA ENG SPT CTR HUNTSVIL",
+  "sub": "Department of the Army",
+  "offers": "7",
+  "sol": "W912DY25RA034",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 400000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-01-20",
+   "end_date": "2033-01-19",
+   "last_modified_date": "2026-07-21",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912DW26DA023",
+  "signed": "2026-04-24",
+  "office": "W071 ENDIST SEATTLE",
+  "sub": "Department of the Army",
+  "offers": "7",
+  "sol": null,
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 20000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-04-24",
+   "end_date": "2031-04-24",
+   "last_modified_date": "2026-07-09",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912DW26DA022",
+  "signed": "2026-04-24",
+  "office": "W071 ENDIST SEATTLE",
+  "sub": "Department of the Army",
+  "offers": "7",
+  "sol": null,
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 20000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-04-24",
+   "end_date": "2031-04-24",
+   "last_modified_date": "2026-07-08",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912DS25DA012",
+  "signed": "2025-09-30",
+  "office": "W2SD ENDIST NEW YORK",
+  "sub": "Department of the Army",
+  "offers": "5",
+  "sol": null,
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - TOTAL",
+  "ceiling": 49900000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2025-10-01",
+   "end_date": "2030-09-30",
+   "last_modified_date": "2026-07-17",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912DS25DA011",
+  "signed": "2025-09-30",
+  "office": "W2SD ENDIST NEW YORK",
+  "sub": "Department of the Army",
+  "offers": "5",
+  "sol": null,
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - TOTAL",
+  "ceiling": 49900000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2025-10-01",
+   "end_date": "2030-09-30",
+   "last_modified_date": "2026-07-07",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912DR26DA022",
+  "signed": "2026-06-10",
+  "office": "W2SD ENDIST BALTIMORE",
+  "sub": "Department of the Army",
+  "offers": "63",
+  "sol": "W912DR25R0009",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - PARTIAL",
+  "ceiling": 500000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-07-31",
+   "end_date": "2031-07-30",
+   "last_modified_date": "2026-06-10",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912DR26DA021",
+  "signed": "2026-06-10",
+  "office": "W2SD ENDIST BALTIMORE",
+  "sub": "Department of the Army",
+  "offers": "63",
+  "sol": "W912DR25R0009",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - PARTIAL",
+  "ceiling": 500000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-07-31",
+   "end_date": "2031-07-30",
+   "last_modified_date": "2026-06-10",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912DQ26DA025",
+  "signed": "2026-08-07",
+  "office": "W071 ENDIST KANSAS CITY",
+  "sub": "Department of the Army",
+  "offers": "16",
+  "sol": "W912DQ26RA006",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 95000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-08-07",
+   "end_date": "2033-08-06",
+   "last_modified_date": "2026-08-07",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912DQ26DA024",
+  "signed": "2026-08-07",
+  "office": "W071 ENDIST KANSAS CITY",
+  "sub": "Department of the Army",
+  "offers": "16",
+  "sol": "W912DQ26RA006",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 95000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-08-07",
+   "end_date": "2033-08-06",
+   "last_modified_date": "2026-08-07",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912BV26DA004",
+  "signed": "2026-03-27",
+  "office": "W076 ENDIST TULSA",
+  "sub": "Department of the Army",
+  "offers": "2",
+  "sol": "W912BV24R0003",
+  "proc": "TWO STEP",
+  "multi": "SINGLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 5000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-03-27",
+   "end_date": "2031-03-26",
+   "last_modified_date": "2026-06-12",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912BV25D0011",
+  "signed": "2025-01-31",
+  "office": "W076 ENDIST TULSA",
+  "sub": "Department of the Army",
+  "offers": "40",
+  "sol": "W912BV24R0001",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 99000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2025-01-30",
+   "end_date": "2030-01-30",
+   "last_modified_date": "2026-06-22",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912BU26DA007",
+  "signed": "2025-12-29",
+  "office": "W2SD ENDIST PHILADELPHIA",
+  "sub": "Department of the Army",
+  "offers": "13",
+  "sol": null,
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 30000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2025-12-29",
+   "end_date": "2030-12-28",
+   "last_modified_date": "2026-07-16",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W912BU26DA006",
+  "signed": "2025-12-29",
+  "office": "W2SD ENDIST PHILADELPHIA",
+  "sub": "Department of the Army",
+  "offers": "13",
+  "sol": null,
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 30000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2025-12-29",
+   "end_date": "2030-12-28",
+   "last_modified_date": "2026-07-01",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W9128F26DA036",
+  "signed": "2026-07-24",
+  "office": "W071 ENDIST OMAHA",
+  "sub": "Department of the Army",
+  "offers": "1",
+  "sol": "W9128F26RA040",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "SINGLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 7500000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-08-01",
+   "end_date": "2031-07-31",
+   "last_modified_date": "2026-07-24",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W9128F26DA035",
+  "signed": "2026-07-24",
+  "office": "W071 ENDIST OMAHA",
+  "sub": "Department of the Army",
+  "offers": "6",
+  "sol": "W9128F26RA039",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - TOTAL",
+  "ceiling": 12500000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-08-01",
+   "end_date": "2031-07-31",
+   "last_modified_date": "2026-07-24",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W9128A26DA022",
+  "signed": "2026-08-13",
+  "office": "W2SN ENDIST HONOLULU",
+  "sub": "Department of the Army",
+  "offers": "7",
+  "sol": null,
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - TOTAL",
+  "ceiling": 9900000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-08-06",
+   "end_date": "2031-08-05",
+   "last_modified_date": "2026-08-13",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W9128A26DA021",
+  "signed": "2026-08-13",
+  "office": "W2SN ENDIST HONOLULU",
+  "sub": "Department of the Army",
+  "offers": "6",
+  "sol": null,
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - TOTAL",
+  "ceiling": 9900000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-08-06",
+   "end_date": "2031-08-05",
+   "last_modified_date": "2026-08-13",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W9127S25DA007",
+  "signed": "2025-09-02",
+  "office": "W076 ENDIST LITTLE ROCK",
+  "sub": "Department of the Army",
+  "offers": "6",
+  "sol": "W9127S25RA014",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - TOTAL",
+  "ceiling": 30000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2025-09-02",
+   "end_date": "2030-08-31",
+   "last_modified_date": "2026-07-21",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W9127S25DA006",
+  "signed": "2025-09-04",
+  "office": "W076 ENDIST LITTLE ROCK",
+  "sub": "Department of the Army",
+  "offers": "6",
+  "sol": "W9127S25RA014",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - TOTAL",
+  "ceiling": 30000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2025-09-04",
+   "end_date": "2030-08-31",
+   "last_modified_date": "2026-07-16",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W9127Q22D0001",
+  "signed": "2022-08-22",
+  "office": "W7NH USPFO ACTIVITY MS ARNG",
+  "sub": "Department of the Army",
+  "offers": "13",
+  "sol": "W9127Q19R0009",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "SINGLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - TOTAL",
+  "ceiling": 10000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2022-08-22",
+   "end_date": "2027-08-21",
+   "last_modified_date": "2025-10-01",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W9127N26DA001",
+  "signed": "2026-02-17",
+  "office": "W071 ENDIST PORTLAND",
+  "sub": "Department of the Army",
+  "offers": "6",
+  "sol": "W9127N24R0042",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "SINGLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 5000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-02-13",
+   "end_date": "2031-02-12",
+   "last_modified_date": "2026-07-08",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W9127N25DA010",
+  "signed": "2025-09-30",
+  "office": "W071 ENDIST PORTLAND",
+  "sub": "Department of the Army",
+  "offers": "5",
+  "sol": "W9127N22R0028",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 49000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2025-10-01",
+   "end_date": "2030-09-30",
+   "last_modified_date": "2026-07-28",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W9127826DA061",
+  "signed": "2026-05-15",
+  "office": "W074 ENDIST MOBILE",
+  "sub": "Department of the Army",
+  "offers": "46",
+  "sol": "W9127824R0015",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 499000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-05-15",
+   "end_date": "2031-05-14",
+   "last_modified_date": "2026-07-24",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W9127826DA060",
+  "signed": "2026-05-15",
+  "office": "W074 ENDIST MOBILE",
+  "sub": "Department of the Army",
+  "offers": "46",
+  "sol": "W9127824R0015",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 499000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-05-15",
+   "end_date": "2031-05-14",
+   "last_modified_date": "2026-07-24",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W9126G26DA016",
+  "signed": "2026-04-09",
+  "office": "W076 ENDIST FT WORTH",
+  "sub": "Department of the Army",
+  "offers": "10",
+  "sol": null,
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - TOTAL",
+  "ceiling": 90000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-04-09",
+   "end_date": "2031-04-08",
+   "last_modified_date": "2026-07-11",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W9126G26DA015",
+  "signed": "2026-04-09",
+  "office": "W076 ENDIST FT WORTH",
+  "sub": "Department of the Army",
+  "offers": "10",
+  "sol": null,
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - TOTAL",
+  "ceiling": 90000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-04-09",
+   "end_date": "2031-04-08",
+   "last_modified_date": "2026-07-09",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W9124V17DA001",
+  "signed": "2017-08-17",
+  "office": "W7NK USPFO ACTIVITY MT ARNG",
+  "sub": "Department of the Army",
+  "offers": "8",
+  "sol": "W9124V15R0004",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "SINGLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 5000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2017-09-01",
+   "end_date": "2023-02-20",
+   "last_modified_date": "2025-01-31",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W9124P25D0001",
+  "signed": "2025-09-24",
+  "office": "W6QK ACC-RSA",
+  "sub": "Department of the Army",
+  "offers": "2",
+  "sol": "W9124P24R0004",
+  "proc": "NEGOTIATED PROPOSAL/QUOTE",
+  "multi": "SINGLE AWARD",
+  "setAside": "8A COMPETED",
+  "ceiling": 600000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2025-09-30",
+   "end_date": "2031-03-29",
+   "last_modified_date": "2026-07-22",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W9124P20D0002",
+  "signed": "2019-12-20",
+  "office": "W6QK ACC-RSA",
+  "sub": "Department of the Army",
+  "offers": "2",
+  "sol": "W9124P19RA029",
+  "proc": "NEGOTIATED PROPOSAL/QUOTE",
+  "multi": "SINGLE AWARD",
+  "setAside": "8A COMPETED",
+  "ceiling": 700000001,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2019-12-20",
+   "end_date": "2025-10-19",
+   "last_modified_date": "2025-06-20",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W9124826DA029",
+  "signed": "2026-03-13",
+  "office": "W6QM MICC-FT CAMPBELL",
+  "sub": "Department of the Army",
+  "offers": "10",
+  "sol": "W9124826RA004",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - TOTAL",
+  "ceiling": 249500000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-04-01",
+   "end_date": "2036-07-31",
+   "last_modified_date": "2026-07-22",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W9124826DA028",
+  "signed": "2026-03-13",
+  "office": "W6QM MICC-FT CAMPBELL",
+  "sub": "Department of the Army",
+  "offers": "10",
+  "sol": "W9124826RA004",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - TOTAL",
+  "ceiling": 249500000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-04-01",
+   "end_date": "2036-07-31",
+   "last_modified_date": "2026-07-22",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W9123825DA015",
+  "signed": "2025-08-28",
+  "office": "W075 ENDIST SACRAMENTO",
+  "sub": "Department of the Army",
+  "offers": "7",
+  "sol": "W9123825R0009",
+  "proc": "TWO STEP",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 49990000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2025-08-28",
+   "end_date": "2030-08-27",
+   "last_modified_date": "2026-08-05",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W9123825DA014",
+  "signed": "2025-08-28",
+  "office": "W075 ENDIST SACRAMENTO",
+  "sub": "Department of the Army",
+  "offers": "7",
+  "sol": "W9123825R0009",
+  "proc": "TWO STEP",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 49990000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2025-08-28",
+   "end_date": "2030-08-27",
+   "last_modified_date": "2026-08-05",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W9123726DA007",
+  "signed": "2025-12-22",
+  "office": "W072 ENDIST HUNTINGTON",
+  "sub": "Department of the Army",
+  "offers": "3",
+  "sol": "W9123726RA004",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "SINGLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 49000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2025-12-31",
+   "end_date": "2030-12-30",
+   "last_modified_date": "2026-07-30",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W9123726DA006",
+  "signed": "2025-11-13",
+  "office": "W072 ENDIST HUNTINGTON",
+  "sub": "Department of the Army",
+  "offers": "3",
+  "sol": "W9123725RA001",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "SINGLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 90000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2025-11-13",
+   "end_date": "2030-11-12",
+   "last_modified_date": "2026-07-21",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W9123626DA003",
+  "signed": "2026-06-23",
+  "office": "W2SD ENDIST NORFOLK",
+  "sub": "Department of the Army",
+  "offers": "22",
+  "sol": null,
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - TOTAL",
+  "ceiling": 45000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-06-23",
+   "end_date": "2031-06-22",
+   "last_modified_date": "2026-06-23",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W9123626DA002",
+  "signed": "2026-06-23",
+  "office": "W2SD ENDIST NORFOLK",
+  "sub": "Department of the Army",
+  "offers": "22",
+  "sol": null,
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - TOTAL",
+  "ceiling": 45000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-06-23",
+   "end_date": "2031-06-22",
+   "last_modified_date": "2026-06-23",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W911XK22D0003",
+  "signed": "2021-12-20",
+  "office": "W072 ENDIST DETROIT",
+  "sub": "Department of the Army",
+  "offers": "9",
+  "sol": "W911XK20R0005",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 13750000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2021-12-20",
+   "end_date": "2027-06-19",
+   "last_modified_date": "2026-07-17",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W911XK22D0002",
+  "signed": "2021-12-20",
+  "office": "W072 ENDIST DETROIT",
+  "sub": "Department of the Army",
+  "offers": "9",
+  "sol": "W911XK20R0005",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 13750000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2021-12-20",
+   "end_date": "2027-06-19",
+   "last_modified_date": "2026-09-25",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W911WN22D5004",
+  "signed": "2022-03-01",
+  "office": "W072 ENDIST PITTSBURGH",
+  "sub": "Department of the Army",
+  "offers": "4",
+  "sol": "W911WN21R5000",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 7500000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2022-03-04",
+   "end_date": "2027-02-28",
+   "last_modified_date": "2026-07-21",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W911WN22D5003",
+  "signed": "2022-03-01",
+  "office": "W072 ENDIST PITTSBURGH",
+  "sub": "Department of the Army",
+  "offers": "4",
+  "sol": "W911WN21R5000",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 7500000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2022-03-04",
+   "end_date": "2027-02-28",
+   "last_modified_date": "2026-08-24",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W911SD21D0007",
+  "signed": "2021-04-27",
+  "office": "W6QM MICC-WEST POINT",
+  "sub": "Department of the Army",
+  "offers": "6",
+  "sol": "W911SD20R0062",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "SINGLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - TOTAL",
+  "ceiling": 1500000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2021-04-27",
+   "end_date": "2026-04-26",
+   "last_modified_date": "2024-06-24",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W911SD21D0006",
+  "signed": "2021-04-27",
+  "office": "W6QM MICC-WEST POINT",
+  "sub": "Department of the Army",
+  "offers": "6",
+  "sol": "W911SD20R0062",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "SINGLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - TOTAL",
+  "ceiling": 6500000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2021-04-27",
+   "end_date": "2026-04-26",
+   "last_modified_date": "2025-04-23",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W911SA25D2001",
+  "signed": "2024-10-08",
+  "office": "W6QM MICC FT MCCOY (RC)",
+  "sub": "Department of the Army",
+  "offers": "5",
+  "sol": "W911SA24R2011",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "SINGLE AWARD",
+  "setAside": "SERVICE DISABLED VETERAN OWNED SMALL BUSINESS SET-ASIDE",
+  "ceiling": 7000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2024-10-11",
+   "end_date": "2029-10-10",
+   "last_modified_date": "2025-07-15",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W911SA24D2024",
+  "signed": "2024-06-28",
+  "office": "W6QM MICC FT MCCOY (RC)",
+  "sub": "Department of the Army",
+  "offers": "4",
+  "sol": null,
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "SINGLE AWARD",
+  "setAside": "SERVICE DISABLED VETERAN OWNED SMALL BUSINESS SET-ASIDE",
+  "ceiling": 7000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2024-07-01",
+   "end_date": "2029-06-30",
+   "last_modified_date": "2026-08-28",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W911KB26DA001",
+  "signed": "2026-08-27",
+  "office": "W2SN ENDIST ALASKA",
+  "sub": "Department of the Army",
+  "offers": "5",
+  "sol": "W911KB26RA027",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "SINGLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - TOTAL",
+  "ceiling": 4000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2026-08-27",
+   "end_date": "2031-08-26",
+   "last_modified_date": "2026-08-27",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W911KB25DA001",
+  "signed": "2025-03-07",
+  "office": "W2SN ENDIST ALASKA",
+  "sub": "Department of the Army",
+  "offers": "2",
+  "sol": "W911KB25R0021",
+  "proc": "NEGOTIATED PROPOSAL/QUOTE",
+  "multi": "SINGLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - TOTAL",
+  "ceiling": 25000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2025-03-06",
+   "end_date": "2030-03-05",
+   "last_modified_date": "2025-10-09",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W901UZ21D0001",
+  "signed": "2021-03-04",
+  "office": "W7NT USPFO ACTIVITY NDANG 119",
+  "sub": "Department of the Army",
+  "offers": "1",
+  "sol": "W901UZ21R0001",
+  "proc": "ARCHITECT-ENGINEER FAR 6.102",
+  "multi": "SINGLE AWARD",
+  "setAside": "SMALL BUSINESS SET ASIDE - TOTAL",
+  "ceiling": 5000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2021-03-01",
+   "end_date": "2026-09-03",
+   "last_modified_date": "2026-05-15",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W5J9JE24D0007",
+  "signed": "2024-07-10",
+  "office": "W076 ENDIST MIDDLE EAS(PROVIS)",
+  "sub": "Department of the Army",
+  "offers": "33",
+  "sol": "W5J9JE23R0004",
+  "proc": "TWO STEP",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 45000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2024-07-10",
+   "end_date": "2030-01-10",
+   "last_modified_date": "2026-07-02",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W5J9JE24D0006",
+  "signed": "2024-07-10",
+  "office": "W076 ENDIST MIDDLE EAS(PROVIS)",
+  "sub": "Department of the Army",
+  "offers": "33",
+  "sol": "W5J9JE23R0004",
+  "proc": "TWO STEP",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 45000000,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2024-07-10",
+   "end_date": "2030-01-10",
+   "last_modified_date": "2026-07-02",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W58RGZ24D0038",
+  "signed": "2024-03-28",
+  "office": "W6QK ACC-RSA",
+  "sub": "Department of the Army",
+  "offers": "1",
+  "sol": "W58RGZ23R0096",
+  "proc": "ONLY ONE SOURCE",
+  "multi": "SINGLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 561461733,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2024-03-28",
+   "end_date": "2029-03-27",
+   "last_modified_date": "2026-06-03",
+   "potential_end_date": null
+  },
+  "parent": null
+ },
+ {
+  "id": "W58RGZ07D0188",
+  "signed": "2007-04-26",
+  "office": "DCMA OHIO RIVER VALLEY",
+  "sub": "Defense Contract Management Agency",
+  "offers": "1",
+  "sol": null,
+  "proc": "ONLY ONE SOURCE",
+  "multi": "MULTIPLE AWARD",
+  "setAside": "NO SET ASIDE USED.",
+  "ceiling": 0,
+  "obligated": 0,
+  "pop": {
+   "start_date": "2007-04-26",
+   "end_date": "2010-06-30",
+   "last_modified_date": "2024-11-12",
+   "potential_end_date": null
+  },
+  "parent": null
+ }
+]
