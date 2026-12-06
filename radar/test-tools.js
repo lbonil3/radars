@@ -29,6 +29,48 @@ assert.strictEqual(G.assess(rec({ due: '2026-11-01' }), { today: TODAY }).verdic
 assert.strictEqual(G.assess(rec({ stage: 'forecast', due: null }), { today: TODAY, fit: fitHi }).verdict.id, 'track');
 a = G.assess(rec(), { today: TODAY, fit: { score: 50, reasons: ['x'] } });
 assert.ok(a.rows.some((x) => /competitors are unknown/.test(x.text)) && a.rows.some((x) => /Upload your past projects/.test(x.text)), 'unknowns are said, not guessed');
+// ---- competition comes from the Intel room's evidence, strongest first
+{
+  const bidders = [{ firm: 'Alpha Engineers', won: 4, tries: 5 }, { firm: 'Beta Group', won: 2, tries: 6 }, { firm: 'Gamma', won: 0, tries: 3 }];
+  const txdot = (o) => Object.assign({ kind: 'txdot', n: 5, typical: 15, typicalWon: 1, bidders: bidders, scope: { label: 'PS&E statewide', proxy: false } }, o);
+  const open = { today: TODAY, core: true, typeLabel: 'Roads & bridges', client: 'TxDOT' };
+  // TxDOT's own results: many firms for one contract is long odds; few firms is good odds
+  a = G.assess(rec(), Object.assign({}, open, { intel: txdot() }));
+  assert.ok(a.rows.some((x) => x.tone === 'minus' && /typically drew 15 firms for 1 contract: long odds/.test(x.text)));
+  assert.strictEqual(a.competitors.basis, 'txdot'); assert.deepStrictEqual(a.competitors.firms[0], { firm: 'Alpha Engineers', wins: 4 });
+  a = G.assess(rec(), Object.assign({}, open, { intel: txdot({ typical: 3, typicalWon: 2 }) }));
+  assert.ok(a.rows.some((x) => x.tone === 'plus' && /good odds/.test(x.text)));
+  assert.strictEqual(a.verdict.id, 'go', 'time to respond, core work and good odds: lean go without any uploaded projects');
+  a = G.assess(rec(), Object.assign({}, open, { intel: txdot({ n: 2 }) }));
+  assert.ok(a.rows.some((x) => x.tone === 'info' && /thin evidence/.test(x.text)));
+  // your firm's own record in those results
+  a = G.assess(rec(), Object.assign({}, open, { intel: txdot({ you: { inData: true, tries: 4, won: 2 } }) }));
+  assert.ok(a.rows.some((x) => x.tone === 'plus' && /Your firm won 2 of the 4/.test(x.text)));
+  // another Texas client: TxDOT results are a comparison only, never scored
+  const proxy = txdot({ scope: { label: 'roadway & bridge design statewide', proxy: true, client: 'City of McKinney' } });
+  a = G.assess(rec(), Object.assign({}, open, { client: 'City of McKinney', intel: proxy }));
+  const row = a.rows.find((x) => /For comparison/.test(x.text));
+  assert.ok(row && row.tone === 'info' && /No award history for City of McKinney/.test(row.text) && /typically draw 15 firms for 1 contract/.test(row.text));
+  assert.ok(!a.rows.some((x) => /competitors are unknown/.test(x.text)), 'the checklist no longer says unknown while the Intel room lists firms');
+  assert.strictEqual(a.competitors.basis, 'proxy');
+  a = G.assess(rec(), Object.assign({}, open, { client: 'Client not named on BidNet', clientUnknown: true, intel: proxy }));
+  assert.ok(a.rows.some((x) => /BidNet does not name the client/.test(x.text)) && !a.rows.some((x) => /Client not named on BidNet in the data/.test(x.text)));
+  // the client's own award records win over TxDOT evidence
+  const local = (winners, newAwards) => ({ client: 'Harris County', scope: ['Flood Control', 'drainage & flood'], n: 40, newAwards: newAwards, from: '2021-03-09', winners: winners });
+  a = G.assess(rec(), Object.assign({}, open, { intel: Object.assign({}, proxy, { local: local([{ firm: 'A', awards: 3 }, { firm: 'B', awards: 3 }, { firm: 'C', awards: 2 }, { firm: 'D', awards: 0, amend: 4 }], 8) }) }));
+  assert.ok(a.rows.some((x) => x.tone === 'plus' && /Harris County \(Flood Control, drainage & flood\) spread 8 awards across 3 firms since 2021/.test(x.text)), 'firms with amendments only are not counted as winners');
+  assert.strictEqual(a.competitors.basis, 'local'); assert.strictEqual(a.competitors.firms.length, 3);
+  a = G.assess(rec(), Object.assign({}, open, { intel: Object.assign({}, proxy, { local: local([{ firm: 'A', awards: 5 }, { firm: 'B', awards: 1 }], 6) }) }));
+  assert.ok(a.rows.some((x) => x.tone === 'minus' && /A won 5 of 6 awards at Harris County/.test(x.text)));
+  a = G.assess(rec(), Object.assign({}, open, { intel: Object.assign({}, proxy, { local: Object.assign(local([{ firm: 'A', awards: 3 }, { firm: 'B', awards: 3 }], 6), { you: { firm: 'B', awards: 3 } }) }) }));
+  assert.ok(a.rows.some((x) => /Your firm has 3 awards at Harris County/.test(x.text)));
+  a = G.assess(rec(), Object.assign({}, open, { intel: { kind: 'none', n: 0, note: 'TxDOT Aviation hires consultants outside the PEPS process, so TxDOT selection results do not cover it.' } }));
+  assert.ok(a.rows.some((x) => /outside the PEPS process.* Competitors are unknown\./.test(x.text)));
+  assert.ok(G.assess(rec({ due: '2031-02-28' }), open).rows.some((x) => /Open all year/.test(x.text)));
+  // kind of work
+  assert.ok(G.assess(rec(), open).rows.some((x) => x.tone === 'plus' && /Core civil work: roads & bridges/.test(x.text)));
+  assert.ok(G.assess(rec(), { today: TODAY, core: false, typeLabel: 'Inspection (CEI)' }).rows.some((x) => x.tone === 'info' && /Outside core civil work/.test(x.text)));
+}
 assert.strictEqual(G.decisionOf({ verdict: { id: 'go' } }), 'Go'); assert.strictEqual(G.decisionOf({ verdict: { id: 'maybe' } }), 'Undecided');
 
 // ---- pasting projects

@@ -25,7 +25,49 @@
     return { kind: 'none', text: 'Not stated by the source.' };
   }
 
-  /** o: { today, fit: {score, reasons}, profile: {feeMin, feeMax}, winners: forAgency() result or null, related: [projects] or null (null = no list yet) } */
+  function plural(n, one, many) { return n + ' ' + (n === 1 ? one : (many || one + 's')); }
+  function top5(list, wins) { return list.slice(0, 5).map(function (f) { return { firm: f.firm, wins: wins(f) }; }); }
+
+  /** Competition, from the Intel room's evidence (o.intel = RadarIntel.forItem()) and past federal awards (o.winners).
+      Strongest evidence first: the client's own award records, TxDOT's own selection results, then TxDOT results as a
+      comparison for another Texas client (never scored), then federal awards. Returns the row to add and the firms to list. */
+  function competition(o) {
+    var x = o.intel || null, w = o.winners || null;
+    var client = o.clientUnknown ? '' : (o.client || '');
+    var L = x && x.local && x.local.n && x.local.winners && x.local.winners.length ? x.local : null;
+    var T = x && x.kind === 'txdot' && x.n && x.bidders && x.bidders.length ? x : null;
+    var field = T ? plural(T.typical, 'firm') + ' for ' + plural(T.typicalWon, 'contract') : '';
+    if (L) {
+      var won = L.winners.filter(function (f) { return f.awards > 0; }), na = L.newAwards || 0, lead = won[0];
+      var where = L.client + (L.scope && L.scope.length ? ' (' + L.scope.join(', ') + ')' : ''), yr = String(L.from || '').slice(0, 4);
+      var comp = { basis: 'local', scope: where, firms: top5(won, function (f) { return f.awards; }) };
+      if (!lead || na < 3) return { tone: 'info', pts: 0, comp: lead ? comp : null, text: 'Only ' + plural(na, 'new award') + ' at ' + where + ' in the data: too few to read a pattern.' };
+      if (lead.awards / na >= 0.5) return { tone: 'minus', pts: -1, comp: comp, text: lead.firm + ' won ' + lead.awards + ' of ' + na + ' awards at ' + where + (yr ? ' since ' + yr : '') + ': a likely incumbent.' };
+      return { tone: 'plus', pts: 1, comp: comp, text: where + ' spread ' + na + ' awards across ' + plural(won.length, 'firm') + (yr ? ' since ' + yr : '') + ', and the top firm won ' + lead.awards + ': an open field.' };
+    }
+    if (T && !T.scope.proxy) {
+      var tc = { basis: 'txdot', scope: 'TxDOT ' + T.scope.label, firms: top5(T.bidders, function (f) { return f.won; }) };
+      if (T.n < 3) return { tone: 'info', pts: 0, comp: tc, text: 'Only ' + plural(T.n, 'TxDOT selection result') + ' for ' + T.scope.label + ': thin evidence on who competes.' };
+      var odds = T.typical ? T.typicalWon / T.typical : 0, txt = 'TxDOT\'s last ' + T.n + ' selections for ' + T.scope.label + ' typically drew ' + field;
+      if (odds >= 1 / 3) return { tone: 'plus', pts: 1, comp: tc, text: txt + ': good odds.' };
+      if (odds <= 1 / 8) return { tone: 'minus', pts: -1, comp: tc, text: txt + ': long odds.' };
+      return { tone: 'info', pts: 0, comp: tc, text: txt + '.' };
+    }
+    if (w && w.firms && w.firms.length) {
+      var top = w.firms[0], share = w.awards ? top.wins / w.awards : 0, wc = { basis: 'awards', scope: w.scope, firms: w.firms };
+      if (w.awards >= 3 && share >= 0.5) return { tone: 'minus', pts: -1, comp: wc, text: top.firm + ' won ' + top.wins + ' of ' + w.awards + ' past awards here: a likely incumbent.' };
+      if (w.awards >= 3) return { tone: 'plus', pts: 1, comp: wc, text: 'Past awards here are spread across firms (' + w.awards + ' awards, top firm ' + top.wins + '): an open field.' };
+      return { tone: 'info', pts: 0, comp: wc, text: 'Only ' + plural(w.awards, 'past award') + ' here in the data.' };
+    }
+    var none = o.clientUnknown ? 'BidNet does not name the client, so its award history cannot be checked' : 'No award history for ' + (client || 'this client') + ' in the data';
+    if (T) return { tone: 'info', pts: 0, comp: { basis: 'proxy', scope: 'TxDOT ' + T.scope.label, firms: top5(T.bidders, function (f) { return f.won; }) },
+      text: none + '. For comparison, TxDOT selections for ' + T.scope.label + ' typically draw ' + field + '. The Intel room lists who.' };
+    if (x && x.note) return { tone: 'info', pts: 0, comp: null, text: x.note + ' Competitors are unknown.' };
+    return { tone: 'info', pts: 0, comp: null, text: none + ', so competitors are unknown.' };
+  }
+
+  /** o: { today, fit: {score, reasons}, profile: {feeMin, feeMax}, winners: forAgency() result or null, related: [projects] or null (null = no list yet),
+          intel: RadarIntel.forItem() result or null, core: true/false, typeLabel, client, clientUnknown } */
   function assess(r, o) {
     o = o || {};
     var pts = 0, rows = [], stop = null, track = false;
@@ -42,6 +84,7 @@
       else if (cd.days < 0) stop = 'The response date has passed.';
       else if (cd.days <= 4) add('minus', 'Only ' + (cd.days === 0 ? 'today' : cd.days === 1 ? '1 day' : cd.days + ' days') + ' to respond.', -2);
       else if (cd.days <= 10) add('minus', 'Tight: ' + cd.days + ' days to respond.', -1);
+      else if (cd.days > 365) add('plus', 'Open all year: no deadline pressure.', 1);
       else add('plus', cd.days + ' days to prepare a response.', 1);
     }
 
@@ -50,6 +93,12 @@
       if (o.fit.score >= 70) add('plus', 'Strong fit for your firm (' + o.fit.score + '/100): ' + o.fit.reasons.slice(0, 2).join(', ') + '.', 2);
       else if (o.fit.score >= 45) add('plus', 'Partial fit (' + o.fit.score + '/100): ' + o.fit.reasons.slice(0, 2).join(', ') + '.', 1);
       else add('minus', 'Weak fit (' + o.fit.score + '/100): ' + o.fit.reasons.slice(0, 2).join(', ') + '.', -2);
+    }
+
+    // kind of work: this radar is set up for core civil work (drainage, water, roads, general engineering)
+    if (!o.fit && !stop && o.typeLabel) {
+      if (o.core) add('plus', 'Core civil work: ' + o.typeLabel.toLowerCase() + '.', 1);
+      else add('info', 'Outside core civil work: ' + o.typeLabel.toLowerCase() + '.');
     }
 
     // fee
@@ -61,15 +110,15 @@
     } else if (fee.kind === 'estimate') add('info', 'Fee not stated; the estimate below is a rule of thumb only.');
     else add('info', 'Fee not stated.');
 
-    // competition, from past awards in the snapshot
-    var w = o.winners, comp = null;
-    if (w && w.firms && w.firms.length) {
-      var top = w.firms[0], share = w.awards ? top.wins / w.awards : 0;
-      comp = w;
-      if (w.awards >= 3 && share >= 0.5) add('minus', top.firm + ' won ' + top.wins + ' of ' + w.awards + ' past awards here: a likely incumbent.', -1);
-      else if (w.awards >= 3) add('plus', 'Past awards here are spread across firms (' + w.awards + ' awards, top firm ' + top.wins + '): an open field.', 1);
-      else add('info', 'Only ' + w.awards + ' past award' + (w.awards === 1 ? '' : 's') + ' here in the data.');
-    } else add('info', 'No past awards for this agency in the data, so competitors are unknown.');
+    // competition: the same evidence the Intel room shows
+    var c = competition(o), comp = c.comp;
+    add(c.tone, c.text, c.pts);
+    // your own record in that evidence (your firm's name comes from Settings)
+    var you = o.intel && o.intel.kind === 'txdot' && !o.intel.scope.proxy ? o.intel.you : null;
+    if (you && you.inData && !you.notHere && you.won > 0) add('plus', 'Your firm won ' + you.won + ' of the ' + you.tries + ' it went after in these TxDOT results.', 1);
+    else if (you && you.inData && !you.notHere && you.tries > 0) add('info', 'Your firm went after ' + you.tries + ' of these at TxDOT and has not won one yet.');
+    var here = o.intel && o.intel.local && o.intel.local.you;
+    if (here && here.awards > 0) add('plus', 'Your firm has ' + plural(here.awards, 'award') + ' at ' + o.intel.local.client + ' in these records: they know you.', 1);
 
     // your past projects
     if (o.related === null || o.related === undefined) add('info', 'Upload your past projects to check experience.');

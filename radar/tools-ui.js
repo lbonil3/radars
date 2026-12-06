@@ -13,6 +13,8 @@
 
   // ---------- go / no-go panel (inside the detail sheet) ----------
   var ICON = { plus: '✓', minus: '✕', info: '•' };
+  // what the number after each firm counts, by where the evidence comes from
+  var COMP_BASIS = { local: 'awards at', txdot: 'wins on', proxy: 'wins on (not this client\'s records)', awards: 'past winners at' };
   function gonogoHtml(r, o) {
     var a = G.assess(r, Object.assign({ related: related(r) }, o));
     var comp = a.competitors;
@@ -22,8 +24,8 @@
       '<ul class="gngrows">' + a.rows.map(function (x) { return '<li class="t-' + x.tone + '"><i aria-hidden="true">' + ICON[x.tone] + '</i>' + esc(x.text) + '</li>'; }).join('') + '</ul>' +
       '<dl class="facts gngfacts"><dt>Scope</dt><dd>' + esc(a.scope) + '</dd>' +
       '<dt>Fee</dt><dd' + (a.fee.kind === 'estimate' ? ' class="est"' : '') + '>' + esc(a.fee.text) + '</dd>' +
-      '<dt>Likely competitors</dt><dd>' + (comp ? esc(comp.firms.map(function (f) { return f.firm + ' (' + f.wins + ')'; }).join(', ')) + ' <span class="hint">past winners at ' + esc(comp.scope) + '</span>' : 'Unknown: no award history for this agency in the data.') + '</dd></dl>' +
-      '<p class="hint">A checklist built from the listing, your My firm settings, your past projects and past awards. Not a prediction.</p></section>';
+      '<dt>Likely competitors</dt><dd>' + (comp ? esc(comp.firms.map(function (f) { return f.firm + ' (' + f.wins + ')'; }).join(', ')) + ' <span class="hint">' + esc(COMP_BASIS[comp.basis] || COMP_BASIS.awards) + ' ' + esc(comp.scope) + '</span>' : 'Unknown: no award history for this client in the data.') + '</dd></dl>' +
+      '<p class="hint">A checklist built from the listing, the Intel room\'s selection and award records, your firm settings and your past projects. Not a prediction.</p></section>';
   }
 
   // ---------- shared sheet frame (styled by shared/design.css .fitsheet) ----------

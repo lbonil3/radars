@@ -258,6 +258,7 @@
     var due = it.due ? '<div class="bigdue ' + (cd <= 2 ? 'hot' : cd <= 7 ? 'warm' : '') + '"><b>' + (cd === 0 ? 'Due today' : cd === 1 ? 'Due tomorrow' : cd > 365 ? 'Open all year' : cd !== null && cd >= 0 ? cd + ' days left' : 'Deadline passed') + '</b><span>' + esc(fmtDate(it.due)) + (it.dateLabel ? ' · ' + esc(it.dateLabel) : '') + '</span></div>'
       : it.date ? '<div class="bigdue"><b>' + esc(/wave|est/i.test(it.dateLabel) && /-01$/.test(it.date) ? P.monthLabel(it.date) : fmtDate(it.date)) + '</b><span>' + esc(it.dateLabel || 'Expected') + '</span></div>' : '';
     var comp = S.comp && S.comp.size ? S.comp.forAgency(raw.agency || it.agency, raw.subagency || '', 3) : null;
+    var intel = intelFor(it);   // one read of the evidence, used by the Intel room and by the go / no-go checklist
     var stat = [['Undecided', 'Save'], ['Go', 'Pursue'], ['No-go', 'Pass']].map(function (s) { return '<button type="button" class="seg1' + (cur === s[0] ? ' on' : '') + '" data-dec="' + s[0] + '" aria-pressed="' + (cur === s[0]) + '">' + s[1] + '</button>'; }).join('');
     $('sheetBody').innerHTML =
       '<div class="shead"><span class="tag type" style="--tc:' + (TYPE_COLOR[it.type] || '#888') + '"><i></i>' + esc(it.typeLabel) + '</span><button type="button" class="btn small" data-close>Close</button></div>' +
@@ -272,19 +273,22 @@
       (it.detail && it.detail !== it.title ? '<dt>What it is</dt><dd>' + esc(F.clip(it.detail, 600)) + '</dd>' : '') +
       (it.why ? '<dt>Why it\'s here</dt><dd>' + esc(it.why) + '</dd>' : '') +
       '<dt>Posted on</dt><dd>' + it.links.map(function (l) { return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + '</a>'; }).join('<br>') + (it.links.length > 1 ? '<br><span class="hint">The same bid on ' + it.links.length + ' sites, shown once.</span>' : '') + '</dd></dl>' +
-      intelHtml(it) +
+      intelHtml(it, intel) +
       '<section class="notes"><h3>Your notes</h3><label>Next step<input id="capNext" maxlength="500" value="' + esc(cap.next) + '" placeholder="Call the PM, find a survey sub…"></label>' +
       '<label>Notes<textarea id="capNotes" rows="3" maxlength="5000" placeholder="Contacts, incumbent, teaming…">' + esc(cap.notes) + '</textarea></label>' +
       '<div class="nrow"><span class="hint" id="capMsg">' + (window.RadarSync && window.RadarSync.status().on ? 'Synced to your other devices.' : 'Saved on this device.') + '</span><button type="button" class="btn small" data-savenotes="' + esc(it.id) + '">Save notes</button></div></section>' +
-      '<details class="tools"><summary>Go / no-go checklist</summary>' + (TOOLS ? TOOLS.gonogoHtml(r, { today: S.today, winners: comp }) : '') + '</details>' +
+      '<details class="tools"><summary>Go / no-go checklist</summary>' + (TOOLS ? TOOLS.gonogoHtml(r, { today: S.today, winners: comp, intel: intel, core: it.core, typeLabel: it.typeLabel, client: it.agency, clientUnknown: !!it.clientUnknown }) : '') + '</details>' +
       '<div class="sacts"><button type="button" class="btn" data-draft="' + esc(it.id) + '">Draft a qualifications letter</button></div>';
     $('sheet').hidden = false; $('sheet').setAttribute('data-id', it.id); document.body.classList.add('sheet-open');
     try { history.replaceState(null, '', '#' + encodeURIComponent(it.id)); } catch (e) { /* file:// */ }
   }
-  function intelHtml(it) {
-    if (!INTEL_UI || !S.intel) return '';
+  function intelFor(it) {
+    if (!S.intel) return null;
     var firm = window.RadarFirm ? window.RadarFirm.load(store).firm : '';
-    var x = S.intel.forItem(it, { firmName: firm, comp: S.comp && S.comp.size ? S.comp : null });
+    return S.intel.forItem(it, { firmName: firm, comp: S.comp && S.comp.size ? S.comp : null });
+  }
+  function intelHtml(it, x) {
+    if (!INTEL_UI || !x) return '';
     return INTEL_UI.html(x, { noticeUrl: (it.links[0] || {}).url, agency: it.clientUnknown ? '' : it.agency, clientUnknown: !!it.clientUnknown });
   }
   function closeSheets() {
