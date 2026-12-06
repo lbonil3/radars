@@ -1,10 +1,9 @@
-== build-local-awards 07:01:33
-local awards: hc 1657, hou 206, dal 259, fw 451, aus 130, mck 105, rr 91, gal 66, ntmwd 83, mwrd 31, mmsd 114, clt 81, phx 216, cmh 180, kc 42, pit 35, bro 50, pin 51, orl 122, clark 208 (kept) 
-  Clark County, Nevada: fetch failed
-== exit 0 07:08:34
-== build-federal-awards 07:08:34
-federal awards: 8538 read, 1052 kept for 10 sub-agencies; 500 award records asked, 997 known
-== exit 0 07:11:42
-== build-state-awards 07:11:42
+== build-local-awards 07:22:33
+local awards: hc 1657, hou 206, dal 259 (127 changed items read), fw 449 (0 changed items read), aus 129 (22 changed items read), mck 101 (25 changed items read), rr 91 (3 changed items read), gal 66 (35 changed items read), ntmwd 84, mwrd 29 (5 changed items read), mmsd 112, clt 80, phx 216, cmh 177 (59 changed items read), kc 41 (35 changed items read), pit 35 (21 changed items read), bro 50 (33 changed items read), pin 51 (13 changed items read), orl 122 (55 changed items read), clark 202 
+== exit 0 07:29:30
+== build-federal-awards 07:29:30
+federal awards: 8538 read, 1052 kept for 10 sub-agencies; 55 award records asked, 1052 known
+== exit 0 07:30:19
+== build-state-awards 07:30:19
 state awards: dc 243, txavn 36, cdot 40, ladotd 265 
-== exit 0 07:14:31
+== exit 0 07:30:28
