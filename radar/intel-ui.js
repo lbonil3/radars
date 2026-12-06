@@ -75,35 +75,51 @@
   }
 
   function money(v) { return v >= 1e6 ? '$' + (v / 1e6).toFixed(v >= 1e7 ? 0 : 1) + 'M' : v >= 1e3 ? '$' + Math.round(v / 1e3) + 'K' : '$' + Math.round(v); }
-  var KIND = { award: 'Awarded', selected: 'Selected to negotiate', amendment: 'Amendment', renewal: 'Renewal', task: 'Task order' };
+  var KIND = { award: 'Awarded', selected: 'Selected to negotiate', amendment: 'Amendment', renewal: 'Renewal', task: 'Task order', short: 'Short list' };
 
-  // the client's own approvals: who wins there, and the latest items with links
+  // the client's own award records: who wins there, and the latest items with links
   function localBlock(L) {
-    var span = L.from && L.to ? fmtDate(L.from) + ' to ' + fmtDate(L.to) : '';
-    if (!L.n) return '<h4>Who wins at ' + esc(L.client) + '</h4><p class="ibasis">No engineering-type approvals by ' + esc(L.client) + ' ' + esc(L.court) + ' in the data yet.</p>';
+    var span = L.from && L.to ? fmtDate(L.from) + ' to ' + fmtDate(L.to) : '', unit = L.unit || ((L.court ? L.court + ' ' : '') + 'approval');
+    var srcName = (L.source && L.source.name) || L.court || L.client;
+    if (!L.n) return '<h4>Who wins at ' + esc(L.client) + '</h4><p class="ibasis">' + esc(srcName) + ' is read every day, and it holds no engineering-type ' + esc(unit) + ' for ' + esc(L.client) + ' yet.</p>';
     var top = L.winners.slice(0, 8), max = Math.max.apply(null, top.map(function (w) { return w.awards + w.amend; }).concat([1]));
+    var lists = L.fieldN || 0, amend = L.n - L.newAwards - (L.shortLists || 0);
+    var cells = ['<div><b>' + L.newAwards + '</b><span>new awards or selections</span></div>'];
+    if (amend > 0) cells.push('<div><b>' + amend + '</b><span>amendments and renewals</span></div>');
+    cells.push('<div><b>' + L.winners.length + '</b><span>different winning firms</span></div>');
+    if (L.offers) cells.push('<div><b>' + L.offers.typical + '</b><span>firms typically submitted (' + plural(L.offers.n, 'record states', 'records state') + ' it)</span></div>');
+    else if (lists) cells.push('<div><b>' + lists + '</b><span>' + (lists === 1 ? 'record lists' : 'records list') + ' the firms that competed</span></div>');
+    var field = (L.field || []).slice(0, 10);
     return '<h4>Who wins at ' + esc(L.client) + '</h4>' +
-      '<p class="ibasis">From <b>' + plural(L.n, esc(L.court) + ' approval') + '</b>' + (L.scope.length ? ' for <b>' + esc(L.scope.join(', ')) + '</b>' : ' for engineering-type work') + ', ' + esc(span) + '.' +
-      (L.wide ? ' Fewer than 3 matched this kind of work, so this is all of the client\'s engineering approvals.' : '') + ' These records name the winner only.</p>' +
-      '<div class="istats"><div><b>' + L.newAwards + '</b><span>new awards or selections</span></div><div><b>' + (L.n - L.newAwards) + '</b><span>amendments and renewals</span></div><div><b>' + L.winners.length + '</b><span>different firms</span></div></div>' +
-      '<ol class="clist">' + top.map(function (w) {
+      '<p class="ibasis">From <b>' + plural(L.n, esc(unit)) + '</b>' + (L.scope.length ? ' for <b>' + esc(L.scope.join(', ')) + '</b>' : ' for engineering-type work') + (span ? ', ' + esc(span) : '') + '.' +
+      (L.wide ? ' Fewer than 3 matched this kind of work, so this is all of the client\'s engineering ' + esc(unit) + 's.' : '') +
+      (lists ? ' ' + (lists === L.n ? 'They' : lists + ' of them') + ' also list the firms that competed.' : ' These records name the winner only.') + '</p>' +
+      '<div class="istats' + (cells.length === 4 ? ' four' : cells.length === 2 ? ' two' : '') + '">' + cells.join('') + '</div>' +
+      (top.length ? '<ol class="clist">' + top.map(function (w) {
         return '<li class="crow"><div class="cname"><b>' + esc(short(w.firm)) + '</b>' + (w.txdot ? '<span class="chip" title="Times this firm was selected as prime in TxDOT results since FY2022">TxDOT prime ' + w.txdot + '</span>' : '') + '</div>' +
           '<div class="cbar"><i style="width:' + Math.round((w.awards + w.amend) / max * 100) + '%"></i><b style="width:' + Math.round(w.awards / max * 100) + '%"></b></div>' +
           '<div class="cnum">' + (w.awards ? '<b>' + plural(w.awards, 'award') + '</b>' + (w.amend ? ' + ' + w.amend + ' amend.' : '') : plural(w.amend, 'amendment')) + (w.total ? '<br>' + money(w.total) + ' stated' : '') + '</div></li>';
       }).join('') + '</ol>' +
-      '<p class="hint">Dark bar: new awards or selections. Light: amendments and renewals of existing contracts. Dollar figures are the amounts stated on single-firm items.</p>' +
-      '<details class="imore"><summary>Latest ' + plural(L.recent.length, 'approval') + '</summary><ul class="docs">' + L.recent.map(function (a) {
-        return '<li><a href="' + esc(a.url) + '" target="_blank" rel="noopener">' + esc(fmtDate(a.date)) + ' · ' + esc(KIND[a.kind] || a.kind) + '</a> <b>' + esc(a.firms.map(short).join(', ')) + '</b>' + (a.amount ? ' <span class="hint">' + money(a.amount) + '</span>' : '') + '<br><span class="hint">' + esc(String(a.title).slice(0, 180)) + '</span></li>';
-      }).join('') + '</ul><p class="hint">Source: ' + esc((L.source && L.source.name) || L.court) + ', read daily. Firm names as written in each item.</p></details>';
+      '<p class="hint">Dark bar: new awards or selections.' + (amend > 0 ? ' Light: amendments and renewals of existing contracts.' : '') + ' Dollar figures are the amounts stated on single-firm items.</p>' : '') +
+      (L.winners.length > 8 ? '<details class="imore"><summary>All ' + L.winners.length + ' firms in these records</summary><ul class="docs">' + L.winners.slice(8).map(function (w) { return '<li><b>' + esc(short(w.firm)) + '</b> <span class="hint">' + (w.awards ? plural(w.awards, 'award') : plural(w.amend, 'amendment')) + '</span></li>'; }).join('') + '</ul></details>' : '') +
+      (field.length ? '<h4 class="isub">Who competes at ' + esc(L.client) + '</h4>' +
+        '<p class="ibasis">From the ' + plural(lists, 'record') + ' that ' + (lists === 1 ? 'lists' : 'list') + ' every firm considered: the proposers by rank, or the short list the board chose from.</p>' +
+        '<ul class="docs">' + field.map(function (f) { return '<li><b>' + esc(short(f.firm)) + '</b> <span class="hint">competed ' + (f.times === 1 ? 'once' : f.times + ' times') + (f.won ? ', won ' + f.won : '') + '</span></li>'; }).join('') + '</ul>' +
+        (L.field.length > 10 ? '<details class="imore"><summary>All ' + L.field.length + ' firms that competed</summary><ul class="docs">' + L.field.slice(10).map(function (f) { return '<li><b>' + esc(short(f.firm)) + '</b> <span class="hint">' + (f.times === 1 ? 'once' : f.times + ' times') + (f.won ? ', won ' + f.won : '') + '</span></li>'; }).join('') + '</ul></details>' : '') : '') +
+      '<details class="imore"><summary>Latest ' + plural(L.recent.length, 'record') + '</summary><ul class="docs">' + L.recent.map(function (a) {
+        var who = a.firms.length ? '<b>' + esc(a.firms.map(short).join(', ')) + '</b>' : '';
+        var others = a.also && a.also.length ? ' <span class="hint">' + (a.firms.length ? 'also competed: ' : 'short-listed: ') + esc(a.also.map(short).join(', ')) + '</span>' : '';
+        return '<li><a href="' + esc(a.url) + '" target="_blank" rel="noopener">' + esc(fmtDate(a.date)) + ' · ' + esc(KIND[a.kind] || a.kind) + '</a> ' + who + (a.amount ? ' <span class="hint">' + money(a.amount) + '</span>' : '') + (a.offers ? ' <span class="hint">' + plural(a.offers, 'firm') + ' submitted</span>' : '') + others + '<br><span class="hint">' + esc(String(a.title).slice(0, 180)) + '</span></li>';
+      }).join('') + '</ul><p class="hint">Source: ' + esc(srcName) + ', read daily' + (L.court ? ' (approved items and consent-agenda items)' : '') + '. Firm names as written in each record.</p></details>';
   }
 
   /** One line for the folded Intel room: what the evidence is, before you open it. */
   function summary(x) {
     var bits = [];
     if (!x) return '';
-    if (x.local && x.local.n) bits.push(plural(x.local.winners.length, 'firm') + ' with awards at ' + x.local.client);
+    if (x.local && x.local.n) bits.push(plural(x.local.winners.length, 'firm') + ' with awards at ' + x.local.client + (x.local.offers ? ', about ' + x.local.offers.typical + ' submit' : ''));
     if (x.kind === 'txdot') bits.push((x.scope && x.scope.proxy ? 'similar TxDOT work: ' : '') + 'about ' + plural(x.typical, 'firm') + ' submit, ' + x.typicalWon + ' selected');
-    else if (x.awards && x.awards.firms.length) bits.push(plural(x.awards.firms.length, 'past winner') + ' at ' + x.awards.scope);
+    else if (!(x.local && x.local.n) && x.awards && x.awards.firms.length) bits.push(plural(x.awards.firms.length, 'past winner') + ' at ' + x.awards.scope);
     return bits.join(' · ') || 'No selection or award records for this client yet';
   }
 
@@ -125,12 +141,15 @@
       if (x.you) parts.push('<p class="iyou">' + (x.you.inData ? (x.you.notHere ? '<b>' + esc(short(x.you.firm)) + '</b> appears in TxDOT results, but not on these.' : '<b>' + (s.proxy ? 'Your firm in this TxDOT work' : 'Your firm here') + ':</b> tried ' + x.you.tries + ', won ' + x.you.won + (x.you.asSub ? ', on ' + plural(x.you.asSub, 'winning team') + ' as a sub' : '') + '.') : '<b>' + esc(x.you.firm) + '</b> (your firm in Settings) is not in any TxDOT selection result since FY2022.') + '</p>');
       parts.push('<h4>Likely competitors</h4><p class="hint">Firms that submitted on these procurements, most wins first.</p>' + competitors(x, x.you));
       parts.push('<h4>Teaming partners</h4>' + partners(x));
+    } else if (x.local && x.local.n) {
+      // the client's own records are shown above; they name winners only, and nothing else is filled in
+      parts.push('<p class="ibasis">' + (x.note ? esc(x.note) + ' ' : '') + (x.local.fieldN ? 'These records do not list subconsultants, so no teaming partners are suggested.' : 'These records do not list the other firms that submitted or the subconsultants, so no teaming partners are suggested. After the award, ask the client for the list of firms that responded.') + '</p>');
     } else if (x.awards && x.awards.firms.length) {
       parts.push('<p class="ibasis">' + (x.note ? esc(x.note) + ' ' : '') + 'The data has past federal awards at <b>' + esc(x.awards.scope) + '</b> (' + plural(x.awards.awards, 'award') + '), but no list of who submitted. The winners below are the firms to expect; nothing else is filled in.</p>');
     } else {
-      parts.push('<p class="ibasis">' + (x.note ? esc(x.note) + ' ' : '') + 'No selection or award records for <b>' + esc(o.clientUnknown ? 'this client' : (o.agency || s.client || 'this client')) + '</b> in the data. Nothing is filled in. Once the client posts a shortlist or award, ask for the list of firms that responded: that is the best market research for the next one.</p>');
+      parts.push('<p class="ibasis">' + (x.note ? esc(x.note) + ' ' : '') + (x.local ? '' : 'No selection or award records for <b>' + esc(o.clientUnknown ? 'this client' : (o.agency || s.client || 'this client')) + '</b> in the data. ') + 'Nothing is filled in. Once the client posts a shortlist or award, ask for the list of firms that responded: that is the best market research for the next one.</p>');
     }
-    if (x.awards && x.awards.firms.length) {
+    if (!(x.local && x.local.n) && x.awards && x.awards.firms.length) {
       parts.push('<h4>Past awardees at ' + esc(x.awards.scope) + '</h4><ul class="plist">' + x.awards.firms.map(function (f) { return '<li><div class="cname"><b>' + esc(short(f.firm)) + '</b></div><p>' + plural(f.wins, 'award') + ' in the federal records here. ' + lookup(f.firm) + '</p></li>'; }).join('') + '</ul>');
     }
     parts.push('<h4>Who to reach</h4>' + contacts(x, o.noticeUrl));

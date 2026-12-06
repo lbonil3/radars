@@ -39,12 +39,12 @@ function splitFirms(s) {
   // "X, Inc., dba Y Company" is one firm
   return out.reduce(function (a, p) { if (a.length && /^\s*(?:dba|d\/b\/a|doing business as)\b/i.test(p)) a[a.length - 1] += ', ' + p.trim(); else a.push(p); return a; }, []);
 }
-function money(s) { var m = /\$\s?([\d,]+(?:\.\d{2})?)/.exec(s || ''); return m ? +m[1].replace(/,/g, '') : null; }
+function money(s) { var m = /\$\s?([\d,]+(?:\.\d+)?)(?:\s*(million|billion)\b)?/i.exec(s || ''); if (!m) return null; var n = +m[1].replace(/,/g, ''); return m[2] ? Math.round(n * (/^b/i.test(m[2]) ? 1e9 : 1e6)) : n; }
 function kindOf(t) {
   if (/negotiat|highest overall evaluation|most highly qualified|best qualified|selection of/i.test(t) && !/execute an? (?:agreement|contract)/i.test(t)) return 'selected';
   if (/amendment|supplement|modification|change order|additional appropriation/i.test(t)) return 'amendment';
   if (/renew|extension/i.test(t)) return 'renewal';
-  if (/task order|work order/i.test(t)) return 'task';
+  if (/task order|work order|task authorization/i.test(t)) return 'task';
   return 'award';
 }
 
@@ -64,6 +64,209 @@ function harrisMatter(m) {
     client: 'Harris County', dept: String(m.MatterRequester || '').trim() || null, date: date, firms: firms, kind: kindOf(t), amount: money(t), fam: fam(t),
     title: t.slice(0, 400), url: 'https://harriscountytx.legistar.com/LegislationDetail.aspx?ID=' + m.MatterId + '&GUID=' + m.MatterGuid, id: 'hc:' + m.MatterId
   };
+}
+
+// ---- any Legistar client (city councils, county boards, district boards)
+// A firm is kept only when the item's own wording names it: "contract with X for", "agreement between the County and X", "award ... to X, in an amount",
+// or Dallas's "- X, most advantageous proposer of nine". A name must read as a name (capitalised words); public bodies and railroads are not firms.
+var AE2 = /engineering|architect|surveying|geotechnical|materials testing|inspection services|construction (?:management|administration|phase services)|program management|project management services|hydraulic|hydrolog|drainage (?:study|design|master)|design (?:services|phase|contract|of\b|and)|\bdesign,|master plan|feasibility study|environmental (?:consulting|services|assessment|engineering)|traffic (?:study|signal design)|\ba\/e\b|\ba&e\b/i;
+var NOT_AE2 = /janitor|uniform|vehicle|software|legal services|\baudit|insurance|medical|food|security guard|elevator|police|promotional|staffing services|landscap(?:e|ing) maintenance|mowing|operating engineer|stationary engineer|television engineering|clinical engineering|sound engineering|grant agreement|subrecipient|sponsorship|micromobility|design procurement agreement|community facilities agreement|city participation|developer|graphic design|web ?site design|furniture|printing/i;
+var ORG_WORDS = /\b(?:engineering|design|architecture|architectural|inspections?|construction management|project management)\s+(?:department|division|committee|office|staff|standards|manual|section|bureau)\b|(?:department|office|division|bureau) of [\w &,]*(?:engineering|construction management|design|architecture)|\b(?:county|city|district|chief|town|state)\s+(?:engineer|architect)\b|director of [\w ]*engineering|engineering and (?:construction|capital projects) (?:department|division)|professional engineer\b|engineering firm of record/gi;
+var NOT_FIRM = /^(?:the\s+)?(?:city|county|state|town|village|district|united states|u\.?s\.?|federal|texas|florida|ohio|nevada|arizona|missouri|pennsylvania|illinois|michigan|wisconsin|north carolina|kentucky)\b|\b(?:city of|county of|state of|town of|department of|university|college|school district|independent school|authority|commission|council of governments|association of|railroad|railway|csx|csxt|bnsf|union pacific|norfolk southern|amtrak|foundation|chamber of commerce|conservancy|housing|hospital|project no|program|plan|fund|\bcounty\b(?!.*\b(?:inc|llc|llp|ltd|corp)\b)|\bdistrict$)/i;
+var CONNECT = /^(?:and|of|the|de|del|la|van|von|dba|d\/b\/a|&|\+|for|in|at)$/i;
+var STOP = '(?=\\s+(?:for|to|formally|formerly|previously|in the|in an|in a|in connection|on the basis|related to|relating|regarding|that|which|under|as|pursuant|by|providing|increasing|extending|through|not to exceed|at a|on behalf|most advantageous|most qualified)\\b|\\s+of\\s+[A-Z][A-Za-z .]+,\\s+[A-Z][a-z]+\\b|\\s*[;:(]|,\\s*(?:in|for|to|as|a|an|the|by|through|increasing|extending|with|and to|and authoriz|related|relating|regarding|which|on behalf|pursuant|most)\\b|\\s+[-–]\\s+|\\.?$)';
+var NOT_BEFORE_WITH = /(?:associated|accordance|connection|conjunction|compliance|along|together|coordination|consistent|partnership|cooperation|alignment|conformance|keeping|comply|assist|working|filed|line|deal|combined|compatible|familiar|experience|consultation|collaboration|concurrent|coincide|begin(?:ning)?|start(?:ing)?|end(?:ing)?|period)\s*$/i;
+var LEGAL_ANY = /\b(?:Inc|Incorporated|LLC|L\.L\.C|LLP|L\.L\.P|PLLC|Ltd|L\.P|LP|Corp|Corporation|Company|Co|P\.C|PC|P\.A|PA|Associates|Engineers|Engineering|Consultants|Consulting|Group|Partners|Architects|Architecture|Surveying|Surveyors|International|JV|Joint Venture)\b\.?/i;
+function looksLikeFirm(f) {
+  if (!f || NOT_FIRM.test(f)) return false;
+  var words = f.replace(/[.,]/g, ' ').split(/\s+/).filter(Boolean);
+  if (!words.length || words.length > 9) return false;
+  if (!/^[A-Z0-9]/.test(words[0])) return false;
+  return words.every(function (w) { return CONNECT.test(w) || /^[A-Z0-9(&+]/.test(w) || /^[a-z]{1,3}[A-Z]/.test(w); });
+}
+function firmName(s) {
+  s = String(s || '').replace(/\s+/g, ' ').replace(/^(?:and|the firm of|firm|consultant|vendor|contractor),?\s+/i, '').trim();
+  s = s.replace(/\s*,?\s+(?:d\/b\/a|dba|doing business as)\b.*$/i, '').replace(/[;,:\s]+$/, '').replace(/([a-z]{3})\.$/, '$1').trim();
+  if (s.length < 3 || s.length > 80) return null;
+  return looksLikeFirm(s) ? s : null;
+}
+/** The run of "X, Inc." names a phrase starts with, when words that are not a name follow it. */
+function leadingFirms(s) {
+  var out = [], re = new RegExp('^\\s*(?:,\\s*(?:and\\s+)?|and\\s+)?(.+?' + LEGAL.source + ')(?=\\s|,|$)', 'i'), rest = String(s || ''), m;
+  while ((m = re.exec(rest)) && firmName(m[1])) { out.push(m[1]); rest = rest.slice(m[0].length); if (out.length > 15) break; }
+  return out;
+}
+var NUM_WORD = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40 };
+function countWord(w) {
+  w = String(w || '').toLowerCase().trim(); if (/^\d+$/.test(w)) return +w;
+  var parts = w.split(/[-\s]+/), n = 0; for (var i = 0; i < parts.length; i++) { if (!(parts[i] in NUM_WORD)) return null; n += NUM_WORD[parts[i]]; }
+  return n || null;
+}
+function firmsIn(t) {
+  var firms = [], hits = [], first = -1, m, re;
+  function add(raw, at) {
+    var parts = splitFirms(raw), ok = parts.map(firmName).filter(Boolean);
+    if (ok.length !== parts.length) ok = leadingFirms(raw).map(firmName).filter(Boolean);
+    ok.forEach(function (f) { if (firms.indexOf(f) < 0) { firms.push(f); hits.push({ f: f, at: at }); } });
+    if (ok.length && (first < 0 || at < first)) first = at;
+    return ok.length;
+  }
+  // "... with X for", then any "; Y; and Z" that follows (Austin lists a rotation's firms this way)
+  re = new RegExp('\\bwith\\s+(?:the\\s+following(?:\\s+[^:]{0,80})?:\\s*)?(.+?)' + STOP, 'g');
+  while ((m = re.exec(t))) {
+    var before = t.slice(Math.max(0, m.index - 40), m.index);
+    if (NOT_BEFORE_WITH.test(before)) continue;
+    // a builder's contract, or a contract that is being ended, is not a consultant award
+    if (/construction (?:contract|agreement|services (?:contract|agreement))\s*$/i.test(before) || /terminat\w*[^;]{0,70}$/i.test(t.slice(Math.max(0, m.index - 90), m.index))) continue;
+    // a bare name needs a contract word right before "with"; a name with a legal form (Inc., LLC, Engineers ...) stands on its own
+    if (!LEGAL_ANY.test(m[1]) && !/(?:contracts?|agreements?|amendments?|supplement\w*|change order|order|authorization|services|negotiat\w+)(?:\s+no\.?\s*[\w-]+)?(?:\s*\([^)]*\))?,?\s*$/i.test(before)) continue;
+    if (!add(m[1], m.index)) continue;
+    var rest = t.slice(re.lastIndex), more = /^\s*;\s*(?:and\s+)?([^;]{3,80}?)(?=\s*;|\s*,?\s+(?:for|to|in the|in an)\b|\.\s|\.?$)/, x;
+    while ((x = more.exec(rest)) && firmName(x[1])) { add(x[1], m.index); rest = rest.slice(x[0].length); }
+  }
+  re = new RegExp('\\bbetween\\s+[^,;]{3,70}?\\s+and\\s+(.+?)' + STOP, 'g');
+  while ((m = re.exec(t))) add(m[1], m.index);
+  re = /\b(?:award(?:ing)?|awarded)\b[^;]{0,260}?,?\s+to\s+(?:the\s+(?:low(?:est)?|most|best)[^,]{0,60},\s+)?([A-Z][^;]{2,80}?)(?=,?\s+(?:in an?|in the|for an?|at a)\s+(?:total\s+)?(?:contract\s+)?(?:award\s+)?(?:amount|cost|sum|price)|,?\s+not to exceed)/g;
+  while ((m = re.exec(t))) { if (!/construction contract|low(?:est)? (?:responsive|responsible|bid)/i.test(m[0])) add(m[1], m.index); }
+  // Orange County, Florida: "Selection of Avcon, Inc. to provide Design Services for ..."
+  re = /\bselection of\s+([A-Z][^;:]{2,80}?)\s+to provide\b/gi;
+  while ((m = re.exec(t))) add(m[1], m.index);
+  // North Texas MWD: "Authorize funding in the amount of $249,240 to IMEG Consultants Corp. for an engineering services agreement"
+  re = new RegExp('\\bin (?:the|an) amount (?:of|not to exceed) \\$[\\d,.]+(?: million)?,? to\\s+([A-Z].+?)' + STOP, 'g');
+  while ((m = re.exec(t))) { if (!/construction contract[^;,]{0,40}$/i.test(t.slice(Math.max(0, m.index - 60), m.index))) add(m[1], m.index); }
+  // Dallas: "... - Raba Kistner, Inc., most advantageous proposer of nine - Not to exceed ..."
+  var offers = null;
+  re = /\s[-–]\s+([A-Z][^–]{2,80}?),?\s+(?:the\s+)?(?:most advantageous|most (?:highly )?qualified|highest ranked|lowest responsible|lowest responsive|only|sole)\s+(?:proposer|bidder|respondent|firm|source)s?(?:\s+of\s+([a-z0-9-]+))?/g;
+  while ((m = re.exec(t))) { if (add(m[1], m.index)) { var n = countWord(m[2]); if (n) offers = n; } }
+  return { firms: firms, hits: hits, offers: offers, at: first };
+}
+function kindOfItem(lead) {
+  if (/amendment|supplement|modif|change order|additional services|restor\w+ (?:the )?executive director|delegated (?:change order )?authority|(?:increase|decrease)\s+(?:the\s+)?(?:contract|purchase order|funding)|additional appropriation/i.test(lead)) return 'amendment';
+  if (/\brenewal (?:of|to)\b|\brenew(?:ing)? (?:the|a|an|its)\b|exercis\w* (?:the |an? )?(?:\w+ )?(?:renewal|option)|(?:contract|term|time) extension|extend(?:ing)? the (?:term|contract|agreement|period)/i.test(lead)) return 'renewal';
+  if (/task order|work order|task authorization|work authorization/i.test(lead)) return 'task';
+  if (/negotiat|ranking of firms|selection of/i.test(lead) && !/execut|enter into|agreements? with|contracts? with/i.test(lead)) return 'selected';
+  return 'award';
+}
+/** One Legistar matter of any client -> award record, or null. cfg: { c, client, site, dept (true: keep the requesting department) }. */
+function legistarMatter(m, cfg) {
+  var t = String(m.MatterTitle || '').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/ /g, ' ').replace(/\s+/g, ' ').trim();
+  if (!t) return null;
+  if (!approved(m, cfg)) return null;
+  if (/recommendation to (?:the )?(?:city )?council|zoning|rezon|subdivision|\bplat\b|variance|financial disclosure|reappointment|\bappoint/i.test(t)) return null;
+  // names in brackets are dropped before reading: "(TBG)", "(Jack Sjostrom, P.E., Secretary)", a trailing "([Public Works Department Traffic Engineering Division] Procurement Division)"
+  var read = t.replace(/\s*\((?!dba|d\/b\/a)[^()]{0,110}\)/gi, '').replace(/\s*\(\[[^\]]*\][^)]*\)/g, '');
+  if (NOT_AE2.test(read)) return null;
+  if (/design.?build|construction manager at risk|\bcmar\b|job order|low(?:est)? (?:responsive|responsible|bid)|low bidder|invitation (?:for|to) bids?|railroad|interlocal|joint participation|local agency program|reimbursement agreement|utility work by highway contractor|flow monitoring agreement|easement|license agreement|\blease\b/i.test(read) && !/professional (?:engineering|architect|surveying|services)/i.test(read)) return null;
+  var date = String(m.MatterPassedDate || m.MatterAgendaDate || m.MatterIntroDate || '').slice(0, 10) || null;
+  var url = 'https://' + cfg.site + '/LegislationDetail.aspx?ID=' + m.MatterId + '&GUID=' + m.MatterGuid;
+  // a short list the board picks from: the firms that competed are named, the winner is not ("Selection of one firm and an alternate ... from the following two firms, listed alphabetically: - A - B")
+  var sl = /\bselection of\s+[a-z][^:]{0,400}?from the following[^:]{0,60}:\s*(.+)$/i.exec(read);
+  if (sl) {
+    var listed = sl[1].split(/\s+[-•·*]\s+|^\s*[-•·*]\s+/).map(firmName).filter(Boolean);
+    var what = read.slice(0, sl.index + sl[0].length - sl[1].length).replace(ORG_WORDS, ' ');
+    if (listed.length < 2 || listed.length > 15 || !AE2.test(what)) return null;
+    return { client: cfg.client, c: cfg.c, dept: cfg.dept ? (String(m.MatterRequester || '').trim() || null) : null, date: date, firms: [], also: listed, kind: 'short', amount: null, fam: fam(what), offers: null, title: t.slice(0, 400), url: url, id: cfg.c + ':' + m.MatterId, guid: m.MatterGuid };
+  }
+  var got = firmsIn(read), firms = got.firms;
+  if (!firms.length || firms.length > 15) return null;
+  // the service must be engineering-type in the item's own words: not only in a firm's name ("Austin Engineering Co." builds roads), and not only in a department's name
+  function strip(s) { firms.forEach(function (f) { s = s.split(f).join(' '); }); return s.replace(ORG_WORDS, ' '); }
+  var bare = strip(read), part = read, lead = got.at > 0 ? read.slice(0, got.at) : read;
+  if (!AE2.test(bare)) return null;
+  // an item that approves several things: each firm is judged by its own part
+  // ("Contract with <builder> for the water main, Authorize Amendment No. 1 to an Engineering Agreement with <engineer>")
+  var cuts = [0], cut = /[,;]\s+(?:and\s+)?(?:\(\d\)\s+)?(?=(?:authoriz|adopt|approv|execut|ratif|award)\w*\b)/gi, c;
+  while ((c = cut.exec(read))) cuts.push(c.index + 1);
+  if (cuts.length > 1 && firms.length > 1) {
+    var segOf = function (at) { var i = 0; while (i + 1 < cuts.length && cuts[i + 1] <= at) i++; return i; };
+    var segs = {}; got.hits.forEach(function (h) { var i = segOf(h.at); (segs[i] = segs[i] || []).push(h); });
+    var ids = Object.keys(segs).map(Number).sort(function (a, b) { return a - b; });
+    if (ids.length > 1) {
+      var good = ids.filter(function (i) { return AE2.test(strip(read.slice(cuts[i], i + 1 < cuts.length ? cuts[i + 1] : read.length))); });
+      if (!good.length) return null;
+      firms = []; good.forEach(function (i) { segs[i].forEach(function (h) { firms.push(h.f); }); });
+      var g0 = good[0]; part = read.slice(cuts[g0], g0 + 1 < cuts.length ? cuts[g0 + 1] : read.length);
+      lead = read.slice(cuts[g0], Math.max(cuts[g0], segs[g0][0].at)); bare = strip(part);
+    }
+  }
+  return {
+    client: cfg.client, c: cfg.c, dept: cfg.dept ? (String(m.MatterRequester || '').trim() || null) : null, date: date, firms: firms, kind: kindOfItem(lead), amount: money(part) || money(read), fam: fam(bare), offers: got.offers,
+    title: t.slice(0, 400), url: url, id: cfg.c + ':' + m.MatterId, guid: m.MatterGuid
+  };
+}
+
+/** The dollar figure that belongs to the firm at position `at`: the one just before it ("in the amount of $249,240 to X"), else the next one. */
+function moneyNear(s, at) {
+  var before = s.slice(Math.max(0, at - 90), at), b = /\$\s?[\d,]+(?:\.\d+)?(?:\s*(?:million|billion)\b)?(?![\s\S]*\$)/i.exec(before);
+  return (b && money(b[0])) || money(s.slice(at)) || money(s);
+}
+/** Was the item approved? A passed date or an approved status says so. Many clerks leave consent-agenda items at "Consent" after the meeting:
+    those count once their meeting date has passed. cfg.accept (a pattern on the item type) adds a client's own label for board items. */
+function approved(m, cfg) {
+  var st = String(m.MatterStatusName || ''), ty = String(m.MatterTypeName || '');
+  if (/withdrawn|failed|denied|rejected|tabled|postponed|deleted|sunset|defeated|died|not introduced/i.test(st)) return false;
+  if (m.MatterPassedDate || /^(?:passed|adopted|approved)/i.test(st) || /;\s*approved/i.test(st)) return true;
+  var day = String(m.MatterAgendaDate || '').slice(0, 10), today = (cfg && cfg.today) || new Date().toISOString().slice(0, 10);
+  if (!day || day >= today) return false;
+  return /^consent/i.test(st) || (/^agenda ready/i.test(st) && (/consent/i.test(ty) || !!(cfg && cfg.accept && cfg.accept.test(ty))));
+}
+
+/** Is this title an engineering-type contract item at all? Asked before the item's text is fetched. */
+function textWorthReading(title) {
+  var t = String(title || '').replace(/\s+/g, ' ');
+  if (NOT_AE2.test(t) || !AE2.test(t.replace(ORG_WORDS, ' '))) return false;
+  return !/design.?build|design-bid-build|job order|construction manager at risk|\bcmar\b|intergovernmental|interlocal|property transactions|rezoning|public hearing|landmark/i.test(t);
+}
+/** A matter whose title names no firm, read from the item's own text (Legistar "matter text": the agenda item as the clerk posted it).
+    Milwaukee MSD: "RESOLVED ... Contract W20028D01, Engineering Services - ..., with Stantec Consulting Services, Inc."
+    Charlotte: "Approve unit price contracts ... with the following: * A, * B" and "11 responses were received".
+    Phoenix: "enter into an agreement with X to provide Engineering Services" and, under Procurement Information, every proposer by rank. */
+function legistarText(m, plain, cfg) {
+  var t = String(m.MatterTitle || '').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+  var body = String(plain || '').replace(/\r/g, '').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\u00a0/g, ' ');
+  if (!t || !body || !approved(m, cfg)) return null;
+  var titleBare = t.replace(ORG_WORDS, ' ');
+  if (!textWorthReading(t)) return null;
+  // the action paragraph: what the board is asked to approve
+  var a = /\.\.(?:Action|Description|recommendation|Body)[ \t]*\n([\s\S]*?)(?=\n\.\.[A-Za-z]|\n\s*(?:Staff Resource|Explanation|Summary|PURPOSE|Background|Report)\b|$)/i.exec(body);
+  var act = a ? a[1] : '';
+  if (!act.trim()) return null;
+  var firms = [], also = [], lead = null;
+  function put(list, raw) { var f = firmName(String(raw || '').replace(/\s*\((?!dba)[^()]{0,60}\)/g, '').replace(/[,;]?\s*(?:and)?\s*$/i, '')); if (f && firms.indexOf(f) < 0 && also.indexOf(f) < 0) list.push(f); return f; }
+  // a bulleted list after "with the following:"
+  act = act.replace(/with the following[^:\n]{0,80}:[ \t]*\n((?:[ \t]*\S.*\n?)+)/gi, function (all, list, at) {
+    list.split('\n').forEach(function (l) { l = l.replace(/^[ \t]*(?:[*•·-]|\d+[.)])[ \t]*/, '').trim(); if (l) put(firms, l); });
+    if (lead === null) lead = act.slice(0, at); return ' ';
+  });
+  var flat = act.replace(/\s*\((?!dba|d\/b\/a)[^()]{0,110}\)/gi, '').replace(/\s+/g, ' ').trim();
+  if (/construction contract|low(?:est)? (?:responsive|responsible)? ?bid/i.test(flat) && !/engineering|professional services|design services|inspection services/i.test(flat)) return null;
+  var got = firmsIn(flat);
+  got.firms.forEach(function (f) { if (firms.indexOf(f) < 0) firms.push(f); });
+  if (lead === null) lead = got.at > 0 ? flat.slice(0, got.at) : flat;
+  // Phoenix lists every proposer by rank: the selected firm(s) first, then the others
+  var sel = /Selected Firms?\s*\n([\s\S]*?)(?=\n\s*Additional Proposers?|\n\s*\n\s*[A-Z][a-z]+ [A-Z]|$)/.exec(body), add = /Additional Proposers?\s*\n([\s\S]*?)(?=\n\s*\n|$)/.exec(body);
+  var rank = /^\s*Rank\s+\d+:\s*(.+?)\s*$/gm, r;
+  if (sel) while ((r = rank.exec(sel[1]))) put(firms, r[1]);
+  if (add) { rank.lastIndex = 0; while ((r = rank.exec(add[1]))) put(also, r[1]); }
+  if (!firms.length || firms.length > 20) return null;
+  // how many firms answered, when the item says so
+  var offers = null, o = /\b((?:\d{1,3}|[A-Za-z]+(?:[- ][A-Za-z]+)?))\s+(?:firms?|proposals?|responses?|statements? of qualifications?|submittals?|teams?)\s+(?:were\s+|was\s+)?(?:submitted|received)/.exec(body);
+  if (o) offers = countWord(o[1]) || countWord(o[1].split(/[- ]/).pop());
+  if (!offers && also.length) offers = firms.length + also.length;
+  var date = String(m.MatterPassedDate || m.MatterAgendaDate || m.MatterIntroDate || '').slice(0, 10) || null;
+  return {
+    client: cfg.client, c: cfg.c, dept: cfg.dept ? (String(m.MatterRequester || '').trim() || null) : null, date: date, firms: firms, also: also.length ? also : undefined,
+    kind: kindOfItem(t + ' ' + lead), amount: moneyNear(flat, got.hits.length ? got.hits[0].at : 0), fam: fam(titleBare), offers: offers, title: t.slice(0, 400),
+    url: 'https://' + cfg.site + '/LegislationDetail.aspx?ID=' + m.MatterId + '&GUID=' + m.MatterGuid, id: cfg.c + ':' + m.MatterId, guid: m.MatterGuid
+  };
+}
+/** The same contract often reaches a committee and then the full board: one record per firm set and wording, the latest kept. */
+function tidyLegistar(recs) {
+  var seen = {}, key = function (n) { return String(n).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); };
+  return recs.filter(Boolean).sort(function (a, b) { return (a.date || '') < (b.date || '') ? 1 : -1; }).filter(function (r) {
+    var k = r.c + '|' + r.firms.concat(r.also || []).map(key).sort().join('|') + '|' + key(r.title).replace(/^\s*\(?\d{2}\s\d+\w?\)?\s*/, '').slice(0, 140);
+    if (seen[k]) return false; seen[k] = 1; return true;
+  });
 }
 
 function htmlText(h) {
@@ -116,4 +319,4 @@ function tidyHouston(recs) {
     .map(function (r) { var o = Object.assign({}, r); delete o.ae; return o; });
 }
 
-module.exports = { tidyHouston: tidyHouston, splitFirms: splitFirms, harrisMatter: harrisMatter, houstonAgenda: houstonAgenda, fam: fam, cleanFirm: cleanFirm, kindOf: kindOf, htmlText: htmlText, AE: AE };
+module.exports = { legistarMatter: legistarMatter, legistarText: legistarText, approved: approved, textWorthReading: textWorthReading, tidyLegistar: tidyLegistar, firmsIn: firmsIn, firmName: firmName, tidyHouston: tidyHouston, splitFirms: splitFirms, harrisMatter: harrisMatter, houstonAgenda: houstonAgenda, fam: fam, cleanFirm: cleanFirm, kindOf: kindOf, htmlText: htmlText, AE: AE };
