@@ -27,11 +27,15 @@ function serve() {
     const ctx = await browser.newContext({ viewport: { width: w, height: 900 } });
     await ctx.addInitScript((t) => { try { localStorage.setItem('radars.theme', t); } catch (e) { /* */ } }, theme);
     await ctx.route('https://**', (r) => r.abort()); // no network beyond the local server
-    const p = await ctx.newPage(), errs = [];
-    p.on('pageerror', (e) => errs.push(e.message + ' @ ' + String(e.stack).split('\n').slice(1,3).join(' ')));
-    p.on('console', (m) => { if (m.type() === 'error' && !/net::ERR_FAILED|Failed to load resource/.test(m.text())) errs.push(m.text()); });
+    const p = await ctx.newPage(), errs = watch(p);
     await p.goto(base + url); await p.waitForTimeout(1500);
     return { p, ctx, errs };
+  }
+  function watch(p) {
+    const errs = [];
+    p.on('pageerror', (e) => errs.push(e.message + ' @ ' + String(e.stack).split('\n').slice(1,3).join(' ')));
+    p.on('console', (m) => { if (m.type() === 'error' && !/net::ERR_FAILED|Failed to load resource/.test(m.text())) errs.push(m.text()); });
+    return errs;
   }
   async function check(name, fn) { try { await fn(); console.log('  ok  ' + name); } catch (e) { fails.push(name + ': ' + e.message.split('\n')[0]); console.log('  FAIL ' + name + ': ' + e.message.split('\n')[0]); } }
   const must = (c, m) => { if (!c) throw new Error(m); };
@@ -96,11 +100,17 @@ function serve() {
       must(await p.evaluate(() => JSON.parse(localStorage.getItem('radar.firm')).projects[0].client === 'HCFCD'), 'project saved');
       // a return visit draws the saved lists before any data file has arrived
       must(await p.evaluate(() => (localStorage.getItem('radar.board') || '').length > 1000), 'the lists were not saved for the next visit');
-      await ctx.route('**/*.json', async (r) => { await new Promise((res) => setTimeout(res, 4000)); r.continue().catch(() => {}); });   // every data file is held for 4 seconds
-      await p.goto(base + '/radar/', { waitUntil: 'commit' }); await p.waitForSelector('#mineList [data-open]', { timeout: 3000 });   // My pursuits is the open tab
-      must(/checking for newer/.test(await p.textContent('#fresh')) && await p.locator('#nowList [data-open]').count() > 0, 'saved lists did not show first');
-      await p.waitForFunction(() => !/checking for newer|Loading/.test(document.getElementById('fresh').textContent), null, { timeout: 20000 });
-      must(await p.locator('#nowList [data-open]').count() > 0, 'lists after the data arrived');
+      // A second window with the same saved data and no service worker, so the hold below is real: a service worker
+      // would answer from its own copy, and older Playwright versions cannot hold the requests a service worker makes.
+      const ctx2 = await browser.newContext({ viewport: { width: w, height: 900 }, storageState: await ctx.storageState(), serviceWorkers: 'block' });
+      await ctx2.route('https://**', (r) => r.abort());
+      await ctx2.route('**/*.json', async (r) => { await new Promise((res) => setTimeout(res, 4000)); r.continue().catch(() => {}); });   // every data file is held for 4 seconds
+      const p2 = await ctx2.newPage(), errs2 = watch(p2);
+      await p2.goto(base + '/radar/', { waitUntil: 'commit' }); await p2.waitForSelector('#mineList [data-open]', { timeout: 3000 });   // My pursuits is the open tab
+      must(/checking for newer/.test(await p2.textContent('#fresh')) && await p2.locator('#nowList [data-open]').count() > 0, 'saved lists did not show first');
+      await p2.waitForFunction(() => !/checking for newer|Loading/.test(document.getElementById('fresh').textContent), null, { timeout: 20000 });
+      must(await p2.locator('#nowList [data-open]').count() > 0, 'lists after the data arrived');
+      must(!errs2.length, errs2.join(' | ')); await ctx2.close();
       must(!errs.length, errs.join(' | ')); await ctx.close();
     });
     await check('old addresses forward to Radar', async () => {
