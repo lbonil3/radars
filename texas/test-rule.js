@@ -88,4 +88,22 @@ assert.ok(!M.isConsultant({ src: 'txdot-pi', kind: 'project', title: 'IH 820 · 
 // the flood control district's page states the type itself
 assert.ok(M.isConsultant({ src: 'hcfcd-bids', kind: 'procurement', stage: 'Request for Qualifications (professional services)', title: "Z100-00-00-P019 - Program Implementation Lead for Harris County Flood Control District's Section 203 SAFER Feasibility Study (USACE)" }));
 
+// Found at the first read of the portals outside Texas (2026-12-06):
+// a listed type of "bid" wins over the letters RFQ in the number (there RFQ is a request for quotation: chemicals, repairs)
+{
+  const chem = { src: 'opengov-neorsd', kind: 'solicitation', title: '2027-2028 Sodium Bisulfite Solution at all Wastewater Treatment Centers', solType: 'STANDARD BID', work: 'STANDARD BID', solNum: 'RFQ-90495' };
+  assert.strictEqual(M.typeOfRecord(chem).cls, 'bid'); assert.strictEqual(M.isConsultant(chem), false, 'a chemical supply bid numbered RFQ-... is not consultant work');
+  assert.strictEqual(M.typeOfRecord({ solType: 'Invitation to Bid', title: 'Engineering Building Roof', solNum: 'RFQ-1' }).cls, 'bid');
+  assert.strictEqual(M.typeOfRecord({ solType: 'Request for Quotes', title: 'Survey equipment', solNum: 'RFQ-2' }).cls, 'bid');
+  // a listed type that says qualifications or proposal is unchanged
+  assert.strictEqual(M.typeOfRecord({ solType: 'Request for Qualifications', title: 'Stormwater Engineering Services', solNum: 'RFQ-3' }).cls, 'qual');
+  assert.strictEqual(M.typeOfRecord({ solType: 'Request for Proposal (Bid Bond Required)', title: 'Design services', solNum: 'RFP-4' }).cls, 'prop');
+  assert.ok(M.isConsultant({ src: 'opengov-x', kind: 'solicitation', title: 'Stormwater Engineering Services', solType: 'Request for Qualifications', work: 'Request for Qualifications', solNum: 'RFQ-3' }));
+  // a pool of contractors chosen by qualifications is construction, not consultant work...
+  const pool = { src: 'opengov-stpete', kind: 'solicitation', title: 'Continuing Construction Services – Water Resources Repair and Rehabilitation', solType: 'Request for Qualifications Revised', work: 'Request for Qualifications Revised' };
+  assert.strictEqual(M.isConsultant(pool), false);
+  // ...while construction engineering, inspection or management services are
+  for (const t of ['Construction Engineering and Inspection Services for Roadway Projects', 'Construction Management Services for Water Treatment Plant', 'Engineering Services During Construction Services, Pump Station 4'])
+    assert.strictEqual(M.isConsultant({ src: 'opengov-x', kind: 'solicitation', title: t, solType: 'Request for Qualifications', work: 'Request for Qualifications' }), true, t);
+}
 console.log('consultant rule tests passed');
