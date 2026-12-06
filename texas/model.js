@@ -392,6 +392,7 @@
     for (i = hdr + 1; i < rows.length; i++) {
       var r = rows[i]; var adv = str(r[0]), disc = str(r[1]), mgr = str(r[2]), sc = str(r[3]), proc = str(r[6]), desc = str(r[7]), loc = str(r[8]), ct = str(r[9]), fund = str(r[10]), n = str(r[11]), val = str(r[12]), pre = str(r[13]);
       if (!adv || !disc || !desc) continue;
+      if (/^discipline of procurement\b/i.test(disc) || /^description of procurement\b/i.test(desc)) continue;   // the sheet's second header row, not a contract
       var d = null, mon = /(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{4})/i.exec(adv);
       if (mon) { var mi = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'].indexOf(mon[1].toLowerCase()) + 1; d = mon[2] + '-' + ('0' + mi).slice(-2) + '-01'; }
       var isPSE = /PS&E|plans, specifications/i.test(disc), isHH = /hydraul|hydrolog/i.test(disc), isBr = /bridge design|BRGD/i.test(disc);

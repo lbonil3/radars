@@ -52,11 +52,25 @@ function serve() {
       for (const o of ['texas', 'national', 'all']) { await p.click('[data-where="' + o + '"]'); await p.waitForTimeout(120); }
       await p.click('.tabs [data-tab="soon"]'); await p.waitForTimeout(150);
       must(await p.isVisible('#soonHead .mbars') && await cards('soonList') > 0, 'coming up list');
+      // Texas first: both parts are headed, and "By date" merges them again
+      must(await p.locator('#soonHead .order [data-home="tx"].on').count() === 1 && await p.locator('#soonList :is(.rhead, tr.rdiv)').count() === 2, 'coming up is not split Texas first');
+      await p.click('#soonHead [data-home="off"]'); await p.waitForTimeout(120);
+      must(await p.locator('#soonList :is(.rhead, tr.rdiv)').count() === 0, 'By date still shows the Texas split');
+      await p.click('#soonHead [data-home="tx"]'); await p.waitForTimeout(120);
+      must(await p.isVisible('#soonHead details.cover'), 'the note on what Other states covers');
       if (w >= 900) must(await p.locator('#soonList table.otable').count() === 1, 'desktop table');
       if (w >= 900) { await p.click('#soonList [data-sort="money"]'); await p.waitForTimeout(100); }
       const id = await p.locator('#soonList [data-open]').first().getAttribute('data-open');
       await p.locator('#soonList [data-open] :is(h3, .ttl b)').first().click(); await p.waitForTimeout(200);
       must(await p.isVisible('#sheet') && await p.isVisible('#sheetTitle'), 'sheet did not open');
+      // the detail screen is short: the checklist and the Intel room are folded under a one-line summary each
+      must(await p.locator('#sheetDeep details[data-fold][data-ready]').count() === 2 && await p.locator('#sheetDeep details[open]').count() === 0, 'checklist and Intel room are not folded');
+      must(/\d+ for · \d+ against/.test(await p.textContent('#sheetDeep [data-fold="gng"] summary')), 'checklist summary line');
+      if (w < 900) must(await p.evaluate(() => document.getElementById('sheetBody').scrollHeight) < 1500, 'detail screen is long again');
+      // the browser's Back closes the detail screen and stays in the app
+      await p.goBack(); await p.waitForTimeout(250);
+      must(!(await p.isVisible('#sheet')) && /\/radar\/$/.test(new URL(p.url()).pathname), 'Back did not close the detail screen: ' + p.url());
+      await p.locator('#soonList [data-open] :is(h3, .ttl b)').first().click(); await p.waitForTimeout(200);
       await p.click('#sheet [data-dec="Go"]'); await p.waitForTimeout(150);
       await p.fill('#capNotes', 'smoke note'); await p.click('#sheet [data-savenotes]'); await p.waitForTimeout(150);
       must(await p.evaluate(() => { const c = JSON.parse(localStorage.getItem('radar.capture') || '{}'); return Object.values(c).some((e) => e.decision === 'Go' && e.notes === 'smoke note'); }), 'decision or note not saved');
@@ -74,9 +88,19 @@ function serve() {
       must(id && (await p.textContent('#cMine')) !== '', 'pursuit count');
       await p.click('#btnSettings'); await p.waitForTimeout(150);
       must(await p.isVisible('#settings') && await p.isVisible('#syncBar') && await p.locator('#health .hrow').count() === 2, 'settings');
+      await p.goBack(); await p.waitForTimeout(250);
+      must(!(await p.isVisible('#settings')) && /\/radar\/$/.test(new URL(p.url()).pathname), 'Back did not close Settings');
+      await p.click('#btnSettings'); await p.waitForTimeout(150);
       await p.click('#btnFirm'); await p.waitForTimeout(150);
       await p.setInputFiles('#projFile', { name: 'projects.csv', mimeType: 'text/csv', buffer: Buffer.from('﻿Project name,Client,Year\n"Brays Bayou channel",HCFCD,2024\n') }); await p.waitForTimeout(300);
       must(await p.evaluate(() => JSON.parse(localStorage.getItem('radar.firm')).projects[0].client === 'HCFCD'), 'project saved');
+      // a return visit draws the saved lists before any data file has arrived
+      must(await p.evaluate(() => (localStorage.getItem('radar.board') || '').length > 1000), 'the lists were not saved for the next visit');
+      await ctx.route('**/*.json', async (r) => { await new Promise((res) => setTimeout(res, 4000)); r.continue().catch(() => {}); });   // every data file is held for 4 seconds
+      await p.goto(base + '/radar/', { waitUntil: 'commit' }); await p.waitForSelector('#mineList [data-open]', { timeout: 3000 });   // My pursuits is the open tab
+      must(/checking for newer/.test(await p.textContent('#fresh')) && await p.locator('#nowList [data-open]').count() > 0, 'saved lists did not show first');
+      await p.waitForFunction(() => !/checking for newer|Loading/.test(document.getElementById('fresh').textContent), null, { timeout: 20000 });
+      must(await p.locator('#nowList [data-open]').count() > 0, 'lists after the data arrived');
       must(!errs.length, errs.join(' | ')); await ctx.close();
     });
     await check('old addresses forward to Radar', async () => {
