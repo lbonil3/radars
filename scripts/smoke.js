@@ -9,10 +9,15 @@ const ROOT = path.join(__dirname, '..');
 let chromium; try { ({ chromium } = require('playwright')); } catch (e) { console.log('smoke: playwright not installed, skipped'); process.exit(0); }
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.pdf': 'application/pdf' };
+// net.fail / net.hang: a pattern of paths the server answers with an error, or never answers (a dead connection), until told otherwise
+const net = { fail: null, hang: null, held: [] };
+function netOk() { net.fail = null; net.hang = null; net.held.splice(0).forEach((r) => r.destroy()); }
 function serve() {
   return new Promise((res) => {
     const s = http.createServer((q, r) => {
       let p = decodeURIComponent(new URL(q.url, 'http://x').pathname); if (p.endsWith('/')) p += 'index.html';
+      if (net.hang && net.hang.test(p)) { net.held.push(r); return; }
+      if (net.fail && net.fail.test(p)) { r.writeHead(503); r.end(); return; }
       const f = path.join(ROOT, p); if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end(); return; }
       r.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r);
     }).listen(0, () => res(s));
@@ -122,6 +127,70 @@ function serve() {
       }
     });
   }
+  // A phone on a bad connection. The detail screen must never stay on "Loading": a download that fails or goes silent ends in the
+  // device's saved copy, or in a plain "did not download" with a Try again that works.
+  console.log('bad connection, width 390');
+  const DATA = /\/data\/[^/]+\.json$/;
+  const state = (p) => p.evaluate(() => { const q = (k) => { const el = document.querySelector('#sheetDeep details[data-fold="' + k + '"]'); return el ? (el.hasAttribute('data-ready') ? 'ready' : el.querySelector('.fv').textContent) : 'none'; }; return { gng: q('gng'), intel: q('intel'), alert: document.getElementById('staleAlert').textContent, fresh: document.getElementById('fresh').textContent, deep: document.getElementById('sheetDeep') ? document.getElementById('sheetDeep').textContent : '' }; });
+  async function phone(sw, saved) {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: sw ? 'allow' : 'block', storageState: saved });
+    await ctx.route('https://**', (r) => r.abort());
+    const p = await ctx.newPage(), errs = watch(p);
+    return { p, ctx, errs };
+  }
+  const ahead = async (p, sec) => { for (let i = 0; i < sec; i += 5) { await p.clock.fastForward(5000); await p.waitForTimeout(60); } };   // let the time limits pass without waiting for them
+  await check('downloads fail: the detail screen says so, and Try again fills it in', async () => {
+    const a = await phone(false); await a.p.goto(base + '/radar/'); await a.p.waitForSelector('#nowList [data-open]');
+    const id = await a.p.locator('#nowList [data-open]').first().getAttribute('data-open'), saved = await a.ctx.storageState(); await a.ctx.close();
+    net.fail = DATA;
+    const { p, ctx, errs } = await phone(false, saved);
+    await p.goto(base + '/radar/#' + encodeURIComponent(id)); await p.waitForSelector('#sheetDeep details');
+    must(/Loading today/.test((await state(p)).intel), 'the saved list did not open the detail screen while loading');
+    await p.waitForFunction(() => /Not downloaded/.test(document.querySelector('#sheetDeep [data-fold="intel"] .fv').textContent), null, { timeout: 15000 });
+    let s = await state(p);
+    must(/Not downloaded/.test(s.gng) && /did not download/.test(s.deep) && !/Still loading/.test(s.deep), 'the folds do not say the data did not download: ' + s.deep.slice(0, 120));
+    must(/Could not download today/.test(s.alert), 'no alert for the failed download');
+    netOk(); await p.click('#sheetDeep [data-fold="intel"] summary'); await p.click('#sheetDeep [data-fold="intel"] [data-retry]');
+    await p.waitForFunction(() => document.querySelectorAll('#sheetDeep details[data-ready]').length === 2, null, { timeout: 15000 });
+    s = await state(p);
+    must(!/Could not download|did not download/.test(s.alert + s.deep) && !/checking/.test(s.fresh), 'Try again left a failure message: ' + s.alert);
+    must(await p.locator('#sheetDeep [data-fold="intel"][open]').count() === 1, 'the Intel room you opened while it was loading closed when it filled in');
+    must(!errs.length, errs.join(' | ')); await ctx.close();
+  });
+  await check('a download goes silent: the rest still shows, and what is missing is named', async () => {
+    netOk(); net.hang = /local-awards\.json$/;
+    const { p, ctx, errs } = await phone(false); await p.clock.install();
+    await p.goto(base + '/radar/'); await p.waitForSelector('#nowList [data-open]', { timeout: 15000 });
+    await p.locator('#nowList [data-open] :is(h3, .ttl b)').first().click(); await p.waitForSelector('#sheetDeep details');
+    must(/Loading today/.test((await state(p)).intel), 'the Intel room should be loading while a file is silent');
+    await ahead(p, 60);
+    await p.waitForFunction(() => document.querySelectorAll('#sheetDeep details[data-ready]').length === 2, null, { timeout: 15000 });
+    let s = await state(p);
+    must(/Some records did not download: city, county and board awards/.test(s.deep), 'the missing award file is not named: ' + s.deep.slice(0, 160));
+    netOk(); await p.click('#sheetDeep [data-fold="intel"] summary'); await p.click('#sheetDeep [data-fold="intel"] [data-retry]');
+    await p.waitForFunction(() => !/did not download|Loading/.test(document.getElementById('sheetDeep').textContent) && document.querySelectorAll('#sheetDeep details[data-ready]').length === 2, null, { timeout: 15000 });
+    must(!errs.length, errs.join(' | ')); await ctx.close();
+  });
+  await check('every download goes silent on a phone that used the app before: its saved copy fills the detail screen', async () => {
+    netOk();
+    const { p, ctx, errs } = await phone(true); await p.clock.install();
+    await p.goto(base + '/radar/'); await p.waitForSelector('#nowList [data-open]', { timeout: 15000 });
+    const id = await p.locator('#nowList [data-open]').first().getAttribute('data-open');
+    await p.waitForFunction(async () => { if (!navigator.serviceWorker.controller) return false; const u = (f) => new URL(f, location.href).href; return !!(await caches.match(u('data/local-awards.json'))) && !!(await caches.match(u('../texas/data/opportunities.json'))); }, null, { timeout: 20000 });
+    net.hang = DATA;
+    await p.goto(base + '/radar/#' + encodeURIComponent(id)); await p.reload(); await p.waitForSelector('#sheetDeep details');
+    await p.waitForFunction(() => document.querySelectorAll('#sheetDeep details[data-ready]').length === 2, null, { timeout: 10000 });   // well before any time limit: the device's copy
+    let s = await state(p);
+    must(/checking for newer/.test(s.fresh), 'the saved copy should show while the download is still tried: ' + s.fresh);
+    await ahead(p, 60);
+    await p.waitForFunction(() => /Could not download today/.test(document.getElementById('staleAlert').textContent), null, { timeout: 15000 });
+    s = await state(p);
+    must(s.gng === 'ready' && s.intel === 'ready' && !/did not download/.test(s.deep), 'the saved copy did not stay on the detail screen');
+    netOk(); await p.keyboard.press('Escape'); await p.waitForTimeout(150); await p.click('#staleAlert [data-retry]');
+    await p.waitForFunction(() => document.getElementById('staleAlert').textContent === '' && !/checking/.test(document.getElementById('fresh').textContent), null, { timeout: 15000 });
+    must(!errs.length, errs.join(' | ')); await ctx.close();
+  });
+  netOk();
   await browser.close(); srv.close();
   if (fails.length) { console.error('smoke failed:\n' + fails.join('\n')); process.exit(1); }
   console.log('smoke ok');

@@ -18,8 +18,9 @@
   var S = { tab: pref('radar.view', 'now'), where: pref('radar.where', 'all'), q: '', type: '', more: { now: false, soon: false },
     today: todayCentral(), layout: pref('radar.layout', 'table'), sortBy: { k: 'date', dir: 1 }, board: null, items: {}, recs: {}, gen: {}, status: {}, comp: null, intel: null, known: null, since: null, onlyNew: false,
     home: pref('radar.home', 'tx') === 'off' ? 'off' : 'tx',   // Coming up: Texas first, or by date only
-    full: false,    // today's data has loaded (until then the lists may be the copy saved on the last visit)
-    deep: false };  // the Intel room's records have loaded (they come after the lists)
+    full: false,    // the full records are in (until then the lists may be the short copy saved on the last visit)
+    deep: false,    // the Intel room's records are in
+    load: { busy: true, main: '', deep: '', deepMissed: [] } };   // how the downloads are going: see "load" at the end of this file
   if (['now', 'soon', 'mine'].indexOf(S.tab) < 0) S.tab = 'now';
 
   var TYPE_COLOR = { drain: '#1f6fd1', water: '#0f9aa8', road: '#d9822b', civil: '#6b5bd6', cei: '#8a8f99', geo: '#8d6e4f', pm: '#8a8f99', lab: '#8a8f99', env: '#3f9a4d', bldg: '#b0558f', survey: '#8a8f99' };
@@ -346,35 +347,56 @@
       (what ? '<dt>What it is</dt><dd>' + (what.length > 200 ? '<span class="long">' + esc(what) + '</span><button type="button" class="linkbtn more" data-unclamp>Show all</button>' : esc(what)) + '</dd>' : '') +
       (it.why ? '<dt>Why it\'s here</dt><dd>' + esc(it.why) + '</dd>' : '') +
       '<dt>Posted on</dt><dd>' + it.links.map(function (l) { return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + '</a>'; }).join('<br>') + (it.links.length > 1 ? '<br><span class="hint">The same bid on ' + it.links.length + ' sites, shown once.</span>' : '') + '</dd></dl>' +
-      '<div id="sheetDeep">' + deepHtml(it, open) + '</div>' +
+      '<div id="sheetDeep">' + deepSafe(it, open) + '</div>' +
       '<div class="sacts"><button type="button" class="btn" data-draft="' + esc(it.id) + '">Draft a qualifications letter</button></div>';
     $('settings').hidden = true; $('sheet').hidden = false; $('sheet').setAttribute('data-id', it.id); document.body.classList.add('sheet-open');
     if (!same) $('sheetBody').scrollTop = 0;
     if (!fromHistory) histOpen(it.id);
   }
   // The two folded sections. Each says its headline in the summary line; the pref remembers which ones you like open.
-  function foldsOpen() { var o = {}; document.querySelectorAll('#sheetDeep details[data-fold]').forEach(function (el) { if (el.hasAttribute('data-ready')) o[el.getAttribute('data-fold')] = el.open; }); return o; }
-  function fold(key, cls, label, value, body, open) {
+  function foldsOpen() { var o = {}; document.querySelectorAll('#sheetDeep details[data-fold]').forEach(function (el) { if (el.hasAttribute('data-ready') || el.open) o[el.getAttribute('data-fold')] = el.open; }); return o; }   // one you opened while it was loading stays open when it fills in
+  /** body '': the section is not there yet. It then shows wait, or a line that it is still loading. */
+  function fold(key, cls, label, value, body, open, wait) {
     var on = open && key in open ? open[key] : pref('radar.fold.' + key, '0') === '1';
-    return '<details class="fold ' + cls + '" data-fold="' + key + '"' + (body ? ' data-ready' : '') + (on && body ? ' open' : '') + '><summary><span class="fk">' + label + '</span><span class="fv">' + value + '</span></summary>' + (body || '<p class="hint">Still loading. It fills in by itself.</p>') + '</details>';
+    return '<details class="fold ' + cls + '" data-fold="' + key + '"' + (body ? ' data-ready' : '') + (on ? ' open' : '') + '><summary><span class="fk">' + label + '</span><span class="fv">' + value + '</span></summary>' + (body || wait || '<p class="hint">Still loading. It fills in by itself.</p>') + '</details>';
   }
+  var RETRY_BTN = '<button type="button" class="linkbtn" data-retry>Try again</button>';
+  var INTEL_FILES = { 'data/peps.json': 'TxDOT selection results', 'data/local-awards.json': 'city, county and board awards', 'data/federal-awards.json': 'federal awards', 'data/state-awards.json': 'state agency awards' };
   function deepHtml(it, open) {
-    if (!S.full || !S.deep || it.rec.slim) {   // the lists can show before today's data is in; these two need the full records
-      var wait = '<span class="hint">Loading today\'s data…</span>';
-      return fold('gng', 'tools', 'Go / no-go check', wait, '', open) + (INTEL_UI ? fold('intel', 'intelfold', 'Intel room', wait, '', open) : '');
+    var L = S.load, gone = '<span class="hint">Not downloaded</span>';
+    if (!S.full || it.rec.slim) {   // the lists can show before the full records are in; these two need them
+      // Either the download is still running, or every try is over and it failed. The second is said plainly, with a way to try again.
+      var wait = L.busy ? '<span class="hint">Loading today\'s data…</span>' : gone;
+      var why = L.busy ? '' : '<p class="hint">Today\'s data did not download, so this part cannot be shown yet. ' + RETRY_BTN + '</p>';
+      return fold('gng', 'tools', 'Go / no-go check', wait, '', open, why) + (INTEL_UI ? fold('intel', 'intelfold', 'Intel room', wait, '', open, why) : '');
+    }
+    if (!S.deep && L.busy) {
+      var w2 = '<span class="hint">Loading today\'s data…</span>';
+      return fold('gng', 'tools', 'Go / no-go check', w2, '', open) + (INTEL_UI ? fold('intel', 'intelfold', 'Intel room', w2, '', open) : '');
     }
     var r = it.rec, raw = r.raw || {};
     var comp = S.comp && S.comp.size ? S.comp.forAgency(raw.agency || it.agency, raw.subagency || '', 3) : null;
     var intel = intelFor(it);   // one read of the evidence, used by the Intel room and by the go / no-go check
     var g = TOOLS ? TOOLS.gonogo(r, { today: S.today, winners: comp, intel: intel, core: it.core, typeLabel: it.typeLabel, client: it.agency, clientUnknown: !!it.clientUnknown }) : null;
-    return (g ? fold('gng', 'tools', 'Go / no-go check', '<b class="v-' + esc(g.verdict.id) + '">' + esc(g.verdict.label) + '</b> <span class="hint">' + g.plus + ' for · ' + g.minus + ' against</span>', g.html, open) : '') +
-      (INTEL_UI && intel ? fold('intel', 'intelfold', 'Intel room', esc(INTEL_UI.summary(intel)), intelHtml(it, intel), open) : '');
+    var room = '';
+    if (INTEL_UI && !intel) {   // the award records are not here: say that, never "no records for this client"
+      room = fold('intel', 'intelfold', 'Intel room', L.deepMissed.length ? gone : '<span class="hint">Not available</span>', '', open, '<p class="hint">The award records behind this section ' + (L.deepMissed.length ? 'did not download' : 'could not be read') + '. ' + RETRY_BTN + '</p>');
+    } else if (INTEL_UI) {
+      var miss = L.deepMissed.map(function (u) { return INTEL_FILES[u] || u; });
+      room = fold('intel', 'intelfold', 'Intel room', esc(INTEL_UI.summary(intel)) + (miss.length ? ' <span class="hint">· incomplete</span>' : ''),
+        (miss.length ? '<p class="note"><b>Some records did not download:</b> ' + esc(miss.join(', ')) + '. What is shown below may be incomplete. ' + RETRY_BTN + '</p>' : '') + intelHtml(it, intel), open);
+    }
+    return (g ? fold('gng', 'tools', 'Go / no-go check', '<b class="v-' + esc(g.verdict.id) + '">' + esc(g.verdict.label) + '</b> <span class="hint">' + g.plus + ' for · ' + g.minus + ' against</span>', g.html, open) : '') + room;
+  }
+  /** deepHtml that cannot break the screen around it: if a section fails to draw, it says so instead of staying on "Loading". */
+  function deepSafe(it, open) {
+    try { return deepHtml(it, open); } catch (e) { return '<p class="note">This part could not be shown (' + esc(e && e.message) + '). ' + RETRY_BTN + '</p>'; }
   }
   /** Fill the two folded sections of the open detail screen once their data is in, without touching the notes being typed above them. */
   function fillDeep() {
-    if ($('sheet').hidden || !$('sheetDeep')) return;
+    var el = $('sheetDeep'); if ($('sheet').hidden || !el) return;
     var it = itemById($('sheet').getAttribute('data-id'));
-    $('sheetDeep').innerHTML = it ? deepHtml(it, foldsOpen()) : '<p class="note">This listing is not on today\'s lists any more.</p>';
+    put(el, it ? deepSafe(it, foldsOpen()) : '<p class="note">This listing is not on today\'s lists any more.</p>');
   }
   document.addEventListener('toggle', function (e) {   // remember which sections you keep unfolded
     var el = e.target, k = el && el.getAttribute && el.getAttribute('data-fold');
@@ -520,19 +542,70 @@
   /** checking: the lists on screen are the copy saved on the last visit, and today's data is still downloading. */
   function freshLine(checking) {
     var n = F.freshness(S.gen.national, Date.now()), t = F.freshness(S.gen.texas, Date.now());
-    if (checking) { $('fresh').innerHTML = '<span class="dot"></span>Updated: Texas ' + esc(t.text) + ' · other states ' + esc(n.text) + ' · checking for newer…'; return; }
+    if (checking) { $('fresh').innerHTML = '<span class="dot"></span>Updated: Texas ' + esc(t.text) + ' · other states ' + esc(n.text) + ' · checking for newer…'; $('staleAlert').innerHTML = ''; return; }
     $('fresh').innerHTML = '<span class="dot ' + (n.stale || t.stale ? 'bad' : 'ok') + '"></span>Updated: Texas ' + esc(t.text) + ' · other states ' + esc(n.text);
-    var warn = [];
+    var warn = [], L = S.load.main;
+    // what the download could not get, said first
+    if (L === 'old' || L === 'none') warn.push('<b>Could not download today\'s data.</b> These are the lists saved on this device at your last visit.');
+    else if (L === 'part') warn.push('<b>Part of today\'s data did not download</b>, so some listings may be missing or older.');
+    var again = warn.length ? ' ' + RETRY_BTN : '';
     if (t.stale) warn.push('<b>Texas listings are ' + esc(t.text.replace(' ago', '')) + ' old.</b> The weekly update has not run since then, so newer Texas bids are missing and some dates may have changed.');
     if (n.stale) warn.push('<b>Listings for other states are ' + esc(n.text.replace(' ago', '')) + ' old.</b> The weekly update has not run since then.');
-    $('staleAlert').innerHTML = warn.length ? '<div class="stale" role="alert">' + warn.join(' ') + ' Check the notice before you rely on a date.</div>' : '';
+    $('staleAlert').innerHTML = warn.length ? '<div class="stale" role="alert">' + warn.join(' ') + ' Check the notice before you rely on a date.' + again + '</div>' : '';
   }
 
   // ---------- load ----------
-  // 1. Draw the lists saved on the last visit, at once. 2. Download today's data and replace them. 3. Then the Intel room's records,
-  //    which only the detail screen needs. The list never waits for step 3, and on a return visit it does not wait for step 2 either.
-  function getJ(u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }); }
-  function soft(u) { return getJ(u).catch(function () { return null; }); }
+  // 1. Draw the lists saved on the last visit, at once. 2. Download today's data and replace them. The Intel room's records, which only
+  //    the detail screen needs, download at the same time; the list never waits for them.
+  // 3. No download can keep the screen waiting. Each file gets two tries, and a try ends when nothing has arrived for STALL_MS (a phone
+  //    waking up, a dead spot). While a download is slow, and when it fails, the copy this device kept from an earlier visit is shown
+  //    instead. What could not be downloaded is said on the screen with a "Try again", and it is tried again by itself when the phone
+  //    is back online or the app comes back to the front.
+  var MAIN = ['../national/data/national.json', '../national/data/roadway.json', '../national/data/pse.json', '../texas/data/opportunities.json', '../national/data/source-status.json', '../texas/data/source-status.json', '../national/data/portals.json', '../national/data/portals-status.json'];
+  var NEED = [0, 3];   // the two files the lists cannot be built without
+  var DEEP = ['data/peps.json', 'data/local-awards.json', 'data/federal-awards.json', 'data/state-awards.json'];
+  var STALL_MS = 20000, RETRY_MS = 2500, GRACE_MS = 1500, AGAIN_MS = 5000, AUTO_TRIES = 6;
+  function later(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }
+  /** One try at one file from the network. A slow download that keeps moving is left alone; one that goes silent ends as a failure. */
+  function fromNet(u) {
+    return new Promise(function (res, rej) {
+      var ctl = window.AbortController ? new AbortController() : null, t = null, over = false;
+      function end(fn, v) { if (over) return; over = true; clearTimeout(t); fn(v); }
+      function alive(ms) { clearTimeout(t); t = setTimeout(function () { end(rej, new Error(u + ' stalled')); if (ctl) { try { ctl.abort(); } catch (e) { /* already over */ } } }, ms); }
+      alive(STALL_MS);
+      fetch(u, ctl ? { cache: 'no-cache', signal: ctl.signal } : { cache: 'no-cache' }).then(function (r) {
+        if (!r.ok) throw new Error(u + ' ' + r.status);
+        var rd = r.body && r.body.getReader && window.TextDecoder ? r.body.getReader() : null;
+        if (!rd) { alive(STALL_MS * 3); return r.json(); }   // an old browser: one limit for the whole file
+        var dec = new TextDecoder(), text = '';
+        var pump = function () { alive(STALL_MS); return rd.read().then(function (c) { if (c.done) return JSON.parse(text + dec.decode()); text += dec.decode(c.value, { stream: true }); return pump(); }); };
+        return pump();
+      }).then(function (v) { end(res, v); }, function (e) { end(rej, e); });
+    });
+  }
+  function fromNetTwice(u) { return fromNet(u).catch(function () { return later(RETRY_MS).then(function () { return fromNet(u); }); }); }
+  /** The copy of a file this device kept from an earlier visit (the offline helper saves one each time), or null. Never waits long. */
+  function fromDevice(u) {
+    var read = null;
+    try { read = window.caches ? window.caches.match(new URL(u, location.href).href, { ignoreVary: true }).then(function (r) { return r && r.ok ? r.json() : null; }).catch(function () { return null; }) : null; } catch (e) { read = null; }
+    return read ? Promise.race([read, later(8000).then(function () { return null; })]) : Promise.resolve(null);
+  }
+  /** Get a set of files and hand them to use(values, how, info) as they come in. usable(values) says whether a set is worth showing.
+      how 'saved': the device's copy, shown while the download is slow; another call follows.
+      how 'done':  the download is over. info.old = files that are the device's copy because their download failed, info.missed = files not there at all (null). */
+  function loadSet(urls, usable, use) {
+    var over = false;
+    setTimeout(function () {
+      if (over) return;
+      Promise.all(urls.map(fromDevice)).then(function (d) { if (!over && usable(d)) use(d, 'saved', { old: urls.slice(), missed: [] }); });
+    }, GRACE_MS);
+    return Promise.all(urls.map(function (u) { return fromNetTwice(u).then(function (v) { return { ok: true, v: v }; }, function () { return { ok: false, v: null }; }); })).then(function (a) {
+      return Promise.all(a.map(function (x, i) { return x.ok ? x.v : fromDevice(urls[i]); })).then(function (v) {
+        over = true;
+        use(v, 'done', { old: urls.filter(function (u, i) { return !a[i].ok && v[i]; }), missed: urls.filter(function (u, i) { return !a[i].ok && !v[i]; }) });
+      });
+    });
+  }
   function indexItems() { S.items = {}; S.board.now.concat(S.board.soon).forEach(function (it) { it.ids.forEach(function (id) { S.items[id] = it; }); }); }
   function quickStart() {
     var snap = null; try { snap = JSON.parse(pref('radar.board', 'null')); } catch (e) { snap = null; }
@@ -541,42 +614,84 @@
     freshLine(true);
     return true;
   }
-  if (histState() === 'settings') { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* file:// */ } }
-  var quick = false; try { quick = quickStart(); } catch (e) { quick = false; S.board = null; S.items = {}; }
-  render();
-  if (quick) openFromLink();
-  Promise.all([getJ('../national/data/national.json'), soft('../national/data/roadway.json'), soft('../national/data/pse.json'), getJ('../texas/data/opportunities.json'), soft('../national/data/source-status.json'), soft('../texas/data/source-status.json'), soft('../national/data/portals.json'), soft('../national/data/portals-status.json')]).then(function (x) {
-    var comb = NRC.merge(x[2], x[0], x[1]), tx = x[3], portals = x[6] || {};
-    S.today = todayCentral();
-    var all = M.build(comb.records, tx.records || [], S.today, tx.sources, portals.records || []);
-    S.recs = {}; all.forEach(function (r) { S.recs[r.id] = r; });
-    S.board = P.board(all, S.today); indexItems();
-    // what is new since the last visit: compare with the ids saved then, and save today's for next time (this device only)
-    var was = null; try { was = JSON.parse(pref('radar.seen', 'null')); } catch (e) { was = null; }
-    var vis = P.visit(was, Object.keys(S.items), Date.now());
-    S.known = vis.known; S.since = vis.since; setPref('radar.seen', JSON.stringify(vis.state));
-    S.gen = { national: comb.generatedAt, texas: tx.generatedAt, states: portals.generatedAt || null };
-    S.status = { national: x[4], texas: x[5], states: x[7] };
-    S.comp = COMP ? COMP.build(COMP.nationalAwards(comb.records)) : null;
-    S.full = true;
-    try { setPref('radar.board', JSON.stringify(P.snapshot(S.board, { gen: S.gen }))); } catch (e) { /* storage full or blocked: the next visit simply waits for the data */ }
-    freshLine(); renderLeftout(); render();
-    if (!$('settings').hidden) renderSettings();
-    openFromLink();
-    if (window.RadarSync) window.RadarSync.init({ app: 'radar', getText: function () { return JSON.stringify(W.backup()); }, applyText: function (t) { W.restore(t, 'replace'); render(); }, onStatus: function (st) { if (window.RadarSyncUI) window.RadarSyncUI.render(st); } });
-    // the Intel room's evidence: TxDOT selection results, then each client's own award records (councils and boards, federal offices, state agencies)
-    return Promise.all([soft('data/peps.json'), soft('data/local-awards.json'), soft('data/federal-awards.json'), soft('data/state-awards.json')]).then(function (y) {
-      try { S.intel = INTEL ? INTEL.build(y[0], [y[1], y[2], y[3]].filter(Boolean)) : null; } catch (e) { S.intel = null; }
-      S.deep = true; fillDeep();
-    });
-  }).catch(function (e) {
-    if (S.full) return;
-    if (quick) {   // offline or the download failed: the saved lists stay up, and say so
-      freshLine();
-      $('staleAlert').innerHTML = '<div class="stale" role="alert"><b>Could not download today\'s data.</b> These are the lists saved on this device at your last visit. Check the notice before you rely on a date.</div>';
+  var quick = false, synced = false;
+  /** The lists and their full records. Runs once for the device's copy (when the download is slow) and once when the download is over. */
+  function useMain(x, how, info) {
+    var L = S.load, have = x[NEED[0]] && x[NEED[1]];
+    if (how === 'saved' && (S.full || !have)) return;   // the device's copy is only for a screen that has nothing better yet
+    if (!have) {   // nothing to build the lists from, from the network or from this device
+      L.main = 'none';
+      if (quick || S.full) freshLine();
+      else $('fresh').innerHTML = '<span>Could not load the data. Open the page once while online so it can be saved for offline use. ' + RETRY_BTN + '</span>';
       return;
     }
-    $('fresh').textContent = 'Could not load the data (' + e.message + '). Open the page once while online so it can be saved for offline use.';
-  });
+    // today's copy of both files the lists are built from: 'today', or 'part' when a smaller file is missing or older. Otherwise the device's copy.
+    var fresh = how === 'done' && info.old.indexOf(MAIN[NEED[0]]) < 0 && info.old.indexOf(MAIN[NEED[1]]) < 0;
+    try {
+      var comb = NRC.merge(x[2], x[0], x[1]), tx = x[3], portals = x[6] || {};
+      S.today = todayCentral();
+      var all = M.build(comb.records, tx.records || [], S.today, tx.sources, portals.records || []);
+      S.recs = {}; all.forEach(function (r) { S.recs[r.id] = r; });
+      S.board = P.board(all, S.today); indexItems();
+      S.gen = { national: comb.generatedAt, texas: tx.generatedAt, states: portals.generatedAt || null };
+      S.status = { national: x[4], texas: x[5], states: x[7] };
+      S.comp = COMP ? COMP.build(COMP.nationalAwards(comb.records)) : null;
+      S.full = true;
+      L.main = how === 'saved' ? 'saved' : fresh ? (info.old.length + info.missed.length ? 'part' : 'today') : 'old';
+      if (fresh) {
+        // what is new since the last visit: compare with the ids saved then, and save today's for next time (this device only)
+        var was = null; try { was = JSON.parse(pref('radar.seen', 'null')); } catch (e) { was = null; }
+        var vis = P.visit(was, Object.keys(S.items), Date.now());
+        S.known = vis.known; S.since = vis.since; setPref('radar.seen', JSON.stringify(vis.state));
+        try { setPref('radar.board', JSON.stringify(P.snapshot(S.board, { gen: S.gen }))); } catch (e) { /* storage full or blocked: the next visit simply waits for the data */ }
+      }
+      freshLine(how === 'saved'); renderLeftout(); render();
+      if (!$('settings').hidden) renderSettings();
+      openFromLink(); fillDeep();
+    } catch (e) {
+      if (how === 'saved') return;   // the device's copy could not be used: today's download follows
+      $('fresh').innerHTML = '<span>Today\'s data could not be shown (' + esc(e && e.message) + '). ' + RETRY_BTN + '</span>';
+      return;
+    }
+    if (!synced && window.RadarSync) { synced = true; window.RadarSync.init({ app: 'radar', getText: function () { return JSON.stringify(W.backup()); }, applyText: function (t) { W.restore(t, 'replace'); render(); }, onStatus: function (st) { if (window.RadarSyncUI) window.RadarSyncUI.render(st); } }); }
+  }
+  /** The Intel room's evidence: TxDOT selection results, then each client's own award records (councils and boards, federal offices, state agencies). */
+  function useDeep(y, how, info) {
+    var L = S.load;
+    if (how === 'saved' && S.deep) return;
+    var any = y.some(Boolean);
+    try { S.intel = INTEL && any ? INTEL.build(y[0], [y[1], y[2], y[3]].filter(Boolean)) : null; } catch (e) { S.intel = null; }
+    L.deep = how; L.deepMissed = how === 'done' ? info.missed : [];
+    S.deep = true; fillDeep();
+  }
+  function hasMain(x) { return !!(x[NEED[0]] && x[NEED[1]]); }
+  function hasAll(y) { return y.every(Boolean); }
+  var lastLoad = 0, autoTries = 0;
+  function loadToday() {
+    var L = S.load; L.busy = true; lastLoad = Date.now();
+    var a = loadSet(MAIN, hasMain, useMain), b = loadSet(DEEP, hasAll, useDeep);
+    var end = function () { L.busy = false; lastLoad = Date.now(); fillDeep(); };
+    return Promise.all([a, b]).then(end, end);
+  }
+  /** Whether a download left something out: then it is worth another try. */
+  function incomplete() { var L = S.load; return L.main !== 'today' || L.deep !== 'done' || L.deepMissed.length > 0 || (INTEL && !S.intel); }
+  function tryAgain(byHand) {
+    var L = S.load; if (L.busy || !incomplete()) return;
+    if (!byHand && (autoTries >= AUTO_TRIES || Date.now() - lastLoad < AGAIN_MS)) return;   // by itself: not in a tight loop, and not without end
+    if (!byHand) autoTries++;
+    L.busy = true;
+    if (S.board) freshLine(true); else $('fresh').textContent = 'Loading data…';
+    fillDeep();
+    loadToday();
+  }
+  document.addEventListener('click', function (e) { if (e.target && e.target.closest && e.target.closest('[data-retry]')) { e.preventDefault(); tryAgain(true); } });
+  window.addEventListener('online', function () { tryAgain(false); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) tryAgain(false); });
+
+  if (histState() === 'settings') { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* file:// */ } }
+  try { quick = quickStart(); } catch (e) { quick = false; S.board = null; S.items = {}; }
+  render();
+  if (quick) openFromLink();
+  loadToday();
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(function () {});
 })();
