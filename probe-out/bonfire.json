@@ -1,0 +1,620 @@
+{
+ "mmsd": {
+  "getPastPublicOpportunitiesSectionData": {
+   "status": 200,
+   "err": "<!DOCTYPE html>\n<html lang=en>\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\n    <meta name=\"referrer\" content=\"origin\">\n    <title>Portal — Open Opportunities - Milwaukee Metropolitan Sewerage District</title>\n\n    <link rel=\"shortcut ic"
+  },
+  "getPublicContractsSectionData": {
+   "status": 200,
+   "err": "<!DOCTYPE html>\n<html lang=en>\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\n    <meta name=\"referrer\" content=\"origin\">\n    <title>Portal — Open Opportunities - Milwaukee Metropolitan Sewerage District</title>\n\n    <link rel=\"shortcut ic"
+  }
+ },
+ "dallascityhall": {
+  "getPastPublicOpportunitiesSectionData": {
+   "status": 200,
+   "payloadKeys": [
+    "projects",
+    "departments",
+    "proposalsForVendorForOrganization",
+    "pastScheduledProjectOpenPeriodsWhereNotIsReopen"
+   ],
+   "listKey": "projects",
+   "n": 5760,
+   "statuses": {
+    "?": 5760
+   },
+   "aeRows": 133,
+   "sample": [
+    {
+     "ProjectID": "13342",
+     "PrivateProjectID": "b32eddd4566df478b4ea46e9ecbfc430",
+     "ReferenceID": "BE1903 ",
+     "ProjectStatusID": "4",
+     "ProjectSubStatusID": "1",
+     "ProjectVisibilityID": "1",
+     "ProjectName": "Electromagnetic Gates, Field Fence & Maintenance Service",
+     "DateClose": "2019-07-18 19:00:00",
+     "DepartmentID": "1013",
+     "IsPublicAward": false
+    },
+    {
+     "ProjectID": "13344",
+     "PrivateProjectID": "5a4d6d20ff5ffc6e28230c6b49619b91",
+     "ReferenceID": "BP1907",
+     "ProjectStatusID": "5",
+     "ProjectSubStatusID": "3",
+     "ProjectVisibilityID": "1",
+     "ProjectName": "Bunker White Golf Course Sand",
+     "DateClose": "2019-03-21 19:00:00",
+     "DepartmentID": "1013",
+     "IsPublicAward": true
+    }
+   ],
+   "aeSample": [
+    {
+     "ProjectID": "15434",
+     "PrivateProjectID": "d0de2dd3bac167d3500ad3292e5d9e77",
+     "ReferenceID": "CIZ1810",
+     "ProjectStatusID": "3",
+     "ProjectSubStatusID": "1",
+     "ProjectVisibilityID": "1",
+     "ProjectName": "PROFESSIONAL FOR CIVIL ENGINEERING SERVICES",
+     "DateClose": "2019-05-17 18:00:00",
+     "DepartmentID": "1013",
+     "IsPublicAward": false
+    },
+    {
+     "ProjectID": "15457",
+     "PrivateProjectID": "9f4c204eecc042221c6aabc0a7eda37c",
+     "ReferenceID": "IFS AVI B6190949",
+     "ProjectStatusID": "4",
+     "ProjectSubStatusID": "3",
+     "ProjectVisibilityID": "1",
+     "ProjectName": "Service of Customer Survey Collector",
+     "DateClose": "2019-05-01 15:00:00",
+     "DepartmentID": "1013",
+     "IsPublicAward": true
+    },
+    {
+     "ProjectID": "15658",
+     "PrivateProjectID": "64255c9a21a62021bb7e8275ef980eb8",
+     "ReferenceID": "BF19-00010229",
+     "ProjectStatusID": "4",
+     "ProjectSubStatusID": "3",
+     "ProjectVisibilityID": "1",
+     "ProjectName": "Bulk Liquid Oxygen Supply, Rupture Disk and Tank Inspection",
+     "DateClose": "2019-06-20 19:00:00",
+     "DepartmentID": "1013",
+     "IsPublicAward": true
+    },
+    {
+     "ProjectID": "17482",
+     "PrivateProjectID": "eb9ab34f50a4fec0fe73d2a61f7f2623",
+     "ReferenceID": "CIZ1838",
+     "ProjectStatusID": "4",
+     "ProjectSubStatusID": "1",
+     "ProjectVisibilityID": "1",
+     "ProjectName": "CIZ1838-DALLAS WATER DEPARTMENT- ENGINEERING CONSULTING SERVICES Project Name: 2019 Dredging Project at Various Locations Contract Number: 19-465E",
+     "DateClose": "2019-08-23 18:00:00",
+     "DepartmentID": "1013",
+     "IsPublicAward": false
+    },
+    {
+     "ProjectID": "17959",
+     "PrivateProjectID": "db7f2f284479a683c2d0fa5c24d4fc7e",
+     "ReferenceID": "BKZ1900011070",
+     "ProjectStatusID": "4",
+     "ProjectSubStatusID": "1",
+     "ProjectVisibilityID": "1",
+     "ProjectName": "Engineering and  Related Professional Consulting Services",
+     "DateClose": "2019-08-22 19:00:00",
+     "DepartmentID": "1013",
+     "IsPublicAward": false
+    },
+    {
+     "ProjectID": "18433",
+     "PrivateProjectID": "ce7c7ee182218d5c1ea12be412d1d536",
+     "ReferenceID": "BF19-00011206",
+     "ProjectStatusID": "4",
+     "ProjectSubStatusID": "1",
+     "ProjectVisibilityID": "1",
+     "ProjectName": "Liquid Sulfur Dioxide and Cleaning, Inspection and Testing of Storage Tanks",
+     "DateClose": "2019-10-17 19:00:00",
+     "DepartmentID": "1013",
+     "IsPublicAward": false
+    }
+   ]
+  },
+  "getPublicContractsSectionData": {
+   "status": 200,
+   "err": "<!DOCTYPE html>\n<html lang=en>\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\n    <meta name=\"referrer\" content=\"origin\">\n    <title>Portal — Open Opportunities - City of Dallas</title>\n\n    <link rel=\"shortcut icon\" href=\"https://assets.b"
+  },
+  "pickedOpportunity": {
+   "id": "15434",
+   "row": {
+    "ProjectID": "15434",
+    "PrivateProjectID": "d0de2dd3bac167d3500ad3292e5d9e77",
+    "ReferenceID": "CIZ1810",
+    "ProjectStatusID": "3",
+    "ProjectSubStatusID": "1",
+    "ProjectVisibilityID": "1",
+    "ProjectName": "PROFESSIONAL FOR CIVIL ENGINEERING SERVICES",
+    "DateClose": "2019-05-17 18:00:00",
+    "DepartmentID": "1013",
+    "IsPublicAward": false
+   }
+  },
+  "opportunityPage": {
+   "status": 403,
+   "bytes": 5597,
+   "scripts": [],
+   "routes": [
+    "/opportunities/15434"
+   ],
+   "awardCtx": [],
+   "text": "Just a moment... Enable JavaScript and cookies to continue"
+  },
+  "try /opportunitiessingle/getpublicnotices/15434": {
+   "status": 200,
+   "body": "{\"projectMessageThreads\":[],\"messages\":[]}\n"
+  },
+  "try /PublicPortal/getOpportunityPublicData?projectId=15434": {
+   "status": 404,
+   "body": "<!DOCTYPE html>\n<html lang=en>\n<head>\n    <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n    <title>Error - Something went wrong</title>\n    <link rel='stylesheet' type='text/css' href=\"https://assets.bonfirehub.com/100845/css/reset.css\" />\n<style type=\"text/css\">\n\nhtml, body {\n    height: 100%;\n}\n\nbody{\n    background-color: #F6F8FA;\n    color:#333;\n    font-family: Helvetica, Arial, sans-serif;\n}\n\n.blue{color:#2A6DB7}\n.orange{color:#f79533}\n.yellow{color:#ecda37}\n.gray{color:#828282;}\n.lightgray{color:#A0A09E;}\n.size13{font-size:13px;}\n.size16{font-size:16px;}\n\n.floatLeft{float:left}\n.floatRight{float:right}\n\n.bold{font-weight:bold;}\n.notBold{font-weight:normal;}\n\n.alignMiddle{vertical-align: middle;}\n.alignCenter{text-align:center;}\n.alignRight{text-align:right;}\n\na{\n    color:#6145F7\n}\n\nbr.clear{\n    clear:both;\n}\n\n.btn {\n    cursor: pointer;\n    display: inline-block;\n    background-color: #FFF;\n    padding: 8px 7px 9px;\n    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.75);\n    color: #6145F7;\n    font-size: 13px;\n    text-decoration: none;\n    line-height: normal;\n    border: 1px solid #6145F7;\n    -webkit-border-radius: 4px;\n    -moz-border-radius: 4px;\n    border-radius: 4px;\n    -webkit-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);\n    -moz-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);\n    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);\n    -webkit-transition: 0.1s linear all;\n    -moz-transition: 0.1s linear all;\n    -ms-transition: 0.1s linear all;\n    -o-transition: 0.1s linear all;\n    transition: 0.1s linear all;\n}\n\n.btn:hover, .btn:focus {\n    background-position: 0 -15px;\n    color: #6145F7;\n    border-color: #6145F7;\n    ba"
+  },
+  "try /opportunitiessingle/getPublicAwardInformation/15434": {
+   "status": 404,
+   "body": "<!DOCTYPE html>\n<html lang=en>\n<head>\n    <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n    <title>Error - Something went wrong</title>\n    <link rel='stylesheet' type='text/css' href=\"https://assets.bonfirehub.com/100845/css/reset.css\" />\n<style type=\"text/css\">\n\nhtml, body {\n    height: 100%;\n}\n\nbody{\n    background-color: #F6F8FA;\n    color:#333;\n    font-family: Helvetica, Arial, sans-serif;\n}\n\n.blue{color:#2A6DB7}\n.orange{color:#f79533}\n.yellow{color:#ecda37}\n.gray{color:#828282;}\n.lightgray{color:#A0A09E;}\n.size13{font-size:13px;}\n.size16{font-size:16px;}\n\n.floatLeft{float:left}\n.floatRight{float:right}\n\n.bold{font-weight:bold;}\n.notBold{font-weight:normal;}\n\n.alignMiddle{vertical-align: middle;}\n.alignCenter{text-align:center;}\n.alignRight{text-align:right;}\n\na{\n    color:#6145F7\n}\n\nbr.clear{\n    clear:both;\n}\n\n.btn {\n    cursor: pointer;\n    display: inline-block;\n    background-color: #FFF;\n    padding: 8px 7px 9px;\n    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.75);\n    color: #6145F7;\n    font-size: 13px;\n    text-decoration: none;\n    line-height: normal;\n    border: 1px solid #6145F7;\n    -webkit-border-radius: 4px;\n    -moz-border-radius: 4px;\n    border-radius: 4px;\n    -webkit-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);\n    -moz-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);\n    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);\n    -webkit-transition: 0.1s linear all;\n    -moz-transition: 0.1s linear all;\n    -ms-transition: 0.1s linear all;\n    -o-transition: 0.1s linear all;\n    transition: 0.1s linear all;\n}\n\n.btn:hover, .btn:focus {\n    background-position: 0 -15px;\n    color: #6145F7;\n    border-color: #6145F7;\n    ba"
+  },
+  "try /opportunitiessingle/getpublicawards/15434": {
+   "status": 404,
+   "body": "<!DOCTYPE html>\n<html lang=en>\n<head>\n    <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n    <title>Error - Something went wrong</title>\n    <link rel='stylesheet' type='text/css' href=\"https://assets.bonfirehub.com/100845/css/reset.css\" />\n<style type=\"text/css\">\n\nhtml, body {\n    height: 100%;\n}\n\nbody{\n    background-color: #F6F8FA;\n    color:#333;\n    font-family: Helvetica, Arial, sans-serif;\n}\n\n.blue{color:#2A6DB7}\n.orange{color:#f79533}\n.yellow{color:#ecda37}\n.gray{color:#828282;}\n.lightgray{color:#A0A09E;}\n.size13{font-size:13px;}\n.size16{font-size:16px;}\n\n.floatLeft{float:left}\n.floatRight{float:right}\n\n.bold{font-weight:bold;}\n.notBold{font-weight:normal;}\n\n.alignMiddle{vertical-align: middle;}\n.alignCenter{text-align:center;}\n.alignRight{text-align:right;}\n\na{\n    color:#6145F7\n}\n\nbr.clear{\n    clear:both;\n}\n\n.btn {\n    cursor: pointer;\n    display: inline-block;\n    background-color: #FFF;\n    padding: 8px 7px 9px;\n    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.75);\n    color: #6145F7;\n    font-size: 13px;\n    text-decoration: none;\n    line-height: normal;\n    border: 1px solid #6145F7;\n    -webkit-border-radius: 4px;\n    -moz-border-radius: 4px;\n    border-radius: 4px;\n    -webkit-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);\n    -moz-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);\n    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);\n    -webkit-transition: 0.1s linear all;\n    -moz-transition: 0.1s linear all;\n    -ms-transition: 0.1s linear all;\n    -o-transition: 0.1s linear all;\n    transition: 0.1s linear all;\n}\n\n.btn:hover, .btn:focus {\n    background-position: 0 -15px;\n    color: #6145F7;\n    border-color: #6145F7;\n    ba"
+  },
+  "try /PublicPortal/getPublicOpportunity/15434": {
+   "status": 404,
+   "body": "<!DOCTYPE html>\n<html lang=en>\n<head>\n    <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n    <title>Error - Something went wrong</title>\n    <link rel='stylesheet' type='text/css' href=\"https://assets.bonfirehub.com/100845/css/reset.css\" />\n<style type=\"text/css\">\n\nhtml, body {\n    height: 100%;\n}\n\nbody{\n    background-color: #F6F8FA;\n    color:#333;\n    font-family: Helvetica, Arial, sans-serif;\n}\n\n.blue{color:#2A6DB7}\n.orange{color:#f79533}\n.yellow{color:#ecda37}\n.gray{color:#828282;}\n.lightgray{color:#A0A09E;}\n.size13{font-size:13px;}\n.size16{font-size:16px;}\n\n.floatLeft{float:left}\n.floatRight{float:right}\n\n.bold{font-weight:bold;}\n.notBold{font-weight:normal;}\n\n.alignMiddle{vertical-align: middle;}\n.alignCenter{text-align:center;}\n.alignRight{text-align:right;}\n\na{\n    color:#6145F7\n}\n\nbr.clear{\n    clear:both;\n}\n\n.btn {\n    cursor: pointer;\n    display: inline-block;\n    background-color: #FFF;\n    padding: 8px 7px 9px;\n    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.75);\n    color: #6145F7;\n    font-size: 13px;\n    text-decoration: none;\n    line-height: normal;\n    border: 1px solid #6145F7;\n    -webkit-border-radius: 4px;\n    -moz-border-radius: 4px;\n    border-radius: 4px;\n    -webkit-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);\n    -moz-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);\n    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);\n    -webkit-transition: 0.1s linear all;\n    -moz-transition: 0.1s linear all;\n    -ms-transition: 0.1s linear all;\n    -o-transition: 0.1s linear all;\n    transition: 0.1s linear all;\n}\n\n.btn:hover, .btn:focus {\n    background-position: 0 -15px;\n    color: #6145F7;\n    border-color: #6145F7;\n    ba"
+  },
+  "scriptRoutes": []
+ },
+ "charlottenc": {
+  "getPastPublicOpportunitiesSectionData": {
+   "status": 200,
+   "payloadKeys": [
+    "projects",
+    "departments",
+    "proposalsForVendorForOrganization",
+    "pastScheduledProjectOpenPeriodsWhereNotIsReopen"
+   ],
+   "listKey": "projects",
+   "n": 784,
+   "statuses": {
+    "?": 784
+   },
+   "aeRows": 58,
+   "sample": [
+    {
+     "ProjectID": "73259",
+     "PrivateProjectID": "3676b145f7999391d4a9efc2d4f50a7f",
+     "ReferenceID": "269-2023-006",
+     "ProjectStatusID": "5",
+     "ProjectSubStatusID": "3",
+     "ProjectVisibilityID": "1",
+     "ProjectName": "Traffic Sign Installation Services",
+     "DateClose": "2022-11-01 18:00:00",
+     "DepartmentID": "4895",
+     "IsPublicAward": true
+    },
+    {
+     "ProjectID": "76060",
+     "PrivateProjectID": "ef1b0309ceb4bd86661b087a75708376",
+     "ReferenceID": "269-2023-014",
+     "ProjectStatusID": "5",
+     "ProjectSubStatusID": "3",
+     "ProjectVisibilityID": "1",
+     "ProjectName": "Multi-Family Solid Waste Collection Services",
+     "DateClose": "2023-01-20 19:00:00",
+     "DepartmentID": "4895",
+     "IsPublicAward": true
+    }
+   ],
+   "aeSample": [
+    {
+     "ProjectID": "93496",
+     "PrivateProjectID": "b81b39839c8b12191d9dd2168c076c23",
+     "ReferenceID": "269- 2023-049",
+     "ProjectStatusID": "3",
+     "ProjectSubStatusID": "1",
+     "ProjectVisibilityID": "1",
+     "ProjectName": "Citizen Survey Services",
+     "DateClose": "2023-06-22 18:00:00",
+     "DepartmentID": "4895",
+     "IsPublicAward": false
+    },
+    {
+     "ProjectID": "98909",
+     "PrivateProjectID": "2a11b58c1bf9965d852adc86533605c7",
+     "ReferenceID": "FY24-RFP-03",
+     "ProjectStatusID": "4",
+     "ProjectSubStatusID": "3",
+     "ProjectVisibilityID": "1",
+     "ProjectName": "Blast Survey and Monitoring Services",
+     "DateClose": "2023-09-06 15:00:00",
+     "DepartmentID": "5003",
+     "IsPublicAward": true
+    },
+    {
+     "ProjectID": "99612",
+     "PrivateProjectID": "8c3b2a6e5f38bb961ec32fd99fc166e5",
+     "ReferenceID": "269- 2024-1513 A",
+     "ProjectStatusID": "5",
+     "ProjectSubStatusID": "3",
+     "ProjectVisibilityID": "1",
+     "ProjectName": "Request for Professional Services – Transit Survey Research and Performance Management Services (SCOPE A)",
+     "DateClose": "2023-09-15 18:00:00",
+     "DepartmentID": "4895",
+     "IsPublicAward": true
+    },
+    {
+     "ProjectID": "103739",
+     "PrivateProjectID": "34c17ee33db1262790251dcb7ebfe6dd",
+     "ReferenceID": "FY24-RFQ-06",
+     "ProjectStatusID": "4",
+     "ProjectSubStatusID": "1",
+     "ProjectVisibilityID": "1",
+     "ProjectName": "Professional Engineering Services for the Water Sewer Authority Cabarrus County (WSACC) Rocky River Regional Wastewater Treatment Plant (RRRWTP) Expansion Project",
+     "DateClose": "2023-09-12 14:00:00",
+     "DepartmentID": "5003",
+     "IsPublicAward": false
+    },
+    {
+     "ProjectID": "105748",
+     "PrivateProjectID": "054aba61c36402b963eea4669fd2d450",
+     "ReferenceID": "FY24-RFQ-08",
+     "ProjectStatusID": "4",
+     "ProjectSubStatusID": "1",
+     "ProjectVisibilityID": "1",
+     "ProjectName": "On-call Geotechnical, Construction Material, and Environmental Testing Services",
+     "DateClose": "2023-10-11 14:00:00",
+     "DepartmentID": "5003",
+     "IsPublicAward": false
+    },
+    {
+     "ProjectID": "106722",
+     "PrivateProjectID": "10c5c3b3075d95694813e2e35addafa8",
+     "ReferenceID": "269- 2024-028",
+     "ProjectStatusID": "4",
+     "ProjectSubStatusID": "1",
+     "ProjectVisibilityID": "1",
+     "ProjectName": "2024 NBIS Bridge Inspection Program ",
+     "DateClose": "2023-12-05 19:00:00",
+     "DepartmentID": "4895",
+     "IsPublicAward": false
+    }
+   ]
+  },
+  "getPublicContractsSectionData": {
+   "status": 200,
+   "err": "<!DOCTYPE html>\n<html lang=en>\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\n    <meta name=\"referrer\" content=\"origin\">\n    <title>Portal — Open Opportunities - City of Charlotte</title>\n\n    <link rel=\"shortcut icon\" href=\"https://asset"
+  },
+  "pickedOpportunity": {
+   "id": "93496",
+   "row": {
+    "ProjectID": "93496",
+    "PrivateProjectID": "b81b39839c8b12191d9dd2168c076c23",
+    "ReferenceID": "269- 2023-049",
+    "ProjectStatusID": "3",
+    "ProjectSubStatusID": "1",
+    "ProjectVisibilityID": "1",
+    "ProjectName": "Citizen Survey Services",
+    "DateClose": "2023-06-22 18:00:00",
+    "DepartmentID": "4895",
+    "IsPublicAward": false
+   }
+  },
+  "opportunityPage": {
+   "status": 403,
+   "bytes": 5584,
+   "scripts": [],
+   "routes": [
+    "/opportunities/93496"
+   ],
+   "awardCtx": [],
+   "text": "Just a moment... Enable JavaScript and cookies to continue"
+  },
+  "try /opportunitiessingle/getpublicnotices/93496": {
+   "status": 200,
+   "body": "{\"projectMessageThreads\":[{\"ProjectMessageThreadID\":\"422381\",\"ProjectMessageThreadTypeID\":\"2\",\"MessageThreadID\":\"427412\",\"MessageThreadTypeID\":\"1\",\"PublicQAndAID\":null,\"ProjectID\":\"93496\",\"IsVendorAttachmentAllowed\":\"0\",\"IsVendorResponseAllowed\":\"0\",\"IsMessageThreadReOpened\":\"0\",\"DateCreated\":\"2023-06-16 15:54:59\",\"DateModified\":\"2023-06-16 15:54:59\",\"ProjectMessageThreadStatusID\":\"1\",\"ProjectMessageThreadIsDeleted\":\"0\",\"Subject\":\"Addendum #1 For RFP 269-2023-049\"}],\"messages\":[{\"MessageID\":\"537656\",\"MessageThreadID\":\"427412\",\"UserID\":\"539111\",\"Content\":\"An addendum to Request for Proposal #269-2023-049 for Citizen Survey Services has been published to our Procurement Portal. Please read the RFP and any posted Addendums completely. If you wish to respond, please follow the directions found in the Procurement Portal for submission of your Proposal.\\n\\nThank you in advance for your interest in doing business with the City of Charlotte!\",\"DateCreated\":\"2023-06-16 15:54:59\",\"DateModified\":\"2023-06-16 15:54:59\"}]}\n"
+  },
+  "try /PublicPortal/getOpportunityPublicData?projectId=93496": {
+   "status": 404,
+   "body": "<!DOCTYPE html>\n<html lang=en>\n<head>\n    <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n    <title>Error - Something went wrong</title>\n    <link rel='stylesheet' type='text/css' href=\"https://assets.bonfirehub.com/100845/css/reset.css\" />\n<style type=\"text/css\">\n\nhtml, body {\n    height: 100%;\n}\n\nbody{\n    background-color: #F6F8FA;\n    color:#333;\n    font-family: Helvetica, Arial, sans-serif;\n}\n\n.blue{color:#2A6DB7}\n.orange{color:#f79533}\n.yellow{color:#ecda37}\n.gray{color:#828282;}\n.lightgray{color:#A0A09E;}\n.size13{font-size:13px;}\n.size16{font-size:16px;}\n\n.floatLeft{float:left}\n.floatRight{float:right}\n\n.bold{font-weight:bold;}\n.notBold{font-weight:normal;}\n\n.alignMiddle{vertical-align: middle;}\n.alignCenter{text-align:center;}\n.alignRight{text-align:right;}\n\na{\n    color:#6145F7\n}\n\nbr.clear{\n    clear:both;\n}\n\n.btn {\n    cursor: pointer;\n    display: inline-block;\n    background-color: #FFF;\n    padding: 8px 7px 9px;\n    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.75);\n    color: #6145F7;\n    font-size: 13px;\n    text-decoration: none;\n    line-height: normal;\n    border: 1px solid #6145F7;\n    -webkit-border-radius: 4px;\n    -moz-border-radius: 4px;\n    border-radius: 4px;\n    -webkit-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);\n    -moz-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);\n    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);\n    -webkit-transition: 0.1s linear all;\n    -moz-transition: 0.1s linear all;\n    -ms-transition: 0.1s linear all;\n    -o-transition: 0.1s linear all;\n    transition: 0.1s linear all;\n}\n\n.btn:hover, .btn:focus {\n    background-position: 0 -15px;\n    color: #6145F7;\n    border-color: #6145F7;\n    ba"
+  },
+  "try /opportunitiessingle/getPublicAwardInformation/93496": {
+   "status": 404,
+   "body": "<!DOCTYPE html>\n<html lang=en>\n<head>\n    <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n    <title>Error - Something went wrong</title>\n    <link rel='stylesheet' type='text/css' href=\"https://assets.bonfirehub.com/100845/css/reset.css\" />\n<style type=\"text/css\">\n\nhtml, body {\n    height: 100%;\n}\n\nbody{\n    background-color: #F6F8FA;\n    color:#333;\n    font-family: Helvetica, Arial, sans-serif;\n}\n\n.blue{color:#2A6DB7}\n.orange{color:#f79533}\n.yellow{color:#ecda37}\n.gray{color:#828282;}\n.lightgray{color:#A0A09E;}\n.size13{font-size:13px;}\n.size16{font-size:16px;}\n\n.floatLeft{float:left}\n.floatRight{float:right}\n\n.bold{font-weight:bold;}\n.notBold{font-weight:normal;}\n\n.alignMiddle{vertical-align: middle;}\n.alignCenter{text-align:center;}\n.alignRight{text-align:right;}\n\na{\n    color:#6145F7\n}\n\nbr.clear{\n    clear:both;\n}\n\n.btn {\n    cursor: pointer;\n    display: inline-block;\n    background-color: #FFF;\n    padding: 8px 7px 9px;\n    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.75);\n    color: #6145F7;\n    font-size: 13px;\n    text-decoration: none;\n    line-height: normal;\n    border: 1px solid #6145F7;\n    -webkit-border-radius: 4px;\n    -moz-border-radius: 4px;\n    border-radius: 4px;\n    -webkit-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);\n    -moz-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);\n    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);\n    -webkit-transition: 0.1s linear all;\n    -moz-transition: 0.1s linear all;\n    -ms-transition: 0.1s linear all;\n    -o-transition: 0.1s linear all;\n    transition: 0.1s linear all;\n}\n\n.btn:hover, .btn:focus {\n    background-position: 0 -15px;\n    color: #6145F7;\n    border-color: #6145F7;\n    ba"
+  },
+  "try /opportunitiessingle/getpublicawards/93496": {
+   "status": 404,
+   "body": "<!DOCTYPE html>\n<html lang=en>\n<head>\n    <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n    <title>Error - Something went wrong</title>\n    <link rel='stylesheet' type='text/css' href=\"https://assets.bonfirehub.com/100845/css/reset.css\" />\n<style type=\"text/css\">\n\nhtml, body {\n    height: 100%;\n}\n\nbody{\n    background-color: #F6F8FA;\n    color:#333;\n    font-family: Helvetica, Arial, sans-serif;\n}\n\n.blue{color:#2A6DB7}\n.orange{color:#f79533}\n.yellow{color:#ecda37}\n.gray{color:#828282;}\n.lightgray{color:#A0A09E;}\n.size13{font-size:13px;}\n.size16{font-size:16px;}\n\n.floatLeft{float:left}\n.floatRight{float:right}\n\n.bold{font-weight:bold;}\n.notBold{font-weight:normal;}\n\n.alignMiddle{vertical-align: middle;}\n.alignCenter{text-align:center;}\n.alignRight{text-align:right;}\n\na{\n    color:#6145F7\n}\n\nbr.clear{\n    clear:both;\n}\n\n.btn {\n    cursor: pointer;\n    display: inline-block;\n    background-color: #FFF;\n    padding: 8px 7px 9px;\n    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.75);\n    color: #6145F7;\n    font-size: 13px;\n    text-decoration: none;\n    line-height: normal;\n    border: 1px solid #6145F7;\n    -webkit-border-radius: 4px;\n    -moz-border-radius: 4px;\n    border-radius: 4px;\n    -webkit-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);\n    -moz-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);\n    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);\n    -webkit-transition: 0.1s linear all;\n    -moz-transition: 0.1s linear all;\n    -ms-transition: 0.1s linear all;\n    -o-transition: 0.1s linear all;\n    transition: 0.1s linear all;\n}\n\n.btn:hover, .btn:focus {\n    background-position: 0 -15px;\n    color: #6145F7;\n    border-color: #6145F7;\n    ba"
+  },
+  "try /PublicPortal/getPublicOpportunity/93496": {
+   "status": 404,
+   "body": "<!DOCTYPE html>\n<html lang=en>\n<head>\n    <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n    <title>Error - Something went wrong</title>\n    <link rel='stylesheet' type='text/css' href=\"https://assets.bonfirehub.com/100845/css/reset.css\" />\n<style type=\"text/css\">\n\nhtml, body {\n    height: 100%;\n}\n\nbody{\n    background-color: #F6F8FA;\n    color:#333;\n    font-family: Helvetica, Arial, sans-serif;\n}\n\n.blue{color:#2A6DB7}\n.orange{color:#f79533}\n.yellow{color:#ecda37}\n.gray{color:#828282;}\n.lightgray{color:#A0A09E;}\n.size13{font-size:13px;}\n.size16{font-size:16px;}\n\n.floatLeft{float:left}\n.floatRight{float:right}\n\n.bold{font-weight:bold;}\n.notBold{font-weight:normal;}\n\n.alignMiddle{vertical-align: middle;}\n.alignCenter{text-align:center;}\n.alignRight{text-align:right;}\n\na{\n    color:#6145F7\n}\n\nbr.clear{\n    clear:both;\n}\n\n.btn {\n    cursor: pointer;\n    display: inline-block;\n    background-color: #FFF;\n    padding: 8px 7px 9px;\n    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.75);\n    color: #6145F7;\n    font-size: 13px;\n    text-decoration: none;\n    line-height: normal;\n    border: 1px solid #6145F7;\n    -webkit-border-radius: 4px;\n    -moz-border-radius: 4px;\n    border-radius: 4px;\n    -webkit-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);\n    -moz-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);\n    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);\n    -webkit-transition: 0.1s linear all;\n    -moz-transition: 0.1s linear all;\n    -ms-transition: 0.1s linear all;\n    -o-transition: 0.1s linear all;\n    transition: 0.1s linear all;\n}\n\n.btn:hover, .btn:focus {\n    background-position: 0 -15px;\n    color: #6145F7;\n    border-color: #6145F7;\n    ba"
+  },
+  "scriptRoutes": []
+ },
+ "mckinneytexas": {
+  "getPastPublicOpportunitiesSectionData": {
+   "status": 200,
+   "payloadKeys": [
+    "projects",
+    "departments",
+    "proposalsForVendorForOrganization",
+    "pastScheduledProjectOpenPeriodsWhereNotIsReopen"
+   ],
+   "listKey": "projects",
+   "n": 156,
+   "statuses": {
+    "?": 156
+   },
+   "aeRows": 9,
+   "sample": [
+    {
+     "ProjectID": "1454",
+     "PrivateProjectID": "5e05a64354704cff830781f65b758de8",
+     "ReferenceID": "16-01RFQ",
+     "ProjectStatusID": "5",
+     "ProjectSubStatusID": "1",
+     "ProjectVisibilityID": "1",
+     "ProjectName": "Modification and Update to Design Manuals and Construction Documents",
+     "DateClose": "2016-06-02 19:00:00",
+     "DepartmentID": "218",
+     "IsPublicAward": false
+    },
+    {
+     "ProjectID": "1503",
+     "PrivateProjectID": "913a8716c17ffe9e2eb153ac50d0a87c",
+     "ReferenceID": "16-26FP",
+     "ProjectStatusID": "5",
+     "ProjectSubStatusID": "1",
+     "ProjectVisibilityID": "1",
+     "ProjectName": "FireFighter Uniforms",
+     "DateClose": "2016-06-16 19:00:00",
+     "DepartmentID": "218",
+     "IsPublicAward": false
+    }
+   ],
+   "aeSample": [
+    {
+     "ProjectID": "1454",
+     "PrivateProjectID": "5e05a64354704cff830781f65b758de8",
+     "ReferenceID": "16-01RFQ",
+     "ProjectStatusID": "5",
+     "ProjectSubStatusID": "1",
+     "ProjectVisibilityID": "1",
+     "ProjectName": "Modification and Update to Design Manuals and Construction Documents",
+     "DateClose": "2016-06-02 19:00:00",
+     "DepartmentID": "218",
+     "IsPublicAward": false
+    },
+    {
+     "ProjectID": "2758",
+     "PrivateProjectID": "bfcbdf92a21bc99be51599d9275e81e6",
+     "ReferenceID": "17-39RFQ",
+     "ProjectStatusID": "5",
+     "ProjectSubStatusID": "1",
+     "ProjectVisibilityID": "1",
+     "ProjectName": "Construction Inspection Services",
+     "DateClose": "2017-02-23 20:00:00",
+     "DepartmentID": "218",
+     "IsPublicAward": false
+    },
+    {
+     "ProjectID": "3735",
+     "PrivateProjectID": "d1b84a454903978d719362cb9b3861e4",
+     "ReferenceID": "17-58RFQ",
+     "ProjectStatusID": "5",
+     "ProjectSubStatusID": "1",
+     "ProjectVisibilityID": "1",
+     "ProjectName": "Construction Inspection Service",
+     "DateClose": "2017-05-25 19:00:00",
+     "DepartmentID": "218",
+     "IsPublicAward": false
+    },
+    {
+     "ProjectID": "22412",
+     "PrivateProjectID": "ab4c29a7eed6815a7d3658876519997f",
+     "ReferenceID": "20-23Q",
+     "ProjectStatusID": "5",
+     "ProjectSubStatusID": "1",
+     "ProjectVisibilityID": "1",
+     "ProjectName": "EMS Patient Survey",
+     "DateClose": "2020-01-23 20:00:00",
+     "DepartmentID": "218",
+     "IsPublicAward": false
+    },
+    {
+     "ProjectID": "173015",
+     "PrivateProjectID": "6c54632f5c26174407a7fd963469ef0b",
+     "ReferenceID": "25-06RFQ",
+     "ProjectStatusID": "5",
+     "ProjectSubStatusID": "3",
+     "ProjectVisibilityID": "1",
+     "ProjectName": "Architectural and Engineering Services for Facilities Construction",
+     "DateClose": "2025-03-13 19:00:00",
+     "DepartmentID": "11850",
+     "IsPublicAward": true
+    },
+    {
+     "ProjectID": "184329",
+     "PrivateProjectID": "7066cf55fcdb729f3318f40bccfab0a9",
+     "ReferenceID": "25-46ITB",
+     "ProjectStatusID": "5",
+     "ProjectSubStatusID": "3",
+     "ProjectVisibilityID": "1",
+     "ProjectName": "Storm Drain Cleaning & Inspection Services",
+     "DateClose": "2025-08-07 19:00:00",
+     "DepartmentID": "11878",
+     "IsPublicAward": true
+    }
+   ]
+  },
+  "getPublicContractsSectionData": {
+   "status": 200,
+   "payloadKeys": [
+    "publicContracts",
+    "vendors"
+   ],
+   "listKey": "publicContracts",
+   "n": 940,
+   "statuses": {
+    "?": 940
+   },
+   "aeRows": 59,
+   "sample": [
+    {
+     "ContractID": "199299",
+     "OrganizationID": "146",
+     "DepartmentID": "11854",
+     "VendorID": "1801164",
+     "Name": "Start Up McKinney - Citywide HOA Management",
+     "ContractStatusID": "3",
+     "IsExtendable": "0",
+     "StartDate": "2025-01-29 06:00:00",
+     "EndDate": "2025-07-31 05:00:00"
+    },
+    {
+     "ContractID": "202658",
+     "OrganizationID": "146",
+     "DepartmentID": "11878",
+     "VendorID": "1690980",
+     "Name": "Concrete Street and Concrete Sidewalk Repairs - Primary",
+     "ContractStatusID": "3",
+     "IsExtendable": "1",
+     "StartDate": "2024-07-16 05:00:00",
+     "EndDate": "2025-07-15 05:00:00"
+    }
+   ],
+   "aeSample": [
+    {
+     "ContractID": "215702",
+     "OrganizationID": "146",
+     "DepartmentID": "11849",
+     "VendorID": "2067389",
+     "Name": "Roadway Design Services - Stacy Road Lanes 5 & 6",
+     "ContractStatusID": "3",
+     "IsExtendable": "1",
+     "StartDate": "2019-09-04 05:00:00",
+     "EndDate": "2024-02-27 06:00:00"
+    },
+    {
+     "ContractID": "215704",
+     "OrganizationID": "146",
+     "DepartmentID": "11849",
+     "VendorID": "1698437",
+     "Name": "Roadway Design Services - Green Street and Andrews Street Infrastructure Improvements Project",
+     "ContractStatusID": "2",
+     "IsExtendable": "1",
+     "StartDate": "2020-09-29 05:00:00",
+     "EndDate": "2027-12-31 06:00:00"
+    },
+    {
+     "ContractID": "215705",
+     "OrganizationID": "146",
+     "DepartmentID": "11849",
+     "VendorID": "1698437",
+     "Name": "Roadway Design Services - Eldorado & Custer Intersection/Bridge Improvements",
+     "ContractStatusID": "3",
+     "IsExtendable": "1",
+     "StartDate": "2020-04-30 05:00:00",
+     "EndDate": "2023-11-29 06:00:00"
+    },
+    {
+     "ContractID": "215707",
+     "OrganizationID": "146",
+     "DepartmentID": "11849",
+     "VendorID": "1886726",
+     "Name": "Roadway Design Services - Wilmeth Road (Lake Forest Drive to Hardin Boulevard)",
+     "ContractStatusID": "3",
+     "IsExtendable": "1",
+     "StartDate": "2019-10-23 05:00:00",
+     "EndDate": "2026-01-29 06:00:00"
+    },
+    {
+     "ContractID": "215711",
+     "OrganizationID": "146",
+     "DepartmentID": "11849",
+     "VendorID": "1672776",
+     "Name": "Utility Engineering Services -Stonebridge Lift Station Improvements - Phase 1",
+     "ContractStatusID": "3",
+     "IsExtendable": "1",
+     "StartDate": "2020-08-04 05:00:00",
+     "EndDate": "2024-05-14 05:00:00"
+    },
+    {
+     "ContractID": "215715",
+     "OrganizationID": "146",
+     "DepartmentID": "11849",
+     "VendorID": "1886726",
+     "Name": "Utility Design Services - McLarry Water Line Project",
+     "ContractStatusID": "3",
+     "IsExtendable": "1",
+     "StartDate": "2019-12-12 06:00:00",
+     "EndDate": "2022-07-29 05:00:00"
+    }
+   ]
+  },
+  "pickedOpportunity": {
+   "id": "1454",
+   "row": {
+    "ProjectID": "1454",
+    "PrivateProjectID": "5e05a64354704cff830781f65b758de8",
+    "ReferenceID": "16-01RFQ",
+    "ProjectStatusID": "5",
+    "ProjectSubStatusID": "1",
+    "ProjectVisibilityID": "1",
+    "ProjectName": "Modification and Update to Design Manuals and Construction Documents",
+    "DateClose": "2016-06-02 19:00:00",
+    "DepartmentID": "218",
+    "IsPublicAward": false
+   }
+  },
+  "opportunityPage": {
+   "status": 403,
+   "bytes": 5589,
+   "scripts": [],
+   "routes": [
+    "/opportunities/1454"
+   ],
+   "awardCtx": [],
+   "text": "Just a moment... Enable JavaScript and cookies to continue"
+  },
+  "try /opportunitiessingle/getpublicnotices/1454": {
+   "status": 200,
+   "body": "{\"projectMessageThreads\":[],\"messages\":[]}\n"
+  },
+  "try /PublicPortal/getOpportunityPublicData?projectId=1454": {
+   "status": 404,
+   "body": "<!DOCTYPE html>\n<html lang=en>\n<head>\n    <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n    <title>Error - Something went wrong</title>\n    <link rel='stylesheet' type='text/css' href=\"https://assets.bonfirehub.com/100845/css/reset.css\" />\n<style type=\"text/css\">\n\nhtml, body {\n    height: 100%;\n}\n\nbody{\n    background-color: #F6F8FA;\n    color:#333;\n    font-family: Helvetica, Arial, sans-serif;\n}\n\n.blue{color:#2A6DB7}\n.orange{color:#f79533}\n.yellow{color:#ecda37}\n.gray{color:#828282;}\n.lightgray{color:#A0A09E;}\n.size13{font-size:13px;}\n.size16{font-size:16px;}\n\n.floatLeft{float:left}\n.floatRight{float:right}\n\n.bold{font-weight:bold;}\n.notBold{font-weight:normal;}\n\n.alignMiddle{vertical-align: middle;}\n.alignCenter{text-align:center;}\n.alignRight{text-align:right;}\n\na{\n    color:#6145F7\n}\n\nbr.clear{\n    clear:both;\n}\n\n.btn {\n    cursor: pointer;\n    display: inline-block;\n    background-color: #FFF;\n    padding: 8px 7px 9px;\n    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.75);\n    color: #6145F7;\n    font-size: 13px;\n    text-decoration: none;\n    line-height: normal;\n    border: 1px solid #6145F7;\n    -webkit-border-radius: 4px;\n    -moz-border-radius: 4px;\n    border-radius: 4px;\n    -webkit-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);\n    -moz-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);\n    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);\n    -webkit-transition: 0.1s linear all;\n    -moz-transition: 0.1s linear all;\n    -ms-transition: 0.1s linear all;\n    -o-transition: 0.1s linear all;\n    transition: 0.1s linear all;\n}\n\n.btn:hover, .btn:focus {\n    background-position: 0 -15px;\n    color: #6145F7;\n    border-color: #6145F7;\n    ba"
+  },
+  "try /opportunitiessingle/getPublicAwardInformation/1454": {
+   "status": 404,
+   "body": "<!DOCTYPE html>\n<html lang=en>\n<head>\n    <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n    <title>Error - Something went wrong</title>\n    <link rel='stylesheet' type='text/css' href=\"https://assets.bonfirehub.com/100845/css/reset.css\" />\n<style type=\"text/css\">\n\nhtml, body {\n    height: 100%;\n}\n\nbody{\n    background-color: #F6F8FA;\n    color:#333;\n    font-family: Helvetica, Arial, sans-serif;\n}\n\n.blue{color:#2A6DB7}\n.orange{color:#f79533}\n.yellow{color:#ecda37}\n.gray{color:#828282;}\n.lightgray{color:#A0A09E;}\n.size13{font-size:13px;}\n.size16{font-size:16px;}\n\n.floatLeft{float:left}\n.floatRight{float:right}\n\n.bold{font-weight:bold;}\n.notBold{font-weight:normal;}\n\n.alignMiddle{vertical-align: middle;}\n.alignCenter{text-align:center;}\n.alignRight{text-align:right;}\n\na{\n    color:#6145F7\n}\n\nbr.clear{\n    clear:both;\n}\n\n.btn {\n    cursor: pointer;\n    display: inline-block;\n    background-color: #FFF;\n    padding: 8px 7px 9px;\n    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.75);\n    color: #6145F7;\n    font-size: 13px;\n    text-decoration: none;\n    line-height: normal;\n    border: 1px solid #6145F7;\n    -webkit-border-radius: 4px;\n    -moz-border-radius: 4px;\n    border-radius: 4px;\n    -webkit-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);\n    -moz-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);\n    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);\n    -webkit-transition: 0.1s linear all;\n    -moz-transition: 0.1s linear all;\n    -ms-transition: 0.1s linear all;\n    -o-transition: 0.1s linear all;\n    transition: 0.1s linear all;\n}\n\n.btn:hover, .btn:focus {\n    background-position: 0 -15px;\n    color: #6145F7;\n    border-color: #6145F7;\n    ba"
+  },
+  "try /opportunitiessingle/getpublicawards/1454": {
+   "status": 404,
+   "body": "<!DOCTYPE html>\n<html lang=en>\n<head>\n    <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n    <title>Error - Something went wrong</title>\n    <link rel='stylesheet' type='text/css' href=\"https://assets.bonfirehub.com/100845/css/reset.css\" />\n<style type=\"text/css\">\n\nhtml, body {\n    height: 100%;\n}\n\nbody{\n    background-color: #F6F8FA;\n    color:#333;\n    font-family: Helvetica, Arial, sans-serif;\n}\n\n.blue{color:#2A6DB7}\n.orange{color:#f79533}\n.yellow{color:#ecda37}\n.gray{color:#828282;}\n.lightgray{color:#A0A09E;}\n.size13{font-size:13px;}\n.size16{font-size:16px;}\n\n.floatLeft{float:left}\n.floatRight{float:right}\n\n.bold{font-weight:bold;}\n.notBold{font-weight:normal;}\n\n.alignMiddle{vertical-align: middle;}\n.alignCenter{text-align:center;}\n.alignRight{text-align:right;}\n\na{\n    color:#6145F7\n}\n\nbr.clear{\n    clear:both;\n}\n\n.btn {\n    cursor: pointer;\n    display: inline-block;\n    background-color: #FFF;\n    padding: 8px 7px 9px;\n    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.75);\n    color: #6145F7;\n    font-size: 13px;\n    text-decoration: none;\n    line-height: normal;\n    border: 1px solid #6145F7;\n    -webkit-border-radius: 4px;\n    -moz-border-radius: 4px;\n    border-radius: 4px;\n    -webkit-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);\n    -moz-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);\n    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);\n    -webkit-transition: 0.1s linear all;\n    -moz-transition: 0.1s linear all;\n    -ms-transition: 0.1s linear all;\n    -o-transition: 0.1s linear all;\n    transition: 0.1s linear all;\n}\n\n.btn:hover, .btn:focus {\n    background-position: 0 -15px;\n    color: #6145F7;\n    border-color: #6145F7;\n    ba"
+  },
+  "try /PublicPortal/getPublicOpportunity/1454": {
+   "status": 404,
+   "body": "<!DOCTYPE html>\n<html lang=en>\n<head>\n    <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n    <title>Error - Something went wrong</title>\n    <link rel='stylesheet' type='text/css' href=\"https://assets.bonfirehub.com/100845/css/reset.css\" />\n<style type=\"text/css\">\n\nhtml, body {\n    height: 100%;\n}\n\nbody{\n    background-color: #F6F8FA;\n    color:#333;\n    font-family: Helvetica, Arial, sans-serif;\n}\n\n.blue{color:#2A6DB7}\n.orange{color:#f79533}\n.yellow{color:#ecda37}\n.gray{color:#828282;}\n.lightgray{color:#A0A09E;}\n.size13{font-size:13px;}\n.size16{font-size:16px;}\n\n.floatLeft{float:left}\n.floatRight{float:right}\n\n.bold{font-weight:bold;}\n.notBold{font-weight:normal;}\n\n.alignMiddle{vertical-align: middle;}\n.alignCenter{text-align:center;}\n.alignRight{text-align:right;}\n\na{\n    color:#6145F7\n}\n\nbr.clear{\n    clear:both;\n}\n\n.btn {\n    cursor: pointer;\n    display: inline-block;\n    background-color: #FFF;\n    padding: 8px 7px 9px;\n    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.75);\n    color: #6145F7;\n    font-size: 13px;\n    text-decoration: none;\n    line-height: normal;\n    border: 1px solid #6145F7;\n    -webkit-border-radius: 4px;\n    -moz-border-radius: 4px;\n    border-radius: 4px;\n    -webkit-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);\n    -moz-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);\n    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);\n    -webkit-transition: 0.1s linear all;\n    -moz-transition: 0.1s linear all;\n    -ms-transition: 0.1s linear all;\n    -o-transition: 0.1s linear all;\n    transition: 0.1s linear all;\n}\n\n.btn:hover, .btn:focus {\n    background-position: 0 -15px;\n    color: #6145F7;\n    border-color: #6145F7;\n    ba"
+  },
+  "scriptRoutes": [],
+  "contractPage": {
+   "id": "215702",
+   "status": 200,
+   "bytes": 17151,
+   "text": "Public Contracts \n 0\">"
+  }
+ }
+}

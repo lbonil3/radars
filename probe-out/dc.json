@@ -1,0 +1,562 @@
+{
+ "layers": [
+  [
+   0,
+   "DC Govt Agencies"
+  ],
+  [
+   13,
+   "DC Study Area - Draft"
+  ],
+  [
+   10,
+   "Early Vote Center"
+  ],
+  [
+   9,
+   "Election Day Vote Center"
+  ],
+  [
+   8,
+   "Mail Ballot Drop Boxes"
+  ],
+  [
+   2,
+   "Contract Vehicle - STaR2"
+  ],
+  [
+   3,
+   "Contractor Awarded - STaR2"
+  ],
+  [
+   4,
+   "Contractor Open Engagements - STaR2"
+  ],
+  [
+   34,
+   "Cumulative FOIA Report Data FY2022"
+  ],
+  [
+   32,
+   "Cumulative FOIA Report Data FY2021"
+  ],
+  [
+   28,
+   "Cumulative FOIA Report Data FY2020"
+  ],
+  [
+   25,
+   "Cumulative FOIA Report Data FY2019"
+  ],
+  [
+   35,
+   "DC Government Employee Salary"
+  ],
+  [
+   24,
+   "District Boards Commissions and Councils"
+  ],
+  [
+   6,
+   "District Government Agencies"
+  ],
+  [
+   5,
+   "Enterprise Dataset Inventory"
+  ],
+  [
+   11,
+   "Enterprise Dataset Inventory - 2025"
+  ],
+  [
+   12,
+   "Enterprise Dataset Inventory - 2024"
+  ],
+  [
+   7,
+   "Enterprise Dataset Inventory - 2023"
+  ],
+  [
+   33,
+   "Enterprise Dataset Inventory - 2022"
+  ],
+  [
+   31,
+   "Enterprise Dataset Inventory - 2021"
+  ],
+  [
+   27,
+   "Enterprise Dataset Inventory - 2020"
+  ],
+  [
+   26,
+   "Enterprise Dataset Inventory - 2019"
+  ],
+  [
+   21,
+   "Enterprise Dataset Inventory - 2018"
+  ],
+  [
+   22,
+   "Enterprise Dataset Inventory - Retired"
+  ],
+  [
+   15,
+   "Film and Television Rebate Fund"
+  ],
+  [
+   1,
+   "FOIA Requests"
+  ],
+  [
+   14,
+   "FOIA Legacy"
+  ],
+  [
+   36,
+   "FOIA Legacy Crossover"
+  ],
+  [
+   37,
+   "PASS Contracts"
+  ],
+  [
+   16,
+   "PASS Purchase Orders"
+  ],
+  [
+   17,
+   "PASS Payments"
+  ],
+  [
+   18,
+   "PASS Forecast"
+  ],
+  [
+   19,
+   "PASS Solicitations"
+  ],
+  [
+   20,
+   "PASS Solicitations Attachments"
+  ],
+  [
+   23,
+   "FY 2018 Agency Annual Performance Plan"
+  ]
+ ],
+ "layer 2 Contract Vehicle - STaR2": {
+  "fields": [
+   "VENDOR_NAME:String",
+   "CBE:String",
+   "GIS_LAST_MOD_DTTM:Date",
+   "OBJECTID:OID",
+   "GLOBALID:GlobalID"
+  ],
+  "count": "{\"count\":92}",
+  "sample": [
+   {
+    "VENDOR_NAME": "10.13 Enterprise",
+    "CBE": "LSDZRE71390012029",
+    "GIS_LAST_MOD_DTTM": 1796137379000,
+    "OBJECTID": 20567,
+    "GLOBALID": "{6194D270-DE65-79FE-E063-792F520A6930}"
+   },
+   {
+    "VENDOR_NAME": "Abstract Evolutions LLC",
+    "CBE": "LSDZ91134062029",
+    "GIS_LAST_MOD_DTTM": 1796137379000,
+    "OBJECTID": 20568,
+    "GLOBALID": "{6194D270-DE66-79FE-E063-792F520A6930}"
+   },
+   {
+    "VENDOR_NAME": "Accurate Conceptions, LLC",
+    "CBE": "LSDZRE83088092027",
+    "GIS_LAST_MOD_DTTM": 1796137379000,
+    "OBJECTID": 20569,
+    "GLOBALID": "{6194D270-DE67-79FE-E063-792F520A6930}"
+   }
+  ]
+ },
+ "layer 3 Contractor Awarded - STaR2": {
+  "fields": [
+   "CAND_LFM_NAME:String",
+   "AGENCY:String",
+   "REQ_ID:String",
+   "JOB_CLASS:String",
+   "REQ_TITLE:String",
+   "ENGT_REPORTS_TO:String",
+   "ENGT_VENDOR_NAME:String",
+   "CBE:String",
+   "ENGT_ID:String",
+   "ENGT_START_DATE:Date",
+   "ENGT_THROUGH_DATE:Date",
+   "PO_NUMBER:String",
+   "BILL_RATE:Double",
+   "GIS_LAST_MOD_DTTM:Date",
+   "GLOBALID:GlobalID",
+   "OBJECTID:OID"
+  ],
+  "count": "{\"count\":428}",
+  "sample": [
+   {
+    "CAND_LFM_NAME": "Khan, Fawad",
+    "AGENCY": "DHCF - Department of Health Care Finance",
+    "REQ_ID": "762432",
+    "JOB_CLASS": "STaR2 App Tech Spclst v1/1-Entry",
+    "REQ_TITLE": "DHCF QA Specialist",
+    "ENGT_REPORTS_TO": "Dehaan, Kerda",
+    "ENGT_VENDOR_NAME": "Information Unlimited, Inc.",
+    "CBE": "Yes",
+    "ENGT_ID": "1011999",
+    "ENGT_START_DATE": 1790827200000,
+    "ENGT_THROUGH_DATE": 1798693200000,
+    "PO_NUMBER": "748602",
+    "BILL_RATE": 77,
+    "GIS_LAST_MOD_DTTM": 1796137378000,
+    "GLOBALID": "{6194D270-DCB9-79FE-E063-792F520A6930}",
+    "OBJECTID": 216321
+   },
+   {
+    "CAND_LFM_NAME": "Khan, Hassan",
+    "AGENCY": "OCTO - Office of the Chief Technology Officer",
+    "REQ_ID": "752722",
+    "JOB_CLASS": "STaR2 Help Desk Spclst v1/1-Entry",
+    "REQ_TITLE": "OCTO - Helpdesk/ Customer Support Entry",
+    "ENGT_REPORTS_TO": "Arriaga, Kesia",
+    "ENGT_VENDOR_NAME": "Avid Systems, LLC",
+    "CBE": "Yes",
+    "ENGT_ID": "1012463",
+    "ENGT_START_DATE": 1790827200000,
+    "ENGT_THROUGH_DATE": 1798693200000,
+    "PO_NUMBER": "748514",
+    "BILL_RATE": 35.63,
+    "GIS_LAST_MOD_DTTM": 1796137378000,
+    "GLOBALID": "{6194D270-DCBA-79FE-E063-792F520A6930}",
+    "OBJECTID": 216322
+   },
+   {
+    "CAND_LFM_NAME": "Khan, Yasir",
+    "AGENCY": "OCTO - Office of the Chief Technology Officer",
+    "REQ_ID": "696438",
+    "JOB_CLASS": "STaR2 App Tech Spclst v1/2-Journeyman",
+    "REQ_TITLE": "OCTO - Business Analyst",
+    "ENGT_REPORTS_TO": "McDermott, Mark",
+    "ENGT_VENDOR_NAME": "Peak Technology Solutions, Inc.",
+    "CBE": "Yes",
+    "ENGT_ID": "1012635",
+    "ENGT_START_DATE": 1790827200000,
+    "ENGT_THROUGH_DATE": 1798693200000,
+    "PO_NUMBER": "746996",
+    "BILL_RATE": 87.17,
+    "GIS_LAST_MOD_DTTM": 1796137378000,
+    "GLOBALID": "{6194D270-DCBB-79FE-E063-792F520A6930}",
+    "OBJECTID": 216323
+   }
+  ]
+ },
+ "layer 4 Contractor Open Engagements - STaR2": {
+  "fields": [
+   "REQUISITION_ID:String",
+   "REQUISITION_TITLE:String",
+   "SUBMISSION_DEADLINE_DATE:Date",
+   "JOB_CLASS:String",
+   "JOB_LEVEL:String",
+   "REQUISITION_STATUS:String",
+   "PROJECTED_START_DATE:Date",
+   "PROJECTED_END_DATE:Date",
+   "REQUISITION_NOTTOEXCEED_RATE:Double",
+   "ENGAGEMENT_AGENCY:String",
+   "ENGAGEMENT_LOCATION:String",
+   "ENGAGEMENT_ZIPCODE:String",
+   "REQUISITION_DESCRIPTION:String",
+   "GIS_LAST_MOD_DTTM:Date",
+   "GLOBALID:GlobalID",
+   "OBJECTID:OID"
+  ],
+  "count": "{\"count\":0}",
+  "sample": []
+ },
+ "layer 37 PASS Contracts": {
+  "fields": [
+   "PROCUREMENTMETHODDESCRIPTION:String",
+   "AGENCY_ACRONYM:String",
+   "AGENCY_NAME:String",
+   "ROW_ID:Double",
+   "AGENCY:String",
+   "AWARDDATE:Date",
+   "CONTRACTAMOUNT:Double",
+   "ENDDATE:Date",
+   "CONTRACTNUMBER:String",
+   "STARTDATE:Date",
+   "CONTRACTSTATUS:String",
+   "TITLE:String",
+   "CONTRACTINGOFFICER:String",
+   "FISCALYEAR:String",
+   "MARKETTYPE:String",
+   "COMMODITYCODE:String",
+   "COMMODITYDESCRIPTION:String",
+   "CURRENTOPTIONPERIOD:String",
+   "TOTALOPTIONPERIODS:String",
+   "SUPPLIER:String",
+   "DESCRIPTION:String",
+   "CONTRACTTYPEDESCRIPTION:String",
+   "CONTRACTINGOFFICEREMAIL:String",
+   "VENDORADDRESS:String",
+   "VENDORCITY:String",
+   "VENDORSTATE:String",
+   "VENDORZIP:String",
+   "PUBLISHEDVERSIONID:Integer",
+   "DOCUMENTVERSION:Integer",
+   "LASTMODIFIED:Date",
+   "CONTRACTINGSPLST:String",
+   "CONTRACTINGSPLSTEMAIL:String",
+   "SOURCE:String",
+   "CONTRACT_DETAILS_LINK:String",
+   "CONTRACTADMINISTRATORNAME:String",
+   "CONTRACTADMINISTRATOREMAIL:String",
+   "CONTRACTADMINISTRATORPHONE:String",
+   "CONTRACTOFFICERPHONE:String",
+   "CWINTERNALID:String",
+   "CORPORATEPHONE:String",
+   "CORPORATEEMAILADDRESS:String",
+   "REC_CREATED_DATE:Date",
+   "REC_UPDATED_DATE:Date",
+   "DCS_LAST_MOD_DTTM:Date",
+   "OBJECTID:OID"
+  ],
+  "count": "{\"count\":52278}",
+  "sample": [
+   {
+    "PROCUREMENTMETHODDESCRIPTION": null,
+    "AGENCY_ACRONYM": "OCP",
+    "AGENCY_NAME": "Office of Contracting and Procurement",
+    "ROW_ID": 1,
+    "AGENCY": "PO0",
+    "AWARDDATE": 1297573200000,
+    "CONTRACTAMOUNT": 900000,
+    "ENDDATE": 1310443200000,
+    "CONTRACTNUMBER": "DCSS-2008-D-96130-27-S",
+    "STARTDATE": 1297573200000,
+    "CONTRACTSTATUS": "Published",
+    "TITLE": "Temporary Support Services",
+    "CONTRACTINGOFFICER": "Karen Hubbard",
+    "FISCALYEAR": "2011",
+    "MARKETTYPE": "DCSS",
+    "COMMODITYCODE": "961-30-00",
+    "COMMODITYDESCRIPTION": null,
+    "CURRENTOPTIONPERIOD": "Option 4",
+    "TOTALOPTIONPERIODS": null,
+    "SUPPLIER": "Mb Staffing Services, LLC",
+    "DESCRIPTION": "Temporary Support Services",
+    "CONTRACTTYPEDESCRIPTION": null,
+    "CONTRACTINGOFFICEREMAIL": "Karen.hubbard@dc.gov",
+    "VENDORADDRESS": "819 7th Street, NW, Suite 311",
+    "VENDORCITY": "Washington",
+    "VENDORSTATE": "DC",
+    "VENDORZIP": "20001",
+    "PUBLISHEDVERSIONID": null,
+    "DOCUMENTVERSION": null,
+    "LASTMODIFIED": null,
+    "CONTRACTINGSPLST": "Cathy D. Berrian ",
+    "CONTRACTINGSPLSTEMAIL": "Cathy.Berrian@dc.gov",
+    "SOURCE": null,
+    "CONTRACT_DETAILS_LINK": "https://contracts.ocp.dc.gov/contracts/details?id=RENTUy0yMDA4LUQtOTYxMzAtMjctU8KmT3B0aW9uIDQ%3D",
+    "CONTRACTADMINISTRATORNAME": "Karen Hubbard",
+    "CONTRACTADMINISTRATOREMAIL": "karen.hubbard@dc.gov",
+    "CONTRACTADMINISTRATORPHONE": "(202) 724-5460",
+    "CONTRACTOFFICERPHONE": "(202) 724-5460",
+    "CWINTERNALID": null,
+    "CORPORATEPHONE": "(202) 842-0181",
+    "CORPORATEEMAILADDRESS": "mbeale@mbStaffing.com",
+    "REC_CREATED_DATE": null,
+    "REC_UPDATED_DATE": null,
+    "DCS_LAST_MOD_DTTM": 1796531968000,
+    "OBJECTID": 1
+   },
+   {
+    "PROCUREMENTMETHODDESCRIPTION": "Human Care Agreements",
+    "AGENCY_ACRONYM": null,
+    "AGENCY_NAME": null,
+    "ROW_ID": 1,
+    "AGENCY": "JZ0",
+    "AWARDDATE": 1214884800000,
+    "CONTRACTAMOUNT": 900000,
+    "ENDDATE": 1277870400000,
+    "CONTRACTNUMBER": "DCJZ-2008-H-0003",
+    "STARTDATE": 1246420800000,
+    "CONTRACTSTATUS": "Closed",
+    "TITLE": "Specialized Residential Treatment Services",
+    "CONTRACTINGOFFICER": "Marshall, James",
+    "FISCALYEAR": "2009",
+    "MARKETTYPE": "Open",
+    "COMMODITYCODE": "9529500",
+    "COMMODITYDESCRIPTION": "Youth Care Services",
+    "CURRENTOPTIONPERIOD": "Option 1",
+    "TOTALOPTIONPERIODS": "4",
+    "SUPPLIER": "STARFLIGHT ENTERPRISES INC",
+    "DESCRIPTION": "Specialized Residential Treatment Services",
+    "CONTRACTTYPEDESCRIPTION": "Firm Fixed Price",
+    "CONTRACTINGOFFICEREMAIL": "jim.marshall@dc.gov",
+    "VENDORADDRESS": null,
+    "VENDORCITY": null,
+    "VENDORSTATE": null,
+    "VENDORZIP": null,
+    "PUBLISHEDVERSIONID": 0,
+    "DOCUMENTVERSION": 1,
+    "LASTMODIFIED": 1280515563000,
+    "CONTRACTINGSPLST": "Jeanne Mirabile",
+    "CONTRACTINGSPLSTEMAIL": "jeanne.mirabile@dc.gov",
+    "SOURCE": "PASS",
+    "CONTRACT_DETAILS_LINK": "https://contracts.ocp.dc.gov/contracts/details?id=RENKWi0yMDA4LUgtMDAwM8KmT3B0aW9uIDE%3D",
+    "CONTRACTADMINISTRATORNAME": "Marshall, James",
+    "CONTRACTADMINISTRATOREMAIL": "jim.marshall@dc.gov",
+    "CONTRACTADMINISTRATORPHONE": " ",
+    "CONTRACTOFFICERPHONE": " ",
+    "CWINTERNALID": "CW2527",
+    "CORPORATEPHONE": "443-661-1301",
+    "CORPORATEEMAILADDRESS": "DREC00@AOL.com",
+    "REC_CREATED_DATE": null,
+    "REC_UPDATED_DATE": 1280515563000,
+    "DCS_LAST_MOD_DTTM": 1796531957000,
+    "OBJECTID": 1
+   },
+   {
+    "PROCUREMENTMETHODDESCRIPTION": "Competitive Sealed Proposal (RFP)",
+    "AGENCY_ACRONYM": "OP",
+    "AGENCY_NAME": "Office of Planning",
+    "ROW_ID": 2,
+    "AGENCY": "BD0",
+    "AWARDDATE": 1265691600000,
+    "CONTRACTAMOUNT": 151905.22,
+    "ENDDATE": 1297141200000,
+    "CONTRACTNUMBER": "DCBD-2010-C-7436",
+    "STARTDATE": 1265691600000,
+    "CONTRACTSTATUS": "Closed",
+    "TITLE": "Transit Oriented Development",
+    "CONTRACTINGOFFICER": "Marshall, James",
+    "FISCALYEAR": "2010",
+    "MARKETTYPE": "Open",
+    "COMMODITYCODE": "9181200",
+    "COMMODITYDESCRIPTION": "Analytical Studies and Surveys (Consulting)",
+    "CURRENTOPTIONPERIOD": "Base Period",
+    "TOTALOPTIONPERIODS": "0",
+    "SUPPLIER": "NELSON/NYGAARD CONSULTING ASSO",
+    "DESCRIPTION": "Transit Oriented Development",
+    "CONTRACTTYPEDESCRIPTION": "Firm Fixed Price",
+    "CONTRACTINGOFFICEREMAIL": "jim.marshall@dc.gov",
+    "VENDORADDRESS": null,
+    "VENDORCITY": null,
+    "VENDORSTATE": null,
+    "VENDORZIP": null,
+    "PUBLISHEDVERSIONID": 2,
+    "DOCUMENTVERSION": 2,
+    "LASTMODIFIED": 1375914508000,
+    "CONTRACTINGSPLST": "Chi Hui Yi",
+    "CONTRACTINGSPLSTEMAIL": "chris.yi@dc.gov",
+    "SOURCE": "PASS",
+    "CONTRACT_DETAILS_LINK": "https://contracts.ocp.dc.gov/contracts/details?id=RENCRC0yMDEwLUMtNzQzNsKmQmFzZSBQZXJpb2Q%3D",
+    "CONTRACTADMINISTRATORNAME": "Dan Emerine",
+    "CONTRACTADMINISTRATOREMAIL": "dan.emerine@dc.gov",
+    "CONTRACTADMINISTRATORPHONE": " ",
+    "CONTRACTOFFICERPHONE": " ",
+    "CWINTERNALID": "CW2215",
+    "CORPORATEPHONE": " ",
+    "CORPORATEEMAILADDRESS": " ",
+    "REC_CREATED_DATE": null,
+    "REC_UPDATED_DATE": 1375914508000,
+    "DCS_LAST_MOD_DTTM": 1796531957000,
+    "OBJECTID": 2
+   }
+  ]
+ },
+ "layer 16 PASS Purchase Orders": {
+  "fields": [
+   "PONUMBER:String",
+   "AGENCYCODE:String",
+   "STATUS:String",
+   "REQUESTER:String",
+   "REQUISTIONNUMBER:String",
+   "COMMODITYCODE:String",
+   "COMMODITYNAME:String",
+   "CONTRACTNUMBER:String",
+   "SUPPLIER:String",
+   "ORDEREDDATE:Date",
+   "CREATEDATE:Date",
+   "POTOTAL:Double",
+   "FISCALYEAR:String",
+   "POTITLE:String",
+   "AGENCY_ACRONYM:String",
+   "AGENCY_NAME:String",
+   "DCS_LAST_MOD_DTTM:Date",
+   "DCS_REC_CRT_DTTM:Date",
+   "OBJECT_ID:OID"
+  ],
+  "count": "{\"count\":282665}",
+  "sample": [
+   {
+    "PONUMBER": "PO540938",
+    "AGENCYCODE": "HC0",
+    "STATUS": "Receiving",
+    "REQUESTER": "Brenda Boone",
+    "REQUISTIONNUMBER": "RQ921977",
+    "COMMODITYCODE": "9484800",
+    "COMMODITYNAME": "9484800:Health Care Services (Not Otherwise Classified)",
+    "CONTRACTNUMBER": null,
+    "SUPPLIER": "HOMES FOR HOPE INC",
+    "ORDEREDDATE": 1460159937000,
+    "CREATEDATE": 1460159936000,
+    "POTOTAL": 78735,
+    "FISCALYEAR": "2016",
+    "POTITLE": "HAHSTA FY16 NOGA # 16Z403 TO HOMES FOR HOPE, INC. (RW PART B)",
+    "AGENCY_ACRONYM": "DOH",
+    "AGENCY_NAME": "DC Health",
+    "DCS_LAST_MOD_DTTM": 1796531512000,
+    "DCS_REC_CRT_DTTM": 1796531512000,
+    "OBJECT_ID": 1
+   },
+   {
+    "PONUMBER": "PO744269",
+    "AGENCYCODE": "KT0",
+    "STATUS": "Receiving",
+    "REQUESTER": "Robert Garrett",
+    "REQUISTIONNUMBER": "RK333026",
+    "COMMODITYCODE": "1924656",
+    "COMMODITYNAME": "1924656:POTASSIUM CHLORIDE DEICING MATERIAL, PELLETIZED, NO DYES OR ADDITIVES, LESS THAN 4% DUST BY WEIGHT",
+    "CONTRACTNUMBER": "CW132368",
+    "SUPPLIER": "EASTERN SALT COMPANY INC.",
+    "ORDEREDDATE": 1788380548000,
+    "CREATEDATE": 1788382128000,
+    "POTOTAL": 723840,
+    "FISCALYEAR": "2026",
+    "POTITLE": "FY26/KT0/SNOW - Eastern Salt (CW132368)",
+    "AGENCY_ACRONYM": "DPW",
+    "AGENCY_NAME": "Department of Public Works",
+    "DCS_LAST_MOD_DTTM": 1796531512000,
+    "DCS_REC_CRT_DTTM": 1796531512000,
+    "OBJECT_ID": 2
+   },
+   {
+    "PONUMBER": "PO704629",
+    "AGENCYCODE": "KT0",
+    "STATUS": "Received",
+    "REQUESTER": "Robert Garrett",
+    "REQUISTIONNUMBER": "RK271432",
+    "COMMODITYCODE": "9157110",
+    "COMMODITYNAME": "9157110 : ADVERTISING, NEWSPAPER",
+    "CONTRACTNUMBER": "n/a",
+    "SUPPLIER": "MAS TV/EL PLANETA LLC",
+    "ORDEREDDATE": 1708991697000,
+    "CREATEDATE": 1708991628000,
+    "POTOTAL": 2925,
+    "FISCALYEAR": "2024",
+    "POTITLE": "Advertisement",
+    "AGENCY_ACRONYM": "DPW",
+    "AGENCY_NAME": "Department of Public Works",
+    "DCS_LAST_MOD_DTTM": 1796531512000,
+    "DCS_REC_CRT_DTTM": 1796531512000,
+    "OBJECT_ID": 3
+   }
+  ]
+ }
+}

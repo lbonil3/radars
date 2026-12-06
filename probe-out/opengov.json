@@ -1,0 +1,2549 @@
+{
+ "seattle": {
+  "closed": {
+   "status": 200,
+   "topKeys": [
+    "count",
+    "rows"
+   ],
+   "count": 318,
+   "n": 100,
+   "ae": 8,
+   "shape": {
+    "closedSubstatus": "canceled",
+    "protestPeriodEndsAt": null,
+    "protestPeriodClosedAt": null,
+    "closeOutReason": "Invitation to Bid #FA3-6838 has been cancelled with the intent to rebid at a later date.",
+    "copyCount": 0,
+    "created_at": "2026-06-24T23:21:16.484Z",
+    "financialId": "FA3-6838",
+    "id": 278561,
+    "isPaused": false,
+    "isPrivate": false,
+    "proposalDeadline": "2026-11-19T19:00:00.000Z",
+    "releaseProjectDate": "2026-09-11T07:00:00.000Z",
+    "status": "closed",
+    "summary": "<p>The purpose of this Invitation to Bid (\"ITB\") is to solicit bids from interested and qualified Vendors to provide fall protection system maintenance services",
+    "title": "Fall Protection System Maintenance",
+    "comingSoon": false,
+    "department": {
+     "id": 6237,
+     "name": "FAS - Purchasing"
+    },
+    "addendums": [
+     "array of 2",
+     {
+      "id": 134681
+     }
+    ],
+    "template": {
+     "title": "Invitation To Bid"
+    },
+    "government": {
+     "code": "seattle",
+     "organization": {
+      "logo": "https://assets.procurement.opengov.com/logo-uploads/92aad1bc-03e8-4f0e-995d-ba5c433e3b44_image001.png",
+      "address1": "700 5th Ave",
+      "address2": null,
+      "city": "Seattle",
+      "countryCode": "US",
+      "state": "WA",
+      "zipCode": "98104",
+      "phoneCountry": "1",
+      "phone": "(206)684-3000",
+      "phoneExt": null,
+      "name": "City of Seattle",
+      "website": "http://seattle.gov/",
+      "timezone": "America/Los_Angeles"
+     }
+    }
+   },
+   "aeTitles": [
+    [
+     256865,
+     "closed",
+     "On-Call Mechanical, Electrical, Plumbing (MEP) Engineering Services",
+     "2026-10-15T00:00:00.000Z"
+    ],
+    [
+     279956,
+     "closed",
+     "On-Call Electrical Engineering Support Services",
+     "2026-08-10T20:00:00.000Z"
+    ],
+    [
+     256322,
+     "closed",
+     "Professional Architectural/Engineering Consultant Services for Seattle Animal Shelter Design",
+     "2026-06-26T00:00:00.000Z"
+    ],
+    [
+     260788,
+     "closed",
+     "Meridian Play Area Renovation and ADA Meridian RR Design",
+     "2026-05-20T21:00:00.000Z"
+    ],
+    [
+     253503,
+     "closed",
+     "Battery Street Tunnel Future Park Site Design",
+     "2026-05-04T19:00:00.000Z"
+    ],
+    [
+     242941,
+     "closed",
+     "On-Call Land Surveying Services",
+     "2026-04-07T20:00:00.000Z"
+    ],
+    [
+     235494,
+     "closed",
+     "Rare, Threatened, and Endangered Plant Surveys and Monitoring Surveys for the Boundary Hydroelectric Project 2",
+     "2026-03-18T23:00:18.803Z"
+    ],
+    [
+     216924,
+     "closed",
+     "Professional Architectural/Engineering Consultant Services for Seattle Animal Shelter Design",
+     "2026-02-10T01:00:28.493Z"
+    ]
+   ]
+  },
+  "awardPending": {
+   "status": 200,
+   "topKeys": [
+    "count",
+    "rows"
+   ],
+   "count": 21,
+   "n": 21,
+   "ae": 3,
+   "shape": {
+    "closedSubstatus": null,
+    "protestPeriodEndsAt": null,
+    "protestPeriodClosedAt": null,
+    "closeOutReason": null,
+    "copyCount": 0,
+    "created_at": "2026-10-30T16:42:06.324Z",
+    "financialId": "OPCD-RFP-PC026-026",
+    "id": 322116,
+    "isPaused": false,
+    "isPrivate": false,
+    "proposalDeadline": "2026-11-11T01:00:00.000Z",
+    "releaseProjectDate": "2026-11-02T08:00:00.000Z",
+    "status": "awardPending",
+    "summary": "<p>The City of Seattle is seeking proposals for <span class=\"templateTag mceNonEditable\" data-templatevariable=\"project.title\"><svg class=\"codeIcon\" xmlns=\"http",
+    "title": "Affordable Housing Nexus Study for Mandatory Housing Affordability Requirements",
+    "comingSoon": false,
+    "department": {
+     "id": 7297,
+     "name": "Office of Planning and Community Development"
+    },
+    "addendums": [],
+    "template": {
+     "title": "Request For Proposal-Consultant"
+    },
+    "government": {
+     "code": "seattle",
+     "organization": {
+      "logo": "https://assets.procurement.opengov.com/logo-uploads/92aad1bc-03e8-4f0e-995d-ba5c433e3b44_image001.png",
+      "address1": "700 5th Ave",
+      "address2": null,
+      "city": "Seattle",
+      "countryCode": "US",
+      "state": "WA",
+      "zipCode": "98104",
+      "phoneCountry": "1",
+      "phone": "(206)684-3000",
+      "phoneExt": null,
+      "name": "City of Seattle",
+      "website": "http://seattle.gov/",
+      "timezone": "America/Los_Angeles"
+     }
+    }
+   },
+   "aeTitles": [
+    [
+     292518,
+     "awardPending",
+     "(RE-BID) Meridian Play Area Renovation and ADA Meridian RR Design",
+     "2026-09-02T21:00:00.000Z"
+    ],
+    [
+     252413,
+     "awardPending",
+     "Camp Long Lodge Renovation Design Services",
+     "2026-05-19T01:00:00.000Z"
+    ],
+    [
+     170199,
+     "awardPending",
+     "24-046QP- Bridge Preservation Design Packages 1,2 &3",
+     "2025-06-13T23:00:09.750Z"
+    ]
+   ]
+  },
+  "awarded": {
+   "status": 200,
+   "topKeys": [
+    "count",
+    "rows"
+   ],
+   "count": 272,
+   "n": 100,
+   "ae": 5,
+   "shape": {
+    "closedSubstatus": "awarded",
+    "protestPeriodEndsAt": null,
+    "protestPeriodClosedAt": null,
+    "closeOutReason": null,
+    "copyCount": 0,
+    "created_at": "2026-06-29T19:39:16.046Z",
+    "financialId": "PR0-6791",
+    "id": 279644,
+    "isPaused": false,
+    "isPrivate": false,
+    "proposalDeadline": "2026-11-05T23:00:00.000Z",
+    "releaseProjectDate": "2026-09-24T07:00:00.000Z",
+    "status": "closed",
+    "summary": "<p>The City of Seattle (the \"City\") is soliciting bids to establish a contract with a qualified vendor to supply swimming pool treatment chemicals on an &ldquo;",
+    "title": "Swimming Pool Chemicals",
+    "comingSoon": false,
+    "department": {
+     "id": 6237,
+     "name": "FAS - Purchasing"
+    },
+    "addendums": [],
+    "template": {
+     "title": "Invitation To Bid"
+    },
+    "government": {
+     "code": "seattle",
+     "organization": {
+      "logo": "https://assets.procurement.opengov.com/logo-uploads/92aad1bc-03e8-4f0e-995d-ba5c433e3b44_image001.png",
+      "address1": "700 5th Ave",
+      "address2": null,
+      "city": "Seattle",
+      "countryCode": "US",
+      "state": "WA",
+      "zipCode": "98104",
+      "phoneCountry": "1",
+      "phone": "(206)684-3000",
+      "phoneExt": null,
+      "name": "City of Seattle",
+      "website": "http://seattle.gov/",
+      "timezone": "America/Los_Angeles"
+     }
+    }
+   },
+   "aeTitles": [
+    [
+     256865,
+     "closed",
+     "On-Call Mechanical, Electrical, Plumbing (MEP) Engineering Services",
+     "2026-10-15T00:00:00.000Z"
+    ],
+    [
+     256322,
+     "closed",
+     "Professional Architectural/Engineering Consultant Services for Seattle Animal Shelter Design",
+     "2026-06-26T00:00:00.000Z"
+    ],
+    [
+     253503,
+     "closed",
+     "Battery Street Tunnel Future Park Site Design",
+     "2026-05-04T19:00:00.000Z"
+    ],
+    [
+     242941,
+     "closed",
+     "On-Call Land Surveying Services",
+     "2026-04-07T20:00:00.000Z"
+    ],
+    [
+     235494,
+     "closed",
+     "Rare, Threatened, and Endangered Plant Surveys and Monitoring Surveys for the Boundary Hydroelectric Project 2",
+     "2026-03-18T23:00:18.803Z"
+    ]
+   ]
+  },
+  "final": {
+   "status": 200,
+   "topKeys": [
+    "count",
+    "rows"
+   ],
+   "count": 0,
+   "n": 0,
+   "ae": 0,
+   "aeTitles": []
+  },
+  "evaluation": {
+   "status": 200,
+   "topKeys": [
+    "count",
+    "rows"
+   ],
+   "count": 38,
+   "n": 38,
+   "ae": 5,
+   "shape": {
+    "closedSubstatus": null,
+    "protestPeriodEndsAt": null,
+    "protestPeriodClosedAt": null,
+    "closeOutReason": null,
+    "copyCount": 0,
+    "created_at": "2026-10-27T20:09:37.625Z",
+    "financialId": "PW#2026-041",
+    "id": 320951,
+    "isPaused": false,
+    "isPrivate": false,
+    "proposalDeadline": "2026-12-02T22:00:00.000Z",
+    "releaseProjectDate": "2026-10-28T07:00:00.000Z",
+    "status": "evaluation",
+    "summary": "<p><strong>Project Description: </strong>This project involves upgrading the existing exhaust fan system and installing a new makeup air unit to improve the rem",
+    "title": "Charles Street Vehicle Maintenance HVAC Improvements",
+    "comingSoon": false,
+    "department": {
+     "id": 6913,
+     "name": "Public Works"
+    },
+    "addendums": [
+     "array of 1",
+     {
+      "id": 138562
+     }
+    ],
+    "template": {
+     "title": "Solicitation (Attach a Document) - Construction"
+    },
+    "government": {
+     "code": "seattle",
+     "organization": {
+      "logo": "https://assets.procurement.opengov.com/logo-uploads/92aad1bc-03e8-4f0e-995d-ba5c433e3b44_image001.png",
+      "address1": "700 5th Ave",
+      "address2": null,
+      "city": "Seattle",
+      "countryCode": "US",
+      "state": "WA",
+      "zipCode": "98104",
+      "phoneCountry": "1",
+      "phone": "(206)684-3000",
+      "phoneExt": null,
+      "name": "City of Seattle",
+      "website": "http://seattle.gov/",
+      "timezone": "America/Los_Angeles"
+     }
+    }
+   },
+   "aeTitles": [
+    [
+     281223,
+     "evaluation",
+     "Amy Yee Tennis Center Renovation Design Services",
+     "2026-09-25T19:00:00.000Z"
+    ],
+    [
+     293494,
+     "evaluation",
+     "On-Call Electrical Engineering Support Services RE-BID",
+     "2026-09-15T20:00:00.000Z"
+    ],
+    [
+     265229,
+     "evaluation",
+     "Design Standards & Guidelines Technical Writing & Editing 2027",
+     "2026-06-04T20:00:00.000Z"
+    ],
+    [
+     204947,
+     "evaluation",
+     "On-Call Generation Engineering Services",
+     "2026-02-25T21:00:19.520Z"
+    ],
+    [
+     123703,
+     "evaluation",
+     "SDOT N 130th St - Bitter Lake to Haller Lake Design Services (FHWA)",
+     "2025-03-26T23:00:28.337Z"
+    ]
+   ]
+  },
+  "picked": {
+   "id": 256865,
+   "title": "On-Call Mechanical, Electrical, Plumbing (MEP) Engineering Services",
+   "status": "closed"
+  },
+  "try /government/seattle/project/256865/public": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /government/seattle/project/256865": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /project/256865/public": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /government/seattle/project/256865/public/award": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /government/seattle/project/256865/proposal/public": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /government/seattle/project/256865/public/proposals": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /government/seattle/project/256865/evaluation/public": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /government/seattle/project/256865/vendor/public": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "page": {
+   "status": 403,
+   "bytes": 5732,
+   "scripts": [],
+   "ctx": [],
+   "text": "Just a moment... Enable JavaScript and cookies to continue"
+  }
+ },
+ "_routes": [],
+ "ocgov": {
+  "closed": {
+   "status": 200,
+   "topKeys": [
+    "count",
+    "rows"
+   ],
+   "count": 1218,
+   "n": 100,
+   "ae": 5,
+   "shape": {
+    "closedSubstatus": "canceled",
+    "protestPeriodEndsAt": null,
+    "protestPeriodClosedAt": null,
+    "closeOutReason": "Please see Notice #1. IFB-017-3117401-CA to be cancelled at the best interest of the County.",
+    "copyCount": 2,
+    "created_at": "2026-08-06T21:27:21.418Z",
+    "financialId": "IFB-017-3117401- CA",
+    "id": 291164,
+    "isPaused": false,
+    "isPrivate": false,
+    "proposalDeadline": "2026-12-15T01:00:00.000Z",
+    "releaseProjectDate": "2026-11-16T08:00:00.000Z",
+    "status": "closed",
+    "summary": "<p style=\"text-align: justify;\"><span style=\"font-size: 14px;\">The County of Orange, </span><span class=\"templateTag mceNonEditable\" data-templatevariable=\"proj",
+    "title": "IFB-017-3117401- CA - MEDICAL AND LABORATORY BOTTLED AND WELDING GASES – OXYGEN SUPPLIES",
+    "comingSoon": false,
+    "department": {
+     "id": 4499,
+     "name": "County Executive Office - CPO"
+    },
+    "addendums": [],
+    "template": {
+     "title": "IFB - Invitation for Bid"
+    },
+    "government": {
+     "code": "ocgov",
+     "organization": {
+      "logo": "https://assets.procurement.opengov.com/logo-uploads/211273c0-1753-47bb-a90d-025e86f9aec2_seal_color_big.jpg",
+      "address1": "400 W. Civic Center Drive",
+      "address2": null,
+      "city": "Santa Ana",
+      "countryCode": "US",
+      "state": "CA",
+      "zipCode": "92701",
+      "phoneCountry": "1",
+      "phone": "(855)886-5400",
+      "phoneExt": null,
+      "name": "County of Orange",
+      "website": "https://www.ocgov.com/",
+      "timezone": "America/Los_Angeles"
+     }
+    }
+   },
+   "aeTitles": [
+    [
+     306489,
+     "closed",
+     "C02 Fire Suppression & Gas Detection Inspection",
+     "2026-10-07T21:00:00.000Z"
+    ],
+    [
+     294405,
+     "closed",
+     "2026 County of Orange Supplier Survey",
+     "2026-09-04T20:00:16.731Z"
+    ],
+    [
+     286740,
+     "closed",
+     "Purchase and Delivery of Contraband Detector Kit and Videoscope Inspection",
+     "2026-08-31T18:00:00.000Z"
+    ],
+    [
+     263046,
+     "closed",
+     "RFP Prima Deshecha Landfill Renewable Energy Preliminary Design",
+     "2026-07-01T21:00:00.000Z"
+    ],
+    [
+     225350,
+     "closed",
+     "Stormwater Treatment Units - Inspection and Maintenance",
+     "2026-06-24T23:00:00.000Z"
+    ]
+   ]
+  },
+  "awardPending": {
+   "status": 200,
+   "topKeys": [
+    "count",
+    "rows"
+   ],
+   "count": 49,
+   "n": 49,
+   "ae": 5,
+   "shape": {
+    "closedSubstatus": null,
+    "protestPeriodEndsAt": null,
+    "protestPeriodClosedAt": null,
+    "closeOutReason": null,
+    "copyCount": 1,
+    "created_at": "2026-10-09T21:38:00.190Z",
+    "financialId": "057-3155602-CM",
+    "id": 315525,
+    "isPaused": false,
+    "isPrivate": false,
+    "proposalDeadline": "2026-11-20T00:00:00.000Z",
+    "releaseProjectDate": "2026-10-29T07:00:00.000Z",
+    "status": "awardPending",
+    "summary": "<p style=\"text-align: justify;\"><span style=\"font-size: 14px;\">The County of Orange, </span><span class=\"templateTag mceNonEditable\" data-templatevariable=\"proj",
+    "title": "Custom Signs and Related Services",
+    "comingSoon": false,
+    "department": {
+     "id": 4921,
+     "name": "Probation"
+    },
+    "addendums": [],
+    "template": {
+     "title": "IFB - Invitation for Bid"
+    },
+    "government": {
+     "code": "ocgov",
+     "organization": {
+      "logo": "https://assets.procurement.opengov.com/logo-uploads/211273c0-1753-47bb-a90d-025e86f9aec2_seal_color_big.jpg",
+      "address1": "400 W. Civic Center Drive",
+      "address2": null,
+      "city": "Santa Ana",
+      "countryCode": "US",
+      "state": "CA",
+      "zipCode": "92701",
+      "phoneCountry": "1",
+      "phone": "(855)886-5400",
+      "phoneExt": null,
+      "name": "County of Orange",
+      "website": "https://www.ocgov.com/",
+      "timezone": "America/Los_Angeles"
+     }
+    }
+   },
+   "aeTitles": [
+    [
+     278364,
+     "awardPending",
+     "Architect-Engineer (A-E) Flood Control Engineering Services – Task Order Contracts",
+     "2026-08-13T21:00:00.000Z"
+    ],
+    [
+     270340,
+     "awardPending",
+     "QVL FOR LAND SURVEYING SERVICES - TASK ORDERS",
+     "2026-07-21T21:00:00.000Z"
+    ],
+    [
+     263017,
+     "awardPending",
+     "Power Generation, Distribution Engineering & Commissioning Services– A-E Task Order Contract",
+     "2026-07-15T21:00:00.000Z"
+    ],
+    [
+     272618,
+     "awardPending",
+     "Maintenance, Testing and Inspection of Night Vision Goggles",
+     "2026-06-30T23:00:00.000Z"
+    ],
+    [
+     246689,
+     "awardPending",
+     "Architect-Engineer Green Infrastructure Services -Task Orders",
+     "2026-05-29T21:00:00.000Z"
+    ]
+   ]
+  },
+  "awarded": {
+   "status": 200,
+   "topKeys": [
+    "count",
+    "rows"
+   ],
+   "count": 883,
+   "n": 100,
+   "ae": 6,
+   "shape": {
+    "closedSubstatus": "awarded",
+    "protestPeriodEndsAt": null,
+    "protestPeriodClosedAt": null,
+    "closeOutReason": null,
+    "copyCount": 1,
+    "created_at": "2026-11-09T23:20:51.747Z",
+    "financialId": "IFB - 060-3172603",
+    "id": 324835,
+    "isPaused": false,
+    "isPrivate": false,
+    "proposalDeadline": "2026-11-24T00:00:00.000Z",
+    "releaseProjectDate": "2026-11-10T08:00:00.000Z",
+    "status": "closed",
+    "summary": "<p style=\"text-align: justify;\"><span style=\"font-size: 14px;\">The County of Orange, </span><span class=\"templateTag mceNonEditable\" data-templatevariable=\"proj",
+    "title": "Handheld Ticket Writer, Accessories & Related Services",
+    "comingSoon": false,
+    "department": {
+     "id": 4932,
+     "name": "Sheriff-Coroner"
+    },
+    "addendums": [
+     "array of 1",
+     {
+      "id": 137851
+     }
+    ],
+    "template": {
+     "title": "IFB - Invitation for Bid"
+    },
+    "government": {
+     "code": "ocgov",
+     "organization": {
+      "logo": "https://assets.procurement.opengov.com/logo-uploads/211273c0-1753-47bb-a90d-025e86f9aec2_seal_color_big.jpg",
+      "address1": "400 W. Civic Center Drive",
+      "address2": null,
+      "city": "Santa Ana",
+      "countryCode": "US",
+      "state": "CA",
+      "zipCode": "92701",
+      "phoneCountry": "1",
+      "phone": "(855)886-5400",
+      "phoneExt": null,
+      "name": "County of Orange",
+      "website": "https://www.ocgov.com/",
+      "timezone": "America/Los_Angeles"
+     }
+    }
+   },
+   "aeTitles": [
+    [
+     286740,
+     "closed",
+     "Purchase and Delivery of Contraband Detector Kit and Videoscope Inspection",
+     "2026-08-31T18:00:00.000Z"
+    ],
+    [
+     263046,
+     "closed",
+     "RFP Prima Deshecha Landfill Renewable Energy Preliminary Design",
+     "2026-07-01T21:00:00.000Z"
+    ],
+    [
+     225350,
+     "closed",
+     "Stormwater Treatment Units - Inspection and Maintenance",
+     "2026-06-24T23:00:00.000Z"
+    ],
+    [
+     245245,
+     "closed",
+     "Geotechnical & Materials Testing Services – A-E Task Order Contract",
+     "2026-05-15T21:00:00.000Z"
+    ],
+    [
+     252465,
+     "closed",
+     "Airport Materials Testing and Inspection Services",
+     "2026-04-24T21:00:10.780Z"
+    ],
+    [
+     252015,
+     "closed",
+     "Survey Equipment and Related Services",
+     "2026-04-24T21:00:00.000Z"
+    ]
+   ]
+  },
+  "final": {
+   "status": 200,
+   "topKeys": [
+    "count",
+    "rows"
+   ],
+   "count": 0,
+   "n": 0,
+   "ae": 0,
+   "aeTitles": []
+  },
+  "evaluation": {
+   "status": 200,
+   "topKeys": [
+    "count",
+    "rows"
+   ],
+   "count": 121,
+   "n": 100,
+   "ae": 11,
+   "shape": {
+    "closedSubstatus": null,
+    "protestPeriodEndsAt": null,
+    "protestPeriodClosedAt": null,
+    "closeOutReason": null,
+    "copyCount": 3,
+    "created_at": "2026-09-09T22:18:42.077Z",
+    "financialId": "IFB-063-3138302-HP",
+    "id": 301984,
+    "isPaused": false,
+    "isPrivate": false,
+    "proposalDeadline": "2026-12-04T00:00:00.000Z",
+    "releaseProjectDate": "2026-11-04T08:00:00.000Z",
+    "status": "evaluation",
+    "summary": "<p style=\"text-align: justify;\"><span style=\"font-size: 14px;\">The County of Orange, </span><span class=\"templateTag mceNonEditable\" data-templatevariable=\"proj",
+    "title": "Lighting Maintenance and Repair Services",
+    "comingSoon": false,
+    "department": {
+     "id": 4915,
+     "name": "Social Services Agency"
+    },
+    "addendums": [
+     "array of 1",
+     {
+      "id": 137865
+     }
+    ],
+    "template": {
+     "title": "IFB - Invitation for Bid"
+    },
+    "government": {
+     "code": "ocgov",
+     "organization": {
+      "logo": "https://assets.procurement.opengov.com/logo-uploads/211273c0-1753-47bb-a90d-025e86f9aec2_seal_color_big.jpg",
+      "address1": "400 W. Civic Center Drive",
+      "address2": null,
+      "city": "Santa Ana",
+      "countryCode": "US",
+      "state": "CA",
+      "zipCode": "92701",
+      "phoneCountry": "1",
+      "phone": "(855)886-5400",
+      "phoneExt": null,
+      "name": "County of Orange",
+      "website": "https://www.ocgov.com/",
+      "timezone": "America/Los_Angeles"
+     }
+    }
+   },
+   "aeTitles": [
+    [
+     302342,
+     "evaluation",
+     "DESIGN BUILD FOR VERTICAL CONVEYANCE PHASES 2 - 4 PROJECT",
+     "2026-10-23T21:00:00.000Z"
+    ],
+    [
+     301681,
+     "evaluation",
+     "ARCHITECT-ENGINEER SERVICES FOR CONTRACT ADMINISTRATION-PROJECT MANAGEMENT SUPPORT SERVICES",
+     "2026-10-23T21:00:00.000Z"
+    ],
+    [
+     293568,
+     "evaluation",
+     "QVL FOR ARCHITECTURAL SERVICES - TASK ORDERS",
+     "2026-10-01T21:00:00.000Z"
+    ],
+    [
+     292100,
+     "evaluation",
+     "DESIGN-BUILD FOR PARKING ACCESS REVENUE CONTROL SYSTEM REPLACEMENT",
+     "2026-09-22T21:00:00.000Z"
+    ],
+    [
+     299431,
+     "evaluation",
+     "Design Build for Vertical Conveyance Projects Phases 2 - 4",
+     "2026-09-18T21:00:37.567Z"
+    ],
+    [
+     278957,
+     "evaluation",
+     "Architect-Engineer (A-E) Cost Estimating Design Support Services – Task Order Contracts",
+     "2026-09-18T21:00:00.000Z"
+    ],
+    [
+     278924,
+     "evaluation",
+     "Architect-Engineer (A-E) Mechanical, Electrical, and Plumbing (MEP) Design Support Services – Task Order Contr",
+     "2026-09-04T21:00:00.000Z"
+    ],
+    [
+     245714,
+     "evaluation",
+     "Airport IT Systems Design Services",
+     "2026-08-04T21:00:00.000Z"
+    ],
+    [
+     276065,
+     "evaluation",
+     "Progressive Design Build for New Emergency Operation Center",
+     "2026-08-03T21:00:00.000Z"
+    ],
+    [
+     261950,
+     "evaluation",
+     "Design-Build for Parking Access Revenue Control System Replacement",
+     "2026-06-30T21:00:00.000Z"
+    ],
+    [
+     98046,
+     "evaluation",
+     "STORM DRAIN, SEWER PIPE INSPECTION AND MAINTENANCE",
+     "2024-06-21T21:00:00.000Z"
+    ]
+   ]
+  },
+  "picked": {
+   "id": 306489,
+   "title": "C02 Fire Suppression & Gas Detection Inspection",
+   "status": "closed"
+  },
+  "try /government/ocgov/project/306489/public": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /government/ocgov/project/306489": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /project/306489/public": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /government/ocgov/project/306489/public/award": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /government/ocgov/project/306489/proposal/public": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /government/ocgov/project/306489/public/proposals": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /government/ocgov/project/306489/evaluation/public": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /government/ocgov/project/306489/vendor/public": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "page": {
+   "status": 403,
+   "bytes": 5725,
+   "scripts": [],
+   "ctx": [],
+   "text": "Just a moment... Enable JavaScript and cookies to continue"
+  }
+ },
+ "orangecountyfl": {
+  "closed": {
+   "status": 200,
+   "topKeys": [
+    "count",
+    "rows"
+   ],
+   "count": 1033,
+   "n": 100,
+   "ae": 5,
+   "shape": {
+    "closedSubstatus": "canceled",
+    "protestPeriodEndsAt": null,
+    "protestPeriodClosedAt": null,
+    "closeOutReason": "Cancelled 11/12/2026.",
+    "copyCount": 0,
+    "created_at": "2026-05-08T13:53:14.277Z",
+    "financialId": "Y26-193",
+    "id": 264304,
+    "isPaused": false,
+    "isPrivate": false,
+    "proposalDeadline": "2026-10-01T20:00:00.000Z",
+    "releaseProjectDate": "2026-08-12T04:00:00.000Z",
+    "status": "closed",
+    "summary": "<p>NOTICE IS HEREBY GIVEN that Orange County, Florida, henceforth referred to as the County is accepting sealed offers for&nbsp;<span class=\"templateTag mceNonE",
+    "title": "Regional Computer Center (RCC) Liebert CRAC (Computer Room Air Conditioning) Preventative Maintenance and Repair Services",
+    "comingSoon": null,
+    "department": {
+     "id": 605,
+     "name": "Administrative Svcs., Procurement Division"
+    },
+    "addendums": [
+     "array of 3",
+     {
+      "id": 126320
+     }
+    ],
+    "template": {
+     "title": "Invitation for Bids (Goods/Services)"
+    },
+    "government": {
+     "code": "orangecountyfl",
+     "organization": {
+      "logo": "https://assets.procurement.opengov.com/logo-uploads/858fd8bd-05bc-429f-9b26-5255d561a7c9_renditionDownload.jpg",
+      "address1": "400 E South Street",
+      "address2": "2nd Floor",
+      "city": "Orlando",
+      "countryCode": "US",
+      "state": "FL",
+      "zipCode": "32801",
+      "phoneCountry": "1",
+      "phone": "(407)836-5635",
+      "phoneExt": null,
+      "name": "Orange County, Florida",
+      "website": "http://orangecountyfl.net/",
+      "timezone": "America/New_York"
+     }
+    }
+   },
+   "aeTitles": [
+    [
+     251789,
+     "closed",
+     "International Drive and Sand Lake Road Pedestrian Bridge (Final Design Services)",
+     "2026-07-14T20:00:00.000Z"
+    ],
+    [
+     211584,
+     "closed",
+     "Design Services for Orange County Corrections Training Facility",
+     "2026-03-24T20:00:37.624Z"
+    ],
+    [
+     238204,
+     "closed",
+     "Continuing Geotechnical Engineering & Materials Testing",
+     "2026-03-24T20:00:00.000Z"
+    ],
+    [
+     216730,
+     "closed",
+     "Design Build Services for Utilities Administration Building Floating Photovoltaic System",
+     "2026-02-17T21:00:56.168Z"
+    ],
+    [
+     204203,
+     "closed",
+     "Traffic Engineering Construction Contract",
+     "2025-11-13T21:00:39.999Z"
+    ]
+   ]
+  },
+  "awardPending": {
+   "status": 200,
+   "topKeys": [
+    "count",
+    "rows"
+   ],
+   "count": 0,
+   "n": 0,
+   "ae": 0,
+   "aeTitles": []
+  },
+  "awarded": {
+   "status": 200,
+   "topKeys": [
+    "count",
+    "rows"
+   ],
+   "count": 10,
+   "n": 10,
+   "ae": 2,
+   "shape": {
+    "closedSubstatus": "awarded",
+    "protestPeriodEndsAt": null,
+    "protestPeriodClosedAt": null,
+    "closeOutReason": null,
+    "copyCount": 0,
+    "created_at": "2025-11-18T18:52:59.476Z",
+    "financialId": "Y26-801",
+    "id": 216730,
+    "isPaused": false,
+    "isPrivate": false,
+    "proposalDeadline": "2026-02-17T21:00:56.168Z",
+    "releaseProjectDate": "2026-01-16T18:59:37.111Z",
+    "status": "closed",
+    "summary": "<p>NOTICE IS HEREBY GIVEN that Orange County, Florida, henceforth referred to as the County is accepting sealed offers for <span class=\"templateTag mceNonEditab",
+    "title": "Design Build Services for Utilities Administration Building Floating Photovoltaic System",
+    "comingSoon": null,
+    "department": {
+     "id": 605,
+     "name": "Administrative Svcs., Procurement Division"
+    },
+    "addendums": [
+     "array of 1",
+     {
+      "id": 100271
+     }
+    ],
+    "template": {
+     "title": "Request for Proposals (Design Build Services)"
+    },
+    "government": {
+     "code": "orangecountyfl",
+     "organization": {
+      "logo": "https://assets.procurement.opengov.com/logo-uploads/858fd8bd-05bc-429f-9b26-5255d561a7c9_renditionDownload.jpg",
+      "address1": "400 E South Street",
+      "address2": "2nd Floor",
+      "city": "Orlando",
+      "countryCode": "US",
+      "state": "FL",
+      "zipCode": "32801",
+      "phoneCountry": "1",
+      "phone": "(407)836-5635",
+      "phoneExt": null,
+      "name": "Orange County, Florida",
+      "website": "http://orangecountyfl.net/",
+      "timezone": "America/New_York"
+     }
+    }
+   },
+   "aeTitles": [
+    [
+     216730,
+     "closed",
+     "Design Build Services for Utilities Administration Building Floating Photovoltaic System",
+     "2026-02-17T21:00:56.168Z"
+    ],
+    [
+     30644,
+     "closed",
+     "Design Services for Orange County Convention Center West Building Chapin Theater Finishes and Stage Upgrades",
+     "2022-12-20T21:00:00.000Z"
+    ]
+   ]
+  },
+  "final": {
+   "status": 200,
+   "topKeys": [
+    "count",
+    "rows"
+   ],
+   "count": 0,
+   "n": 0,
+   "ae": 0,
+   "aeTitles": []
+  },
+  "evaluation": {
+   "status": 200,
+   "topKeys": [
+    "count",
+    "rows"
+   ],
+   "count": 89,
+   "n": 89,
+   "ae": 14,
+   "shape": {
+    "closedSubstatus": null,
+    "protestPeriodEndsAt": null,
+    "protestPeriodClosedAt": null,
+    "closeOutReason": null,
+    "copyCount": 0,
+    "created_at": "2026-08-24T19:19:53.252Z",
+    "financialId": "Y27-700",
+    "id": 296392,
+    "isPaused": false,
+    "isPrivate": false,
+    "proposalDeadline": "2026-11-03T21:00:00.000Z",
+    "releaseProjectDate": "2026-09-18T04:00:00.000Z",
+    "status": "evaluation",
+    "summary": "<p>NOTICE IS HEREBY GIVEN that Orange County, Florida, henceforth referred to as the County is accepting sealed bids for <span class=\"templateTag mceNonEditable",
+    "title": "Parks Downey Park Skate Area Renovation",
+    "comingSoon": null,
+    "department": {
+     "id": 605,
+     "name": "Administrative Svcs., Procurement Division"
+    },
+    "addendums": [
+     "array of 2",
+     {
+      "id": 134737
+     }
+    ],
+    "template": {
+     "title": "Invitation for Bids (Construction)"
+    },
+    "government": {
+     "code": "orangecountyfl",
+     "organization": {
+      "logo": "https://assets.procurement.opengov.com/logo-uploads/858fd8bd-05bc-429f-9b26-5255d561a7c9_renditionDownload.jpg",
+      "address1": "400 E South Street",
+      "address2": "2nd Floor",
+      "city": "Orlando",
+      "countryCode": "US",
+      "state": "FL",
+      "zipCode": "32801",
+      "phoneCountry": "1",
+      "phone": "(407)836-5635",
+      "phoneExt": null,
+      "name": "Orange County, Florida",
+      "website": "http://orangecountyfl.net/",
+      "timezone": "America/New_York"
+     }
+    }
+   },
+   "aeTitles": [
+    [
+     294553,
+     "evaluation",
+     "Design Services for John Young Parkway Intelligent Transporation System from Hunter's Creek Blvd. to SR 482/Sa",
+     "2026-10-22T20:00:00.000Z"
+    ],
+    [
+     279511,
+     "evaluation",
+     "Design Services for Orange County Goldenrod Village",
+     "2026-08-18T20:00:00.000Z"
+    ],
+    [
+     270565,
+     "evaluation",
+     "Engineering Design Services for Long Lake and Verona Park - CDBG-DR Infrastructure and Mitigation Projects",
+     "2026-08-06T20:00:00.000Z"
+    ],
+    [
+     225135,
+     "evaluation",
+     "Continuing Engineering Services for the Utilities Department",
+     "2026-02-17T21:00:55.932Z"
+    ],
+    [
+     183557,
+     "evaluation",
+     "Parks New Small Restroom Prototype Design",
+     "2025-08-19T20:00:34.135Z"
+    ],
+    [
+     153042,
+     "evaluation",
+     "Traffic Signal Preventative Maintenance and Inspection Services Contract",
+     "2025-04-24T20:00:44.786Z"
+    ],
+    [
+     140208,
+     "evaluation",
+     "Geotechnical Engineering, Testing And Inspections For The Orange County Convention Center North-South Building",
+     "2025-03-18T20:00:33.344Z"
+    ],
+    [
+     130220,
+     "evaluation",
+     "Building Envelope Engineering And Consulting Services",
+     "2025-02-13T21:00:00.000Z"
+    ],
+    [
+     134339,
+     "evaluation",
+     "Continuing Mechanical Engineering And Plumbing Term Contract",
+     "2025-01-23T21:00:46.609Z"
+    ],
+    [
+     129509,
+     "evaluation",
+     "Final Engineering Design Services For The West Orange Trail - Phase 4B",
+     "2025-01-09T21:00:11.505Z"
+    ],
+    [
+     120924,
+     "evaluation",
+     "Continuing Engineering Services For Building Commissioning",
+     "2024-12-03T21:00:44.458Z"
+    ],
+    [
+     114910,
+     "evaluation",
+     "Electrical Engineering Instrumentation And Telemetry Consulting Services",
+     "2024-10-24T20:00:36.548Z"
+    ]
+   ]
+  },
+  "picked": {
+   "id": 251789,
+   "title": "International Drive and Sand Lake Road Pedestrian Bridge (Final Design Services)",
+   "status": "closed"
+  },
+  "try /government/orangecountyfl/project/251789/public": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /government/orangecountyfl/project/251789": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /project/251789/public": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /government/orangecountyfl/project/251789/public/award": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /government/orangecountyfl/project/251789/proposal/public": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /government/orangecountyfl/project/251789/public/proposals": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /government/orangecountyfl/project/251789/evaluation/public": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /government/orangecountyfl/project/251789/vendor/public": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "page": {
+   "status": 403,
+   "bytes": 5767,
+   "scripts": [],
+   "ctx": [],
+   "text": "Just a moment... Enable JavaScript and cookies to continue"
+  }
+ },
+ "phoenix": {
+  "closed": {
+   "status": 200,
+   "topKeys": [
+    "count",
+    "rows"
+   ],
+   "count": 233,
+   "n": 100,
+   "ae": 7,
+   "shape": {
+    "closedSubstatus": "canceled",
+    "protestPeriodEndsAt": null,
+    "protestPeriodClosedAt": null,
+    "closeOutReason": "Please see the Notice attached to the solicitation.",
+    "copyCount": 0,
+    "created_at": "2026-06-14T22:51:16.459Z",
+    "financialId": "RFP GGS-26-0384",
+    "id": 275360,
+    "isPaused": false,
+    "isPrivate": false,
+    "proposalDeadline": "2026-11-12T21:00:00.000Z",
+    "releaseProjectDate": "2026-10-01T07:00:00.000Z",
+    "status": "closed",
+    "summary": "<p>The City of Phoenix invites sealed offers for <span class=\"templateTag mceNonEditable\" data-templatevariable=\"customVariable.3752065\"><svg class=\"codeIcon\" x",
+    "title": "Full-Service Laundry and Rental Program",
+    "comingSoon": false,
+    "department": {
+     "id": 1910,
+     "name": "Water Services"
+    },
+    "addendums": [
+     "array of 1",
+     {
+      "id": 134889
+     }
+    ],
+    "template": {
+     "title": "Request For Proposal - Goods and General Services"
+    },
+    "government": {
+     "code": "phoenix",
+     "organization": {
+      "logo": "https://assets.procurement.opengov.com/logo-uploads/85a0b5c1-3968-452a-976f-831a85f05cee_logo_CoP_replacement.png",
+      "address1": "INSERT ADDRESS HERE",
+      "address2": null,
+      "city": "PHOENIX",
+      "countryCode": "US",
+      "state": "AZ",
+      "zipCode": "85003",
+      "phoneCountry": "1",
+      "phone": "(111)111-1111",
+      "phoneExt": null,
+      "name": "City of Phoenix",
+      "website": "https://www.phoenix.gov/",
+      "timezone": "America/Phoenix"
+     }
+    }
+   },
+   "aeTitles": [
+    [
+     290995,
+     "closed",
+     "PHOENIX SKY HARBOR OPERATIONS AND POLICE FACILITY ARCHITECTURAL SERVICES",
+     "2026-09-11T19:00:00.000Z"
+    ],
+    [
+     222518,
+     "closed",
+     "Fire Sprinkler Inspection, Testing, and Maintenance",
+     "2026-07-29T17:00:47.230Z"
+    ],
+    [
+     236031,
+     "closed",
+     "Communication Tower Inspection, Maintenance, and Repair Services",
+     "2026-04-03T21:00:29.935Z"
+    ],
+    [
+     227202,
+     "closed",
+     "Materials Recovery Facility Maintenance & Inspection Program",
+     "2026-04-01T18:00:15.818Z"
+    ],
+    [
+     227707,
+     "closed",
+     "CURED-IN-PLACE PIPE-LINED CONCRETE SEWER ENGINEERING SERVICES",
+     "2026-03-20T19:00:00.000Z"
+    ],
+    [
+     225794,
+     "closed",
+     "20TH STREET: GRAND CANAL TO HIGHLAND AVENUE DESIGN-BID-BUILD",
+     "2026-02-10T21:00:36.957Z"
+    ],
+    [
+     220086,
+     "closed",
+     "MCDOWELL ROAD: 83RD AVENUE TO 91ST AVENUE AND LOWER BUCKEYE ROAD DESIGN-BID-BUILD",
+     "2026-02-10T21:00:15.219Z"
+    ]
+   ]
+  },
+  "awardPending": {
+   "status": 200,
+   "topKeys": [
+    "count",
+    "rows"
+   ],
+   "count": 27,
+   "n": 27,
+   "ae": 1,
+   "shape": {
+    "closedSubstatus": null,
+    "protestPeriodEndsAt": null,
+    "protestPeriodClosedAt": null,
+    "closeOutReason": null,
+    "copyCount": 0,
+    "created_at": "2026-08-03T21:15:53.165Z",
+    "financialId": "PKS-IFB-27-0429",
+    "id": 289662,
+    "isPaused": false,
+    "isPrivate": false,
+    "proposalDeadline": "2026-11-10T21:00:00.000Z",
+    "releaseProjectDate": "2026-10-19T07:00:00.000Z",
+    "status": "awardPending",
+    "summary": "<p>The City of Phoenix invites sealed offers for Septic Tank Pumping Services. <span data-olk-copy-source=\"MessageBody\">The Effective Date of this Agreement wil",
+    "title": "Septic Tank Pumping Services",
+    "comingSoon": false,
+    "department": {
+     "id": 1911,
+     "name": "Parks and Recreation"
+    },
+    "addendums": [],
+    "template": {
+     "title": "Invitation For Bid"
+    },
+    "government": {
+     "code": "phoenix",
+     "organization": {
+      "logo": "https://assets.procurement.opengov.com/logo-uploads/85a0b5c1-3968-452a-976f-831a85f05cee_logo_CoP_replacement.png",
+      "address1": "INSERT ADDRESS HERE",
+      "address2": null,
+      "city": "PHOENIX",
+      "countryCode": "US",
+      "state": "AZ",
+      "zipCode": "85003",
+      "phoneCountry": "1",
+      "phone": "(111)111-1111",
+      "phoneExt": null,
+      "name": "City of Phoenix",
+      "website": "https://www.phoenix.gov/",
+      "timezone": "America/Phoenix"
+     }
+    }
+   },
+   "aeTitles": [
+    [
+     248844,
+     "awardPending",
+     "Automotive Lifts - Inspection, Maintenance and Repair",
+     "2026-10-14T18:00:00.000Z"
+    ]
+   ]
+  },
+  "awarded": {
+   "status": 200,
+   "topKeys": [
+    "count",
+    "rows"
+   ],
+   "count": 167,
+   "n": 100,
+   "ae": 3,
+   "shape": {
+    "closedSubstatus": "awarded",
+    "protestPeriodEndsAt": null,
+    "protestPeriodClosedAt": null,
+    "closeOutReason": null,
+    "copyCount": 0,
+    "created_at": "2026-04-29T19:34:29.210Z",
+    "financialId": "IFB-27-0445",
+    "id": 261348,
+    "isPaused": false,
+    "isPrivate": false,
+    "proposalDeadline": "2026-10-07T21:00:00.000Z",
+    "releaseProjectDate": "2026-09-17T07:00:00.000Z",
+    "status": "closed",
+    "summary": "<p>The City of Phoenix invites sealed offers for <span class=\"templateTag mceNonEditable\" data-templatevariable=\"customVariable.undefined\"><svg class=\"codeIcon\"",
+    "title": "Hauling of Water Sludge and Screening Hauling Services",
+    "comingSoon": false,
+    "department": {
+     "id": 1910,
+     "name": "Water Services"
+    },
+    "addendums": [
+     "array of 2",
+     {
+      "id": 131275
+     }
+    ],
+    "template": {
+     "title": "Invitation For Bid"
+    },
+    "government": {
+     "code": "phoenix",
+     "organization": {
+      "logo": "https://assets.procurement.opengov.com/logo-uploads/85a0b5c1-3968-452a-976f-831a85f05cee_logo_CoP_replacement.png",
+      "address1": "INSERT ADDRESS HERE",
+      "address2": null,
+      "city": "PHOENIX",
+      "countryCode": "US",
+      "state": "AZ",
+      "zipCode": "85003",
+      "phoneCountry": "1",
+      "phone": "(111)111-1111",
+      "phoneExt": null,
+      "name": "City of Phoenix",
+      "website": "https://www.phoenix.gov/",
+      "timezone": "America/Phoenix"
+     }
+    }
+   },
+   "aeTitles": [
+    [
+     236031,
+     "closed",
+     "Communication Tower Inspection, Maintenance, and Repair Services",
+     "2026-04-03T21:00:29.935Z"
+    ],
+    [
+     227202,
+     "closed",
+     "Materials Recovery Facility Maintenance & Inspection Program",
+     "2026-04-01T18:00:15.818Z"
+    ],
+    [
+     208138,
+     "closed",
+     "Part-Time Television Engineering Services",
+     "2026-01-07T21:00:52.278Z"
+    ]
+   ]
+  },
+  "final": {
+   "status": 200,
+   "topKeys": [
+    "count",
+    "rows"
+   ],
+   "count": 0,
+   "n": 0,
+   "ae": 0,
+   "aeTitles": []
+  },
+  "evaluation": {
+   "status": 200,
+   "topKeys": [
+    "count",
+    "rows"
+   ],
+   "count": 30,
+   "n": 30,
+   "ae": 5,
+   "shape": {
+    "closedSubstatus": null,
+    "protestPeriodEndsAt": null,
+    "protestPeriodClosedAt": null,
+    "closeOutReason": null,
+    "copyCount": 0,
+    "created_at": "2026-10-13T17:53:16.690Z",
+    "financialId": "PA75200751 & LS71200119",
+    "id": 316605,
+    "isPaused": false,
+    "isPrivate": false,
+    "proposalDeadline": "2026-12-04T19:00:00.000Z",
+    "releaseProjectDate": "2026-11-05T07:00:00.000Z",
+    "status": "evaluation",
+    "summary": "<p>The City of Phoenix is requesting qualifications for <span class=\"templateTag mceNonEditable\" data-templatevariable=\"project.title\"><svg class=\"codeIcon\" xml",
+    "title": "ESTRELLA CIVIC SPACE BRANCH LIBRARY (GO BOND) AND  ROAD IMPROVEMENTS CONSTRUCTION MANAGER AT RISK SERVICES",
+    "comingSoon": false,
+    "department": {
+     "id": 2201,
+     "name": "Design and Construction Procurement"
+    },
+    "addendums": [],
+    "template": {
+     "title": "Request For Qualifications - DCP"
+    },
+    "government": {
+     "code": "phoenix",
+     "organization": {
+      "logo": "https://assets.procurement.opengov.com/logo-uploads/85a0b5c1-3968-452a-976f-831a85f05cee_logo_CoP_replacement.png",
+      "address1": "INSERT ADDRESS HERE",
+      "address2": null,
+      "city": "PHOENIX",
+      "countryCode": "US",
+      "state": "AZ",
+      "zipCode": "85003",
+      "phoneCountry": "1",
+      "phone": "(111)111-1111",
+      "phoneExt": null,
+      "name": "City of Phoenix",
+      "website": "https://www.phoenix.gov/",
+      "timezone": "America/Phoenix"
+     }
+    }
+   },
+   "aeTitles": [
+    [
+     299347,
+     "evaluation",
+     "PHOENIX SKY HARBOR OPERATIONS AND POLICE FACILITY ARCHITECTURAL SERVICES",
+     "2026-09-25T19:00:00.000Z"
+    ],
+    [
+     284125,
+     "evaluation",
+     "FIRE STATION NO. 51 (GO BOND) ARCHITECTURAL SERVICES",
+     "2026-08-14T19:00:00.000Z"
+    ],
+    [
+     248667,
+     "evaluation",
+     "91ST AVENUE WASTEWATER TREATMENT PLANT ELECTRICAL, INSTRUMENTATION AND CONTROL SYSTEMS INSPECTION AND TESTING ",
+     "2026-06-12T19:00:00.000Z"
+    ],
+    [
+     209557,
+     "evaluation",
+     "FIRE STATIONS No. 13, No. 71 and No. 93 ARCHITECTURAL SERVICES (GENERAL OBLIGATION BOND)",
+     "2025-12-05T19:00:57.877Z"
+    ],
+    [
+     200725,
+     "evaluation",
+     "35TH AVENUE SAFETY CORRIDOR - DESIGN-BID-BUILD",
+     "2025-11-04T21:00:00.000Z"
+    ]
+   ]
+  },
+  "picked": {
+   "id": 290995,
+   "title": "PHOENIX SKY HARBOR OPERATIONS AND POLICE FACILITY ARCHITECTURAL SERVICES",
+   "status": "closed"
+  },
+  "try /government/phoenix/project/290995/public": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /government/phoenix/project/290995": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /project/290995/public": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /government/phoenix/project/290995/public/award": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /government/phoenix/project/290995/proposal/public": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /government/phoenix/project/290995/public/proposals": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /government/phoenix/project/290995/evaluation/public": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /government/phoenix/project/290995/vendor/public": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "page": {
+   "status": 403,
+   "bytes": 5734,
+   "scripts": [],
+   "ctx": [],
+   "text": "Just a moment... Enable JavaScript and cookies to continue"
+  }
+ },
+ "pinellasfl": {
+  "closed": {
+   "status": 200,
+   "topKeys": [
+    "count",
+    "rows"
+   ],
+   "count": 765,
+   "n": 100,
+   "ae": 15,
+   "shape": {
+    "closedSubstatus": "other",
+    "protestPeriodEndsAt": null,
+    "protestPeriodClosedAt": null,
+    "closeOutReason": "Re-Advertising New Solicitation 26-0853-RFQ-CCNA to replace this one.",
+    "copyCount": 0,
+    "created_at": "2022-08-05T18:10:29.000Z",
+    "financialId": "21-0457-LI(PLU)",
+    "id": 24956,
+    "isPaused": false,
+    "isPrivate": false,
+    "proposalDeadline": "2028-08-03T19:00:00.000Z",
+    "releaseProjectDate": "2022-08-05T18:13:31.841Z",
+    "status": "closed",
+    "summary": "<p>General work description: The Small Business Enterprise Program (SBE Program) has been in place since 2001and is jointly administered by the Pinellas County ",
+    "title": "Pinellas County SBE Consultants per the Consultant Competitive Negotiations Act (CCNA)",
+    "comingSoon": null,
+    "department": {
+     "id": 2031,
+     "name": "Administrative Services - Facilities & Real Property DO NOT USE"
+    },
+    "addendums": [
+     "array of 1",
+     {
+      "id": 83018
+     }
+    ],
+    "template": {
+     "title": "Solicitation"
+    },
+    "government": {
+     "code": "pinellasfl",
+     "organization": {
+      "logo": "https://assets.procurement.opengov.com/logo-uploads/8fdb5763-d79b-4f9c-a0d9-f0650eaa84b8_PUR_Cnty_logo_RGB.png",
+      "address1": "Pinellas County Courthouse Annex Bldg., Sixth Floor",
+      "address2": "400 S. Ft. Harrison Ave.",
+      "city": "Clearwater",
+      "countryCode": "US",
+      "state": "FL",
+      "zipCode": "33765",
+      "phoneCountry": "1",
+      "phone": "(727)464-3311",
+      "phoneExt": null,
+      "name": "Pinellas County",
+      "website": "http://www.pinellascounty.org/",
+      "timezone": "America/New_York"
+     }
+    }
+   },
+   "aeTitles": [
+    [
+     322126,
+     "closed",
+     "Plotter Repair & Maintenance Contract for HP DesignJet Z6 44-in Postscript Printer",
+     "2026-11-19T20:00:00.000Z"
+    ],
+    [
+     288634,
+     "closed",
+     "Design and Construction of Power Distribution within the County Solid Waste Disposal Complex",
+     "2026-09-29T19:00:00.000Z"
+    ],
+    [
+     280645,
+     "closed",
+     "Hydrogeologic Consulting Services 2026-2031 (GEC) - Professional Engineering Consulting Services",
+     "2026-08-11T19:00:00.000Z"
+    ],
+    [
+     240464,
+     "closed",
+     "Fire Protection System Inspections and Repair",
+     "2026-07-21T19:00:00.000Z"
+    ],
+    [
+     254642,
+     "closed",
+     "Mechanical, Electrical and Plumbing (MEP) Professional Engineering Services",
+     "2026-05-26T19:00:00.000Z"
+    ],
+    [
+     262983,
+     "closed",
+     "Fire Extinguishers and Kitchen Hood Inspection Services",
+     "2026-05-21T19:00:00.000Z"
+    ],
+    [
+     250710,
+     "closed",
+     "Environmental and Stormwater Engineering - Professional Continuing Consulting Services 2026-2031 (GEC)",
+     "2026-05-05T19:00:00.000Z"
+    ],
+    [
+     245995,
+     "closed",
+     "Waste to Energy Continuing Professional Engineering Services",
+     "2026-04-23T19:00:00.000Z"
+    ],
+    [
+     239467,
+     "closed",
+     "Unmanned Aerial Services, Professional Engineering Services",
+     "2026-04-14T19:00:00.000Z"
+    ],
+    [
+     244878,
+     "closed",
+     "Vertical Transportation Inspection Services",
+     "2026-03-20T14:30:00.000Z"
+    ],
+    [
+     233635,
+     "closed",
+     "Cross Bayou Athletic Association Complex Improvements - Professional Design-Build Services (PID 004556B)",
+     "2026-03-12T19:00:39.304Z"
+    ],
+    [
+     234853,
+     "closed",
+     "CHESNUT ASR & MAR SURFACE FACILITIES - ENGINEERING DESIGN, PERMTTING AND CONSTRUCTION OVERSIGHT",
+     "2026-03-12T19:00:37.965Z"
+    ]
+   ]
+  },
+  "awardPending": {
+   "status": 200,
+   "topKeys": [
+    "count",
+    "rows"
+   ],
+   "count": 19,
+   "n": 19,
+   "ae": 3,
+   "shape": {
+    "closedSubstatus": null,
+    "protestPeriodEndsAt": null,
+    "protestPeriodClosedAt": null,
+    "closeOutReason": null,
+    "copyCount": 0,
+    "created_at": "2026-10-30T20:22:34.460Z",
+    "financialId": "26-0868-ITQ",
+    "id": 322231,
+    "isPaused": false,
+    "isPrivate": false,
+    "proposalDeadline": "2026-11-17T20:00:00.000Z",
+    "releaseProjectDate": "2026-11-04T05:00:00.000Z",
+    "status": "awardPending",
+    "summary": "<p style=\"margin: 0in 0in 8pt; font-size: 11pt;\">The contractor will furnish, install, program, and commission an expandable <strong>commercial video surveillan",
+    "title": "Fleet Management Video Surveillance System",
+    "comingSoon": false,
+    "department": {
+     "id": 2017,
+     "name": "OFFICE OF FLEET & ASSET MANAGEMENT"
+    },
+    "addendums": [
+     "array of 1",
+     {
+      "id": 137792
+     }
+    ],
+    "template": {
+     "title": "Invitation to Quote"
+    },
+    "government": {
+     "code": "pinellasfl",
+     "organization": {
+      "logo": "https://assets.procurement.opengov.com/logo-uploads/8fdb5763-d79b-4f9c-a0d9-f0650eaa84b8_PUR_Cnty_logo_RGB.png",
+      "address1": "Pinellas County Courthouse Annex Bldg., Sixth Floor",
+      "address2": "400 S. Ft. Harrison Ave.",
+      "city": "Clearwater",
+      "countryCode": "US",
+      "state": "FL",
+      "zipCode": "33765",
+      "phoneCountry": "1",
+      "phone": "(727)464-3311",
+      "phoneExt": null,
+      "name": "Pinellas County",
+      "website": "http://www.pinellascounty.org/",
+      "timezone": "America/New_York"
+     }
+    }
+   },
+   "aeTitles": [
+    [
+     266149,
+     "awardPending",
+     "Civil/Structural Engineering Consulting Services",
+     "2026-06-30T19:00:00.000Z"
+    ],
+    [
+     253922,
+     "awardPending",
+     "Professional Architectural Consulting Services",
+     "2026-05-14T19:00:00.000Z"
+    ],
+    [
+     237370,
+     "awardPending",
+     "Anclote Road Stormwater and Roadway Improvements - Professional Engineering Services (PID 003897A)",
+     "2026-04-09T19:00:00.000Z"
+    ]
+   ]
+  },
+  "awarded": {
+   "status": 200,
+   "topKeys": [
+    "count",
+    "rows"
+   ],
+   "count": 473,
+   "n": 100,
+   "ae": 19,
+   "shape": {
+    "closedSubstatus": "awarded",
+    "protestPeriodEndsAt": null,
+    "protestPeriodClosedAt": null,
+    "closeOutReason": null,
+    "copyCount": 0,
+    "created_at": "2026-10-30T16:54:36.228Z",
+    "financialId": "27-0058-ITQ",
+    "id": 322126,
+    "isPaused": false,
+    "isPrivate": false,
+    "proposalDeadline": "2026-11-19T20:00:00.000Z",
+    "releaseProjectDate": "2026-11-06T05:00:00.000Z",
+    "status": "closed",
+    "summary": "<p>Pinellas County Emergency Management needs a contract for repair and Maintenance services on a HP DesignJet Z6 44-in Postscript Printer, aka Large Screen For",
+    "title": "Plotter Repair & Maintenance Contract for HP DesignJet Z6 44-in Postscript Printer",
+    "comingSoon": false,
+    "department": {
+     "id": 2042,
+     "name": "EMERGENCY MANAGEMENT"
+    },
+    "addendums": [
+     "array of 1",
+     {
+      "id": 137816
+     }
+    ],
+    "template": {
+     "title": "Invitation to Quote"
+    },
+    "government": {
+     "code": "pinellasfl",
+     "organization": {
+      "logo": "https://assets.procurement.opengov.com/logo-uploads/8fdb5763-d79b-4f9c-a0d9-f0650eaa84b8_PUR_Cnty_logo_RGB.png",
+      "address1": "Pinellas County Courthouse Annex Bldg., Sixth Floor",
+      "address2": "400 S. Ft. Harrison Ave.",
+      "city": "Clearwater",
+      "countryCode": "US",
+      "state": "FL",
+      "zipCode": "33765",
+      "phoneCountry": "1",
+      "phone": "(727)464-3311",
+      "phoneExt": null,
+      "name": "Pinellas County",
+      "website": "http://www.pinellascounty.org/",
+      "timezone": "America/New_York"
+     }
+    }
+   },
+   "aeTitles": [
+    [
+     322126,
+     "closed",
+     "Plotter Repair & Maintenance Contract for HP DesignJet Z6 44-in Postscript Printer",
+     "2026-11-19T20:00:00.000Z"
+    ],
+    [
+     280645,
+     "closed",
+     "Hydrogeologic Consulting Services 2026-2031 (GEC) - Professional Engineering Consulting Services",
+     "2026-08-11T19:00:00.000Z"
+    ],
+    [
+     240464,
+     "closed",
+     "Fire Protection System Inspections and Repair",
+     "2026-07-21T19:00:00.000Z"
+    ],
+    [
+     254642,
+     "closed",
+     "Mechanical, Electrical and Plumbing (MEP) Professional Engineering Services",
+     "2026-05-26T19:00:00.000Z"
+    ],
+    [
+     262983,
+     "closed",
+     "Fire Extinguishers and Kitchen Hood Inspection Services",
+     "2026-05-21T19:00:00.000Z"
+    ],
+    [
+     250710,
+     "closed",
+     "Environmental and Stormwater Engineering - Professional Continuing Consulting Services 2026-2031 (GEC)",
+     "2026-05-05T19:00:00.000Z"
+    ],
+    [
+     245995,
+     "closed",
+     "Waste to Energy Continuing Professional Engineering Services",
+     "2026-04-23T19:00:00.000Z"
+    ],
+    [
+     239467,
+     "closed",
+     "Unmanned Aerial Services, Professional Engineering Services",
+     "2026-04-14T19:00:00.000Z"
+    ],
+    [
+     244878,
+     "closed",
+     "Vertical Transportation Inspection Services",
+     "2026-03-20T14:30:00.000Z"
+    ],
+    [
+     233635,
+     "closed",
+     "Cross Bayou Athletic Association Complex Improvements - Professional Design-Build Services (PID 004556B)",
+     "2026-03-12T19:00:39.304Z"
+    ],
+    [
+     227798,
+     "closed",
+     "STORMWATER GEC - PROFESSIONAL ENGINEERING SERVICES 2026-2031",
+     "2026-02-24T20:00:47.590Z"
+    ],
+    [
+     221423,
+     "closed",
+     "Utilities Professional Engineering Services - Horizontal Projects 2026-2031",
+     "2026-02-10T20:00:13.729Z"
+    ]
+   ]
+  },
+  "final": {
+   "status": 200,
+   "topKeys": [
+    "count",
+    "rows"
+   ],
+   "count": 0,
+   "n": 0,
+   "ae": 0,
+   "aeTitles": []
+  },
+  "evaluation": {
+   "status": 200,
+   "topKeys": [
+    "count",
+    "rows"
+   ],
+   "count": 3,
+   "n": 3,
+   "ae": 2,
+   "shape": {
+    "closedSubstatus": null,
+    "protestPeriodEndsAt": null,
+    "protestPeriodClosedAt": null,
+    "closeOutReason": null,
+    "copyCount": 0,
+    "created_at": "2026-10-29T17:45:14.039Z",
+    "financialId": "27-0092-RFP",
+    "id": 321788,
+    "isPaused": false,
+    "isPrivate": false,
+    "proposalDeadline": "2026-12-03T20:00:00.000Z",
+    "releaseProjectDate": "2026-11-10T05:00:00.000Z",
+    "status": "evaluation",
+    "summary": "<p>On behalf of Pinellas County, this Request for Proposal is being issued as a Two-Phase Request for Proposal (&ldquo;RFP&rdquo;). The County intends to award ",
+    "title": "27-0092-RFP Deferred Compensation Plan Recordkeeping and Administration Services",
+    "comingSoon": false,
+    "department": {
+     "id": 2021,
+     "name": "HUMAN RESOURCES"
+    },
+    "addendums": [
+     "array of 2",
+     {
+      "id": 139793
+     }
+    ],
+    "template": {
+     "title": "Solicitation - All"
+    },
+    "government": {
+     "code": "pinellasfl",
+     "organization": {
+      "logo": "https://assets.procurement.opengov.com/logo-uploads/8fdb5763-d79b-4f9c-a0d9-f0650eaa84b8_PUR_Cnty_logo_RGB.png",
+      "address1": "Pinellas County Courthouse Annex Bldg., Sixth Floor",
+      "address2": "400 S. Ft. Harrison Ave.",
+      "city": "Clearwater",
+      "countryCode": "US",
+      "state": "FL",
+      "zipCode": "33765",
+      "phoneCountry": "1",
+      "phone": "(727)464-3311",
+      "phoneExt": null,
+      "name": "Pinellas County",
+      "website": "http://www.pinellascounty.org/",
+      "timezone": "America/New_York"
+     }
+    }
+   },
+   "aeTitles": [
+    [
+     300037,
+     "evaluation",
+     "Gulf Beach Water Booster Station Improvements - Construction Management, Engineering, and Inspection Services ",
+     "2026-10-20T19:00:00.000Z"
+    ],
+    [
+     214973,
+     "evaluation",
+     "Sole Source Purchase - Sewer Inspection Equipment Replacement Parts & Repairs",
+     "2025-11-28T20:00:17.281Z"
+    ]
+   ]
+  },
+  "picked": {
+   "id": 322126,
+   "title": "Plotter Repair & Maintenance Contract for HP DesignJet Z6 44-in Postscript Printer",
+   "status": "closed"
+  },
+  "try /government/pinellasfl/project/322126/public": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /government/pinellasfl/project/322126": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /project/322126/public": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /government/pinellasfl/project/322126/public/award": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /government/pinellasfl/project/322126/proposal/public": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /government/pinellasfl/project/322126/public/proposals": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /government/pinellasfl/project/322126/evaluation/public": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /government/pinellasfl/project/322126/vendor/public": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "page": {
+   "status": 403,
+   "bytes": 5755,
+   "scripts": [],
+   "ctx": [],
+   "text": "Just a moment... Enable JavaScript and cookies to continue"
+  }
+ },
+ "collincountytx": {
+  "closed": {
+   "status": 200,
+   "topKeys": [
+    "count",
+    "rows"
+   ],
+   "count": 90,
+   "n": 90,
+   "ae": 7,
+   "shape": {
+    "closedSubstatus": "awarded",
+    "protestPeriodEndsAt": null,
+    "protestPeriodClosedAt": null,
+    "closeOutReason": null,
+    "copyCount": 0,
+    "created_at": "2026-08-18T19:14:46.130Z",
+    "financialId": "2026-430",
+    "id": 294746,
+    "isPaused": false,
+    "isPrivate": false,
+    "proposalDeadline": "2026-10-15T19:00:00.000Z",
+    "releaseProjectDate": "2026-09-15T05:00:00.000Z",
+    "status": "closed",
+    "summary": "<div data-processed=\"true\" data-hveid=\"CAYQAA\" data-sfc-cp=\"\"><strong>IFB No. 2026-430 Autopsy Cadaver Carriers and Trays</strong></div><div data-processed=\"tru",
+    "title": "Autopsy Cadaver Carriers and Trays",
+    "comingSoon": false,
+    "department": {
+     "id": 6650,
+     "name": "Medical Examiner"
+    },
+    "addendums": [
+     "array of 2",
+     {
+      "id": 131472
+     }
+    ],
+    "template": {
+     "title": "Invitation for Bid"
+    },
+    "government": {
+     "code": "collincountytx",
+     "organization": {
+      "logo": "https://assets.procurement.opengov.com/logo-uploads/284a12cc-a2d2-46b5-859c-3ad0bffad9f8_collin_county_logo.png",
+      "address1": "2300 Bloomdale Rd",
+      "address2": "Ste 3160",
+      "city": "McKinney",
+      "countryCode": "US",
+      "state": "TX",
+      "zipCode": "75071",
+      "phoneCountry": "1",
+      "phone": "(972)548-4165",
+      "phoneExt": null,
+      "name": "Collin County, TX",
+      "website": "https://www.collincountytx.gov/",
+      "timezone": "America/Chicago"
+     }
+    }
+   },
+   "aeTitles": [
+    [
+     154931,
+     "closed",
+     "Professional Services, General Civil Engineering",
+     "2025-08-14T19:00:29.484Z"
+    ],
+    [
+     142560,
+     "closed",
+     "Professional Services, Engineering Consulting Services to Outer Loop with US 75",
+     "2025-04-24T19:00:53.734Z"
+    ],
+    [
+     141780,
+     "closed",
+     "Professional Services, Engineering Consulting Services to County Road 557",
+     "2025-03-27T19:00:15.993Z"
+    ],
+    [
+     102805,
+     "closed",
+     "Professional Services, Engineering Consulting Services to Collin County",
+     "2024-10-17T19:00:00.000Z"
+    ],
+    [
+     98086,
+     "closed",
+     "Design Services for Collin County Animal Shelter Adoption Center",
+     "2024-09-05T19:00:00.000Z"
+    ],
+    [
+     96557,
+     "closed",
+     "Professional Services, Engineering, Fuel Tank Replacement",
+     "2024-08-29T19:00:00.000Z"
+    ],
+    [
+     97523,
+     "closed",
+     "Architectural Services for Collin County Courthouse Addition",
+     "2024-08-15T19:00:00.000Z"
+    ]
+   ]
+  },
+  "awardPending": {
+   "status": 200,
+   "topKeys": [
+    "count",
+    "rows"
+   ],
+   "count": 0,
+   "n": 0,
+   "ae": 0,
+   "aeTitles": []
+  },
+  "awarded": {
+   "status": 200,
+   "topKeys": [
+    "count",
+    "rows"
+   ],
+   "count": 83,
+   "n": 83,
+   "ae": 7,
+   "shape": {
+    "closedSubstatus": "awarded",
+    "protestPeriodEndsAt": null,
+    "protestPeriodClosedAt": null,
+    "closeOutReason": null,
+    "copyCount": 0,
+    "created_at": "2026-08-18T19:14:46.130Z",
+    "financialId": "2026-430",
+    "id": 294746,
+    "isPaused": false,
+    "isPrivate": false,
+    "proposalDeadline": "2026-10-15T19:00:00.000Z",
+    "releaseProjectDate": "2026-09-15T05:00:00.000Z",
+    "status": "closed",
+    "summary": "<div data-processed=\"true\" data-hveid=\"CAYQAA\" data-sfc-cp=\"\"><strong>IFB No. 2026-430 Autopsy Cadaver Carriers and Trays</strong></div><div data-processed=\"tru",
+    "title": "Autopsy Cadaver Carriers and Trays",
+    "comingSoon": false,
+    "department": {
+     "id": 6650,
+     "name": "Medical Examiner"
+    },
+    "addendums": [
+     "array of 2",
+     {
+      "id": 131472
+     }
+    ],
+    "template": {
+     "title": "Invitation for Bid"
+    },
+    "government": {
+     "code": "collincountytx",
+     "organization": {
+      "logo": "https://assets.procurement.opengov.com/logo-uploads/284a12cc-a2d2-46b5-859c-3ad0bffad9f8_collin_county_logo.png",
+      "address1": "2300 Bloomdale Rd",
+      "address2": "Ste 3160",
+      "city": "McKinney",
+      "countryCode": "US",
+      "state": "TX",
+      "zipCode": "75071",
+      "phoneCountry": "1",
+      "phone": "(972)548-4165",
+      "phoneExt": null,
+      "name": "Collin County, TX",
+      "website": "https://www.collincountytx.gov/",
+      "timezone": "America/Chicago"
+     }
+    }
+   },
+   "aeTitles": [
+    [
+     154931,
+     "closed",
+     "Professional Services, General Civil Engineering",
+     "2025-08-14T19:00:29.484Z"
+    ],
+    [
+     142560,
+     "closed",
+     "Professional Services, Engineering Consulting Services to Outer Loop with US 75",
+     "2025-04-24T19:00:53.734Z"
+    ],
+    [
+     141780,
+     "closed",
+     "Professional Services, Engineering Consulting Services to County Road 557",
+     "2025-03-27T19:00:15.993Z"
+    ],
+    [
+     102805,
+     "closed",
+     "Professional Services, Engineering Consulting Services to Collin County",
+     "2024-10-17T19:00:00.000Z"
+    ],
+    [
+     98086,
+     "closed",
+     "Design Services for Collin County Animal Shelter Adoption Center",
+     "2024-09-05T19:00:00.000Z"
+    ],
+    [
+     96557,
+     "closed",
+     "Professional Services, Engineering, Fuel Tank Replacement",
+     "2024-08-29T19:00:00.000Z"
+    ],
+    [
+     97523,
+     "closed",
+     "Architectural Services for Collin County Courthouse Addition",
+     "2024-08-15T19:00:00.000Z"
+    ]
+   ]
+  },
+  "final": {
+   "status": 200,
+   "topKeys": [
+    "count",
+    "rows"
+   ],
+   "count": 0,
+   "n": 0,
+   "ae": 0,
+   "aeTitles": []
+  },
+  "evaluation": {
+   "status": 200,
+   "topKeys": [
+    "count",
+    "rows"
+   ],
+   "count": 13,
+   "n": 13,
+   "ae": 3,
+   "shape": {
+    "closedSubstatus": null,
+    "protestPeriodEndsAt": null,
+    "protestPeriodClosedAt": null,
+    "closeOutReason": null,
+    "copyCount": 0,
+    "created_at": "2026-05-27T21:27:20.112Z",
+    "financialId": "2026-347",
+    "id": 269845,
+    "isPaused": false,
+    "isPrivate": false,
+    "proposalDeadline": "2026-12-03T20:00:00.949Z",
+    "releaseProjectDate": "2026-10-13T20:35:55.717Z",
+    "status": "evaluation",
+    "summary": "<p>Collin County&rsquo;s intent of this Request for Proposal (RFP) and resulting contract is to provide contractors with sufficient information to prepare a pro",
+    "title": "GPS Offender Monitoring",
+    "comingSoon": false,
+    "department": {
+     "id": 7993,
+     "name": "Non-Departmental"
+    },
+    "addendums": [
+     "array of 1",
+     {
+      "id": 137793
+     }
+    ],
+    "template": {
+     "title": "Request for Proposals"
+    },
+    "government": {
+     "code": "collincountytx",
+     "organization": {
+      "logo": "https://assets.procurement.opengov.com/logo-uploads/284a12cc-a2d2-46b5-859c-3ad0bffad9f8_collin_county_logo.png",
+      "address1": "2300 Bloomdale Rd",
+      "address2": "Ste 3160",
+      "city": "McKinney",
+      "countryCode": "US",
+      "state": "TX",
+      "zipCode": "75071",
+      "phoneCountry": "1",
+      "phone": "(972)548-4165",
+      "phoneExt": null,
+      "name": "Collin County, TX",
+      "website": "https://www.collincountytx.gov/",
+      "timezone": "America/Chicago"
+     }
+    }
+   },
+   "aeTitles": [
+    [
+     272983,
+     "evaluation",
+     "Fire Alarm/Fire Sprinkler Inspections, Testing, Maintenance and Repairs",
+     "2026-11-19T20:00:00.000Z"
+    ],
+    [
+     251993,
+     "evaluation",
+     "Professional Services, Architect for Small County Projects",
+     "2026-10-15T19:00:00.000Z"
+    ],
+    [
+     249967,
+     "evaluation",
+     "Professional Service Mechanical, Electrical, and Plumbing (MEP) Engineering Services",
+     "2026-09-10T19:00:00.000Z"
+    ]
+   ]
+  },
+  "picked": {
+   "id": 154931,
+   "title": "Professional Services, General Civil Engineering",
+   "status": "closed"
+  },
+  "try /government/collincountytx/project/154931/public": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /government/collincountytx/project/154931": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /project/154931/public": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /government/collincountytx/project/154931/public/award": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /government/collincountytx/project/154931/proposal/public": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /government/collincountytx/project/154931/public/proposals": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /government/collincountytx/project/154931/evaluation/public": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "try /government/collincountytx/project/154931/vendor/public": {
+   "status": 404,
+   "shape": {
+    "message": "Not Found"
+   }
+  },
+  "page": {
+   "status": 403,
+   "bytes": 5772,
+   "scripts": [],
+   "ctx": [],
+   "text": "Just a moment... Enable JavaScript and cookies to continue"
+  }
+ }
+}

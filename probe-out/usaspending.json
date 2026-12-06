@@ -1,0 +1,5092 @@
+{
+ "noaa-idv": {
+  "status": 200,
+  "meta": {
+   "page": 1,
+   "hasNext": false,
+   "last_record_unique_id": null,
+   "last_record_sort_value": "None"
+  },
+  "n": 50,
+  "rows": [
+   {
+    "internal_id": 361116806,
+    "Award ID": "1305M226D0036",
+    "Recipient Name": "WOOLPERT, INC.",
+    "Award Amount": 10000,
+    "Start Date": "2026-08-29",
+    "End Date": null,
+    "Last Date to Order": "2031-08-28",
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "THE CONTRACTOR SHALL PROVIDE COASTAL GEOSPATIAL SERVICES, APPROVED VIA OR-25-01298, IN ACCORDANCE WITH THE STATEMENT OF WORK IN SUPPORT OF THE OFFICE FOR COASTAL MANAGEMENT.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1305M226D0036_1330",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 361116805,
+    "Award ID": "1305M226D0035",
+    "Recipient Name": "TETRA TECH, INC.",
+    "Award Amount": 10000,
+    "Start Date": "2026-08-29",
+    "End Date": null,
+    "Last Date to Order": "2031-08-28",
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "THE CONTRACTOR SHALL PROVIDE COASTAL GEOSPATIAL SERVICES, APPROVED VIA OR-25-01298, IN ACCORDANCE WITH THE STATEMENT OF WORK IN SUPPORT OF THE OFFICE FOR COASTAL MANAGEMENT.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1305M226D0035_1330",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 361116804,
+    "Award ID": "1305M226D0034",
+    "Recipient Name": "NV5 GEOSPATIAL, INC.",
+    "Award Amount": 10000,
+    "Start Date": "2026-08-29",
+    "End Date": null,
+    "Last Date to Order": "2031-08-28",
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / DEFINITE QUANTITY",
+    "Description": "THE CONTRACTOR SHALL PROVIDE COASTAL GEOSPATIAL SERVICES, APPROVED VIA OR-25-01298, IN ACCORDANCE WITH THE STATEMENT OF WORK IN SUPPORT OF THE OFFICE FOR COASTAL MANAGEMENT.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1305M226D0034_1330",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 361116803,
+    "Award ID": "1305M226D0033",
+    "Recipient Name": "FUGRO USA LAND, INC.",
+    "Award Amount": 10000,
+    "Start Date": "2026-08-29",
+    "End Date": null,
+    "Last Date to Order": "2031-08-28",
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "THE CONTRACTOR SHALL PROVIDE COASTAL GEOSPATIAL SERVICES, APPROVED VIA OR-25-01298, IN ACCORDANCE WITH THE STATEMENT OF WORK IN SUPPORT OF THE OFFICE FOR COASTAL MANAGEMENT.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1305M226D0033_1330",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 361116802,
+    "Award ID": "1305M226D0032",
+    "Recipient Name": "DEWBERRY ENGINEERS INC.",
+    "Award Amount": 10000,
+    "Start Date": "2026-08-29",
+    "End Date": null,
+    "Last Date to Order": "2031-08-28",
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "THE CONTRACTOR SHALL PROVIDE COASTAL GEOSPATIAL SERVICES, APPROVED VIA OR-25-01298, IN ACCORDANCE WITH THE STATEMENT OF WORK IN SUPPORT OF THE OFFICE FOR COASTAL MANAGEMENT.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1305M226D0032_1330",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 350909981,
+    "Award ID": "1332KP25D0007",
+    "Recipient Name": "ABOVE GROUP INC.",
+    "Award Amount": 0,
+    "Start Date": "2025-09-29",
+    "End Date": null,
+    "Last Date to Order": "2027-09-28",
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "NESDIS A-E IDIQ",
+    "NAICS": {
+     "code": "541310",
+     "description": "ARCHITECTURAL SERVICES"
+    },
+    "PSC": {
+     "code": "C1EB",
+     "description": "ARCHITECT AND ENGINEERING- CONSTRUCTION: MAINTENANCE BUILDINGS"
+    },
+    "generated_internal_id": "CONT_IDV_1332KP25D0007_1330",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 350909980,
+    "Award ID": "1332KP25D0006",
+    "Recipient Name": "LSY-GES JV, LLC",
+    "Award Amount": 0,
+    "Start Date": "2025-09-29",
+    "End Date": null,
+    "Last Date to Order": "2030-09-28",
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "NESDIS A-E IDIQ",
+    "NAICS": {
+     "code": "541310",
+     "description": "ARCHITECTURAL SERVICES"
+    },
+    "PSC": {
+     "code": "C1EB",
+     "description": "ARCHITECT AND ENGINEERING- CONSTRUCTION: MAINTENANCE BUILDINGS"
+    },
+    "generated_internal_id": "CONT_IDV_1332KP25D0006_1330",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 350909979,
+    "Award ID": "1332KP25D0005",
+    "Recipient Name": "STEVEN KAHLE ARCHITECTS, INC",
+    "Award Amount": 0,
+    "Start Date": "2025-09-29",
+    "End Date": null,
+    "Last Date to Order": "2030-09-28",
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "REQUEST FOR PRICE PROPOSAL FOR THE NESDIS A-E IDIQ",
+    "NAICS": {
+     "code": "541310",
+     "description": "ARCHITECTURAL SERVICES"
+    },
+    "PSC": {
+     "code": "C1EB",
+     "description": "ARCHITECT AND ENGINEERING- CONSTRUCTION: MAINTENANCE BUILDINGS"
+    },
+    "generated_internal_id": "CONT_IDV_1332KP25D0005_1330",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 350909236,
+    "Award ID": "1305M225D0018",
+    "Recipient Name": "WOOLPERT, INC.",
+    "Award Amount": 12500,
+    "Start Date": "2025-05-23",
+    "End Date": null,
+    "Last Date to Order": "2030-05-22",
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "SHORELINE MAPPING SERVICES MULTIPLE-AWARD IDIQ CONTRACT FOR NOS NGS PER THE COAST & GEODETIC SURVEY ACT OF 1947, HYDROGRAPHIC SERVICE IMPROVEMENTS ACT OF 1998, AND OCEAN AND COASTAL MAPPING INTEGRATION ACT OF 2009",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1305M225D0018_1330",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 350909235,
+    "Award ID": "1305M225D0017",
+    "Recipient Name": "NV5 GEOSPATIAL, INC.",
+    "Award Amount": 12500,
+    "Start Date": "2025-05-23",
+    "End Date": null,
+    "Last Date to Order": "2030-05-22",
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "SHORELINE MAPPING SERVICES MULTIPLE-AWARD IDIQ CONTRACT FOR NOS NGS PER THE COAST & GEODETIC SURVEY ACT OF 1947, HYDROGRAPHIC SERVICE IMPROVEMENTS ACT OF 1998, AND OCEAN AND COASTAL MAPPING INTEGRATION ACT OF 2009",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1305M225D0017_1330",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 350909234,
+    "Award ID": "1305M225D0016",
+    "Recipient Name": "DEWBERRY ENGINEERS INC.",
+    "Award Amount": 12500,
+    "Start Date": "2025-05-23",
+    "End Date": null,
+    "Last Date to Order": "2030-05-22",
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "SHORELINE MAPPING SERVICES MULTIPLE-AWARD IDIQ CONTRACT FOR NOS NGS PER THE COAST & GEODETIC SURVEY ACT OF 1947, HYDROGRAPHIC SERVICE IMPROVEMENTS ACT OF 1998, AND OCEAN AND COASTAL MAPPING INTEGRATION ACT OF 2009",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1305M225D0016_1330",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 350909230,
+    "Award ID": "1305M225D0010",
+    "Recipient Name": "WOOLPERT, INC.",
+    "Award Amount": 25000,
+    "Start Date": "2025-01-01",
+    "End Date": null,
+    "Last Date to Order": "2029-12-31",
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "HYDROGRAPHIC SURVEYING SERVICES MULTIPLE AWARD INDEFINITE DELIVERY, INDEFINITE QUANTITY (IDIQ) CONTRACT IN SUPPORT OF THE NATIONAL OCEAN SERVICE, OFFICE OF COAST SURVEY, HYDROGRAPHIC SURVEYS DIVISION IN ACCORDANCE WITH THE CONTRACT HEREIN, INCLUDING",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1305M225D0010_1330",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 350909229,
+    "Award ID": "1305M225D0009",
+    "Recipient Name": "TERRASOND LIMITED",
+    "Award Amount": 25000,
+    "Start Date": "2025-01-01",
+    "End Date": null,
+    "Last Date to Order": "2029-12-31",
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "HYDROGRAPHIC SURVEYS DIVISION HYDROGRAPHIC SURVEYING SERVICES 5-YEAR IDIQ CONTRACT",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1305M225D0009_1330",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 350909228,
+    "Award ID": "1305M225D0008",
+    "Recipient Name": "OCEAN SURVEYS, INC.",
+    "Award Amount": 25000,
+    "Start Date": "2025-01-01",
+    "End Date": null,
+    "Last Date to Order": "2029-12-31",
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "HYDROGRAPHIC SURVEYING SERVICES MULTIPLE AWARD INDEFINITE DELIVERY, INDEFINITE QUANTITY (IDIQ) CONTRACT IN SUPPORT OF THE NATIONAL OCEAN SERVICE, OFFICE OF COAST SURVEY, HYDROGRAPHIC SURVEYS DIVISION IN ACCORDANCE WITH THE CONTRACT HEREIN, INCLUDING",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1305M225D0008_1330",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 350909227,
+    "Award ID": "1305M225D0007",
+    "Recipient Name": "NV5 GEOSPATIAL, INC.",
+    "Award Amount": 25000,
+    "Start Date": "2025-01-01",
+    "End Date": null,
+    "Last Date to Order": "2029-12-31",
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "HYDROGRAPHIC SURVEYING SERVICES MULTIPLE AWARD INDEFINITE DELIVERY, INDEFINITE QUANTITY (IDIQ) CONTRACT IN SUPPORT OF THE NATIONAL OCEAN SERVICE, OFFICE OF COAST SURVEY, HYDROGRAPHIC SURVEYS DIVISION IN ACCORDANCE WITH THE CONTRACT HEREIN, INCLUDING",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1305M225D0007_1330",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 350909226,
+    "Award ID": "1305M225D0006",
+    "Recipient Name": "FUGRO USA MARINE, INC.",
+    "Award Amount": 25000,
+    "Start Date": "2025-01-01",
+    "End Date": null,
+    "Last Date to Order": "2029-12-31",
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "HYDROGRAPHIC SURVEYING SERVICES MULTIPLE AWARD INDEFINITE DELIVERY, INDEFINITE QUANTITY (IDIQ) CONTRACT IN SUPPORT OF THE NATIONAL OCEAN SERVICE, OFFICE OF COAST SURVEY, HYDROGRAPHIC SURVEYS DIVISION IN ACCORDANCE WITH THE CONTRACT HEREIN, INCLUDING",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1305M225D0006_1330",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 350909225,
+    "Award ID": "1305M225D0005",
+    "Recipient Name": "DAVID EVANS AND ASSOCIATES, INC.",
+    "Award Amount": 25000,
+    "Start Date": "2025-01-01",
+    "End Date": null,
+    "Last Date to Order": "2029-12-31",
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "HYDROGRAPHIC SURVEYING SERVICES MULTIPLE AWARD INDEFINITE DELIVERY, INDEFINITE QUANTITY (IDIQ) CONTRACT IN SUPPORT OF THE NATIONAL OCEAN SERVICE, OFFICE OF COAST SURVEY, HYDROGRAPHIC SURVEYS DIVISION IN ACCORDANCE WITH THE CONTRACT HEREIN, INCLUDING",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1305M225D0005_1330",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 350909363,
+    "Award ID": "1305M323DNFFK0024",
+    "Recipient Name": "INTER-FLUVE, INC.",
+    "Award Amount": 0,
+    "Start Date": "2023-08-31",
+    "End Date": null,
+    "Last Date to Order": "2028-08-30",
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "REGIONAL ARCHITECT-ENGINEER (A-E) ENVIRONMENTAL SERVICES - NORTHEASTERN U.S. ATLANTIC AND GREAT LAKES REGION FOR THE NOAA NATIONAL MARINE FISHERIES SERVICE - OFFICE OF HABITAT CONSERVATION",
+    "NAICS": {
+     "code": "562910",
+     "description": "REMEDIATION SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1305M323DNFFK0024_1330",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 350909362,
+    "Award ID": "1305M323DNFFK0023",
+    "Recipient Name": "ENVIRONMENTAL SCIENCE ASSOCIATES",
+    "Award Amount": 0,
+    "Start Date": "2023-07-27",
+    "End Date": null,
+    "Last Date to Order": "2028-07-26",
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "REGIONAL ARCHITECT-ENGINEER (A-E) ENVIRONMENTAL SERVICES - PACIFIC COAST REGION FOR THE NOAA NATIONAL MARINE FISHERIES SERVICE - OFFICE OF HABITAT CONSERVATION",
+    "NAICS": {
+     "code": "562910",
+     "description": "REMEDIATION SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1305M323DNFFK0023_1330",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 350909361,
+    "Award ID": "1305M323DNFFK0019",
+    "Recipient Name": "ENVIRONMENTAL SCIENCE ASSOCIATES",
+    "Award Amount": 0,
+    "Start Date": "2023-07-07",
+    "End Date": null,
+    "Last Date to Order": "2028-07-06",
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "REGIONAL ARCHITECT-ENGINEER (A-E) ENVIRONMENTAL SERVICES - SOUTH ATLANTIC COAST REGION FOR THE NOAA NATIONAL MARINE FISHERIES SERVICE - OFFICE OF HABITAT CONSERVATION",
+    "NAICS": {
+     "code": "562910",
+     "description": "REMEDIATION SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1305M323DNFFK0019_1330",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 350909360,
+    "Award ID": "1305M323DNFFK0015",
+    "Recipient Name": "BAIRD-STANTEC JOINT VENTURE",
+    "Award Amount": 0,
+    "Start Date": "2023-05-03",
+    "End Date": null,
+    "Last Date to Order": "2028-05-02",
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "REGIONAL ARCHITECT-ENGINEER (A-E) ENVIRONMENTAL SERVICES - GULF OF MEXICO REGION FOR THE NOAA NATIONAL MARINE FISHERIES SERVICE - OFFICE OF HABITAT CONSERVATION",
+    "NAICS": {
+     "code": "562910",
+     "description": "REMEDIATION SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1305M323DNFFK0015_1330",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 350909593,
+    "Award ID": "1305M422DNAAJ0004",
+    "Recipient Name": "GOLDEN WOLF, LLC",
+    "Award Amount": 0,
+    "Start Date": "2022-09-09",
+    "End Date": null,
+    "Last Date to Order": "2027-09-08",
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "FACILITIES CONDITIONS ASSESSMENTS",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1305M422DNAAJ0004_1330",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 350909062,
+    "Award ID": "1305M221DNCNP0020",
+    "Recipient Name": "WOOLPERT, INC",
+    "Award Amount": 10000,
+    "Start Date": "2021-08-29",
+    "End Date": null,
+    "Last Date to Order": "2026-08-28",
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "COASTAL GEOSPATIAL SERVICES FOR THE NATIONAL OCEAN SERVICE NATIONAL GEODETIC SURVEY.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1305M221DNCNP0020_1330",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 350909061,
+    "Award ID": "1305M221DNCNP0019",
+    "Recipient Name": "TETRA TECH, INC.",
+    "Award Amount": 10000,
+    "Start Date": "2021-08-29",
+    "End Date": null,
+    "Last Date to Order": "2026-08-28",
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "COASTAL GEOSPATIAL SERVICES FOR THE NATIONAL OCEAN SERVICE OFFICE FOR COASTAL MANAGEMENT.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1305M221DNCNP0019_1330",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 350909060,
+    "Award ID": "1305M221DNCNP0018",
+    "Recipient Name": "NV5 GEOSPATIAL, INC.",
+    "Award Amount": 10000,
+    "Start Date": "2021-08-29",
+    "End Date": null,
+    "Last Date to Order": "2026-08-28",
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "COASTAL GEOSPATIAL SERVICES FOR THE NATIONAL OCEAN SERVICE OFFICE FOR COASTAL MANAGEMENT.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1305M221DNCNP0018_1330",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 350909059,
+    "Award ID": "1305M221DNCNP0017",
+    "Recipient Name": "DEWBERRY ENGINEERS INC.",
+    "Award Amount": 10000,
+    "Start Date": "2021-08-29",
+    "End Date": null,
+    "Last Date to Order": "2026-08-28",
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "NATIONAL OCEAN SERVICE, OFFICE FOR COASTAL MANAGEMENT GEOSPATIAL SERVICES",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1305M221DNCNP0017_1330",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 350909058,
+    "Award ID": "1305M221DNCNP0016",
+    "Recipient Name": "AXIM GEOSPATIAL LLC",
+    "Award Amount": 10000,
+    "Start Date": "2021-08-29",
+    "End Date": null,
+    "Last Date to Order": "2026-08-28",
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "COASTAL GEOSPATIAL SERVICES FOR THE NATIONAL OCEAN SERVICE OFFICE FOR COASTAL MANAGEMENT",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1305M221DNCNP0016_1330",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 350909591,
+    "Award ID": "1305M421DNAAJ0011",
+    "Recipient Name": "IRON HORSE ARCHITECTS INC",
+    "Award Amount": 2500,
+    "Start Date": "2021-08-12",
+    "End Date": null,
+    "Last Date to Order": "2027-01-31",
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "A/E IDIQ - WESTERN REGION",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1305M421DNAAJ0011_1330",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 350909590,
+    "Award ID": "1305M421DNAAJ0010",
+    "Recipient Name": "RSP ARCHITECTS, LIMITED",
+    "Award Amount": 0,
+    "Start Date": "2021-08-12",
+    "End Date": null,
+    "Last Date to Order": "2027-01-31",
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "A/E IDIQ - WESTERN REGION",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1305M421DNAAJ0010_1330",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 350909589,
+    "Award ID": "1305M421DNAAJ0009",
+    "Recipient Name": "KPE CONSULTING ENGINEERS, INC",
+    "Award Amount": 0.01,
+    "Start Date": "2021-08-12",
+    "End Date": null,
+    "Last Date to Order": "2027-01-31",
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "A/E IDIQ - EASTERN REGION",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1305M421DNAAJ0009_1330",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 350909588,
+    "Award ID": "1305M421DNAAJ0008",
+    "Recipient Name": "HENRY ADAMS, LLC",
+    "Award Amount": 0,
+    "Start Date": "2021-08-12",
+    "End Date": null,
+    "Last Date to Order": "2027-01-31",
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "A/E IDIQ - EASTERN REGION",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1305M421DNAAJ0008_1330",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 350909587,
+    "Award ID": "1305M421DNAAJ0007",
+    "Recipient Name": "ASSOCIATED DESIGN GROUP INC",
+    "Award Amount": 0,
+    "Start Date": "2021-08-12",
+    "End Date": null,
+    "Last Date to Order": "2027-01-30",
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "A/E IDIQ - EASTERN REGION",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1305M421DNAAJ0007_1330",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 350909042,
+    "Award ID": "1305M220DNMAN0072",
+    "Recipient Name": "HERBERT-ABS SOFTWARE SOLUTIONS, LLC",
+    "Award Amount": 0,
+    "Start Date": "2020-08-06",
+    "End Date": null,
+    "Last Date to Order": "2026-02-04",
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "NOAA FLEETWIDE STABILITY SOFTWARE AND SERVICES",
+    "NAICS": {
+     "code": "541511",
+     "description": "CUSTOM COMPUTER PROGRAMMING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1305M220DNMAN0072_1330",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 350909033,
+    "Award ID": "1305M220DNCNL0064",
+    "Recipient Name": "NV5 GEOSPATIAL, INC.",
+    "Award Amount": 12500,
+    "Start Date": "2020-03-21",
+    "End Date": null,
+    "Last Date to Order": "2025-03-20",
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "NATIONAL OCEAN SERVICE - NATIONAL GEODETIC SURVEY, REMOTE SENSING DIVISION - SHORELINE MAPPING SUPPORT SERVICES",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1305M220DNCNL0064_1330",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 350909034,
+    "Award ID": "1305M220DNCNL0065",
+    "Recipient Name": "WOOLPERT, INC",
+    "Award Amount": 0.01,
+    "Start Date": "2020-03-19",
+    "End Date": null,
+    "Last Date to Order": "2025-03-20",
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "NATIONAL OCEAN SERVICE - NATIONAL GEODETIC SURVEY, REMOTE SENSING DIVISION - SHORELINE MAPPING SUPPORT SERVICES",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1305M220DNCNL0065_1330",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 350909032,
+    "Award ID": "1305M220DNCNL0063",
+    "Recipient Name": "FUGRO USA LAND, INC.",
+    "Award Amount": 0.01,
+    "Start Date": "2020-03-18",
+    "End Date": null,
+    "Last Date to Order": "2025-03-20",
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "NATIONAL OCEAN SERVICE - NATIONAL GEODETIC SURVEY, REMOTE SENSING DIVISION - SHORELINE MAPPING SUPPORT SERVICES",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1305M220DNCNL0063_1330",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 350909031,
+    "Award ID": "1305M220DNCNL0062",
+    "Recipient Name": "DEWBERRY ENGINEERS INC.",
+    "Award Amount": 12500,
+    "Start Date": "2020-03-17",
+    "End Date": null,
+    "Last Date to Order": "2025-03-20",
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "NATIONAL OCEAN SERVICE - NATIONAL GEODETIC SURVEY, REMOTE SENSING DIVISION - SHORELINE MAPPING SUPPORT SERVICES",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1305M220DNCNL0062_1330",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 350909027,
+    "Award ID": "1305M220DNCNJ0055",
+    "Recipient Name": "GEODYNAMICS LLC",
+    "Award Amount": 25000,
+    "Start Date": "2019-12-11",
+    "End Date": null,
+    "Last Date to Order": "2024-12-31",
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "HYDROGRAPHIC SURVEYING SERVICES",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1305M220DNCNJ0055_1330",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 350909030,
+    "Award ID": "1305M220DNCNJ0058",
+    "Recipient Name": "TERRASOND LIMITED",
+    "Award Amount": 25000,
+    "Start Date": "2019-12-10",
+    "End Date": null,
+    "Last Date to Order": "2024-12-31",
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "HYDROGRAPHIC SURVEYING SERVICES",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1305M220DNCNJ0058_1330",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 350909029,
+    "Award ID": "1305M220DNCNJ0057",
+    "Recipient Name": "OCEAN SURVEYS, INC.",
+    "Award Amount": 25000,
+    "Start Date": "2019-12-10",
+    "End Date": null,
+    "Last Date to Order": "2024-12-31",
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "HYDROGRAPHIC SURVEYING SERVICES",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1305M220DNCNJ0057_1330",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   }
+  ],
+  "messages": [
+   "For searches, time period start and end dates are currently limited to an earliest date of 2007-10-01.  For data going back to 2000-10-01, use either the Custom Award Download feature on the website or one of our download or bulk_download API endpoints as listed on https://api.usaspending.gov/docs/endpoints. "
+  ],
+  "count": "{\"results\":{\"contracts\":0,\"direct_payments\":0,\"grants\":0,\"idvs\":50,\"loans\":0,\"other\":0},\"spending_level\":\"awards\",\"messages\":[\"For searches, time period start and end dates are currently limited to an earliest date of 2007-10-01.  For data going back to 2000-10-01, use either the Custom Award Downlo",
+  "detail": {
+   "id": 361116806,
+   "generated_unique_award_id": "CONT_IDV_1305M226D0036_1330",
+   "piid": "1305M226D0036",
+   "category": "idv",
+   "type": "IDV_B_B",
+   "type_description": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+   "description": "THE CONTRACTOR SHALL PROVIDE COASTAL GEOSPATIAL SERVICES, APPROVED VIA OR-25-01298, IN ACCORDANCE WITH THE STATEMENT OF WORK IN SUPPORT OF THE OFFICE FOR COASTA",
+   "total_obligation": 10000,
+   "subaward_count": 0,
+   "total_subaward_amount": null,
+   "date_signed": "2026-08-04",
+   "base_exercised_options": null,
+   "base_and_all_options": 49000000,
+   "total_account_outlay": 0,
+   "total_account_obligation": 10000,
+   "account_outlays_by_defc": [
+    "array of 1",
+    {
+     "code": "Q",
+     "amount": 0
+    }
+   ],
+   "account_obligations_by_defc": [
+    "array of 1",
+    {
+     "code": "Q",
+     "amount": 10000
+    }
+   ],
+   "parent_award": null,
+   "latest_transaction_contract_data": {
+    "idv_type_description": "IDC",
+    "type_of_idc_description": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "referenced_idv_agency_iden": null,
+    "referenced_idv_agency_desc": null,
+    "solicitation_identifier": "1305M225R0061",
+    "solicitation_procedures": "AE",
+    "number_of_offers_received": "11",
+    "extent_competed": "A",
+    "type_set_aside": "NONE",
+    "type_set_aside_description": "NO SET ASIDE USED.",
+    "evaluated_preference": "NONE",
+    "fed_biz_opps": "N",
+    "fed_biz_opps_description": "NO",
+    "small_business_competitive": false,
+    "product_or_service_code": "C219",
+    "naics": "541370",
+    "naics_description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES",
+    "sea_transportation": null,
+    "clinger_cohen_act_planning": "N",
+    "labor_standards": "N",
+    "cost_or_pricing_data": "N",
+    "domestic_or_foreign_entity": "A",
+    "foreign_funding": "X",
+    "major_program": null,
+    "program_acronym": null,
+    "subcontracting_plan": "F",
+    "multi_year_contract": "N",
+    "consolidated_contract": "D",
+    "type_of_contract_pricing": "J",
+    "national_interest_action": null,
+    "multiple_or_single_award_description": "MULTIPLE AWARD",
+    "solicitation_procedures_description": "ARCHITECT-ENGINEER FAR 6.102",
+    "extent_competed_description": "FULL AND OPEN COMPETITION",
+    "other_than_full_and_open": null,
+    "other_than_full_and_open_description": null,
+    "commercial_item_acquisition": "D",
+    "commercial_item_acquisition_description": "COMMERCIAL PRODUCTS/SERVICES PROCEDURES NOT USED",
+    "commercial_item_test_program": "N",
+    "commercial_item_test_program_description": "NO",
+    "evaluated_preference_description": "NO PREFERENCE USED",
+    "fair_opportunity_limited": null,
+    "fair_opportunity_limited_description": null,
+    "product_or_service_description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER",
+    "dod_claimant_program": null,
+    "dod_claimant_program_description": null,
+    "dod_acquisition_program": null,
+    "dod_acquisition_program_description": null,
+    "information_technology_commercial_item_category": null,
+    "information_technology_commercial_item_category_description": null,
+    "sea_transportation_description": null,
+    "clinger_cohen_act_planning_description": "NO",
+    "construction_wage_rate": "X",
+    "construction_wage_rate_description": "NOT APPLICABLE",
+    "labor_standards_description": "NO",
+    "materials_supplies": "X",
+    "materials_supplies_description": "NOT APPLICABLE",
+    "cost_or_pricing_data_description": "NO",
+    "domestic_or_foreign_entity_description": "U.S. OWNED BUSINESS",
+    "foreign_funding_description": "NOT APPLICABLE",
+    "interagency_contracting_authority": "X"
+   },
+   "funding_agency": {
+    "id": 195,
+    "has_agency_page": true,
+    "toptier_agency": {
+     "name": "Department of Commerce",
+     "code": "013",
+     "abbreviation": "DOC",
+     "slug": "department-of-commerce"
+    },
+    "subtier_agency": {
+     "name": "National Oceanic and Atmospheric Administration",
+     "code": "1330",
+     "abbreviation": "NOAA"
+    },
+    "office_agency_name": "NATIONAL OCEAN SERVICE"
+   },
+   "awarding_agency": {
+    "id": 195,
+    "has_agency_page": true,
+    "toptier_agency": {
+     "name": "Department of Commerce",
+     "code": "013",
+     "abbreviation": "DOC",
+     "slug": "department-of-commerce"
+    },
+    "subtier_agency": {
+     "name": "National Oceanic and Atmospheric Administration",
+     "code": "1330",
+     "abbreviation": "NOAA"
+    },
+    "office_agency_name": "DEPT OF COMMERCE NOAA"
+   },
+   "period_of_performance": {
+    "start_date": "2026-08-29",
+    "end_date": "2031-08-28",
+    "last_modified_date": "2026-08-04",
+    "potential_end_date": null
+   },
+   "recipient": {
+    "recipient_hash": "6a38fe05-711a-2e9a-6b11-99f4fdb8d9a6-C",
+    "recipient_name": "WOOLPERT, INC.",
+    "recipient_uei": "LD8UDJB9JLU1",
+    "recipient_unique_id": null,
+    "parent_recipient_hash": "6a38fe05-711a-2e9a-6b11-99f4fdb8d9a6-P",
+    "parent_recipient_name": "WOOLPERT, INC.",
+    "parent_recipient_uei": "LD8UDJB9JLU1",
+    "parent_recipient_unique_id": null,
+    "business_categories": [
+     "array of 5",
+     "Category Business"
+    ],
+    "location": {
+     "location_country_code": "USA",
+     "country_name": "UNITED STATES",
+     "state_code": "OH",
+     "state_name": "OHIO",
+     "city_name": "BEAVERCREEK",
+     "county_code": "057",
+     "county_name": "GREENE",
+     "address_line1": "4454 IDEA CENTER BLVD",
+     "address_line2": null,
+     "address_line3": null,
+     "congressional_code": "10",
+     "zip4": "1500",
+     "zip5": "45430",
+     "foreign_postal_code": null,
+     "foreign_province": null
+    }
+   },
+   "executive_details": {
+    "officers": [
+     "array of 5",
+     {
+      "name": null,
+      "amount": null
+     }
+    ]
+   },
+   "place_of_performance": {
+    "location_country_code": null,
+    "country_name": null,
+    "county_code": null,
+    "county_name": null,
+    "city_name": null,
+    "state_code": null,
+    "state_name": null,
+    "congressional_code": null,
+    "zip4": null,
+    "zip5": null,
+    "address_line1": null,
+    "address_line2": null,
+    "address_line3": null,
+    "foreign_province": null,
+    "foreign_postal_code": null
+   },
+   "psc_hierarchy": {
+    "toptier_code": {
+     "code": "C",
+     "description": "ARCHITECT/ENGINEER SERVICES"
+    },
+    "midtier_code": {
+     "code": "C2",
+     "description": "ARCH-ENG SVCS - GENERAL"
+    },
+    "subtier_code": {},
+    "base_code": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    }
+   },
+   "naics_hierarchy": {
+    "toptier_code": {
+     "code": "54",
+     "description": "Professional, Scientific, and Technical Services"
+    },
+    "midtier_code": {
+     "code": "5413",
+     "description": "Architectural, Engineering, and Related Services"
+    },
+    "base_code": {
+     "code": "541370",
+     "description": "Surveying and Mapping (except Geophysical) Services"
+    }
+   },
+   "total_outlay": null
+  }
+ },
+ "noaa-contracts": {
+  "status": 200,
+  "meta": {
+   "page": 1,
+   "hasNext": true,
+   "last_record_unique_id": 277595674,
+   "last_record_sort_value": "1744070400000"
+  },
+  "n": 100,
+  "rows": [
+   {
+    "internal_id": 367983174,
+    "Award ID": "1305M227F0022",
+    "Recipient Name": "NV5 GEOSPATIAL, INC.",
+    "Award Amount": 149899.46,
+    "Start Date": "2026-12-04",
+    "End Date": "2027-10-25",
+    "Last Date to Order": null,
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "DELIVERY ORDER",
+    "Description": "THE CONTRACTOR SHALL SUPPORT THE PROJECT TO IMPROVE ECONOMIC ESTIMATES OF COASTAL FLOOD PROTECTION FROM CORAL REEFS IN FLORIDA, U.S. VIRGIN ISLANDS, AND PUERTO RICO, APPROVED VIA OR-FY27-05179, IN ACCORDANCE WITH THE SOW AND DTL IN SUPPORT OF THE OCM",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_AWD_1305M227F0022_1330_1305M226D0034_1330",
+    "Place of Performance State Code": "FL",
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 367983173,
+    "Award ID": "1305M227F0020",
+    "Recipient Name": "TETRA TECH, INC.",
+    "Award Amount": 82441.98,
+    "Start Date": "2026-12-04",
+    "End Date": "2028-01-31",
+    "Last Date to Order": null,
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "DELIVERY ORDER",
+    "Description": "THE CONTRACTOR SHALL PROVIDE ARCHITECTURE FRAMEWORK AND TESTING FOR THE ECCOFS, APPROVED VIA OR-FY27-05237, IN ACCORDANCE WITH ATTACHMENT 1, SOW, AND ATTACHMENT 2, DTL, IN SUPPORT OF THE OCM.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_AWD_1305M227F0020_1330_1305M226D0035_1330",
+    "Place of Performance State Code": "VA",
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 363898049,
+    "Award ID": "1305M227F0010",
+    "Recipient Name": "NV5 GEOSPATIAL, INC.",
+    "Award Amount": 11977.32,
+    "Start Date": "2026-11-10",
+    "End Date": "2027-08-30",
+    "Last Date to Order": null,
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "DELIVERY ORDER",
+    "Description": "THE CONTRACTOR SHALL PERFORM ARCHITECTURAL UPDATES TO THE NATIONAL CORAL REEF MONITORING PROGRAM (NCRMP) DATA VISUALIZATION TOOL, APPROVED VIA OR-FY27-05116, IN ACCORDANCE WITH THE SOW AND DTL IN SUPPORT OF THE OCM.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_AWD_1305M227F0010_1330_1305M226D0034_1330",
+    "Place of Performance State Code": "FL",
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 362578289,
+    "Award ID": "1305M426F0093",
+    "Recipient Name": "GOLDEN WOLF, LLC",
+    "Award Amount": 867319,
+    "Start Date": "2026-10-01",
+    "End Date": "2027-09-30",
+    "Last Date to Order": null,
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "DELIVERY ORDER",
+    "Description": "FACILITY CONDITION ASSESSMENT (FCA),STRUCTURAL ASSESSMENT, AND AMP STRATEGIC DATA SUPPORT",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_AWD_1305M426F0093_1330_1305M422DNAAJ0004_1330",
+    "Place of Performance State Code": "MD",
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 362578281,
+    "Award ID": "1305M326F0279",
+    "Recipient Name": "HENRY ADAMS, LLC",
+    "Award Amount": 296441.63,
+    "Start Date": "2026-09-18",
+    "End Date": "2027-03-17",
+    "Last Date to Order": null,
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "DELIVERY ORDER",
+    "Description": "ELECTRICAL UPGRADE SPECIFICATION DEVELOPMENT FOR AOML\\NBASE IDIQ CONTRACT 1305M421DNAAJ0008",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_AWD_1305M326F0279_1330_1305M421DNAAJ0008_1330",
+    "Place of Performance State Code": "FL",
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 362379310,
+    "Award ID": "1305M426P0013",
+    "Recipient Name": "OTC FLOW US INC",
+    "Award Amount": 19048.47,
+    "Start Date": "2026-09-17",
+    "End Date": "2026-12-16",
+    "Last Date to Order": null,
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "PURCHASE ORDER",
+    "Description": "PURCHASE ORDER FOR RENEWABLE ENERGY CERTIFICATES (RECS), IN ACCORDANCE WITH STATEMENT OF WORK.",
+    "NAICS": {
+     "code": "221114",
+     "description": "SOLAR ELECTRIC POWER GENERATION"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_AWD_1305M426P0013_1330_-NONE-_-NONE-",
+    "Place of Performance State Code": "MD",
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 362253314,
+    "Award ID": "1305M226F0460",
+    "Recipient Name": "NV5 GEOSPATIAL, INC.",
+    "Award Amount": 3570791.36,
+    "Start Date": "2026-09-15",
+    "End Date": "2028-06-30",
+    "Last Date to Order": null,
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "DELIVERY ORDER",
+    "Description": "NOS NGS TO FOR FCORS BUILD, INSTALL AND SUPPORT SERVICES PURSUANT TO THE GEOSPATIAL DATA ACT OF 2018, HYDROGRAPHIC SERVICES IMPROVEMENT ACT OF 1998, 2002, AND 2008, EXECUTIVE ORDER 13905 OF FEBRUARY 12, 2020, EXECUTIVE ORDER DATED APRIL 24, 2025",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_AWD_1305M226F0460_1330_1305M225D0017_1330",
+    "Place of Performance State Code": "FL",
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 361825472,
+    "Award ID": "1305M326F0198",
+    "Recipient Name": "ENVIRONMENTAL SCIENCE ASSOCIATES",
+    "Award Amount": 347634.16,
+    "Start Date": "2026-09-15",
+    "End Date": "2027-09-14",
+    "Last Date to Order": null,
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "DELIVERY ORDER",
+    "Description": "REGIONAL ARCHITECT-ENGINEER (A-E) HYDRO POWER AND FISH PASSAGE CONSULTATION SUPPORT FOR THE PACIFIC REGION",
+    "NAICS": {
+     "code": "562910",
+     "description": "REMEDIATION SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_AWD_1305M326F0198_1330_1305M323DNFFK0023_1330",
+    "Place of Performance State Code": "CA",
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 361794524,
+    "Award ID": "1305M326F0187",
+    "Recipient Name": "INTER-FLUVE, INC.",
+    "Award Amount": 1287175.94,
+    "Start Date": "2026-09-15",
+    "End Date": "2027-09-14",
+    "Last Date to Order": null,
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "DELIVERY ORDER",
+    "Description": "ENGINEER AND TECHNICAL SUPPORT FOR HYDROPOWER AND FISH PASSAGE CONSULTATIONS.",
+    "NAICS": {
+     "code": "562910",
+     "description": "REMEDIATION SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_AWD_1305M326F0187_1330_1305M323DNFFK0024_1330",
+    "Place of Performance State Code": "OR",
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 361770301,
+    "Award ID": "1305M326F0192",
+    "Recipient Name": "INTER-FLUVE, INC.",
+    "Award Amount": 486570.35,
+    "Start Date": "2026-09-15",
+    "End Date": "2027-09-14",
+    "Last Date to Order": null,
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "DELIVERY ORDER",
+    "Description": "REGIONAL A-E ENVIRONMENTAL SERVICES, COORDINATION AND TECHNICAL SUPPORT SERVICES, ALLEGAN CITY DAM CHANNEL AND FLOODPLAIN RESTORATION ENGINEERING AND DESIGN",
+    "NAICS": {
+     "code": "562910",
+     "description": "REMEDIATION SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_AWD_1305M326F0192_1330_1305M323DNFFK0024_1330",
+    "Place of Performance State Code": "MI",
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 361344116,
+    "Award ID": "1305M226F0386",
+    "Recipient Name": "WOOLPERT, INC.",
+    "Award Amount": 27966.3,
+    "Start Date": "2026-09-10",
+    "End Date": "2027-09-09",
+    "Last Date to Order": null,
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "DELIVERY ORDER",
+    "Description": "THE CONTRACTOR SHALL PROVIDE FOR THE INSTALLATION AND ANNUAL SUBSCRIPTION FOR THREE HOHONU RADAR WATER LEVEL SENSORS, APPROVED VIA OR-FY26-04198, IN ACCORDANCE WITH THE SOW AND DTL IN SUPPORT OF THE OCM.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_AWD_1305M226F0386_1330_1305M226D0036_1330",
+    "Place of Performance State Code": "OH",
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 361643831,
+    "Award ID": "1305M226F0404",
+    "Recipient Name": "DEWBERRY ENGINEERS INC.",
+    "Award Amount": 618386.81,
+    "Start Date": "2026-08-31",
+    "End Date": "2029-04-19",
+    "Last Date to Order": null,
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "DELIVERY ORDER",
+    "Description": "NOS/NGS; LIDAR AND IMAGERY COLLECTION AND SHORELINE MAPPING IN THE STATE OF WASHINGTON PURSUANT TO THE AUTHORITIES PROVIDED BY THE COAST AND GEODETIC SURVEY ACT OF 1947 AND HYDROGRAPHIC SERVICE IMPROVEMENT ACTS OF 1998, 2002, 2008, AND 2018.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_AWD_1305M226F0404_1330_1305M225D0016_1330",
+    "Place of Performance State Code": "VA",
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 361461986,
+    "Award ID": "1305M226F0403",
+    "Recipient Name": "DEWBERRY ENGINEERS INC.",
+    "Award Amount": 366065.31,
+    "Start Date": "2026-08-31",
+    "End Date": "2027-03-01",
+    "Last Date to Order": null,
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "DELIVERY ORDER",
+    "Description": "NOS/NGS; MISSISSIPPI RIVER INFRARED SYNTHETIC APERTURE RADAR DATA ANALYSIS AND MAPPING PURSUANT TO THE AUTHORITIES OF THE COAST AND GEODETIC SURVEY ACT OF 1947 AND HYDROGRAPHIC SERVICE IMPROVEMENT ACTS OF 1998, 2002, 2008, AND 2018.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_AWD_1305M226F0403_1330_1305M225D0016_1330",
+    "Place of Performance State Code": "VA",
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 361344117,
+    "Award ID": "1305M226F0387",
+    "Recipient Name": "DEWBERRY ENGINEERS INC.",
+    "Award Amount": 683652,
+    "Start Date": "2026-08-31",
+    "End Date": "2027-05-17",
+    "Last Date to Order": null,
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "DELIVERY ORDER",
+    "Description": "THE CONTRACTOR SHALL CREATE HIGH RESOLUTION LAND COVER DATA FOR FOUR COASTAL COUNTIES IN NORTHEASTERN FLORIDA, APPROVED VIA OR-FY26-03632, IN ACCORDANCE WITH THE SOW AND DTL IN SUPPORT OF THE OCM.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_AWD_1305M226F0387_1330_1305M226D0032_1330",
+    "Place of Performance State Code": "VA",
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 361344115,
+    "Award ID": "1305M226F0374",
+    "Recipient Name": "DEWBERRY ENGINEERS INC.",
+    "Award Amount": 158313.46,
+    "Start Date": "2026-08-31",
+    "End Date": "2028-05-30",
+    "Last Date to Order": null,
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "DELIVERY ORDER",
+    "Description": "THE CONTRACTOR SHALL CREATE HIGH RESOLUTION LAND COVER DATA FOR FOUR COASTAL COUNTIES IN NORTHEASTERN FLORIDA, APPROVED VIA OR-FY26-03632, IN ACCORDANCE WITH THE SOW AND DTL IN SUPPORT OF THE OCM.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_AWD_1305M226F0374_1330_1305M226D0032_1330",
+    "Place of Performance State Code": "VA",
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 361253030,
+    "Award ID": "1305M226F0373",
+    "Recipient Name": "NV5 GEOSPATIAL, INC.",
+    "Award Amount": 355397.59,
+    "Start Date": "2026-08-31",
+    "End Date": "2027-12-31",
+    "Last Date to Order": null,
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "DELIVERY ORDER",
+    "Description": "THE CONTRACTOR SHALL CREATE HIGH RESOLUTION LAND COVER DATA FOR THE OLYMPIC PENINSULA OF WASHINGTON STATE, APPROVED VIA OR-FY26-04263, IN ACCORDANCE WITH THE SOW AND DTL IN SUPPORT OF THE OCM.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_AWD_1305M226F0373_1330_1305M226D0034_1330",
+    "Place of Performance State Code": "FL",
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 361825459,
+    "Award ID": "1305M226F0285",
+    "Recipient Name": "WOOLPERT, INC.",
+    "Award Amount": 3125352.17,
+    "Start Date": "2026-08-27",
+    "End Date": "2027-05-31",
+    "Last Date to Order": null,
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "DELIVERY ORDER",
+    "Description": "NOS, OCS, HSD HYDROGRAPHIC SURVEYING SERVICES - CHARLESTON, SC (WOOLPERT) IN ACCORDANCE WITH THE HYDROGRAPHIC SERVICES IMPROVEMENT ACT. PACKAGE OR-FY26-01764 APPROVED ON APRIL 6, 2026.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_AWD_1305M226F0285_1330_1305M225D0010_1330",
+    "Place of Performance State Code": "SC",
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 361643830,
+    "Award ID": "1305M226F0396",
+    "Recipient Name": "NV5 GEOSPATIAL, INC.",
+    "Award Amount": 574043.37,
+    "Start Date": "2026-08-21",
+    "End Date": "2028-06-30",
+    "Last Date to Order": null,
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "DELIVERY ORDER",
+    "Description": "NOS/NGS; SHORELINE MAPPING SERVICES, INCLUDING LIDAR AND IMAGERY COLLECTION, IN THE STATE OF WASHINGTON PURSUANT TO THE COAST AND GEODETIC SURVEY ACT OF 1947 AND HYDROGRAPHIC SERVICE IMPROVEMENT ACTS OF 1998, 2002, 2008, AND 2018.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_AWD_1305M226F0396_1330_1305M225D0017_1330",
+    "Place of Performance State Code": "FL",
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 361643892,
+    "Award ID": "1332KP26F0065",
+    "Recipient Name": "ABOVE GROUP INC.",
+    "Award Amount": 210140.97,
+    "Start Date": "2026-08-20",
+    "End Date": "2027-08-19",
+    "Last Date to Order": null,
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "DELIVERY ORDER",
+    "Description": "WALLOPS COMMAND AND DATA ACQUISITION STATION GEOSTATIONARY OPERATIONAL ENVIRONMENTAL SATELLITE 4 AND 5 BACKUP FEEDER CIRCUITS AND POWER SHELTER DESIGN TASK ORDER",
+    "NAICS": {
+     "code": "541310",
+     "description": "ARCHITECTURAL SERVICES"
+    },
+    "PSC": {
+     "code": "C1EB",
+     "description": "ARCHITECT AND ENGINEERING- CONSTRUCTION: MAINTENANCE BUILDINGS"
+    },
+    "generated_internal_id": "CONT_AWD_1332KP26F0065_1330_1332KP25D0007_1330",
+    "Place of Performance State Code": "VA",
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 361588276,
+    "Award ID": "1305M226F0407",
+    "Recipient Name": "WOOLPERT, INC.",
+    "Award Amount": 2688514.42,
+    "Start Date": "2026-08-19",
+    "End Date": "2028-01-14",
+    "Last Date to Order": null,
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "DELIVERY ORDER",
+    "Description": "NOS/NGS SHORELINE MAPPING IN THE MALDIVES PER THE COAST AND GEODETIC ACT AND HYDROGRAPHIC SERVICES IMPROVEMENTS ACT.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_AWD_1305M226F0407_1330_1305M225D0018_1330",
+    "Place of Performance State Code": "OH",
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 361035371,
+    "Award ID": "1305M226F0354",
+    "Recipient Name": "NV5 GEOSPATIAL, INC.",
+    "Award Amount": 2618.41,
+    "Start Date": "2026-08-10",
+    "End Date": "2027-09-13",
+    "Last Date to Order": null,
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "DELIVERY ORDER",
+    "Description": "THE CONTRACTOR SHALL CREATE HIGH RESOLUTION IMPERVIOUS SURFACES DATA FOR THE COMMONWEALTH OF MASSACHUSETTS, APPROVED VIA OR-FY26-04197, IN ACCORDANCE WITH ATTACHMENT 1, SOW, AND ATTACHMENT 2, DTL, IN SUPPORT OF THE OCM.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_AWD_1305M226F0354_1330_1305M221DNCNP0018_1330",
+    "Place of Performance State Code": "FL",
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 360815062,
+    "Award ID": "1305M226F0348",
+    "Recipient Name": "TETRA TECH, INC.",
+    "Award Amount": 874627,
+    "Start Date": "2026-08-10",
+    "End Date": "2028-08-28",
+    "Last Date to Order": null,
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "DELIVERY ORDER",
+    "Description": "THE CONTRACTOR SHALL OPERATE AND ENHANCE THE MODEL VIEWER, APPROVED VIA OR-FY26-02732, IN ACCORDANCE WITH THE SOW AND DTL IN SUPPORT OF THE OCM.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_AWD_1305M226F0348_1330_1305M221DNCNP0019_1330",
+    "Place of Performance State Code": "CO",
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 361035372,
+    "Award ID": "1305M226F0358",
+    "Recipient Name": "WOOLPERT, INC",
+    "Award Amount": 133200.85,
+    "Start Date": "2026-08-07",
+    "End Date": "2027-02-01",
+    "Last Date to Order": null,
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "DELIVERY ORDER",
+    "Description": "THE CONTRACTOR SHALL PERFORM ENGINEERING AND DESIGN STUDIES FOR SITE-SPECIFIC PROJECTS WITH THE LOWER KENNEBEC RESILIENCE INITIATIVE, APPROVED VIA OR-FY26-04196, IN ACCORDANCE WITH ATTACHMENT 1, SOW, AND ATTACHMENT 2, DTL, IN SUPPORT OF THE OCM.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_AWD_1305M226F0358_1330_1305M221DNCNP0020_1330",
+    "Place of Performance State Code": "CO",
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 360984040,
+    "Award ID": "1305M226F0249",
+    "Recipient Name": "FUGRO USA MARINE, INC.",
+    "Award Amount": 4689843.46,
+    "Start Date": "2026-07-31",
+    "End Date": "2027-07-31",
+    "Last Date to Order": null,
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "DELIVERY ORDER",
+    "Description": "NOS, OCS, HSD HYDROGRAPHIC SURVEYING SERVICES - FLORIDA COAST (FUGRO) OPR-G317-KR-26 IN ACCORDANCE WITH THE HYDROGRAPHIC SERVICES IMPROVEMENT ACT; PACKAGE OR-26-00286 APPROVED ON JANUARY 7, 2026.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_AWD_1305M226F0249_1330_1305M225D0006_1330",
+    "Place of Performance State Code": "FL",
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 360446239,
+    "Award ID": "1305M226F0328",
+    "Recipient Name": "DEWBERRY ENGINEERS INC.",
+    "Award Amount": 157948.39,
+    "Start Date": "2026-07-31",
+    "End Date": "2027-10-15",
+    "Last Date to Order": null,
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "DELIVERY ORDER",
+    "Description": "THE CONTRACTOR SHALL CREATE HIGH RESOLUTION LAND COVER DATA FOR THE TIJUANA RIVER NATIONAL ESTUARINE RESEARCH RESERVE (NERR) WATERSHED, APPROVED VIA OR-FY26-03939, IN ACCORDANCE WITH THE SOW AND DTL IN SUPPORT OF THE OCM.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_AWD_1305M226F0328_1330_1305M221DNCNP0017_1330",
+    "Place of Performance State Code": "VA",
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 360446238,
+    "Award ID": "1305M226F0322",
+    "Recipient Name": "TETRA TECH, INC.",
+    "Award Amount": 500393.5,
+    "Start Date": "2026-07-31",
+    "End Date": "2028-08-28",
+    "Last Date to Order": null,
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "DELIVERY ORDER",
+    "Description": "THE CONTRACTOR SHALL DEVELOP SEA LEVEL RISE SIMULATIONS/VISUALIZATIONS FOR THE ALASKA SEA LEVEL RISE VIEWER, APPROVED VIA OR-FY26-04095, IN ACCORDANCE WITH THE SOW AND DTL IN SUPPORT OF THE OCM.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_AWD_1305M226F0322_1330_1305M221DNCNP0019_1330",
+    "Place of Performance State Code": "CO",
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 360446241,
+    "Award ID": "1305M226F0336",
+    "Recipient Name": "TETRA TECH, INC.",
+    "Award Amount": 39622.44,
+    "Start Date": "2026-07-30",
+    "End Date": "2027-03-29",
+    "Last Date to Order": null,
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "DELIVERY ORDER",
+    "Description": "THE CONTRACTOR SHALL DEVELOP SEA LEVEL RISE SIMULATIONS/VISUALIZATIONS FOR THE ALASKA SEA LEVEL RISE VIEWER, APPROVED VIA OR-FY26-04095, IN ACCORDANCE WITH THE SOW AND DTL IN SUPPORT OF THE OCM.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_AWD_1305M226F0336_1330_1305M221DNCNP0019_1330",
+    "Place of Performance State Code": "CO",
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 360871924,
+    "Award ID": "1305M226F0340",
+    "Recipient Name": "WOOLPERT, INC.",
+    "Award Amount": 484957.44,
+    "Start Date": "2026-07-27",
+    "End Date": "2028-09-29",
+    "Last Date to Order": null,
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "DELIVERY ORDER",
+    "Description": "NOS/NGS SHORELINE MAPPING PROJECT FOR LIDAR AND IMAGERY COLLECTION IN WASHINGTON STATE PURSUANT TO THE COAST AND GEODETIC SURVEY ACT OF 1947 AND HYDROGRAPHIC SERVICE IMPROVEMENT ACTS OF 1998, 2002, 2008, AND 2018.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_AWD_1305M226F0340_1330_1305M225D0018_1330",
+    "Place of Performance State Code": "OH",
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 360207120,
+    "Award ID": "1305M226F0314",
+    "Recipient Name": "TETRA TECH, INC.",
+    "Award Amount": 24890.78,
+    "Start Date": "2026-07-24",
+    "End Date": "2027-02-15",
+    "Last Date to Order": null,
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "DELIVERY ORDER",
+    "Description": "THE CONTRACTOR SHALL SUPPORT THE DEPLOYMENT OF INHERENTLY GEOSPATIAL COASTAL MODELS IN A CLOUD-BASED SANDBOX ARCHITECTURE, APPROVED VIA OR-FY26-02326, IN ACCORDANCE WITH THE SOW AND DTL IN SUPPORT OF THE OCM.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_AWD_1305M226F0314_1330_1305M221DNCNP0019_1330",
+    "Place of Performance State Code": "CO",
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 360053563,
+    "Award ID": "1305M226F0259",
+    "Recipient Name": "TETRA TECH, INC.",
+    "Award Amount": 970348,
+    "Start Date": "2026-07-17",
+    "End Date": "2027-12-30",
+    "Last Date to Order": null,
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "DELIVERY ORDER",
+    "Description": "THE CONTRACTOR SHALL PROVIDE GEOSPATIAL SERVICES, GEOSPATIAL DATA, AND MAP SERVICE DEVELOPMENT USING ERDDAP, APPROVED VIA OR-FY26-02346, IN ACCORDANCE WITH THE SOW AND DTL IN SUPPORT OF THE OCM.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_AWD_1305M226F0259_1330_1305M221DNCNP0019_1330",
+    "Place of Performance State Code": "CO",
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 359959417,
+    "Award ID": "1305M226F0242",
+    "Recipient Name": "TETRA TECH, INC.",
+    "Award Amount": 847962,
+    "Start Date": "2026-07-17",
+    "End Date": "2027-12-30",
+    "Last Date to Order": null,
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "DELIVERY ORDER",
+    "Description": "THE CONTRACTOR SHALL PROVIDE GEOSPATIAL SERVICES, GEOSPATIAL DATA, AND MAP SERVICE DEVELOPMENT USING ERDDAP, APPROVED VIA OR-FY26-02346, IN ACCORDANCE WITH THE SOW AND DTL IN SUPPORT OF THE OCM.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_AWD_1305M226F0242_1330_1305M221DNCNP0019_1330",
+    "Place of Performance State Code": "CO",
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 360247676,
+    "Award ID": "1305M226F0250",
+    "Recipient Name": "DAVID EVANS AND ASSOCIATES, INC.",
+    "Award Amount": 5364596.65,
+    "Start Date": "2026-07-15",
+    "End Date": "2027-04-07",
+    "Last Date to Order": null,
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "DELIVERY ORDER",
+    "Description": "NOS, OCS, HSD HYDROGRAPHIC SURVEYING SERVICES - MORGAN CITY, LA (DEA) OPR-K359-KR-26 IN ACCORDANCE WITH THE HYDROGRAPHIC SERVICES IMPROVEMENT ACT. PACKAGE OR-FY26-01764 APPROVED ON APRIL 6, 2026.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_AWD_1305M226F0250_1330_1305M225D0005_1330",
+    "Place of Performance State Code": "LA",
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 360162654,
+    "Award ID": "1305M226F0302",
+    "Recipient Name": "DEWBERRY ENGINEERS INC.",
+    "Award Amount": 0,
+    "Start Date": "2026-07-13",
+    "End Date": "2027-09-14",
+    "Last Date to Order": null,
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "DELIVERY ORDER",
+    "Description": "THE CONTRACTOR SHALL PROVIDE DEVELOP ENGINEERING AND DESIGN PLANS FOR SPECIFIC SITE PROJECTS FOR THE INITIATIVE FOR RESILIENT GREAT LAKES COASTS, APPROVED VIA OR-FY26-03631, IN ACCORDANCE WITH THE SOW AND DTL IN SUPPORT OF THE OCM.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_AWD_1305M226F0302_1330_1305M221DNCNP0017_1330",
+    "Place of Performance State Code": "VA",
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 360076785,
+    "Award ID": "1305M226F0309",
+    "Recipient Name": "NV5 GEOSPATIAL, INC.",
+    "Award Amount": 8199367.21,
+    "Start Date": "2026-07-07",
+    "End Date": "2029-12-14",
+    "Last Date to Order": null,
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "DELIVERY ORDER",
+    "Description": "NOS/NGS SHORELINE MAPPING SERVICES IN FLORIDA FOR FL2608-TB-C PER THE COAST AND GEODETIC SURVEY ACT OF 1947 AND THE HYDROGRAPHIC SERVICES IMPROVEMENT ACT OF 1998; FUNDED BY THE DRSA OF 2025.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_AWD_1305M226F0309_1330_1305M225D0017_1330",
+    "Place of Performance State Code": "FL",
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 360053565,
+    "Award ID": "1305M226F0299",
+    "Recipient Name": "DEWBERRY ENGINEERS INC.",
+    "Award Amount": 249406.31,
+    "Start Date": "2026-07-06",
+    "End Date": "2026-11-30",
+    "Last Date to Order": null,
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "DELIVERY ORDER",
+    "Description": "NOS/NGS AIRBORNE GRAVITY DATA COLLECTION SERVICES IN INTERNATIONAL FALLS, MN, GREAT FALLS, MT, AND SAULT STE MARIE, MI PURSUANT TO THE COAST AND GEODETIC SURVEY ACT OF 1947.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_AWD_1305M226F0299_1330_1305M225D0016_1330",
+    "Place of Performance State Code": "VA",
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 359935065,
+    "Award ID": "1305M226F0217",
+    "Recipient Name": "OCEAN SURVEYS, INC.",
+    "Award Amount": 4173159.7,
+    "Start Date": "2026-07-01",
+    "End Date": "2027-03-26",
+    "Last Date to Order": null,
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "DELIVERY ORDER",
+    "Description": "NOS, OCS, HSD HYDROGRAPHIC SURVEYING SERVICES - WESTERN LAKE EERIE (OSI) IN ACCORDANCE WITH THE HYDROGRAPHIC SERVICES IMPROVEMENT ACT. PACKAGE OR-FY26-01764 APPROVED ON APRIL 7, 2026.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_AWD_1305M226F0217_1330_1305M225D0008_1330",
+    "Place of Performance State Code": "OH",
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 359728507,
+    "Award ID": "1305M326P0155",
+    "Recipient Name": "BALLARD MARINE CONSTRUCTION LLC",
+    "Award Amount": 367350,
+    "Start Date": "2026-07-01",
+    "End Date": "2027-06-30",
+    "Last Date to Order": null,
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "PURCHASE ORDER",
+    "Description": "MANCHESTER PIER SHIMMING PROJECT",
+    "NAICS": {
+     "code": "237990",
+     "description": "OTHER HEAVY AND CIVIL ENGINEERING CONSTRUCTION"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_AWD_1305M326P0155_1330_-NONE-_-NONE-",
+    "Place of Performance State Code": "WA",
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 356869951,
+    "Award ID": "1305M326F0046",
+    "Recipient Name": "BAIRD-STANTEC JOINT VENTURE",
+    "Award Amount": 126251,
+    "Start Date": "2026-07-01",
+    "End Date": "2027-09-29",
+    "Last Date to Order": null,
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "DELIVERY ORDER",
+    "Description": "A/E SERVICES FOR THE COMPLETION OF THE DESIGN AND BID SUPPORT SERVICES FOR THE RACCOON ISLAND CONSTRUCTION PROJECT",
+    "NAICS": {
+     "code": "562910",
+     "description": "REMEDIATION SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_AWD_1305M326F0046_1330_1305M323DNFFK0015_1330",
+    "Place of Performance State Code": "WI",
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 359810092,
+    "Award ID": "1305M226F0289",
+    "Recipient Name": "DEWBERRY ENGINEERS INC.",
+    "Award Amount": 8478915.62,
+    "Start Date": "2026-06-30",
+    "End Date": "2029-12-30",
+    "Last Date to Order": null,
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "DELIVERY ORDER",
+    "Description": "NOS/NGS SHORELINE MAPPING IN FLORIDA PER THE COAST AND GEODETIC ACT AND HYDROGRAPHIC SERVICES IMPROVEMENTS ACT, FUNDED BY DRSA.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_AWD_1305M226F0289_1330_1305M225D0016_1330",
+    "Place of Performance State Code": "VA",
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   },
+   {
+    "internal_id": 359223068,
+    "Award ID": "1305M226F0223",
+    "Recipient Name": "TETRA TECH, INC.",
+    "Award Amount": 62655.04,
+    "Start Date": "2026-06-15",
+    "End Date": "2027-05-17",
+    "Last Date to Order": null,
+    "Awarding Agency": "Department of Commerce",
+    "Awarding Sub Agency": "National Oceanic and Atmospheric Administration",
+    "Awarding Office": null,
+    "Contract Award Type": "DELIVERY ORDER",
+    "Description": "THE CONTRACTOR SHALL DEVELOP GEOSPATIAL DATA INTEGRATION, DISPLAY, AND MODELING, APPROVED VIA OR-FY26-02353, IN ACCORDANCE WITH THE SOW AND DTL IN SUPPORT OF THE OCM.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_AWD_1305M226F0223_1330_1305M221DNCNP0019_1330",
+    "Place of Performance State Code": "CO",
+    "awarding_agency_id": 183,
+    "agency_slug": "department-of-commerce"
+   }
+  ],
+  "messages": [
+   "For searches, time period start and end dates are currently limited to an earliest date of 2007-10-01.  For data going back to 2000-10-01, use either the Custom Award Download feature on the website or one of our download or bulk_download API endpoints as listed on https://api.usaspending.gov/docs/endpoints. "
+  ],
+  "count": "{\"results\":{\"contracts\":373,\"direct_payments\":0,\"grants\":0,\"idvs\":0,\"loans\":0,\"other\":0},\"spending_level\":\"awards\",\"messages\":[\"For searches, time period start and end dates are currently limited to an earliest date of 2007-10-01.  For data going back to 2000-10-01, use either the Custom Award Downl",
+  "detail": {
+   "id": 367983174,
+   "generated_unique_award_id": "CONT_AWD_1305M227F0022_1330_1305M226D0034_1330",
+   "piid": "1305M227F0022",
+   "category": "contract",
+   "type": "C",
+   "type_description": "DELIVERY ORDER",
+   "description": "THE CONTRACTOR SHALL SUPPORT THE PROJECT TO IMPROVE ECONOMIC ESTIMATES OF COASTAL FLOOD PROTECTION FROM CORAL REEFS IN FLORIDA, U.S. VIRGIN ISLANDS, AND PUERTO ",
+   "total_obligation": 149899.46,
+   "subaward_count": 0,
+   "total_subaward_amount": null,
+   "date_signed": "2026-11-30",
+   "base_exercised_options": 149899.46,
+   "base_and_all_options": 199887.69,
+   "total_account_outlay": 0,
+   "total_account_obligation": 0,
+   "account_outlays_by_defc": [],
+   "account_obligations_by_defc": [],
+   "parent_award": {
+    "agency_id": 183,
+    "agency_name": "Department of Commerce",
+    "agency_slug": "department-of-commerce",
+    "sub_agency_id": "1330",
+    "sub_agency_name": "National Oceanic and Atmospheric Administration",
+    "award_id": 361116804,
+    "generated_unique_award_id": "CONT_IDV_1305M226D0034_1330",
+    "idv_type_description": "IDC",
+    "multiple_or_single_aw_desc": "MULTIPLE AWARD",
+    "piid": "1305M226D0034",
+    "type_of_idc_description": "INDEFINITE DELIVERY / DEFINITE QUANTITY"
+   },
+   "latest_transaction_contract_data": {
+    "idv_type_description": null,
+    "type_of_idc_description": null,
+    "referenced_idv_agency_iden": "1330",
+    "referenced_idv_agency_desc": "NATIONAL OCEANIC AND ATMOSPHERIC ADMINISTRATION",
+    "solicitation_identifier": null,
+    "solicitation_procedures": "MAFO",
+    "number_of_offers_received": "1",
+    "extent_competed": "A",
+    "type_set_aside": null,
+    "type_set_aside_description": null,
+    "evaluated_preference": "NONE",
+    "fed_biz_opps": "N",
+    "fed_biz_opps_description": "NO",
+    "small_business_competitive": false,
+    "product_or_service_code": "C219",
+    "naics": "541370",
+    "naics_description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES",
+    "sea_transportation": null,
+    "clinger_cohen_act_planning": "N",
+    "labor_standards": "N",
+    "cost_or_pricing_data": "N",
+    "domestic_or_foreign_entity": "A",
+    "foreign_funding": "X",
+    "major_program": null,
+    "program_acronym": null,
+    "subcontracting_plan": "F",
+    "multi_year_contract": "N",
+    "consolidated_contract": "D",
+    "type_of_contract_pricing": "J",
+    "national_interest_action": null,
+    "multiple_or_single_award_description": null,
+    "solicitation_procedures_description": "SUBJECT TO MULTIPLE AWARD FAIR OPPORTUNITY",
+    "extent_competed_description": "FULL AND OPEN COMPETITION",
+    "other_than_full_and_open": null,
+    "other_than_full_and_open_description": null,
+    "commercial_item_acquisition": "D",
+    "commercial_item_acquisition_description": "COMMERCIAL PRODUCTS/SERVICES PROCEDURES NOT USED",
+    "commercial_item_test_program": "N",
+    "commercial_item_test_program_description": "NO",
+    "evaluated_preference_description": "NO PREFERENCE USED",
+    "fair_opportunity_limited": "FAIR",
+    "fair_opportunity_limited_description": "FAIR OPPORTUNITY GIVEN",
+    "product_or_service_description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER",
+    "dod_claimant_program": null,
+    "dod_claimant_program_description": null,
+    "dod_acquisition_program": null,
+    "dod_acquisition_program_description": null,
+    "information_technology_commercial_item_category": null,
+    "information_technology_commercial_item_category_description": null,
+    "sea_transportation_description": null,
+    "clinger_cohen_act_planning_description": "NO",
+    "construction_wage_rate": "X",
+    "construction_wage_rate_description": "NOT APPLICABLE",
+    "labor_standards_description": "NO",
+    "materials_supplies": "X",
+    "materials_supplies_description": "NOT APPLICABLE",
+    "cost_or_pricing_data_description": "NO",
+    "domestic_or_foreign_entity_description": "U.S. OWNED BUSINESS",
+    "foreign_funding_description": "NOT APPLICABLE",
+    "interagency_contracting_authority": "X"
+   },
+   "funding_agency": {
+    "id": 195,
+    "has_agency_page": true,
+    "toptier_agency": {
+     "name": "Department of Commerce",
+     "code": "013",
+     "abbreviation": "DOC",
+     "slug": "department-of-commerce"
+    },
+    "subtier_agency": {
+     "name": "National Oceanic and Atmospheric Administration",
+     "code": "1330",
+     "abbreviation": "NOAA"
+    },
+    "office_agency_name": "NATIONAL OCEAN SERVICE"
+   },
+   "awarding_agency": {
+    "id": 195,
+    "has_agency_page": true,
+    "toptier_agency": {
+     "name": "Department of Commerce",
+     "code": "013",
+     "abbreviation": "DOC",
+     "slug": "department-of-commerce"
+    },
+    "subtier_agency": {
+     "name": "National Oceanic and Atmospheric Administration",
+     "code": "1330",
+     "abbreviation": "NOAA"
+    },
+    "office_agency_name": "DEPT OF COMMERCE NOAA"
+   },
+   "period_of_performance": {
+    "start_date": "2026-12-04",
+    "end_date": "2027-10-25",
+    "last_modified_date": "2026-11-30",
+    "potential_end_date": "2027-10-25 00:00:00"
+   },
+   "recipient": {
+    "recipient_hash": "12293753-9e91-2d1b-d3ef-0c2b7fb66297-C",
+    "recipient_name": "NV5 GEOSPATIAL, INC.",
+    "recipient_uei": "EMJEL3XM6A87",
+    "recipient_unique_id": null,
+    "parent_recipient_hash": "12293753-9e91-2d1b-d3ef-0c2b7fb66297-P",
+    "parent_recipient_name": "NV5 GEOSPATIAL, INC.",
+    "parent_recipient_uei": "EMJEL3XM6A87",
+    "parent_recipient_unique_id": null,
+    "business_categories": [
+     "array of 5",
+     "Category Business"
+    ],
+    "location": {
+     "location_country_code": "USA",
+     "country_name": "UNITED STATES",
+     "state_code": "FL",
+     "state_name": "FLORIDA",
+     "city_name": "SAINT PETERSBURG",
+     "county_code": "103",
+     "county_name": "PINELLAS",
+     "address_line1": "10033 DR MARTIN LUTHER KING JR ST N STE 200",
+     "address_line2": null,
+     "address_line3": null,
+     "congressional_code": "14",
+     "zip4": "3830",
+     "zip5": "33716",
+     "foreign_postal_code": null,
+     "foreign_province": null
+    }
+   },
+   "executive_details": {
+    "officers": [
+     "array of 5",
+     {
+      "name": null,
+      "amount": null
+     }
+    ]
+   },
+   "place_of_performance": {
+    "location_country_code": "USA",
+    "country_name": "UNITED STATES",
+    "county_code": "103",
+    "county_name": "PINELLAS",
+    "city_name": "SAINT PETERSBURG",
+    "state_code": "FL",
+    "state_name": "FLORIDA",
+    "congressional_code": "14",
+    "zip4": "3830",
+    "zip5": "33716",
+    "address_line1": null,
+    "address_line2": null,
+    "address_line3": null,
+    "foreign_province": null,
+    "foreign_postal_code": null
+   },
+   "psc_hierarchy": {
+    "toptier_code": {
+     "code": "C",
+     "description": "ARCHITECT/ENGINEER SERVICES"
+    },
+    "midtier_code": {
+     "code": "C2",
+     "description": "ARCH-ENG SVCS - GENERAL"
+    },
+    "subtier_code": {},
+    "base_code": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    }
+   },
+   "naics_hierarchy": {
+    "toptier_code": {
+     "code": "54",
+     "description": "Professional, Scientific, and Technical Services"
+    },
+    "midtier_code": {
+     "code": "5413",
+     "description": "Architectural, Engineering, and Related Services"
+    },
+    "base_code": {
+     "code": "541370",
+     "description": "Surveying and Mapping (except Geophysical) Services"
+    }
+   },
+   "total_outlay": null
+  }
+ },
+ "army-idv": {
+  "status": 200,
+  "meta": {
+   "page": 1,
+   "hasNext": true,
+   "last_record_unique_id": 360842717,
+   "last_record_sort_value": "1776988800000"
+  },
+  "n": 100,
+  "rows": [
+   {
+    "internal_id": 351810553,
+    "Award ID": "W9128F21D0070",
+    "Recipient Name": "HDR ENGINEERING INC",
+    "Award Amount": 0,
+    "Start Date": "2028-08-30",
+    "End Date": null,
+    "Last Date to Order": "2028-08-30",
+    "Awarding Agency": "Department of Defense",
+    "Awarding Sub Agency": "Department of the Army",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "A-E PREPARATION OF STUDIES, ANALYSIS, AND DESIGN IDCS -  MIL/CIV PROJECTS FOR USACE NWD",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_W9128F21D0070_9700",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 1173,
+    "agency_slug": "department-of-defense"
+   },
+   {
+    "internal_id": 351810521,
+    "Award ID": "W9128F21D0028",
+    "Recipient Name": "BLACK & VEATCH SPECIAL PROJECTS CORP.",
+    "Award Amount": 0,
+    "Start Date": "2028-08-30",
+    "End Date": null,
+    "Last Date to Order": "2028-08-30",
+    "Awarding Agency": "Department of Defense",
+    "Awarding Sub Agency": "Department of the Army",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "A-E PREPARATION OF STUDIES, ANALYSIS, AND DESIGN IDCS -  MIL/CIV PROJECTS FOR USACE NWD",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_W9128F21D0028_9700",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 1173,
+    "agency_slug": "department-of-defense"
+   },
+   {
+    "internal_id": 351819785,
+    "Award ID": "W912EP23D0001",
+    "Recipient Name": "R. LOPEZ DE AZUA & ASSOC, INC.",
+    "Award Amount": 0,
+    "Start Date": "2027-11-14",
+    "End Date": null,
+    "Last Date to Order": "2028-01-04",
+    "Awarding Agency": "Department of Defense",
+    "Awarding Sub Agency": "Department of the Army",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "BASE YEAR",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C211",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: LANDSCAPING, INTERIOR LAYOUT, AND DESIGNING"
+    },
+    "generated_internal_id": "CONT_IDV_W912EP23D0001_9700",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 1173,
+    "agency_slug": "department-of-defense"
+   },
+   {
+    "internal_id": 351810580,
+    "Award ID": "W9128F22D0031",
+    "Recipient Name": "GFT INFRASTRUCTURE, INC.",
+    "Award Amount": 0,
+    "Start Date": "2027-02-24",
+    "End Date": null,
+    "Last Date to Order": "2027-02-24",
+    "Awarding Agency": "Department of Defense",
+    "Awarding Sub Agency": "Department of the Army",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "DESIGN AND EVALUATE A-E RAILROADS & ROADWAYS (YEARS 1-5)",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_W9128F22D0031_9700",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 1173,
+    "agency_slug": "department-of-defense"
+   },
+   {
+    "internal_id": 368392601,
+    "Award ID": "W912EP26DA007",
+    "Recipient Name": "CSI/TSF JOINT VENTURE, LLC",
+    "Award Amount": 0,
+    "Start Date": "2026-09-01",
+    "End Date": null,
+    "Last Date to Order": "2027-08-31",
+    "Awarding Agency": "Department of Defense",
+    "Awarding Sub Agency": "Department of the Army",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "INDEFINITE DELIVERY CONTRACT FOR GEOTECHNICAL CORE DRILLING AND LABORATORY TESTING FOR THE JACKSONVILLE DISTRICT AREA OF RESPONSIBILITY (AOR)",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_W912EP26DA007_9700",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 1173,
+    "agency_slug": "department-of-defense"
+   },
+   {
+    "internal_id": 368392580,
+    "Award ID": "W912EK26DA010",
+    "Recipient Name": "ARCADIS U.S., INC.",
+    "Award Amount": 0,
+    "Start Date": "2026-08-28",
+    "End Date": null,
+    "Last Date to Order": "2031-08-27",
+    "Awarding Agency": "Department of Defense",
+    "Awarding Sub Agency": "Department of the Army",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "FIBER REINFORCED POLYMER SATOC FOR A-E SERVICES",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_W912EK26DA010_9700",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 1173,
+    "agency_slug": "department-of-defense"
+   },
+   {
+    "internal_id": 368391552,
+    "Award ID": "W911KB26DA001",
+    "Recipient Name": "STRATEGIC VALUE SOLUTIONS, INC.",
+    "Award Amount": 0,
+    "Start Date": "2026-08-27",
+    "End Date": null,
+    "Last Date to Order": "2031-08-26",
+    "Awarding Agency": "Department of Defense",
+    "Awarding Sub Agency": "Department of the Army",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "THE A-E WILL BE REQUIRED TO PROVIDE FACILITATION OR VE. TYPICAL TYPES OF A-E SERVICES REQUIRED MAY INCLUDE, BUT IS NOT LIMITED TO, VALUE ENGINEERING ANALYSIS, STUDIES OF PROJECT FEATURES AND DESIGN SYSTEMS, AND LEADING AND FACILITATING CHARRETTES.",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_W911KB26DA001_9700",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 1173,
+    "agency_slug": "department-of-defense"
+   },
+   {
+    "internal_id": 368392612,
+    "Award ID": "W912GB26DA045",
+    "Recipient Name": "COPLAN-MERRICK JV LLP",
+    "Award Amount": 0,
+    "Start Date": "2026-08-20",
+    "End Date": null,
+    "Last Date to Order": "2031-08-19",
+    "Awarding Agency": "Department of Defense",
+    "Awarding Sub Agency": "Department of the Army",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "ARCHITECT AND ENGINEERING (A-E) SERVICES INDEFINITE DELIVERY INDEFINITE QUANTITY (IDIQ) CONTRACTS IN SUPPORT OF BULGARIA, ROMANIA, AND HUNGARY",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_W912GB26DA045_9700",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 1173,
+    "agency_slug": "department-of-defense"
+   },
+   {
+    "internal_id": 368392611,
+    "Award ID": "W912GB26DA044",
+    "Recipient Name": "AECOM INTERNATIONAL INC.",
+    "Award Amount": 0,
+    "Start Date": "2026-08-20",
+    "End Date": null,
+    "Last Date to Order": "2031-08-19",
+    "Awarding Agency": "Department of Defense",
+    "Awarding Sub Agency": "Department of the Army",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "ARCHITECT AND ENGINEERING (A-E) SERVICES INDEFINITE DELIVERY INDEFINITE QUANTITY (IDIQ) CONTRACTS IN SUPPORT OF BULGARIA, ROMANIA, AND HUNGARY",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_W912GB26DA044_9700",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 1173,
+    "agency_slug": "department-of-defense"
+   },
+   {
+    "internal_id": 368392613,
+    "Award ID": "W912GB26DA046",
+    "Recipient Name": "CASTANO & ASOCIADOS CONSTRUCCION SOSTENIBLE SL.",
+    "Award Amount": 0,
+    "Start Date": "2026-08-19",
+    "End Date": null,
+    "Last Date to Order": "2031-08-19",
+    "Awarding Agency": "Department of Defense",
+    "Awarding Sub Agency": "Department of the Army",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "ARCHITECT AND ENGINEERING (A-E) SERVICES INDEFINITE DELIVERY INDEFINITE QUANTITY (IDIQ) CONTRACTS IN SUPPORT OF BULGARIA, ROMANIA, AND HUNGARY",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_W912GB26DA046_9700",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 1173,
+    "agency_slug": "department-of-defense"
+   },
+   {
+    "internal_id": 368392610,
+    "Award ID": "W912GB26DA043",
+    "Recipient Name": "AE ALLIANCE JOINT VENTURE",
+    "Award Amount": 0,
+    "Start Date": "2026-08-19",
+    "End Date": null,
+    "Last Date to Order": "2031-08-19",
+    "Awarding Agency": "Department of Defense",
+    "Awarding Sub Agency": "Department of the Army",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "ARCHITECT AND ENGINEERING (A-E) SERVICES INDEFINITE DELIVERY INDEFINITE QUANTITY (IDIQ) CONTRACTS IN SUPPORT OF BULGARIA, ROMANIA, AND HUNGARY",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_W912GB26DA043_9700",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 1173,
+    "agency_slug": "department-of-defense"
+   },
+   {
+    "internal_id": 368392197,
+    "Award ID": "W9128A26DA019",
+    "Recipient Name": "ENGINEERING PARTNERS, INC.",
+    "Award Amount": 0,
+    "Start Date": "2026-08-13",
+    "End Date": null,
+    "Last Date to Order": "2031-08-12",
+    "Awarding Agency": "Department of Defense",
+    "Awarding Sub Agency": "Department of the Army",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "INDEFINITE DELIVERY ARCHITECT-ENGINEER SERVICES CONTRACTS (ELECTRICAL) NOT-TO-EXCEED $9.9M FOR THE DESIGN OF MISCELLANEOUS PROJECTS IN THE USACE HONOLULU DISTRICT AREA OF RESPONSIBILITY",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C222",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: ELECTRICAL SYSTEMS"
+    },
+    "generated_internal_id": "CONT_IDV_W9128A26DA019_9700",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 1173,
+    "agency_slug": "department-of-defense"
+   },
+   {
+    "internal_id": 368392445,
+    "Award ID": "W912DQ26DA025",
+    "Recipient Name": "WATER RESOURCES SOLUTIONS-INTUITION & LOGIC JV, LLC",
+    "Award Amount": 0,
+    "Start Date": "2026-08-07",
+    "End Date": null,
+    "Last Date to Order": "2033-08-06",
+    "Awarding Agency": "Department of Defense",
+    "Awarding Sub Agency": "Department of the Army",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "MULTIPLE-AWARD TASK ORDER CONTRACT FOR ARCHITECT-ENGINEER CIVIL PLANNING AND DESIGN SERVICES.",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_W912DQ26DA025_9700",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 1173,
+    "agency_slug": "department-of-defense"
+   },
+   {
+    "internal_id": 368392444,
+    "Award ID": "W912DQ26DA024",
+    "Recipient Name": "PRAIRIE-GEO JV",
+    "Award Amount": 0,
+    "Start Date": "2026-08-07",
+    "End Date": null,
+    "Last Date to Order": "2033-08-06",
+    "Awarding Agency": "Department of Defense",
+    "Awarding Sub Agency": "Department of the Army",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "MULTIPLE-AWARD TASK ORDER CONTRACT FOR ARCHITECT-ENGINEER CIVIL PLANNING AND DESIGN SERVICES.",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_W912DQ26DA024_9700",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 1173,
+    "agency_slug": "department-of-defense"
+   },
+   {
+    "internal_id": 368392443,
+    "Award ID": "W912DQ26DA023",
+    "Recipient Name": "GREAT RIVER ASSOCIATES INC",
+    "Award Amount": 0,
+    "Start Date": "2026-08-07",
+    "End Date": null,
+    "Last Date to Order": "2033-08-06",
+    "Awarding Agency": "Department of Defense",
+    "Awarding Sub Agency": "Department of the Army",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "MULTIPLE-AWARD TASK ORDER CONTRACT FOR ARCHITECT-ENGINEER CIVIL PLANNING AND DESIGN SERVICES.",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_W912DQ26DA023_9700",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 1173,
+    "agency_slug": "department-of-defense"
+   },
+   {
+    "internal_id": 368392442,
+    "Award ID": "W912DQ26DA022",
+    "Recipient Name": "AFFINIS FREESE AND NICHOLS JV",
+    "Award Amount": 0,
+    "Start Date": "2026-08-07",
+    "End Date": null,
+    "Last Date to Order": "2033-08-06",
+    "Awarding Agency": "Department of Defense",
+    "Awarding Sub Agency": "Department of the Army",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "MULTIPLE-AWARD TASK ORDER CONTRACT FOR ARCHITECT-ENGINEER CIVIL PLANNING AND DESIGN SERVICES.",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_W912DQ26DA022_9700",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 1173,
+    "agency_slug": "department-of-defense"
+   },
+   {
+    "internal_id": 368392441,
+    "Award ID": "W912DQ26DA021",
+    "Recipient Name": "HNTB CORPORATION",
+    "Award Amount": 0,
+    "Start Date": "2026-08-07",
+    "End Date": null,
+    "Last Date to Order": "2033-08-06",
+    "Awarding Agency": "Department of Defense",
+    "Awarding Sub Agency": "Department of the Army",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "MULTIPLE-AWARD TASK ORDER CONTRACT FOR ARCHITECT-ENGINEER CIVIL PLANNING AND DESIGN SERVICES.",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_W912DQ26DA021_9700",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 1173,
+    "agency_slug": "department-of-defense"
+   },
+   {
+    "internal_id": 368392440,
+    "Award ID": "W912DQ26DA018",
+    "Recipient Name": "HDR ENGINEERING INC",
+    "Award Amount": 0,
+    "Start Date": "2026-08-07",
+    "End Date": null,
+    "Last Date to Order": "2031-08-06",
+    "Awarding Agency": "Department of Defense",
+    "Awarding Sub Agency": "Department of the Army",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "MULTIPLE-AWARD TASK ORDER CONTRACT FOR ARCHITECT-ENGINEER CIVIL PLANNING AND DESIGN SERVICES.",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_W912DQ26DA018_9700",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 1173,
+    "agency_slug": "department-of-defense"
+   },
+   {
+    "internal_id": 368392439,
+    "Award ID": "W912DQ26DA016",
+    "Recipient Name": "AECOM TECHNICAL SERVICES, INC.",
+    "Award Amount": 0,
+    "Start Date": "2026-08-07",
+    "End Date": null,
+    "Last Date to Order": "2033-08-06",
+    "Awarding Agency": "Department of Defense",
+    "Awarding Sub Agency": "Department of the Army",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "MULTIPLE-AWARD TASK ORDER CONTRACT FOR ARCHITECT-ENGINEER CIVIL PLANNING AND DESIGN SERVICES.",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_W912DQ26DA016_9700",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 1173,
+    "agency_slug": "department-of-defense"
+   },
+   {
+    "internal_id": 368392200,
+    "Award ID": "W9128A26DA022",
+    "Recipient Name": "NAKAMURA OYAMA & ASSOCIATES INC",
+    "Award Amount": 0,
+    "Start Date": "2026-08-06",
+    "End Date": null,
+    "Last Date to Order": "2031-08-05",
+    "Awarding Agency": "Department of Defense",
+    "Awarding Sub Agency": "Department of the Army",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "INDEFINITE DELIVERY ARCHITECT-ENGINEER SERVICES CONTRACTS (ELECTRICAL) NOT-TO-EXCEED $9.9M FOR THE DESIGN OF MISCELLANEOUS PROJECTS IN THE USACE HONOLULU DISTRICT AREA OF RESPONSIBILITY",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C222",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: ELECTRICAL SYSTEMS"
+    },
+    "generated_internal_id": "CONT_IDV_W9128A26DA022_9700",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 1173,
+    "agency_slug": "department-of-defense"
+   },
+   {
+    "internal_id": 368392199,
+    "Award ID": "W9128A26DA021",
+    "Recipient Name": "MK ENGINEERS, LTD.",
+    "Award Amount": 0,
+    "Start Date": "2026-08-06",
+    "End Date": null,
+    "Last Date to Order": "2031-08-05",
+    "Awarding Agency": "Department of Defense",
+    "Awarding Sub Agency": "Department of the Army",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "INDEFINITE DELIVERY ARCHITECT-ENGINEER SERVICES CONTRACTS (ELECTRICAL) NOT-TO-EXCEED $9.9M FOR THE DESIGN OF MISCELLANEOUS PROJECTS IN THE USACE HONOLULU DISTRICT AREA OF RESPONSIBILITY",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C222",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: ELECTRICAL SYSTEMS"
+    },
+    "generated_internal_id": "CONT_IDV_W9128A26DA021_9700",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 1173,
+    "agency_slug": "department-of-defense"
+   },
+   {
+    "internal_id": 368392198,
+    "Award ID": "W9128A26DA020",
+    "Recipient Name": "INSYNERGY ENGINEERING INC",
+    "Award Amount": 0,
+    "Start Date": "2026-08-06",
+    "End Date": null,
+    "Last Date to Order": "2031-08-05",
+    "Awarding Agency": "Department of Defense",
+    "Awarding Sub Agency": "Department of the Army",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "INDEFINITE DELIVERY ARCHITECT-ENGINEER SERVICES CONTRACTS (ELECTRICAL) NOT-TO-EXCEED $9.9M FOR THE DESIGN OF MISCELLANEOUS PROJECTS IN THE USACE HONOLULU DISTRICT AREA OF RESPONSIBILITY",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C222",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: ELECTRICAL SYSTEMS"
+    },
+    "generated_internal_id": "CONT_IDV_W9128A26DA020_9700",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 1173,
+    "agency_slug": "department-of-defense"
+   },
+   {
+    "internal_id": 368392251,
+    "Award ID": "W9128F26DA036",
+    "Recipient Name": "AECOM TECHNICAL SERVICES, INC.",
+    "Award Amount": 0,
+    "Start Date": "2026-08-01",
+    "End Date": null,
+    "Last Date to Order": "2031-07-31",
+    "Awarding Agency": "Department of Defense",
+    "Awarding Sub Agency": "Department of the Army",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "$7.5M GEOTECHNICAL ENGINEERING SERVICES INDEFINITE DELIVERY CONTRACT (IDC), SATOC, UNRESTRICTED",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_W9128F26DA036_9700",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 1173,
+    "agency_slug": "department-of-defense"
+   },
+   {
+    "internal_id": 368392250,
+    "Award ID": "W9128F26DA035",
+    "Recipient Name": "RJH CONSULTANTS, INC.",
+    "Award Amount": 0,
+    "Start Date": "2026-08-01",
+    "End Date": null,
+    "Last Date to Order": "2031-07-31",
+    "Awarding Agency": "Department of Defense",
+    "Awarding Sub Agency": "Department of the Army",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "$12.5M GEOTECHNICAL ENGINEERING SERVICES INDEFINITE DELIVERY CONTRACT (IDC), MATOC, SMALL BUSINESS",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_W9128F26DA035_9700",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 1173,
+    "agency_slug": "department-of-defense"
+   },
+   {
+    "internal_id": 368392249,
+    "Award ID": "W9128F26DA034",
+    "Recipient Name": "ATHENA ENGINEERING & ENVIRONMENTAL, LLC",
+    "Award Amount": 0,
+    "Start Date": "2026-08-01",
+    "End Date": null,
+    "Last Date to Order": "2031-07-31",
+    "Awarding Agency": "Department of Defense",
+    "Awarding Sub Agency": "Department of the Army",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "$12.5M GEOTECHNICAL ENGINEERING SERVICES INDEFINITE DELIVERY CONTRACT (IDC), MATOC, SMALL BUSINESS",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_W9128F26DA034_9700",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 1173,
+    "agency_slug": "department-of-defense"
+   },
+   {
+    "internal_id": 363496944,
+    "Award ID": "W9124826DA024",
+    "Recipient Name": "S&B CHRIST CONSULTING, LLC",
+    "Award Amount": 0,
+    "Start Date": "2026-08-01",
+    "End Date": null,
+    "Last Date to Order": "2036-07-31",
+    "Awarding Agency": "Department of Defense",
+    "Awarding Sub Agency": "Department of the Army",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "ENTERPRISE A-E SOUTHWEST REGION",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C1QA",
+     "description": "ARCHITECT AND ENGINEERING- CONSTRUCTION: RESTORATION OF REAL PROPERTY (PUBLIC OR PRIVATE)"
+    },
+    "generated_internal_id": "CONT_IDV_W9124826DA024_9700",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 1173,
+    "agency_slug": "department-of-defense"
+   },
+   {
+    "internal_id": 363496943,
+    "Award ID": "W9124826DA023",
+    "Recipient Name": "RAYMOND POND FEDERAL SOLUTIONS JV, LLC",
+    "Award Amount": 0,
+    "Start Date": "2026-08-01",
+    "End Date": null,
+    "Last Date to Order": "2036-07-31",
+    "Awarding Agency": "Department of Defense",
+    "Awarding Sub Agency": "Department of the Army",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "ENTERPRISE A-E SOUTHWEST REGION",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C1QA",
+     "description": "ARCHITECT AND ENGINEERING- CONSTRUCTION: RESTORATION OF REAL PROPERTY (PUBLIC OR PRIVATE)"
+    },
+    "generated_internal_id": "CONT_IDV_W9124826DA023_9700",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 1173,
+    "agency_slug": "department-of-defense"
+   },
+   {
+    "internal_id": 363496942,
+    "Award ID": "W9124826DA022",
+    "Recipient Name": "OEI-AECOM JV2, LLC",
+    "Award Amount": 0,
+    "Start Date": "2026-08-01",
+    "End Date": null,
+    "Last Date to Order": "2036-07-31",
+    "Awarding Agency": "Department of Defense",
+    "Awarding Sub Agency": "Department of the Army",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "ENTERPRISE A-E SOUTHWEST REGION",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C1QA",
+     "description": "ARCHITECT AND ENGINEERING- CONSTRUCTION: RESTORATION OF REAL PROPERTY (PUBLIC OR PRIVATE)"
+    },
+    "generated_internal_id": "CONT_IDV_W9124826DA022_9700",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 1173,
+    "agency_slug": "department-of-defense"
+   },
+   {
+    "internal_id": 363496941,
+    "Award ID": "W9124826DA021",
+    "Recipient Name": "KENALL INC.",
+    "Award Amount": 0,
+    "Start Date": "2026-08-01",
+    "End Date": null,
+    "Last Date to Order": "2036-07-31",
+    "Awarding Agency": "Department of Defense",
+    "Awarding Sub Agency": "Department of the Army",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "ENTERPRISE A-E SOUTHWEST REGION",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C1QA",
+     "description": "ARCHITECT AND ENGINEERING- CONSTRUCTION: RESTORATION OF REAL PROPERTY (PUBLIC OR PRIVATE)"
+    },
+    "generated_internal_id": "CONT_IDV_W9124826DA021_9700",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 1173,
+    "agency_slug": "department-of-defense"
+   },
+   {
+    "internal_id": 363496940,
+    "Award ID": "W9124826DA020",
+    "Recipient Name": "GMHILL BAKER JV, LLC",
+    "Award Amount": 0,
+    "Start Date": "2026-08-01",
+    "End Date": null,
+    "Last Date to Order": "2036-07-31",
+    "Awarding Agency": "Department of Defense",
+    "Awarding Sub Agency": "Department of the Army",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "ENTERPRISE A-E SOUTHWEST REGION",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C1QA",
+     "description": "ARCHITECT AND ENGINEERING- CONSTRUCTION: RESTORATION OF REAL PROPERTY (PUBLIC OR PRIVATE)"
+    },
+    "generated_internal_id": "CONT_IDV_W9124826DA020_9700",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 1173,
+    "agency_slug": "department-of-defense"
+   },
+   {
+    "internal_id": 362134452,
+    "Award ID": "W912DR26DA022",
+    "Recipient Name": "SUMMER CONSULTANTS, INC.",
+    "Award Amount": 0,
+    "Start Date": "2026-07-31",
+    "End Date": null,
+    "Last Date to Order": "2031-07-30",
+    "Awarding Agency": "Department of Defense",
+    "Awarding Sub Agency": "Department of the Army",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "MULTI-DISCIPLINE ARCHITECT/ENGINEER (A/E) INDEFINITE DELIVERY/INDEFINITE QUANTITY (IDIQ) MULTIPLE AWARD TASK ORDER CONTRACT (MATOC)",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_W912DR26DA022_9700",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 1173,
+    "agency_slug": "department-of-defense"
+   },
+   {
+    "internal_id": 362134451,
+    "Award ID": "W912DR26DA021",
+    "Recipient Name": "SBCC-RS&H JOINT VENTURE, LLC",
+    "Award Amount": 0,
+    "Start Date": "2026-07-31",
+    "End Date": null,
+    "Last Date to Order": "2031-07-30",
+    "Awarding Agency": "Department of Defense",
+    "Awarding Sub Agency": "Department of the Army",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "MULTI-DISCIPLINE ARCHITECT/ENGINEER (A/E) INDEFINITE DELIVERY/INDEFINITE QUANTITY (IDIQ) MULTIPLE AWARD TASK ORDER CONTRACT (MATOC)",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_W912DR26DA021_9700",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 1173,
+    "agency_slug": "department-of-defense"
+   },
+   {
+    "internal_id": 362134450,
+    "Award ID": "W912DR26DA020",
+    "Recipient Name": "OES-POND JV III LLC",
+    "Award Amount": 0,
+    "Start Date": "2026-07-31",
+    "End Date": null,
+    "Last Date to Order": "2031-07-30",
+    "Awarding Agency": "Department of Defense",
+    "Awarding Sub Agency": "Department of the Army",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "MULTI-DISCIPLINE ARCHITECT/ENGINEER (A/E) INDEFINITE DELIVERY/INDEFINITE QUANTITY (IDIQ) MULTIPLE AWARD TASK ORDER CONTRACT (MATOC)",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_W912DR26DA020_9700",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 1173,
+    "agency_slug": "department-of-defense"
+   },
+   {
+    "internal_id": 362134449,
+    "Award ID": "W912DR26DA019",
+    "Recipient Name": "DHILLON ENGINEERING, INC.",
+    "Award Amount": 0,
+    "Start Date": "2026-07-31",
+    "End Date": null,
+    "Last Date to Order": "2031-07-30",
+    "Awarding Agency": "Department of Defense",
+    "Awarding Sub Agency": "Department of the Army",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "MULTI-DISCIPLINE ARCHITECT/ENGINEER (A/E) INDEFINITE DELIVERY/INDEFINITE QUANTITY (IDIQ) MULTIPLE AWARD TASK ORDER CONTRACT (MATOC)",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_W912DR26DA019_9700",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 1173,
+    "agency_slug": "department-of-defense"
+   },
+   {
+    "internal_id": 362134448,
+    "Award ID": "W912DR26DA018",
+    "Recipient Name": "COLBY CO LLC",
+    "Award Amount": 0,
+    "Start Date": "2026-07-31",
+    "End Date": null,
+    "Last Date to Order": "2031-07-30",
+    "Awarding Agency": "Department of Defense",
+    "Awarding Sub Agency": "Department of the Army",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "MULTI-DISCIPLINE ARCHITECT/ENGINEER (A/E) INDEFINITE DELIVERY/INDEFINITE QUANTITY (IDIQ) MULTIPLE AWARD TASK ORDER CONTRACT (MATOC)",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_W912DR26DA018_9700",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 1173,
+    "agency_slug": "department-of-defense"
+   },
+   {
+    "internal_id": 362134447,
+    "Award ID": "W912DR26DA017",
+    "Recipient Name": "BKM PRIME AE SB JV, LLC",
+    "Award Amount": 0,
+    "Start Date": "2026-07-31",
+    "End Date": null,
+    "Last Date to Order": "2031-07-30",
+    "Awarding Agency": "Department of Defense",
+    "Awarding Sub Agency": "Department of the Army",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "MULTI-DISCIPLINE ARCHITECT/ENGINEER (A/E) INDEFINITE DELIVERY/INDEFINITE QUANTITY (IDIQ) MULTIPLE AWARD TASK ORDER CONTRACT (MATOC)",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_W912DR26DA017_9700",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 1173,
+    "agency_slug": "department-of-defense"
+   },
+   {
+    "internal_id": 362134446,
+    "Award ID": "W912DR26DA016",
+    "Recipient Name": "WILEY WILSON-CLARK NEXSEN JOINT VENTURE (WW-CN JV)",
+    "Award Amount": 0,
+    "Start Date": "2026-07-31",
+    "End Date": null,
+    "Last Date to Order": "2031-07-30",
+    "Awarding Agency": "Department of Defense",
+    "Awarding Sub Agency": "Department of the Army",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "MULTI-DISCIPLINE ARCHITECT/ENGINEER (A/E) INDEFINITE DELIVERY/INDEFINITE QUANTITY (IDIQ) MULTIPLE AWARD TASK ORDER CONTRACT (MATOC)",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_W912DR26DA016_9700",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 1173,
+    "agency_slug": "department-of-defense"
+   },
+   {
+    "internal_id": 362134445,
+    "Award ID": "W912DR26DA015",
+    "Recipient Name": "WHITMAN REQUARDT & ASSOCIATES LLP",
+    "Award Amount": 0,
+    "Start Date": "2026-07-31",
+    "End Date": null,
+    "Last Date to Order": "2031-07-30",
+    "Awarding Agency": "Department of Defense",
+    "Awarding Sub Agency": "Department of the Army",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "MULTI-DISCIPLINE ARCHITECT/ENGINEER (A/E) INDEFINITE DELIVERY/INDEFINITE QUANTITY (IDIQ) MULTIPLE AWARD TASK ORDER CONTRACT (MATOC)",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_W912DR26DA015_9700",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 1173,
+    "agency_slug": "department-of-defense"
+   },
+   {
+    "internal_id": 362134444,
+    "Award ID": "W912DR26DA014",
+    "Recipient Name": "STANTEC CONSULTING SERVICES INC.",
+    "Award Amount": 0,
+    "Start Date": "2026-07-31",
+    "End Date": null,
+    "Last Date to Order": "2031-07-30",
+    "Awarding Agency": "Department of Defense",
+    "Awarding Sub Agency": "Department of the Army",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "MULTI-DISCIPLINE ARCHITECT/ENGINEER (A/E) INDEFINITE DELIVERY/INDEFINITE QUANTITY (IDIQ) MULTIPLE AWARD TASK ORDER CONTRACT (MATOC)",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_W912DR26DA014_9700",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 1173,
+    "agency_slug": "department-of-defense"
+   },
+   {
+    "internal_id": 362134443,
+    "Award ID": "W912DR26DA013",
+    "Recipient Name": "HDR ARCHITECTURE, INC.",
+    "Award Amount": 0,
+    "Start Date": "2026-07-31",
+    "End Date": null,
+    "Last Date to Order": "2031-07-30",
+    "Awarding Agency": "Department of Defense",
+    "Awarding Sub Agency": "Department of the Army",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "MULTI-DISCIPLINE ARCHITECT/ENGINEER (A/E) INDEFINITE DELIVERY/INDEFINITE QUANTITY (IDIQ) MULTIPLE AWARD TASK ORDER CONTRACT (MATOC)",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_W912DR26DA013_9700",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 1173,
+    "agency_slug": "department-of-defense"
+   }
+  ],
+  "messages": [
+   "For searches, time period start and end dates are currently limited to an earliest date of 2007-10-01.  For data going back to 2000-10-01, use either the Custom Award Download feature on the website or one of our download or bulk_download API endpoints as listed on https://api.usaspending.gov/docs/endpoints. "
+  ],
+  "count": "{\"results\":{\"contracts\":0,\"direct_payments\":0,\"grants\":0,\"idvs\":2067,\"loans\":0,\"other\":0},\"spending_level\":\"awards\",\"messages\":[\"For searches, time period start and end dates are currently limited to an earliest date of 2007-10-01.  For data going back to 2000-10-01, use either the Custom Award Down",
+  "detail": {
+   "id": 351810553,
+   "generated_unique_award_id": "CONT_IDV_W9128F21D0070_9700",
+   "piid": "W9128F21D0070",
+   "category": "idv",
+   "type": "IDV_B_B",
+   "type_description": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+   "description": "A-E PREPARATION OF STUDIES, ANALYSIS, AND DESIGN IDCS -  MIL/CIV PROJECTS FOR USACE NWD",
+   "total_obligation": 0,
+   "subaward_count": 0,
+   "total_subaward_amount": null,
+   "date_signed": "2021-08-31",
+   "base_exercised_options": null,
+   "base_and_all_options": 118000000,
+   "total_account_outlay": 0,
+   "total_account_obligation": -308169.65,
+   "account_outlays_by_defc": [
+    "array of 1",
+    {
+     "code": "Q",
+     "amount": 0
+    }
+   ],
+   "account_obligations_by_defc": [
+    "array of 1",
+    {
+     "code": "Q",
+     "amount": -308169.65
+    }
+   ],
+   "parent_award": null,
+   "latest_transaction_contract_data": {
+    "idv_type_description": "IDC",
+    "type_of_idc_description": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "referenced_idv_agency_iden": null,
+    "referenced_idv_agency_desc": null,
+    "solicitation_identifier": "W9128F21R0010",
+    "solicitation_procedures": "AE",
+    "number_of_offers_received": "22",
+    "extent_competed": "A",
+    "type_set_aside": "NONE",
+    "type_set_aside_description": "NO SET ASIDE USED.",
+    "evaluated_preference": "NONE",
+    "fed_biz_opps": "Y",
+    "fed_biz_opps_description": "YES",
+    "small_business_competitive": false,
+    "product_or_service_code": "C219",
+    "naics": "541330",
+    "naics_description": "ENGINEERING SERVICES",
+    "sea_transportation": "N",
+    "clinger_cohen_act_planning": "N",
+    "labor_standards": "Y",
+    "cost_or_pricing_data": "N",
+    "domestic_or_foreign_entity": "A",
+    "foreign_funding": "X",
+    "major_program": null,
+    "program_acronym": null,
+    "subcontracting_plan": "F",
+    "multi_year_contract": "N",
+    "consolidated_contract": "D",
+    "type_of_contract_pricing": "J",
+    "national_interest_action": null,
+    "multiple_or_single_award_description": "MULTIPLE AWARD",
+    "solicitation_procedures_description": "ARCHITECT-ENGINEER FAR 6.102",
+    "extent_competed_description": "FULL AND OPEN COMPETITION",
+    "other_than_full_and_open": null,
+    "other_than_full_and_open_description": null,
+    "commercial_item_acquisition": "D",
+    "commercial_item_acquisition_description": "COMMERCIAL PRODUCTS/SERVICES PROCEDURES NOT USED",
+    "commercial_item_test_program": "N",
+    "commercial_item_test_program_description": "NO",
+    "evaluated_preference_description": "NO PREFERENCE USED",
+    "fair_opportunity_limited": null,
+    "fair_opportunity_limited_description": null,
+    "product_or_service_description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER",
+    "dod_claimant_program": "S1",
+    "dod_claimant_program_description": "SERVICES",
+    "dod_acquisition_program": null,
+    "dod_acquisition_program_description": null,
+    "information_technology_commercial_item_category": null,
+    "information_technology_commercial_item_category_description": null,
+    "sea_transportation_description": "NO",
+    "clinger_cohen_act_planning_description": "NO",
+    "construction_wage_rate": "X",
+    "construction_wage_rate_description": "NOT APPLICABLE",
+    "labor_standards_description": "YES",
+    "materials_supplies": "X",
+    "materials_supplies_description": "NOT APPLICABLE",
+    "cost_or_pricing_data_description": "NO",
+    "domestic_or_foreign_entity_description": "U.S. OWNED BUSINESS",
+    "foreign_funding_description": "NOT APPLICABLE",
+    "interagency_contracting_authority": "X"
+   },
+   "funding_agency": {
+    "id": 1188,
+    "has_agency_page": true,
+    "toptier_agency": {
+     "name": "Department of Defense",
+     "code": "097",
+     "abbreviation": "DOD",
+     "slug": "department-of-defense"
+    },
+    "subtier_agency": {
+     "name": "Department of the Army",
+     "code": "2100",
+     "abbreviation": "USA"
+    },
+    "office_agency_name": "W071 ENDIST OMAHA"
+   },
+   "awarding_agency": {
+    "id": 1188,
+    "has_agency_page": true,
+    "toptier_agency": {
+     "name": "Department of Defense",
+     "code": "097",
+     "abbreviation": "DOD",
+     "slug": "department-of-defense"
+    },
+    "subtier_agency": {
+     "name": "Department of the Army",
+     "code": "2100",
+     "abbreviation": "USA"
+    },
+    "office_agency_name": "W071 ENDIST OMAHA"
+   },
+   "period_of_performance": {
+    "start_date": "2028-08-30",
+    "end_date": "2028-08-30",
+    "last_modified_date": "2026-07-13",
+    "potential_end_date": null
+   },
+   "recipient": {
+    "recipient_hash": "c4c3ffc6-2881-e9e1-53e5-8155aac32083-C",
+    "recipient_name": "HDR ENGINEERING INC",
+    "recipient_uei": "T39AK2RRG2H9",
+    "recipient_unique_id": null,
+    "parent_recipient_hash": "a6194b2d-d901-ecbd-1c62-07e33f179594-P",
+    "parent_recipient_name": "HDR, INC",
+    "parent_recipient_uei": "KG5KCNG22BK6",
+    "parent_recipient_unique_id": null,
+    "business_categories": [
+     "array of 6",
+     "Category Business"
+    ],
+    "location": {
+     "location_country_code": "USA",
+     "country_name": "UNITED STATES",
+     "state_code": "NE",
+     "state_name": "NEBRASKA",
+     "city_name": "OMAHA",
+     "county_code": "055",
+     "county_name": "DOUGLAS",
+     "address_line1": "1917 S 67TH ST",
+     "address_line2": null,
+     "address_line3": null,
+     "congressional_code": "02",
+     "zip4": "2973",
+     "zip5": "68106",
+     "foreign_postal_code": null,
+     "foreign_province": null
+    }
+   },
+   "executive_details": {
+    "officers": [
+     "array of 5",
+     {
+      "name": null,
+      "amount": null
+     }
+    ]
+   },
+   "place_of_performance": {
+    "location_country_code": null,
+    "country_name": null,
+    "county_code": null,
+    "county_name": null,
+    "city_name": null,
+    "state_code": null,
+    "state_name": null,
+    "congressional_code": null,
+    "zip4": null,
+    "zip5": null,
+    "address_line1": null,
+    "address_line2": null,
+    "address_line3": null,
+    "foreign_province": null,
+    "foreign_postal_code": null
+   },
+   "psc_hierarchy": {
+    "toptier_code": {
+     "code": "C",
+     "description": "ARCHITECT/ENGINEER SERVICES"
+    },
+    "midtier_code": {
+     "code": "C2",
+     "description": "ARCH-ENG SVCS - GENERAL"
+    },
+    "subtier_code": {},
+    "base_code": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    }
+   },
+   "naics_hierarchy": {
+    "toptier_code": {
+     "code": "54",
+     "description": "Professional, Scientific, and Technical Services"
+    },
+    "midtier_code": {
+     "code": "5413",
+     "description": "Architectural, Engineering, and Related Services"
+    },
+    "base_code": {
+     "code": "541330",
+     "description": "Engineering Services"
+    }
+   },
+   "total_outlay": null
+  }
+ },
+ "fs-idv-pscflat": {
+  "status": 200,
+  "meta": {
+   "page": 1,
+   "hasNext": true,
+   "last_record_unique_id": 350901098,
+   "last_record_sort_value": "1624579200000"
+  },
+  "n": 100,
+  "rows": [
+   {
+    "internal_id": 362275890,
+    "Award ID": "1240LS26D0035",
+    "Recipient Name": "ALLEGHENY SURVEYS INC",
+    "Award Amount": 0,
+    "Start Date": "2026-09-10",
+    "End Date": null,
+    "Last Date to Order": "2031-09-09",
+    "Awarding Agency": "Department of Agriculture",
+    "Awarding Sub Agency": "Forest Service",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "CADASTRAL SURVEYING SERVICES, BOUNDARY LINE SURVEYING, PROPERTY \\NCORNER MONUMENTATION, BOUNDARY LINE MARKING, PLAT PREPARATION.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1240LS26D0035_12C2",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 95,
+    "agency_slug": "department-of-agriculture"
+   },
+   {
+    "internal_id": 362275889,
+    "Award ID": "1240LS26D0034",
+    "Recipient Name": "ARMSTRONG & ASSOCIATES, INC.",
+    "Award Amount": 0,
+    "Start Date": "2026-09-10",
+    "End Date": null,
+    "Last Date to Order": "2031-09-09",
+    "Awarding Agency": "Department of Agriculture",
+    "Awarding Sub Agency": "Forest Service",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "CADASTRAL SURVEYING SERVICES, BOUNDARY LINE SURVEYING, PROPERTY \\NCORNER MONUMENTATION, BOUNDARY LINE MARKING, PLAT PREPARATION.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1240LS26D0034_12C2",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 95,
+    "agency_slug": "department-of-agriculture"
+   },
+   {
+    "internal_id": 362275888,
+    "Award ID": "1240LS26D0033",
+    "Recipient Name": "WOODLANDS SURVEY AND MAPPING, PLLC",
+    "Award Amount": 0,
+    "Start Date": "2026-09-10",
+    "End Date": null,
+    "Last Date to Order": "2031-09-09",
+    "Awarding Agency": "Department of Agriculture",
+    "Awarding Sub Agency": "Forest Service",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "CADASTRAL SURVEYING SERVICES, BOUNDARY LINE SURVEYING, PROPERTY \\NCORNER MONUMENTATION, BOUNDARY LINE MARKING, PLAT PREPARATION.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1240LS26D0033_12C2",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 95,
+    "agency_slug": "department-of-agriculture"
+   },
+   {
+    "internal_id": 362275887,
+    "Award ID": "1240LS26D0032",
+    "Recipient Name": "MICHAEL DAVID LOWE",
+    "Award Amount": 0,
+    "Start Date": "2026-09-10",
+    "End Date": null,
+    "Last Date to Order": "2031-09-09",
+    "Awarding Agency": "Department of Agriculture",
+    "Awarding Sub Agency": "Forest Service",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "CADASTRAL SURVEYING SERVICES, BOUNDARY LINE SURVEYING, PROPERTY \\NCORNER MONUMENTATION, BOUNDARY LINE MARKING, PLAT PREPARATION.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1240LS26D0032_12C2",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 95,
+    "agency_slug": "department-of-agriculture"
+   },
+   {
+    "internal_id": 362275886,
+    "Award ID": "1240LS26D0031",
+    "Recipient Name": "PEAK GEOMATICS LLC",
+    "Award Amount": 0,
+    "Start Date": "2026-09-10",
+    "End Date": null,
+    "Last Date to Order": "2031-09-09",
+    "Awarding Agency": "Department of Agriculture",
+    "Awarding Sub Agency": "Forest Service",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "CADASTRAL SURVEYING SERVICES, BOUNDARY LINE SURVEYING, PROPERTY \\NCORNER MONUMENTATION, BOUNDARY LINE MARKING, PLAT PREPARATION.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1240LS26D0031_12C2",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 95,
+    "agency_slug": "department-of-agriculture"
+   },
+   {
+    "internal_id": 362275885,
+    "Award ID": "1240LS26D0030",
+    "Recipient Name": "MICHAEL A. BARRY",
+    "Award Amount": 0,
+    "Start Date": "2026-09-10",
+    "End Date": null,
+    "Last Date to Order": "2031-09-09",
+    "Awarding Agency": "Department of Agriculture",
+    "Awarding Sub Agency": "Forest Service",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "CADASTRAL SURVEYING SERVICES, BOUNDARY LINE SURVEYING, PROPERTY \\NCORNER MONUMENTATION, BOUNDARY LINE MARKING, PLAT PREPARATION.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1240LS26D0030_12C2",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 95,
+    "agency_slug": "department-of-agriculture"
+   },
+   {
+    "internal_id": 362275884,
+    "Award ID": "1240LS26D0029",
+    "Recipient Name": "CORNERSTONE LAND SURVEYING, P.A.",
+    "Award Amount": 0,
+    "Start Date": "2026-09-10",
+    "End Date": null,
+    "Last Date to Order": "2031-09-09",
+    "Awarding Agency": "Department of Agriculture",
+    "Awarding Sub Agency": "Forest Service",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "ARCHITECT-ENGINEER (A-E) CADASTRAL SURVEY CONTRACT FOR THE USDA/FOREST SERVICE SOUTHER REGION-CHEROKEE NATIONAL FOREST (R8-CNF)",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1240LS26D0029_12C2",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 95,
+    "agency_slug": "department-of-agriculture"
+   },
+   {
+    "internal_id": 361964197,
+    "Award ID": "1240LS26D0027",
+    "Recipient Name": "INBERG SURVEYING COMPANY, INC.",
+    "Award Amount": 0,
+    "Start Date": "2026-09-01",
+    "End Date": null,
+    "Last Date to Order": "2031-08-31",
+    "Awarding Agency": "Department of Agriculture",
+    "Awarding Sub Agency": "Forest Service",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "ARCHITECT ENGINEER (A-E) CONTRACT FOR THE USDA FOREST SERVICE, ROCKY MOUNTAIN REGION (R2)",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1240LS26D0027_12C2",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 95,
+    "agency_slug": "department-of-agriculture"
+   },
+   {
+    "internal_id": 361964196,
+    "Award ID": "1240LS26D0026",
+    "Recipient Name": "CENTER LINE SURVEYING INC",
+    "Award Amount": 0,
+    "Start Date": "2026-09-01",
+    "End Date": null,
+    "Last Date to Order": "2031-08-31",
+    "Awarding Agency": "Department of Agriculture",
+    "Awarding Sub Agency": "Forest Service",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "ARCHITECT ENGINEER (A-E) CONTRACT FOR THE USDA FOREST SERVICE, ROCKY MOUNTAIN REGION (R2)",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1240LS26D0026_12C2",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 95,
+    "agency_slug": "department-of-agriculture"
+   },
+   {
+    "internal_id": 361964195,
+    "Award ID": "1240LS26D0025",
+    "Recipient Name": "STOCKWELL ENGINEERS, INC.",
+    "Award Amount": 0,
+    "Start Date": "2026-09-01",
+    "End Date": null,
+    "Last Date to Order": "2031-08-31",
+    "Awarding Agency": "Department of Agriculture",
+    "Awarding Sub Agency": "Forest Service",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "ARCHITECT ENGINEER (A-E) CONTRACT FOR THE USDA FOREST SERVICE, ROCKY MOUNTAIN REGION (R2)",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1240LS26D0025_12C2",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 95,
+    "agency_slug": "department-of-agriculture"
+   },
+   {
+    "internal_id": 361964194,
+    "Award ID": "1240LS26D0024",
+    "Recipient Name": "WALLACE MORRIS KLINE SURVEYING, LLC",
+    "Award Amount": 0,
+    "Start Date": "2026-09-01",
+    "End Date": null,
+    "Last Date to Order": "2031-08-31",
+    "Awarding Agency": "Department of Agriculture",
+    "Awarding Sub Agency": "Forest Service",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "ARCHITECT ENGINEER (A-E) CONTRACT FOR THE USDA FOREST SERVICE, ROCKY MOUNTAIN REGION (R2)",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1240LS26D0024_12C2",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 95,
+    "agency_slug": "department-of-agriculture"
+   },
+   {
+    "internal_id": 361964193,
+    "Award ID": "1240LS26D0023",
+    "Recipient Name": "LEVERINGTON & ASSOCIATES, INC.",
+    "Award Amount": 0,
+    "Start Date": "2026-09-01",
+    "End Date": null,
+    "Last Date to Order": "2031-08-31",
+    "Awarding Agency": "Department of Agriculture",
+    "Awarding Sub Agency": "Forest Service",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "ARCHITECT ENGINEER (A-E) CONTRACT FOR THE USDA FOREST SERVICE, ROCKY MOUNTAIN REGION (R2)",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1240LS26D0023_12C2",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 95,
+    "agency_slug": "department-of-agriculture"
+   },
+   {
+    "internal_id": 361964192,
+    "Award ID": "1240LS26D0022",
+    "Recipient Name": "ENGINEERING ASSOCIATES",
+    "Award Amount": 0,
+    "Start Date": "2026-09-01",
+    "End Date": null,
+    "Last Date to Order": "2031-08-31",
+    "Awarding Agency": "Department of Agriculture",
+    "Awarding Sub Agency": "Forest Service",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "ARCHITECT ENGINEER (A-E) CONTRACT FOR THE USDA FOREST SERVICE, ROCKY MOUNTAIN REGION (R2)",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1240LS26D0022_12C2",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 95,
+    "agency_slug": "department-of-agriculture"
+   },
+   {
+    "internal_id": 362679930,
+    "Award ID": "1240LS26D0017",
+    "Recipient Name": "DOMINION ENGINEERING ASSOCIATES, L.C",
+    "Award Amount": 0,
+    "Start Date": "2026-08-03",
+    "End Date": null,
+    "Last Date to Order": "2031-08-03",
+    "Awarding Agency": "Department of Agriculture",
+    "Awarding Sub Agency": "Forest Service",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "REGION 4 A/E CADASTRAL BOUNDARY SURVEYING SERVICES IDIQ",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1240LS26D0017_12C2",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 95,
+    "agency_slug": "department-of-agriculture"
+   },
+   {
+    "internal_id": 361191760,
+    "Award ID": "1240LS26D0020",
+    "Recipient Name": "ENGINEERING ASSOCIATES",
+    "Award Amount": 0,
+    "Start Date": "2026-08-03",
+    "End Date": null,
+    "Last Date to Order": "2031-08-02",
+    "Awarding Agency": "Department of Agriculture",
+    "Awarding Sub Agency": "Forest Service",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "PROPERTY BOUNDARY SURVEYING AND MARKING IN SUPPORT OF AND NECESSARY FOR THE FORESTS/DISTRICTS PLANNED LAND MANAGEMENT ACTIVITIES IN THE VICINITY OF LAND OWNERSHIP MANAGEMENT BOUNDARIES. 8 CONTRACTS TO BE AWARDED TO 8 CONTRACTORS.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1240LS26D0020_12C2",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 95,
+    "agency_slug": "department-of-agriculture"
+   },
+   {
+    "internal_id": 361191759,
+    "Award ID": "1240LS26D0019",
+    "Recipient Name": "NORTH STATE LAND SURVEYING",
+    "Award Amount": 0,
+    "Start Date": "2026-08-03",
+    "End Date": null,
+    "Last Date to Order": "2031-08-02",
+    "Awarding Agency": "Department of Agriculture",
+    "Awarding Sub Agency": "Forest Service",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "PROPERTY BOUNDARY SURVEYING AND MARKING IN SUPPORT OF AND NECESSARY FOR THE FORESTS/DISTRICTS PLANNED LAND MANAGEMENT ACTIVITIES IN THE VICINITY OF LAND OWNERSHIP MANAGEMENT BOUNDARIES. 8 CONTRACTS TO BE AWARDED TO 8 CONTRACTORS.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1240LS26D0019_12C2",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 95,
+    "agency_slug": "department-of-agriculture"
+   },
+   {
+    "internal_id": 361191758,
+    "Award ID": "1240LS26D0018",
+    "Recipient Name": "MERIDIAN ENGINEERING, INC.",
+    "Award Amount": 0,
+    "Start Date": "2026-08-03",
+    "End Date": null,
+    "Last Date to Order": "2031-08-02",
+    "Awarding Agency": "Department of Agriculture",
+    "Awarding Sub Agency": "Forest Service",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "PROPERTY BOUNDARY SURVEYING AND MARKING IN SUPPORT OF AND NECESSARY FOR THE FORESTS/DISTRICTS PLANNED LAND MANAGEMENT ACTIVITIES IN THE VICINITY OF LAND OWNERSHIP MANAGEMENT BOUNDARIES. 8 CONTRACTS TO BE AWARDED TO 8 CONTRACTORS.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1240LS26D0018_12C2",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 95,
+    "agency_slug": "department-of-agriculture"
+   },
+   {
+    "internal_id": 361191757,
+    "Award ID": "1240LS26D0016",
+    "Recipient Name": "ENGINEERING INC",
+    "Award Amount": 0,
+    "Start Date": "2026-08-03",
+    "End Date": null,
+    "Last Date to Order": "2031-08-02",
+    "Awarding Agency": "Department of Agriculture",
+    "Awarding Sub Agency": "Forest Service",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "PROPERTY BOUNDARY SURVEYING AND MARKING IN SUPPORT OF AND NECESSARY FOR THE FORESTS/DISTRICTS PLANNED LAND MANAGEMENT ACTIVITIES IN THE VICINITY OF LAND OWNERSHIP MANAGEMENT BOUNDARIES. 8 CONTRACTS TO BE AWARDED TO 8 CONTRACTORS.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1240LS26D0016_12C2",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 95,
+    "agency_slug": "department-of-agriculture"
+   },
+   {
+    "internal_id": 361191756,
+    "Award ID": "1240LS26D0015",
+    "Recipient Name": "RIVER CITY CONSULTANTS, INC.",
+    "Award Amount": 0,
+    "Start Date": "2026-08-03",
+    "End Date": null,
+    "Last Date to Order": "2031-08-02",
+    "Awarding Agency": "Department of Agriculture",
+    "Awarding Sub Agency": "Forest Service",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "PROPERTY BOUNDARY SURVEYING AND MARKING IN SUPPORT OF AND NECESSARY FOR THE FORESTS/DISTRICTS PLANNED LAND MANAGEMENT ACTIVITIES IN THE VICINITY OF LAND OWNERSHIP MANAGEMENT BOUNDARIES. 8 CONTRACTS TO BE AWARDED TO 8 CONTRACTORS.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1240LS26D0015_12C2",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 95,
+    "agency_slug": "department-of-agriculture"
+   },
+   {
+    "internal_id": 361191755,
+    "Award ID": "1240LS26D0014",
+    "Recipient Name": "FOCUS ENGINEERING AND SURVEYING, LLC",
+    "Award Amount": 0,
+    "Start Date": "2026-08-03",
+    "End Date": null,
+    "Last Date to Order": "2031-08-02",
+    "Awarding Agency": "Department of Agriculture",
+    "Awarding Sub Agency": "Forest Service",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "PROPERTY BOUNDARY SURVEYING AND MARKING IN SUPPORT OF AND NECESSARY FOR THE FORESTS/DISTRICTS PLANNED LAND MANAGEMENT ACTIVITIES IN THE VICINITY OF LAND OWNERSHIP MANAGEMENT BOUNDARIES. 8 CONTRACTS TO BE AWARDED TO 8 CONTRACTORS.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1240LS26D0014_12C2",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 95,
+    "agency_slug": "department-of-agriculture"
+   },
+   {
+    "internal_id": 361191754,
+    "Award ID": "1240LS26D0013",
+    "Recipient Name": "CIVIL SURVEY CONSULTANTS, INC.",
+    "Award Amount": 0,
+    "Start Date": "2026-08-03",
+    "End Date": null,
+    "Last Date to Order": "2031-08-02",
+    "Awarding Agency": "Department of Agriculture",
+    "Awarding Sub Agency": "Forest Service",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "PROPERTY BOUNDARY SURVEYING AND MARKING IN SUPPORT OF AND NECESSARY FOR THE FORESTS/DISTRICTS PLANNED LAND MANAGEMENT ACTIVITIES IN THE VICINITY OF LAND OWNERSHIP MANAGEMENT BOUNDARIES. 8 CONTRACTS TO BE AWARDED TO 8 CONTRACTORS.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1240LS26D0013_12C2",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 95,
+    "agency_slug": "department-of-agriculture"
+   },
+   {
+    "internal_id": 361191753,
+    "Award ID": "1240LS26D0012",
+    "Recipient Name": "WALLACE MORRIS KLINE SURVEYING, LLC",
+    "Award Amount": 0,
+    "Start Date": "2026-08-03",
+    "End Date": null,
+    "Last Date to Order": "2031-08-02",
+    "Awarding Agency": "Department of Agriculture",
+    "Awarding Sub Agency": "Forest Service",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "PROPERTY BOUNDARY SURVEYING AND MARKING IN SUPPORT OF AND NECESSARY FOR THE FORESTS/DISTRICTS PLANNED LAND MANAGEMENT ACTIVITIES IN THE VICINITY OF LAND OWNERSHIP MANAGEMENT BOUNDARIES. 8 CONTRACTS TO BE AWARDED TO 8 CONTRACTORS.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1240LS26D0012_12C2",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 95,
+    "agency_slug": "department-of-agriculture"
+   },
+   {
+    "internal_id": 361191752,
+    "Award ID": "1240LS26D0011",
+    "Recipient Name": "GLAHE & ASSOCIATES INC",
+    "Award Amount": 0,
+    "Start Date": "2026-08-03",
+    "End Date": null,
+    "Last Date to Order": "2031-08-02",
+    "Awarding Agency": "Department of Agriculture",
+    "Awarding Sub Agency": "Forest Service",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "PROPERTY BOUNDARY SURVEYING AND MARKING IN SUPPORT OF AND NECESSARY FOR THE FORESTS/DISTRICTS PLANNED LAND MANAGEMENT ACTIVITIES IN THE VICINITY OF LAND OWNERSHIP MANAGEMENT BOUNDARIES. 8 CONTRACTS TO BE AWARDED TO 8 CONTRACTORS.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1240LS26D0011_12C2",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 95,
+    "agency_slug": "department-of-agriculture"
+   },
+   {
+    "internal_id": 361191751,
+    "Award ID": "1240LS26D0010",
+    "Recipient Name": "GLAHE & ASSOCIATES INC",
+    "Award Amount": 0,
+    "Start Date": "2026-08-03",
+    "End Date": null,
+    "Last Date to Order": "2031-08-02",
+    "Awarding Agency": "Department of Agriculture",
+    "Awarding Sub Agency": "Forest Service",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "PROPERTY BOUNDARY SURVEYING AND MARKING IN SUPPORT OF AND NECESSARY FOR THE FORESTS/DISTRICTS PLANNED LAND MANAGEMENT ACTIVITIES IN THE VICINITY OF LAND OWNERSHIP MANAGEMENT BOUNDARIES. 8 CONTRACTS TO BE AWARDED TO 8 CONTRACTORS.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1240LS26D0010_12C2",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 95,
+    "agency_slug": "department-of-agriculture"
+   },
+   {
+    "internal_id": 361191750,
+    "Award ID": "1240LS26D0009",
+    "Recipient Name": "PERIGEE CONSULTING LLC",
+    "Award Amount": 0,
+    "Start Date": "2026-08-03",
+    "End Date": null,
+    "Last Date to Order": "2031-08-02",
+    "Awarding Agency": "Department of Agriculture",
+    "Awarding Sub Agency": "Forest Service",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "PROPERTY BOUNDARY SURVEYING AND MARKING IN SUPPORT OF AND NECESSARY FOR THE FORESTS/DISTRICTS PLANNED LAND MANAGEMENT ACTIVITIES IN THE VICINITY OF LAND OWNERSHIP MANAGEMENT BOUNDARIES. 8 CONTRACTS TO BE AWARDED TO 8 CONTRACTORS.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1240LS26D0009_12C2",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 95,
+    "agency_slug": "department-of-agriculture"
+   },
+   {
+    "internal_id": 361191749,
+    "Award ID": "1240LS26D0008",
+    "Recipient Name": "S&F LAND SERVICES, LLC",
+    "Award Amount": 0,
+    "Start Date": "2026-08-03",
+    "End Date": null,
+    "Last Date to Order": "2031-08-02",
+    "Awarding Agency": "Department of Agriculture",
+    "Awarding Sub Agency": "Forest Service",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "PROPERTY BOUNDARY SURVEYING AND MARKING IN SUPPORT OF AND NECESSARY FOR THE FORESTS/DISTRICTS PLANNED LAND MANAGEMENT ACTIVITIES IN THE VICINITY OF LAND OWNERSHIP MANAGEMENT BOUNDARIES. 8 CONTRACTS TO BE AWARDED TO 8 CONTRACTORS.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1240LS26D0008_12C2",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 95,
+    "agency_slug": "department-of-agriculture"
+   },
+   {
+    "internal_id": 361191748,
+    "Award ID": "1240LS26D0007",
+    "Recipient Name": "HARMONY DESIGN, INC",
+    "Award Amount": 0,
+    "Start Date": "2026-08-03",
+    "End Date": null,
+    "Last Date to Order": "2031-08-02",
+    "Awarding Agency": "Department of Agriculture",
+    "Awarding Sub Agency": "Forest Service",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "PROPERTY BOUNDARY SURVEYING AND MARKING IN SUPPORT OF AND NECESSARY FOR THE FORESTS/DISTRICTS PLANNED LAND MANAGEMENT ACTIVITIES IN THE VICINITY OF LAND OWNERSHIP MANAGEMENT BOUNDARIES. 8 CONTRACTS TO BE AWARDED TO 8 CONTRACTORS.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1240LS26D0007_12C2",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 95,
+    "agency_slug": "department-of-agriculture"
+   },
+   {
+    "internal_id": 361191747,
+    "Award ID": "1240LS26D0006",
+    "Recipient Name": "POULSEN LAND SURVEYING, LLC",
+    "Award Amount": 0,
+    "Start Date": "2026-08-03",
+    "End Date": null,
+    "Last Date to Order": "2031-08-02",
+    "Awarding Agency": "Department of Agriculture",
+    "Awarding Sub Agency": "Forest Service",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "PROPERTY BOUNDARY SURVEYING AND MARKING IN SUPPORT OF AND NECESSARY FOR THE FORESTS/DISTRICTS PLANNED LAND MANAGEMENT ACTIVITIES IN THE VICINITY OF LAND OWNERSHIP MANAGEMENT BOUNDARIES. 8 CONTRACTS TO BE AWARDED TO 8 CONTRACTORS.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1240LS26D0006_12C2",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 95,
+    "agency_slug": "department-of-agriculture"
+   },
+   {
+    "internal_id": 361191746,
+    "Award ID": "1240LS26D0005",
+    "Recipient Name": "CIVIL SCIENCE INC",
+    "Award Amount": 0,
+    "Start Date": "2026-08-03",
+    "End Date": null,
+    "Last Date to Order": "2031-08-02",
+    "Awarding Agency": "Department of Agriculture",
+    "Awarding Sub Agency": "Forest Service",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "PROPERTY BOUNDARY SURVEYING AND MARKING IN SUPPORT OF AND NECESSARY FOR THE FORESTS/DISTRICTS PLANNED LAND MANAGEMENT ACTIVITIES IN THE VICINITY OF LAND OWNERSHIP MANAGEMENT BOUNDARIES. 8 CONTRACTS TO BE AWARDED TO 8 CONTRACTORS.",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1240LS26D0005_12C2",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 95,
+    "agency_slug": "department-of-agriculture"
+   },
+   {
+    "internal_id": 361191745,
+    "Award ID": "1240LS26D0004",
+    "Recipient Name": "HMH, LLC",
+    "Award Amount": 0,
+    "Start Date": "2026-08-03",
+    "End Date": null,
+    "Last Date to Order": "2031-08-02",
+    "Awarding Agency": "Department of Agriculture",
+    "Awarding Sub Agency": "Forest Service",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "REGION 4 A/E CADASTRAL BOUNDARY SURVEYING SERVICES IDIQ",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1240LS26D0004_12C2",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 95,
+    "agency_slug": "department-of-agriculture"
+   },
+   {
+    "internal_id": 361191744,
+    "Award ID": "1240LS26D0003",
+    "Recipient Name": "CIVIL SOLUTIONS ASSOCIATES INC",
+    "Award Amount": 0,
+    "Start Date": "2026-08-03",
+    "End Date": null,
+    "Last Date to Order": "2031-08-02",
+    "Awarding Agency": "Department of Agriculture",
+    "Awarding Sub Agency": "Forest Service",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "REGION 4 A/E CADASTRAL BOUNDARY SURVEYING SERVICES IDIQ",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1240LS26D0003_12C2",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 95,
+    "agency_slug": "department-of-agriculture"
+   },
+   {
+    "internal_id": 361191743,
+    "Award ID": "1240LS26D0002",
+    "Recipient Name": "INBERG SURVEYING COMPANY, INC.",
+    "Award Amount": 0,
+    "Start Date": "2026-08-03",
+    "End Date": null,
+    "Last Date to Order": "2031-08-02",
+    "Awarding Agency": "Department of Agriculture",
+    "Awarding Sub Agency": "Forest Service",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "REGION 4 A/E CADASTRAL BOUNDARY SURVEYING SERVICES IDIQ",
+    "NAICS": {
+     "code": "541370",
+     "description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1240LS26D0002_12C2",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 95,
+    "agency_slug": "department-of-agriculture"
+   },
+   {
+    "internal_id": 354581027,
+    "Award ID": "1240LQ26D0006",
+    "Recipient Name": "TETRA TECH, INC.",
+    "Award Amount": 0,
+    "Start Date": "2026-01-26",
+    "End Date": null,
+    "Last Date to Order": "2030-11-30",
+    "Awarding Agency": "Department of Agriculture",
+    "Awarding Sub Agency": "Forest Service",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "REGION 1 CERCLA MINE RECLAMATION",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1240LQ26D0006_12C2",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 95,
+    "agency_slug": "department-of-agriculture"
+   },
+   {
+    "internal_id": 350899811,
+    "Award ID": "1240BH25D0027",
+    "Recipient Name": "WATER, CIVIL AND ENVIRONMENTAL INCORPORATED",
+    "Award Amount": 0,
+    "Start Date": "2025-09-22",
+    "End Date": null,
+    "Last Date to Order": "2030-09-20",
+    "Awarding Agency": "Department of Agriculture",
+    "Awarding Sub Agency": "Forest Service",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "PPS NWZ ARCHITECTURE AND ENGINEERING (AE) IDIQ",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1240BH25D0027_12C2",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 95,
+    "agency_slug": "department-of-agriculture"
+   },
+   {
+    "internal_id": 350899810,
+    "Award ID": "1240BH25D0026",
+    "Recipient Name": "VERDIS DJ&A LLC",
+    "Award Amount": 0,
+    "Start Date": "2025-09-22",
+    "End Date": null,
+    "Last Date to Order": "2030-09-20",
+    "Awarding Agency": "Department of Agriculture",
+    "Awarding Sub Agency": "Forest Service",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "PPS NWZ ARCHITECTURE AND ENGINEERING (AE) IDIQ",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1240BH25D0026_12C2",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 95,
+    "agency_slug": "department-of-agriculture"
+   },
+   {
+    "internal_id": 350899809,
+    "Award ID": "1240BH25D0025",
+    "Recipient Name": "TRIPLE C-THE A & E GROUP LLC",
+    "Award Amount": 1000,
+    "Start Date": "2025-09-22",
+    "End Date": null,
+    "Last Date to Order": "2030-09-20",
+    "Awarding Agency": "Department of Agriculture",
+    "Awarding Sub Agency": "Forest Service",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "PPS NWZ ARCHITECTURE AND ENGINEERING (AE) IDIQ",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1240BH25D0025_12C2",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 95,
+    "agency_slug": "department-of-agriculture"
+   },
+   {
+    "internal_id": 350899808,
+    "Award ID": "1240BH25D0024",
+    "Recipient Name": "TERRAPHASE ENGINEERING INC",
+    "Award Amount": 1000,
+    "Start Date": "2025-09-22",
+    "End Date": null,
+    "Last Date to Order": "2030-09-20",
+    "Awarding Agency": "Department of Agriculture",
+    "Awarding Sub Agency": "Forest Service",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "PPS NWZ ARCHITECTURE AND ENGINEERING (AE) IDIQ",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1240BH25D0024_12C2",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 95,
+    "agency_slug": "department-of-agriculture"
+   },
+   {
+    "internal_id": 350899807,
+    "Award ID": "1240BH25D0023",
+    "Recipient Name": "THOMAS DEAN & HOSKINS INC",
+    "Award Amount": 1000,
+    "Start Date": "2025-09-22",
+    "End Date": null,
+    "Last Date to Order": "2030-09-20",
+    "Awarding Agency": "Department of Agriculture",
+    "Awarding Sub Agency": "Forest Service",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "PPS NWZ ARCHITECTURE AND ENGINEERING (AE) IDIQ",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1240BH25D0023_12C2",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 95,
+    "agency_slug": "department-of-agriculture"
+   },
+   {
+    "internal_id": 350899806,
+    "Award ID": "1240BH25D0022",
+    "Recipient Name": "STEELE ASSOCIATES ARCHITECTS LLC",
+    "Award Amount": 1000,
+    "Start Date": "2025-09-22",
+    "End Date": null,
+    "Last Date to Order": "2030-09-20",
+    "Awarding Agency": "Department of Agriculture",
+    "Awarding Sub Agency": "Forest Service",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "PPS NWZ ARCHITECTURE AND ENGINEERING (AE) IDIQ",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1240BH25D0022_12C2",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 95,
+    "agency_slug": "department-of-agriculture"
+   },
+   {
+    "internal_id": 350899805,
+    "Award ID": "1240BH25D0021",
+    "Recipient Name": "SLICHTER UGRIN ARCHITECTURE INC",
+    "Award Amount": 1000,
+    "Start Date": "2025-09-22",
+    "End Date": null,
+    "Last Date to Order": "2030-09-20",
+    "Awarding Agency": "Department of Agriculture",
+    "Awarding Sub Agency": "Forest Service",
+    "Awarding Office": null,
+    "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "Description": "PPS NWZ ARCHITECTURE AND ENGINEERING (AE) IDIQ",
+    "NAICS": {
+     "code": "541330",
+     "description": "ENGINEERING SERVICES"
+    },
+    "PSC": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    },
+    "generated_internal_id": "CONT_IDV_1240BH25D0021_12C2",
+    "Place of Performance State Code": null,
+    "awarding_agency_id": 95,
+    "agency_slug": "department-of-agriculture"
+   }
+  ],
+  "messages": [
+   "For searches, time period start and end dates are currently limited to an earliest date of 2007-10-01.  For data going back to 2000-10-01, use either the Custom Award Download feature on the website or one of our download or bulk_download API endpoints as listed on https://api.usaspending.gov/docs/endpoints. "
+  ],
+  "count": "{\"results\":{\"contracts\":0,\"direct_payments\":0,\"grants\":0,\"idvs\":172,\"loans\":0,\"other\":0},\"spending_level\":\"awards\",\"messages\":[\"For searches, time period start and end dates are currently limited to an earliest date of 2007-10-01.  For data going back to 2000-10-01, use either the Custom Award Downl",
+  "detail": {
+   "id": 362275890,
+   "generated_unique_award_id": "CONT_IDV_1240LS26D0035_12C2",
+   "piid": "1240LS26D0035",
+   "category": "idv",
+   "type": "IDV_B_B",
+   "type_description": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+   "description": "CADASTRAL SURVEYING SERVICES, BOUNDARY LINE SURVEYING, PROPERTY \\NCORNER MONUMENTATION, BOUNDARY LINE MARKING, PLAT PREPARATION.",
+   "total_obligation": 0,
+   "subaward_count": 0,
+   "total_subaward_amount": null,
+   "date_signed": "2026-09-10",
+   "base_exercised_options": null,
+   "base_and_all_options": 9000000,
+   "total_account_outlay": 0,
+   "total_account_obligation": 0,
+   "account_outlays_by_defc": [],
+   "account_obligations_by_defc": [],
+   "parent_award": null,
+   "latest_transaction_contract_data": {
+    "idv_type_description": "IDC",
+    "type_of_idc_description": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+    "referenced_idv_agency_iden": null,
+    "referenced_idv_agency_desc": null,
+    "solicitation_identifier": "1240LS26R0011",
+    "solicitation_procedures": "AE",
+    "number_of_offers_received": "8",
+    "extent_competed": "D",
+    "type_set_aside": "SBA",
+    "type_set_aside_description": "SMALL BUSINESS SET ASIDE - TOTAL",
+    "evaluated_preference": "NONE",
+    "fed_biz_opps": "Y",
+    "fed_biz_opps_description": "YES",
+    "small_business_competitive": false,
+    "product_or_service_code": "C219",
+    "naics": "541370",
+    "naics_description": "SURVEYING AND MAPPING (EXCEPT GEOPHYSICAL) SERVICES",
+    "sea_transportation": null,
+    "clinger_cohen_act_planning": "N",
+    "labor_standards": "X",
+    "cost_or_pricing_data": "N",
+    "domestic_or_foreign_entity": "O",
+    "foreign_funding": "X",
+    "major_program": "ARCHITECT-ENGINEER (A-E) CADASTRAL SURVEY CONTRACT FOR THE USDA/FOREST SERVICE SOUTHER REGION-CHEROK",
+    "program_acronym": null,
+    "subcontracting_plan": "B",
+    "multi_year_contract": "N",
+    "consolidated_contract": "D",
+    "type_of_contract_pricing": "J",
+    "national_interest_action": null,
+    "multiple_or_single_award_description": "MULTIPLE AWARD",
+    "solicitation_procedures_description": "ARCHITECT-ENGINEER FAR 6.102",
+    "extent_competed_description": "FULL AND OPEN COMPETITION AFTER EXCLUSION OF SOURCES",
+    "other_than_full_and_open": null,
+    "other_than_full_and_open_description": null,
+    "commercial_item_acquisition": "D",
+    "commercial_item_acquisition_description": "COMMERCIAL PRODUCTS/SERVICES PROCEDURES NOT USED",
+    "commercial_item_test_program": "N",
+    "commercial_item_test_program_description": "NO",
+    "evaluated_preference_description": "NO PREFERENCE USED",
+    "fair_opportunity_limited": null,
+    "fair_opportunity_limited_description": null,
+    "product_or_service_description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER",
+    "dod_claimant_program": null,
+    "dod_claimant_program_description": null,
+    "dod_acquisition_program": null,
+    "dod_acquisition_program_description": null,
+    "information_technology_commercial_item_category": null,
+    "information_technology_commercial_item_category_description": null,
+    "sea_transportation_description": null,
+    "clinger_cohen_act_planning_description": "NO",
+    "construction_wage_rate": "X",
+    "construction_wage_rate_description": "NOT APPLICABLE",
+    "labor_standards_description": "NOT APPLICABLE",
+    "materials_supplies": "X",
+    "materials_supplies_description": "NOT APPLICABLE",
+    "cost_or_pricing_data_description": "NO",
+    "domestic_or_foreign_entity_description": "OTHER FOREIGN ENTITY (E.G. FOREIGN GOVERNMENT)",
+    "foreign_funding_description": "NOT APPLICABLE",
+    "interagency_contracting_authority": "X"
+   },
+   "funding_agency": {
+    "id": 149,
+    "has_agency_page": true,
+    "toptier_agency": {
+     "name": "Department of Agriculture",
+     "code": "012",
+     "abbreviation": "USDA",
+     "slug": "department-of-agriculture"
+    },
+    "subtier_agency": {
+     "name": "Forest Service",
+     "code": "12C2",
+     "abbreviation": "FS"
+    },
+    "office_agency_name": "CHEROKEE NATIONAL FOREST"
+   },
+   "awarding_agency": {
+    "id": 149,
+    "has_agency_page": true,
+    "toptier_agency": {
+     "name": "Department of Agriculture",
+     "code": "012",
+     "abbreviation": "USDA",
+     "slug": "department-of-agriculture"
+    },
+    "subtier_agency": {
+     "name": "Forest Service",
+     "code": "12C2",
+     "abbreviation": "FS"
+    },
+    "office_agency_name": "USDA-FS, CSA INTERMOUNTAIN 7"
+   },
+   "period_of_performance": {
+    "start_date": "2026-09-10",
+    "end_date": "2031-09-09",
+    "last_modified_date": "2026-09-15",
+    "potential_end_date": null
+   },
+   "recipient": {
+    "recipient_hash": "8eb311ea-24c4-d494-378c-e063025327d8-C",
+    "recipient_name": "ALLEGHENY SURVEYS INC",
+    "recipient_uei": "MLFNHQHJBK93",
+    "recipient_unique_id": null,
+    "parent_recipient_hash": "8eb311ea-24c4-d494-378c-e063025327d8-P",
+    "parent_recipient_name": "ALLEGHENY SURVEYS INC",
+    "parent_recipient_uei": "MLFNHQHJBK93",
+    "parent_recipient_unique_id": null,
+    "business_categories": [
+     "array of 6",
+     "Category Business"
+    ],
+    "location": {
+     "location_country_code": "USA",
+     "country_name": "UNITED STATES",
+     "state_code": "WV",
+     "state_name": "WEST VIRGINIA",
+     "city_name": "BIRCH RIVER",
+     "county_code": "067",
+     "county_name": "NICHOLAS",
+     "address_line1": "237 BIRCH RIVER RD",
+     "address_line2": null,
+     "address_line3": null,
+     "congressional_code": "01",
+     "zip4": "8241",
+     "zip5": "26610",
+     "foreign_postal_code": null,
+     "foreign_province": null
+    }
+   },
+   "executive_details": {
+    "officers": [
+     "array of 5",
+     {
+      "name": null,
+      "amount": null
+     }
+    ]
+   },
+   "place_of_performance": {
+    "location_country_code": null,
+    "country_name": null,
+    "county_code": null,
+    "county_name": null,
+    "city_name": null,
+    "state_code": null,
+    "state_name": null,
+    "congressional_code": null,
+    "zip4": null,
+    "zip5": null,
+    "address_line1": null,
+    "address_line2": null,
+    "address_line3": null,
+    "foreign_province": null,
+    "foreign_postal_code": null
+   },
+   "psc_hierarchy": {
+    "toptier_code": {
+     "code": "C",
+     "description": "ARCHITECT/ENGINEER SERVICES"
+    },
+    "midtier_code": {
+     "code": "C2",
+     "description": "ARCH-ENG SVCS - GENERAL"
+    },
+    "subtier_code": {},
+    "base_code": {
+     "code": "C219",
+     "description": "ARCHITECT AND ENGINEERING- GENERAL: OTHER"
+    }
+   },
+   "naics_hierarchy": {
+    "toptier_code": {
+     "code": "54",
+     "description": "Professional, Scientific, and Technical Services"
+    },
+    "midtier_code": {
+     "code": "5413",
+     "description": "Architectural, Engineering, and Related Services"
+    },
+    "base_code": {
+     "code": "541370",
+     "description": "Surveying and Mapping (except Geophysical) Services"
+    }
+   },
+   "total_outlay": null
+  }
+ },
+ "all-idv-count": "{\"results\":{\"contracts\":0,\"direct_payments\":0,\"grants\":0,\"idvs\":5451,\"loans\":0,\"other\":0},\"spending_level\":\"awards\",\"messages\":[\"For searches, time period start and end dates are currently limited to an earliest date of 2007-10-01.  For data going back to 2000-10-01, use either the Custom Award Down",
+ "all-contracts-count": "{\"results\":{\"contracts\":54494,\"direct_payments\":0,\"grants\":0,\"idvs\":0,\"loans\":0,\"other\":0},\"spending_level\":\"awards\",\"messages\":[\"For searches, time period start and end dates are currently limited to an earliest date of 2007-10-01.  For data going back to 2000-10-01, use either the Custom Award Dow"
+}
