@@ -144,6 +144,9 @@ function firmsIn(t) {
   // North Texas MWD: "Authorize funding in the amount of $249,240 to IMEG Consultants Corp. for an engineering services agreement"
   re = new RegExp('\\bin (?:the|an) amount (?:of|not to exceed) \\$[\\d,.]+(?: million)?,? to\\s+([A-Z].+?)' + STOP, 'g');
   while ((m = re.exec(t))) { if (!/construction contract[^;,]{0,40}$/i.test(t.slice(Math.max(0, m.index - 60), m.index))) add(m[1], m.index); }
+  // "an engineering services agreement in the amount of $299,500 to X for", "Additional Engineering Services to X, in the amount of", "funding to X in the amount of"
+  re = new RegExp('\\b(?:(?:[Ee]ngineering|[Pp]rofessional|[Dd]esign|[Ii]nspection|[Aa]dvisor) [Ss]ervices(?: [Aa]greement)?(?: in the amount of \\$[\\d,.]+)?|[Ff]unding) to\\s+([A-Z].+?)' + STOP, 'g');
+  while ((m = re.exec(t))) { if (LEGAL_ANY.test(m[1])) add(m[1], m.index); }
   // Dallas: "... - Raba Kistner, Inc., most advantageous proposer of nine - Not to exceed ..."
   var offers = null;
   re = /\s[-–]\s+([A-Z][^–]{2,80}?),?\s+(?:the\s+)?(?:most advantageous|most (?:highly )?qualified|highest ranked|lowest responsible|lowest responsive|only|sole)\s+(?:proposer|bidder|respondent|firm|source)s?(?:\s+of\s+([a-z0-9-]+))?/g;
@@ -151,7 +154,7 @@ function firmsIn(t) {
   return { firms: firms, hits: hits, offers: offers, at: first };
 }
 function kindOfItem(lead) {
-  if (/amendment|supplement|modif|change order|additional services|restor\w+ (?:the )?executive director|delegated (?:change order )?authority|(?:increase|decrease)\s+(?:the\s+)?(?:contract|purchase order|funding)|additional appropriation/i.test(lead)) return 'amendment';
+  if (/amendment|supplement|modif|change order|additional (?:\w+ )?services|restor\w+ (?:the )?executive director|delegated (?:change order )?authority|(?:increase|decrease)\s+(?:the\s+)?(?:contract|purchase order|funding)|additional appropriation/i.test(lead)) return 'amendment';
   if (/\brenewal (?:of|to)\b|\brenew(?:ing)? (?:the|a|an|its)\b|exercis\w* (?:the |an? )?(?:\w+ )?(?:renewal|option)|(?:contract|term|time) extension|extend(?:ing)? the (?:term|contract|agreement|period)/i.test(lead)) return 'renewal';
   if (/task order|work order|task authorization|work authorization/i.test(lead)) return 'task';
   if (/negotiat|ranking of firms|selection of/i.test(lead) && !/execut|enter into|agreements? with|contracts? with/i.test(lead)) return 'selected';
@@ -199,6 +202,8 @@ function legistarMatter(m, cfg) {
       lead = read.slice(cuts[g0], Math.max(cuts[g0], segs[g0][0].at)); bare = strip(part);
     }
   }
+  firms = firms.filter(consultant);
+  if (!firms.length) return null;
   return {
     client: cfg.client, c: cfg.c, dept: cfg.dept ? (String(m.MatterRequester || '').trim() || null) : null, date: date, firms: firms, kind: kindOfItem(lead), amount: money(part) || money(read), fam: fam(bare), offers: got.offers,
     title: t.slice(0, 400), url: url, id: cfg.c + ':' + m.MatterId, guid: m.MatterGuid
@@ -209,6 +214,32 @@ function legistarMatter(m, cfg) {
 function moneyNear(s, at) {
   var before = s.slice(Math.max(0, at - 90), at), b = /\$\s?[\d,]+(?:\.\d+)?(?:\s*(?:million|billion)\b)?(?![\s\S]*\$)/i.exec(before);
   return (b && money(b[0])) || money(s.slice(at)) || money(s);
+}
+// words that mark a builder's contract, and words that mark the engineer's part of the same item
+var BUILD = /construction contract|construction manager at.?risk|\bcmar\b|guaranteed maximum price|low(?:est)? (?:responsive |responsible )?bid|design.?build|job order/i;
+var ENG_PART = /engineering|professional services|design services|inspection services|advisor services|architect|surveying|materials testing/i;
+// a firm whose own name says it builds, and nothing about engineering, is not a consultant ("Super Excavators, Inc.", "IHC Construction Companies, LLC")
+var BUILDER_NAME = /\b(?:construction|constructors|contractors?|contracting|excavat\w+|paving|builders|roofing|plumbing|demolition)\b/i, NOT_BUILDER_NAME = /engineer|consult|design|architect|survey|testing|inspection|management|investigations/i;
+function consultant(f) { return !(BUILDER_NAME.test(f) && !NOT_BUILDER_NAME.test(f)); }
+function lastAt(s, re) { var g = new RegExp(re.source, 'gi'), m, at = -1; while ((m = g.exec(s))) { at = m.index; if (!m[0].length) g.lastIndex++; } return at; }
+/** For an item that names a builder and an engineer: the firms whose own stretch of the sentence (from the last break or the firm before, up to the firm) reads as
+    engineering, each with the amount stated for it. */
+function ownStretches(flat, hits) {
+  var pos = hits.map(function (h) { var i = flat.indexOf(h.f); return { f: h.f, at: i < 0 ? h.at : i, end: i < 0 ? h.at : i + h.f.length }; }).sort(function (a, b) { return a.at - b.at; });
+  var BREAK = /;|,?\s+(?:and\s+)?authoriz|\s[B-Z]\.\s+(?=[A-Z][a-z])/, out = [];
+  pos.forEach(function (p, i) {
+    var seg = flat.slice(i ? pos[i - 1].end : 0, p.at), cut = lastAt(seg, BREAK);
+    if (cut >= 0) seg = seg.slice(cut);
+    var next = i + 1 < pos.length ? pos[i + 1].at : flat.length, after = flat.slice(p.end, next), stop = after.search(BREAK);
+    if (stop >= 0) after = after.slice(0, stop);
+    // the builder: a construction contract is named before the firm with no engineering service after it, or right after the firm ("funding to X for Amendment No. 7 to the CMAR Agreement")
+    var b = lastAt(seg, BUILD), e = lastAt(seg, ENG_PART), b2 = after.search(BUILD), e2 = after.search(ENG_PART);
+    if (b >= 0 && b > e) return;
+    if (b < 0 && e < 0 && b2 >= 0 && (e2 < 0 || b2 < e2)) return;
+    var mine = b >= 0 ? seg.slice(e) : seg, before = /\$\s?[\d,]+(?:\.\d+)?(?:\s*(?:million|billion)\b)?(?![\s\S]*\$)/i.exec(mine);
+    out.push({ f: p.f, lead: seg, amount: (before && money(before[0])) || money(after) || null });
+  });
+  return out;
 }
 /** Was the item approved? A passed date or an approved status says so. Many clerks leave consent-agenda items at "Consent" after the meeting:
     those count once their meeting date has passed. cfg.accept (a pattern on the item type) adds a client's own label for board items. */
@@ -250,9 +281,27 @@ function legistarText(m, plain, cfg) {
   });
   var flat = act.replace(/\s*\((?!dba|d\/b\/a)[^()]{0,110}\)/gi, '').replace(/\s+/g, ' ').trim();
   if (/construction contract|low(?:est)? (?:responsive|responsible)? ?bid/i.test(flat) && !/engineering|professional services|design services|inspection services/i.test(flat)) return null;
-  var got = firmsIn(flat);
+  var got = firmsIn(flat), amount;
+  if (BUILD.test(flat)) {
+    // one item can award the builder's contract and the engineer's services together: each firm is judged by its own stretch of the sentence
+    var own = ownStretches(flat, got.hits);
+    got.firms = own.map(function (o) { return o.f; });
+    // no amount in the firm's own stretch: the item's amount only when it states a single one
+    if (own.length) { amount = own[0].amount || ((flat.match(/\$\s?\d/g) || []).length === 1 ? money(flat) : null); if (lead === null) lead = own[0].lead; }
+    else if (!firms.length) return null;
+  }
+  // a resolution in several paragraphs, some about a service and some not (the builder's award, then the engineer's change order):
+  // firms are read from the paragraphs that name a service
+  var paras = act.split(/\n\s*\n/).map(function (p) { return p.replace(/\s+/g, ' ').trim(); }).filter(Boolean);
+  if (paras.length > 1) {
+    var eng = paras.filter(function (p) { return /\bservices?\b|engineering|design|stud(?:y|ies)|planning|inspection|survey|testing|architect/i.test(p); });
+    if (eng.length && eng.length < paras.length) got.firms = got.firms.filter(function (f) { return eng.some(function (p) { return p.indexOf(f) >= 0; }) || !paras.some(function (p) { return p.indexOf(f) >= 0; }); });
+  }
+  got.firms = got.firms.filter(consultant);
   got.firms.forEach(function (f) { if (firms.indexOf(f) < 0) firms.push(f); });
-  if (lead === null) lead = got.at > 0 ? flat.slice(0, got.at) : flat;
+  firms = firms.filter(consultant);
+  var hit0 = got.hits.filter(function (h) { return got.firms.indexOf(h.f) >= 0; })[0];
+  if (lead === null) lead = hit0 && hit0.at > 0 ? flat.slice(0, hit0.at) : flat;
   // Phoenix lists every proposer by rank: the selected firm(s) first, then the others
   var sel = /Selected Firms?\s*\n([\s\S]*?)(?=\n\s*Additional Proposers?|\n\s*\n\s*[A-Z][a-z]+ [A-Z]|$)/.exec(body), add = /Additional Proposers?\s*\n([\s\S]*?)(?=\n\s*\n|$)/.exec(body);
   var rank = /^\s*Rank\s+\d+:\s*(.+?)\s*$/gm, r;
@@ -266,14 +315,18 @@ function legistarText(m, plain, cfg) {
   var date = String(m.MatterPassedDate || m.MatterAgendaDate || m.MatterIntroDate || '').slice(0, 10) || null;
   return {
     client: cfg.client, c: cfg.c, dept: cfg.dept ? (String(m.MatterRequester || '').trim() || null) : null, date: date, firms: firms, also: also.length ? also : undefined,
-    kind: kindOfItem(t + ' ' + lead), amount: moneyNear(flat, got.hits.length ? got.hits[0].at : 0), fam: fam(titleBare), offers: offers, title: t.slice(0, 400),
+    kind: kindOfItem(t + ' ' + lead), amount: amount !== undefined ? amount : moneyNear(flat, hit0 ? hit0.at : 0), fam: fam(titleBare), offers: offers, title: t.slice(0, 400),
     url: 'https://' + cfg.site + '/LegislationDetail.aspx?ID=' + m.MatterId + '&GUID=' + m.MatterGuid, id: cfg.c + ':' + m.MatterId, guid: m.MatterGuid
   };
 }
 /** The same contract often reaches a committee and then the full board: one record per firm set and wording, the latest kept. */
 function tidyLegistar(recs) {
   var seen = {}, key = function (n) { return String(n).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); };
-  return recs.filter(Boolean).sort(function (a, b) { return (a.date || '') < (b.date || '') ? 1 : -1; }).filter(function (r) {
+  return recs.filter(Boolean).map(function (r) {
+    // records kept from an earlier read follow today's rule too: a builder is not a winner of consultant work
+    var f = r.firms.filter(consultant); if (f.length === r.firms.length) return r;
+    return f.length || (r.also && r.also.length && r.kind === 'short') ? Object.assign({}, r, { firms: f }) : null;
+  }).filter(Boolean).sort(function (a, b) { return (a.date || '') < (b.date || '') ? 1 : -1; }).filter(function (r) {
     var k = r.c + '|' + r.firms.concat(r.also || []).map(key).sort().join('|') + '|' + key(r.title).replace(/^\s*\(?\d{2}\s\d+\w?\)?\s*/, '').slice(0, 140);
     if (seen[k]) return false; seen[k] = 1; return true;
   });

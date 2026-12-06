@@ -46,8 +46,21 @@ const CLIENTS = [
 const MODIFIED_DAYS = 45;      // after the first full read, only items changed in this window are read again
 const READER = 2;              // raise this when the reading rules change: the next run then reads every client's items again in full
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-async function json(url) { const r = await fetch(url, { headers: UA }); if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + url.slice(0, 100)); return r.json(); }
-async function text(url) { const r = await fetch(url, { headers: UA }); if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + url.slice(0, 100)); return r.text(); }
+/** One request, tried up to three times: a dropped connection or a busy server (5xx) is usually gone a few seconds later. */
+async function ask(url, as) {
+  let last = null;
+  for (let i = 0; i < 3; i++) {
+    if (i) await sleep(2500 * i);
+    try {
+      const r = await fetch(url, { headers: UA });
+      if (r.ok) return as === 'text' ? await r.text() : await r.json();
+      last = new Error('HTTP ' + r.status + ' ' + url.slice(0, 100));
+      if (r.status < 500) break;
+    } catch (e) { last = e; }
+  }
+  throw last;
+}
+const json = (url) => ask(url, 'json'), text = (url) => ask(url, 'text');
 
 async function harris(from) {
   const byId = {};
@@ -113,7 +126,7 @@ async function legistar(cl, from, prev, keep) {
     if (rec) fresh.push(rec);
   }
   const kept = (old || []).filter((r) => !reread[r.id]);
-  return { matters: all.length, texts: asked, awards: LP.tidyLegistar(kept.concat(fresh)), full: !from };
+  return { matters: all.length, texts: asked, awards: LP.tidyLegistar(kept.concat(fresh)), full: !from, changedOnly: !!old };
 }
 
 async function houston(from, prev) {
@@ -148,6 +161,8 @@ async function houston(from, prev) {
 }
 
 const NAMES = { hc: 'Harris County', hou: 'City of Houston' };
+// firm names that are initials: a source that writes "Wgi, Inc." or "GEI CONSULTANTS INC" still shows WGI and GEI
+const ACRONYM = /\b(?:gei|hntb|wsp|stv|aecom|hdr|cdm|gft|kci|trc|swca|erm|hga|dlr|ssoe|ecs|psi|nv5|cha|aei|brph|lja|dowl|kpff|hks|som|crb|imeg|wgi|gai|rs&h|rk&k|emh&t|jmt|vhb|seh|ksa|bge|rjn|mwh|ghd|atcs|amt|ntb|ecm|usa|jv|llc|llp|pllc)\b/gi;
 function unpack(prev, c) {
   if (!prev) return [];
   const client = NAMES[c] || (prev.sources && prev.sources[c] && prev.sources[c].client) || c;
@@ -179,7 +194,7 @@ function pack(list) {
   }).filter((a) => a.f.length || (a.b && a.b.length));
   const names = firms.map((e) => {
     const best = Object.keys(e.names).sort((a, b) => (/[a-z]/.test(b) - /[a-z]/.test(a)) || e.names[b] - e.names[a] || a.length - b.length)[0];
-    return BP.nice(best.replace(/\s*,?\s*(?:d\/b\/a|dba)\b.*$/i, '').replace(/,\s*$/, ''));
+    return BP.nice(best.replace(/\s*,?\s*(?:d\/b\/a|dba)\b.*$/i, '').replace(/,\s*$/, '')).replace(ACRONYM, (w) => w.toUpperCase());
   });
   return { firms: names, awards };
 }
@@ -222,8 +237,8 @@ async function main() {
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, JSON.stringify(out));
   if (saveTexts) fs.writeFileSync(saveTexts, JSON.stringify(keep));
-  console.log('local awards:', Object.keys(sources).map((c) => c + ' ' + sources[c].awards + (sources[c].stale ? ' (kept)' : '')).join(', '), problems.length ? '\n  ' + problems.join('\n  ') : '');
+  console.log('local awards:', Object.keys(sources).map((c) => c + ' ' + sources[c].awards + (sources[c].stale ? ' (kept)' : got[c] && got[c].changedOnly ? ' (' + got[c].matters + ' changed items read)' : '')).join(', '), problems.length ? '\n  ' + problems.join('\n  ') : '');
 }
 
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
-module.exports = { pack, unpack, span, CLIENTS };
+module.exports = { pack, unpack, span, CLIENTS, ACRONYM };

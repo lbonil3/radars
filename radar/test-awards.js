@@ -96,6 +96,32 @@ const cd = SB.cdotTable('<table><thead><tr><th>Region(s)</th><th>Due Date</th><t
 assert.deepStrictEqual(cd.map((x) => [x.date, x.firms]), [['2026-02-12', ['Jacobs Engineering Group Inc.']], ['2026-04-02', ['AtkinsRealis USA, Inc.', 'Consor North America, Inc.', 'HDR Engineering, Inc.']]], 'dollar tiers and "TBD" are not firms');
 assert.ok(/\(25781\)$/.test(cd[0].title));
 
+// one board item that awards the builder's contract and the engineer's services: only the engineer is kept, with its own amount
+const mix = (id, title, body) => LP.legistarText({ MatterId: id, MatterGuid: 'G' + id, MatterTitle: title, MatterAgendaDate: '2026-07-23T00:00:00', MatterStatusName: 'Agenda Ready', MatterTypeName: 'Administrative Memorandum' }, '..Title\n' + title + '\n..Body\n' + body + '\n\nPURPOSE\nThe rest.', { c: 'ntmwd', client: 'North Texas Municipal Water District', site: 'ntmwd.legistar.com', accept: /administrative memorandum/i, today: '2026-12-06' });
+let mx = mix(1880, 'Leonard Treated Water Pipeline; Project No. 101-0635-24; Tabulation of Bids, Award of Contract, and Engineering Services Agreement',
+  'Authorize award of a construction contract to Belt Construction of Texas, LLC, in the amount of $37,056,276, authorize an engineering services agreement with HDR Engineering, Inc., in the amount of $1,261,627 for construction phase engineering services, and authorize internal inspection services in the amount of $855,600 for the Leonard Treated Water Pipeline project.');
+assert.deepStrictEqual([mx.firms, mx.amount, mx.kind], [['HDR Engineering, Inc.'], 1261627, 'award'], 'the builder and its amount are left out');
+mx = mix(1836, 'Mass Excavation; Project No. 401-0675-25; Tabulation of Bids, Award of Contract, and Engineering Services Agreement',
+  'Authorize award of a construction contract to Mario Sinacola and Sons Excavating, Inc. (Sinacola) in the amount of $6,892,412 and an engineering services agreement (ESA) in the amount of $299,500 to Biggs and Mathews Environmental, Inc. (BME) for engineering services during the construction phase.');
+assert.deepStrictEqual([mx.firms, mx.amount], [['Biggs and Mathews Environmental, Inc.'], 299500]);
+mx = mix(1817, 'High Service Pump Station; Project No. 101-0600-21; Award of Contract, and Additional Engineering Services',
+  'Authorize award of a construction contract in the amount of $136,220,000 with Garney Companies, Inc. and Additional Engineering Services to Carollo Engineers, Inc., in the amount of $3,524,030 for the Leonard Water Treatment Plant High Service Pump Station.');
+assert.deepStrictEqual([mx.firms, mx.amount, mx.kind], [['Carollo Engineers, Inc.'], 3524030, 'amendment'], '"additional engineering services" is an amendment');
+mx = mix(1534, 'Peak Flow and Expansion; Project No. 301-0530-19; Amendment No. 7 and Engineering Services During Construction',
+  'Authorize funding to Archer Western Construction, LLC in the amount of $49,650,787 for Amendment No. 7 to the Construction Manager At-Risk (CMAR) Agreement and authorize funding to Carollo Engineers, Inc. in the amount of $1,308,300 for Engineering Services During Construction of the work related to Guaranteed Maximum Price (GMP) No. 6.');
+assert.deepStrictEqual([mx.firms, mx.amount], [['Carollo Engineers, Inc.'], 1308300], 'a builder named before its contract type is still the builder');
+assert.strictEqual(mix(1489, 'Conversion to Biologically Active Filtration; Tabulation of Bids and Award of Contract, and Inspection Services',
+  'Authorize award of a construction contract for construction of the first phase in the amount of $22,375,000 to RAVA Construction, LLC and authorize internal inspection services in the amount of $52,000.'), null, 'only a builder: no record');
+// a resolution in paragraphs: the builder's award, then the engineer's change order
+const res = LP.legistarText({ MatterId: 5006, MatterGuid: 'G', MatterTitle: 'Award of Contract M98001C01, Dredged Material Management Facility; Change Order Request, Contract M98001D01, Engineering Services', MatterPassedDate: '2024-01-22T00:00:00', MatterStatusName: 'Adopted' },
+  '..Body\nRESOLVED, by the Commission, that Contract M98001C01, Dredged Material Management Facility, is awarded to Michels Construction, Inc., in the amount of $115,445,239, and that the Executive Director is directed to execute a contract on behalf of the District.\n\nFURTHER RESOLVED, by the Commission, that the Executive Director is authorized to execute a change order to Contract M98001D01, Engineering Services, Dredged Material Management Facility, with Ramboll Engineering Americas Solutions, Inc., in an amount not to exceed $252,973, and that the original delegated authority is restored.\n',
+  { c: 'mmsd', client: 'Milwaukee Metropolitan Sewerage District', site: 'mmsd.legistar.com', today: '2026-12-06' });
+assert.deepStrictEqual([res.firms, res.amount, res.kind], [['Ramboll Engineering Americas Solutions, Inc.'], 252973, 'amendment']);
+// a firm whose name says it builds is not a consultant, also in records kept from an earlier read
+assert.deepStrictEqual(LP.tidyLegistar([{ c: 'x', firms: ['Super Excavators, Inc.', 'Stantec Consulting Services, Inc.'], title: 'a', date: '2026-01-01' }, { c: 'x', firms: ['IHC Construction Companies, LLC'], title: 'b', date: '2026-01-02' }, { c: 'x', firms: ['Symbiont Science, Engineering and Construction, Inc.'], title: 'c', date: '2026-01-03' }]).map((r) => r.firms),
+  [['Symbiont Science, Engineering and Construction, Inc.'], ['Stantec Consulting Services, Inc.']]);
+assert.deepStrictEqual(LB.pack([{ c: 'x', firms: ['Wgi, Inc.', 'GEI CONSULTANTS INC'], kind: 'award', date: '2026-01-01', title: 't', url: 'https://x' }]).firms, ['WGI, Inc.', 'GEI Consultants Inc'], 'initials stay in capitals');
+
 // Louisiana DOTD: a list page (one row per posting), then one page per selection and per short list ("Rank / Consultant Name")
 const laList = '<table class="table web-table"><tr><th>Date</th><th>Contract Number</th><th>Document</th><th>Project Name</th><th>Parish(es)/Route</th></tr>' +
   '<tr>\n<td>\n 10/23/2026\n</td>\n<td>\n 4400036010\n</td>\n<td>\n\n<a href="https://wwwapps3.dotd.la.gov/Engineering/Contracts/Home/SelectionDocument/281" target="_parent">Selection</a>\n</td>\n<td>\n IDIQ CE&amp;I SERVICES DISTRICT 05\n</td>\n<td>\n District 05,Statewide\n</td>\n</tr>' +
