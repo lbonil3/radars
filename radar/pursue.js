@@ -182,6 +182,21 @@
     items.forEach(function (it) { it.twin = n[it.title.toLowerCase() + '|' + it.agency.toLowerCase()] > 1; });
   }
 
+  /** "New since your last visit". stored: what the last load saved ({ at, since, base, cur }) or null; ids: every id on today's lists.
+      A visit ends after VISIT_GAP_H hours away. The next visit compares against the lists as they were when you last looked, and keeps
+      doing so across reloads until you are away again. On the very first visit nothing is called new.
+      Returns { state: what to save, known: { id: 1 } for ids seen before this visit, since: time (ms) of the visit compared against, or null }. */
+  var VISIT_GAP_H = 3;
+  function visit(stored, ids, nowMs) {
+    var s = stored && Array.isArray(stored.cur) ? stored : null, known = {};
+    if (!s) { ids.forEach(function (id) { known[id] = 1; }); return { state: { at: nowMs, since: null, base: ids.slice(), cur: ids.slice() }, known: known, since: null }; }
+    var away = nowMs - (+s.at || 0) > VISIT_GAP_H * 36e5;
+    var base = away ? s.cur : (Array.isArray(s.base) ? s.base : s.cur), since = away ? (+s.at || null) : (s.since || null);
+    base.forEach(function (id) { known[id] = 1; });
+    return { state: { at: nowMs, since: since, base: base, cur: ids.slice() }, known: known, since: since };
+  }
+  function isNewItem(it, known) { return !!known && !it.ids.some(function (id) { return known[id]; }); }
+
   /** Split the open list into time buckets for display. */
   var BUCKETS = [
     { id: 'week', label: 'Due this week', max: 7 },
@@ -233,5 +248,5 @@
       'BEGIN:VALARM', 'TRIGGER:-P3D', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc('Due in 3 days: ' + it.title), 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).join('\r\n');
   }
 
-  return { TYPES: TYPES, typeOf: typeOf, isConsult: isConsult, noticeKind: noticeKind, moneyOf: moneyOf, money: money, titleKey: titleKey, group: group, board: board, NO_CLIENT: NO_CLIENT, buckets: buckets, months: months, monthLabel: monthLabel, hiddenText: hiddenText, daysBetween: daysBetween, ics: ics };
+  return { TYPES: TYPES, typeOf: typeOf, isConsult: isConsult, noticeKind: noticeKind, moneyOf: moneyOf, money: money, titleKey: titleKey, group: group, board: board, NO_CLIENT: NO_CLIENT, visit: visit, isNewItem: isNewItem, VISIT_GAP_H: VISIT_GAP_H, buckets: buckets, months: months, monthLabel: monthLabel, hiddenText: hiddenText, daysBetween: daysBetween, ics: ics };
 });

@@ -16,7 +16,7 @@
 
   var W = window.RadarWatch.open(store, new Date().toISOString());
   var S = { tab: pref('radar.view', 'now'), where: pref('radar.where', 'all'), q: '', type: '', more: { now: false, soon: false },
-    today: todayCentral(), layout: pref('radar.layout', 'table'), sortBy: { k: 'date', dir: 1 }, board: null, items: {}, recs: {}, gen: {}, status: {}, comp: null, intel: null };
+    today: todayCentral(), layout: pref('radar.layout', 'table'), sortBy: { k: 'date', dir: 1 }, board: null, items: {}, recs: {}, gen: {}, status: {}, comp: null, intel: null, known: null, since: null, onlyNew: false };
   if (['now', 'soon', 'mine'].indexOf(S.tab) < 0) S.tab = 'now';
 
   var TYPE_COLOR = { drain: '#1f6fd1', water: '#0f9aa8', road: '#d9822b', civil: '#6b5bd6', cei: '#8a8f99', geo: '#8d6e4f', pm: '#8a8f99', lab: '#8a8f99', env: '#3f9a4d', bldg: '#b0558f', survey: '#8a8f99' };
@@ -39,10 +39,20 @@
   function matches(it) {
     if (!where(it)) return false;
     if (S.type && it.type !== S.type) return false;
+    if (S.onlyNew && !isNew(it)) return false;
     if (!S.q) return true;
     var t = (it.title + ' ' + it.agency + ' ' + it.place + ' ' + it.typeLabel + ' ' + it.detail + ' ' + (it.num || '')).toLowerCase();
     return S.q.toLowerCase().split(/\s+/).filter(Boolean).every(function (w) { return t.indexOf(w) >= 0; });
   }
+  // new since your last visit (pursue.js visit): on today's lists, and not on them when you last looked
+  function isNew(it) { return P.isNewItem(it, S.known); }
+  function newTag(it) { return isNew(it) ? '<span class="tag new" title="Not on the list when you last looked' + (S.since ? ' (' + esc(shortDate(new Date(S.since).toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }))) + ')' : '') + '">New</span>' : ''; }
+  function newLine(list) {
+    var n = list.filter(function (it) { return !passed(it) && where(it) && isNew(it); }).length;
+    if (S.onlyNew) return '<p class="newline on">Showing only what is new since your last visit' + sinceText() + '. <button type="button" class="linkbtn" data-onlynew>Show everything</button></p>';
+    return n ? '<p class="newline"><span class="tag new">New</span> <button type="button" class="linkbtn" data-onlynew>' + n + ' new since your last visit' + sinceText() + '</button></p>' : '';
+  }
+  function sinceText() { return S.since ? ' (' + esc(shortDate(new Date(S.since).toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }))) + ')' : ''; }
   function fmtDate(iso) { return M.fmtDate(iso); }
   function shortDate(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }) : ''; }
 
@@ -76,7 +86,7 @@
     var d = decOf(it), saved = d && d.dec !== 'No-go';
     var link = it.links[0];
     return '<article class="opp" style="--tc:' + (TYPE_COLOR[it.type] || '#888') + '" data-open="' + esc(it.id) + '">' + whenBlock(it, mode) +
-      '<div class="obody"><h3>' + esc(it.title) + '</h3>' + whoLine(it, true) +
+      '<div class="obody"><h3>' + (mode !== 'mine' ? newTag(it) : '') + esc(it.title) + '</h3>' + whoLine(it, true) +
       '</div><div class="ofoot"><p class="tags"><span class="tag type"><i></i>' + esc(it.typeLabel) + '</span>' + moneyTag(it.money) +
       (it.early ? '<span class="tag warn" title="Market research: answering it gets you on the list before the real solicitation">Sources sought</span>' : '') +
       (it.designBuild ? '<span class="tag warn" title="Design and construction in one contract: you would team with a contractor">Design-build</span>' : '') +
@@ -159,7 +169,7 @@
       var it = x.it || x, d = decOf(it), saved = d && d.dec !== 'No-go', link = it.links[0];
       return '<tr data-open="' + esc(it.id) + '" tabindex="0" style="--tc:' + (TYPE_COLOR[it.type] || '#888') + '">' +
         '<td class="due">' + dueCell(it, mode) + '</td>' +
-        '<td class="ttl"><b>' + esc(it.title) + '</b>' + (it.twin && it.num ? ' <span class="num">No. ' + esc(it.num) + '</span>' : '') + (it.early ? ' <span class="tag warn">Sources sought</span>' : '') + (it.designBuild ? ' <span class="tag warn">Design-build</span>' : '') + (x.cap && x.cap.next ? '<br><span class="hint">Next: ' + esc(x.cap.next) + '</span>' : '') + '</td>' +
+        '<td class="ttl">' + (mode !== 'mine' ? newTag(it) + ' ' : '') + '<b>' + esc(it.title) + '</b>' + (it.twin && it.num ? ' <span class="num">No. ' + esc(it.num) + '</span>' : '') + (it.early ? ' <span class="tag warn">Sources sought</span>' : '') + (it.designBuild ? ' <span class="tag warn">Design-build</span>' : '') + (x.cap && x.cap.next ? '<br><span class="hint">Next: ' + esc(x.cap.next) + '</span>' : '') + '</td>' +
         '<td>' + (it.clientUnknown ? '<span class="noclient">' + esc(it.agency) + '</span>' : esc(it.agency)) + '</td><td>' + esc(it.place) + '</td>' +
         '<td><span class="tag type"><i></i>' + esc(it.typeLabel) + '</span></td>' +
         '<td class="num">' + (it.money.kind === 'stated' ? '<span class="money">' + esc(it.money.short) + '</span>' : it.money.kind === 'estimate' ? '<span class="hint" title="' + esc(it.money.long) + '">' + esc(it.money.short) + ' est.</span>' : '') + '</td>' +
@@ -187,7 +197,7 @@
     var week = its.filter(function (it) { return it.days <= 7; }).length;
     $('cNow').textContent = v.core.length;
     $('nowHead').innerHTML = '<p class="lead"><b>' + its.length + ' open solicitation' + (its.length === 1 ? '' : 's') + '</b> ' + (S.more.now || S.type ? 'shown' : 'for civil work') +
-      (week ? ', <b class="hot">' + week + ' due this week</b>' : '') + '.</p>' + timeline(its) + typeChips(v.all);
+      (week ? ', <b class="hot">' + week + ' due this week</b>' : '') + '.</p>' + newLine(S.board.now) + timeline(its) + typeChips(v.all);
     var html = useTable() ? (its.length ? table(its, 'now') : '') : P.buckets(its).map(function (b) {
       return '<section class="grp"><h2>' + esc(b.label) + ' <span>' + b.items.length + '</span></h2>' + b.items.map(function (it) { return card(it, 'now'); }).join('') + '</section>';
     }).join('');
@@ -196,7 +206,7 @@
   function renderSoon() {
     var v = visible(S.board.soon, 'soon'), its = v.shown;
     $('cSoon').textContent = v.core.length;
-    $('soonHead').innerHTML = '<p class="lead"><b>' + its.length + ' coming up</b>: forecasts and announcements, not advertised yet. A head start to talk to the client and line up a team.</p>' + monthBars(its) + typeChips(v.all);
+    $('soonHead').innerHTML = '<p class="lead"><b>' + its.length + ' coming up</b>: forecasts and announcements, not advertised yet. A head start to talk to the client and line up a team.</p>' + newLine(S.board.soon) + monthBars(its) + typeChips(v.all);
     var html = useTable() ? (its.length ? table(its, 'soon') : '') : P.months(its).map(function (g) {
       return '<section class="grp"><h2>' + esc(g.label) + ' <span>' + g.items.length + '</span></h2>' + g.items.map(function (it) { return card(it, 'soon'); }).join('') + '</section>';
     }).join('');
@@ -317,6 +327,7 @@
     if ((b = t.closest('[data-type]'))) { S.type = b.getAttribute('data-type'); render(); return; }
     if ((b = t.closest('[data-layout]'))) { S.layout = b.getAttribute('data-layout'); setPref('radar.layout', S.layout); render(); return; }
     if ((b = t.closest('[data-sort]'))) { var sk = b.getAttribute('data-sort'); S.sortBy = { k: sk, dir: S.sortBy.k === sk ? -S.sortBy.dir : (sk === 'money' ? -1 : 1) }; render(); return; }
+    if ((b = t.closest('[data-onlynew]'))) { S.onlyNew = !S.onlyNew; S.more.now = S.more.soon = S.onlyNew; render(); return; }   // new items of every work type, not only core civil
     if ((b = t.closest('[data-more]'))) { var k = b.getAttribute('data-more'); S.more[k] = !S.more[k]; render(); return; }
     if ((b = t.closest('[data-save]'))) { var it = itemById(b.getAttribute('data-save')), d = it && decOf(it); if (!it) return; if (d && d.dec !== 'No-go') unsave(it); else setDecision(it, 'Undecided'); return; }
     if ((b = t.closest('[data-pass]'))) { var ip = itemById(b.getAttribute('data-pass')); if (ip) setDecision(ip, 'No-go'); return; }
@@ -384,6 +395,10 @@
     all.forEach(function (r) { S.recs[r.id] = r; });
     S.board = P.board(all, S.today);
     S.board.now.concat(S.board.soon).forEach(function (it) { it.ids.forEach(function (id) { S.items[id] = it; }); });
+    // what is new since the last visit: compare with the ids saved then, and save today's for next time (this device only)
+    var was = null; try { was = JSON.parse(pref('radar.seen', 'null')); } catch (e) { was = null; }
+    var vis = P.visit(was, Object.keys(S.items), Date.now());
+    S.known = vis.known; S.since = vis.since; setPref('radar.seen', JSON.stringify(vis.state));
     S.gen = { national: comb.generatedAt, texas: tx.generatedAt };
     S.status = { national: x[4], texas: x[5] };
     S.comp = COMP ? COMP.build(COMP.nationalAwards(comb.records)) : null;

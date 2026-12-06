@@ -102,6 +102,32 @@ assert.ok(/DTSTART;VALUE=DATE:20261204/.test(cal) && /TRIGGER:-P3D/.test(cal) &&
   assert.strictEqual(P.typeOf({ title: 'Professional Architectural and/or Engineering Services for Halls Aldine Westfield South Stormwater Detention Basin', raw: {} }).id, 'drain');
 }
 
+// ---- new since your last visit
+{
+  const H = 36e5, t0 = Date.UTC(2026, 11, 4, 14);
+  // first visit ever: nothing is called new, and today's ids are remembered
+  let v = P.visit(null, ['a', 'b'], t0);
+  assert.strictEqual(v.since, null); assert.ok(v.known.a && v.known.b);
+  assert.ok(!P.isNewItem({ ids: ['a'] }, v.known));
+  // a reload a few minutes later, with a new listing: still the same visit, still compared with nothing earlier
+  v = P.visit(v.state, ['a', 'b', 'c'], t0 + 0.2 * H);
+  assert.ok(P.isNewItem({ ids: ['c'] }, v.known), 'a listing that appears during the first visit is new');
+  // next morning: compared with what the lists held at the last look
+  const day2 = P.visit({ at: t0, since: null, base: ['a', 'b'], cur: ['a', 'b'] }, ['a', 'b', 'c', 'd'], t0 + 20 * H);
+  assert.strictEqual(day2.since, t0);
+  assert.ok(P.isNewItem({ ids: ['c'] }, day2.known) && P.isNewItem({ ids: ['d'] }, day2.known) && !P.isNewItem({ ids: ['a'] }, day2.known));
+  assert.ok(!P.isNewItem({ ids: ['zz', 'b'] }, day2.known), 'a bid that gained a second portal copy is not new');
+  // reloading during that visit keeps the same badges
+  const again = P.visit(day2.state, ['a', 'b', 'c', 'd', 'e'], t0 + 21 * H);
+  assert.strictEqual(again.since, t0); assert.ok(P.isNewItem({ ids: ['c'] }, again.known) && P.isNewItem({ ids: ['e'] }, again.known));
+  // after a break of more than VISIT_GAP_H hours, what was seen is no longer new
+  const day3 = P.visit(again.state, ['a', 'c', 'd', 'e', 'f'], t0 + 21 * H + (P.VISIT_GAP_H + 1) * H);
+  assert.ok(!P.isNewItem({ ids: ['c'] }, day3.known) && !P.isNewItem({ ids: ['e'] }, day3.known) && P.isNewItem({ ids: ['f'] }, day3.known));
+  assert.strictEqual(day3.since, t0 + 21 * H);
+  assert.ok(!P.isNewItem({ ids: ['a'] }, null), 'no saved visit: nothing is new');
+  assert.deepStrictEqual(P.visit({ junk: 1 }, ['a'], t0).state.cur, ['a'], 'unreadable saved state starts over');
+}
+
 // ---- shipped data: the lists are short and real
 const comb = NRC.merge(JSON.parse(fs.readFileSync(path.join(ROOT, 'national/data/pse.json'))), JSON.parse(fs.readFileSync(path.join(ROOT, 'national/data/national.json'))), JSON.parse(fs.readFileSync(path.join(ROOT, 'national/data/roadway.json'))));
 const txd = JSON.parse(fs.readFileSync(path.join(ROOT, 'texas/data/opportunities.json')));

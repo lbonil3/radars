@@ -52,9 +52,11 @@ private GitHub Gist (`shared/sync.js`, `sync-ui.js`, file `radar.json`), who usu
 
 `bid-cost/prices.json` is a copy of the TxDOT low-bid averages from hydraulics-tools, used for the roadway cost base.
 
-Daily refresh workflows in `.github/workflows/` (refresh-national.yml, refresh-opportunities.yml, refresh-intel.yml; daily + manual) open
-a GitHub issue that @-mentions the owner when a run fails and close it after a good run (`scripts/alert.js`).
-`digest.yml` posts a daily digest comment. Optional secret `SAM_API_KEY` for a SAM.gov API path (not written; the
+Refresh workflows in `.github/workflows/` (refresh-national.yml and refresh-opportunities.yml twice a day, refresh-intel.yml daily;
+all can be run by hand) open a GitHub issue that @-mentions the owner when a run fails and close it after a good run
+(`scripts/alert.js`). GitHub starts scheduled runs hours late on this repository, so the two data refreshes have an evening and an
+early-morning slot, and `digest.yml` posts the daily email when a refresh finishes (once per US Central day) instead of at a fixed time.
+The email is built from the same board as the app (`radar/pursue.js`). Optional secret `SAM_API_KEY` for a SAM.gov API path (not written; the
 public extract is used). Paid sources are not used. A site that disallows every crawler in robots.txt, or that answers
 with a human-verification page, is marked blocked by site and is not retried.
 

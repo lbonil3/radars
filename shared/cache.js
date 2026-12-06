@@ -4,7 +4,7 @@
   if (typeof module === 'object' && module.exports) module.exports = api; else root.RadarCache = api;
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VERSION = 36;
+  var VERSION = 37;
   var SHARED = ['storage.js', 'theme.js', 'capture.js', 'cache.js', 'format.js', 'briefing.js', 'design.css', 'fit.js', 'fit-ui.js', 'sync.js', 'sync-ui.js', 'compete.js'];
   function shared(prefix) { return SHARED.map(function (f) { return prefix + f; }); }
   function name(app) {

@@ -21,7 +21,15 @@ for (const f of ['refresh-national.yml', 'refresh-opportunities.yml', 'refresh-i
 }
 {
   const y = fs.readFileSync(path.join(W, 'digest.yml'), 'utf8');
-  assert.ok(/cron: '\d+ 1[2-4] \* \* \*'/.test(y) && /fetch-depth: 0/.test(y) && /node scripts\/digest\.js --post/.test(y), 'digest runs after the refreshes with full history');
+  assert.ok(/fetch-depth: 0/.test(y) && /node scripts\/digest\.js --post/.test(y), 'digest reads yesterday from full history');
+  // The email follows the data, not a clock: it starts when a refresh finishes. Each name must match a refresh workflow's own name.
+  const names = (y.match(/workflow_run:\s*\n\s*workflows: \[([^\]]+)\]/) || [])[1] || '';
+  for (const f of ['refresh-opportunities.yml', 'refresh-national.yml']) {
+    const r = fs.readFileSync(path.join(W, f), 'utf8'), name = (r.match(/^name: (.+)$/m) || [])[1];
+    assert.ok(name && names.includes("'" + name + "'"), 'digest starts after "' + name + '"');
+    assert.ok((r.match(/- cron: '\d+ \d+ \* \* \*'/g) || []).length >= 2, f + ' has two daily slots, so one lands overnight when GitHub starts runs late');
+  }
+  assert.ok(/types: \[completed\]/.test(y) && /--after-refresh/.test(y) && /schedule:\s*\n\s*- cron: '\d+ \d+ \* \* \*'/.test(y), 'digest waits for both data sets and keeps a scheduled safety net');
 }
 const sw = fs.readFileSync(path.join(__dirname, '..', 'radar', 'sw.js'), 'utf8');
 assert.ok(/e\.respondWith\(fetch\(req\)/.test(sw), 'radar sw is network-first so refreshed data reaches installed users');

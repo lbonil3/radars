@@ -1,10 +1,12 @@
-# Daily refresh of national/data/{national,roadway,pse,cost-prices}.json from public feeds.
+# Refresh of national/data/{national,roadway,pse,cost-prices}.json from public feeds, twice a day
+# (an evening slot and an early-morning slot, because GitHub starts scheduled runs hours late: see refresh-opportunities.yml).
 # Each source is isolated in scripts/build-national.js: a failed source keeps its previous records marked "stale".
 # Optional repository secret SAM_API_KEY (the public SAM.gov daily extract is used without it).
 name: Refresh National Radar data
 on:
   schedule:
-    - cron: '41 10 * * *'   # 10:41 UTC daily = 5:41 AM CDT / 4:41 AM CST
+    - cron: '41 23 * * *'   # 23:41 UTC = 5:41 PM CST
+    - cron: '41 7 * * *'    # 07:41 UTC = 1:41 AM CST
   workflow_dispatch: {}
 permissions:
   contents: write

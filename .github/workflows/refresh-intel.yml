@@ -4,7 +4,7 @@
 name: Refresh Intel room data
 on:
   schedule:
-    - cron: '41 11 * * *'   # 11:41 UTC daily = 6:41 AM CDT / 5:41 AM CST
+    - cron: '11 0 * * *'    # 00:11 UTC daily = 6:11 PM CST, after the evening data refresh. Selection results change a few times a month, so once a day is plenty.
   workflow_dispatch: {}
 permissions:
   contents: write
