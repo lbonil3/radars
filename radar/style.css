@@ -26,6 +26,10 @@ body.radar.sheet-open{overflow:hidden}
 .dot.ok{background:var(--ok)}.dot.bad{background:var(--bad)}
 .iconbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;color:var(--dim)}
 .iconbtn svg{width:20px;height:20px;fill:currentColor}
+.iconbtn.line svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.radar a.iconbtn{color:var(--dim);text-decoration:none}
+.racts{display:flex;align-items:center;gap:8px;flex:none}
+@media (hover:hover){.iconbtn:hover{color:var(--ink);border-color:var(--line2)}}
 .stale{margin:6px 14px 4px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--bad) 10%,var(--panel));border:1px solid color-mix(in srgb,var(--bad) 35%,var(--line));font-size:13.5px;line-height:1.4}
 
 /* tabs and controls */

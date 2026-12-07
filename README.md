@@ -3,7 +3,7 @@
 **Radar**: one static, phone-first, installable (PWA) pursuit radar built from public procurement feeds, nationwide and
 across Texas. Split out of [hydraulics-tools](https://github.com/lbonil3/hydraulics-tools).
 
-Live: https://lbonil3.github.io/radars/ (the installed app opens straight into `radar/`)
+Live: https://lbonil3.github.io/radars/ (the installed app opens straight into `radar/`; the app's Home button goes back to the home page, asking for it as `?home` when installed)
 
 The live pages intentionally carry no links to this repository; data-source citations point only at the public agencies.
 
