@@ -9,13 +9,17 @@ const ROOT = path.join(__dirname, '..');
 let chromium; try { ({ chromium } = require('playwright')); } catch (e) { console.log('smoke: playwright not installed, skipped'); process.exit(0); }
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.pdf': 'application/pdf' };
-// net.fail / net.hang: a pattern of paths the server answers with an error, or never answers (a dead connection), until told otherwise
-const net = { fail: null, hang: null, held: [] };
-function netOk() { net.fail = null; net.hang = null; net.held.splice(0).forEach((r) => r.destroy()); }
+// net.fail / net.hang: a pattern of paths the server answers with an error, or never answers (a dead connection), until told otherwise.
+// net.down: the server hangs up on every request (no connection at all). The browser's own offline mode does not reach the requests
+// a service worker makes in every Playwright version, and a worker treats an error answer and no answer differently, so the
+// no-connection checks use both.
+const net = { fail: null, hang: null, down: false, held: [] };
+function netOk() { net.fail = null; net.hang = null; net.down = false; net.held.splice(0).forEach((r) => r.destroy()); }
 function serve() {
   return new Promise((res) => {
     const s = http.createServer((q, r) => {
       let p = decodeURIComponent(new URL(q.url, 'http://x').pathname); if (p.endsWith('/')) p += 'index.html';
+      if (net.down) { q.socket.destroy(); return; }
       if (net.hang && net.hang.test(p)) { net.held.push(r); return; }
       if (net.fail && net.fail.test(p)) { r.writeHead(503); r.end(); return; }
       const f = path.join(ROOT, p); if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end(); return; }
@@ -188,7 +192,7 @@ function serve() {
       }
       throw new Error('the app did not get the home page saved');
     });
-    net.fail = /./; await ctx.setOffline(true);
+    net.down = true; await ctx.setOffline(true);
     await p.click('#btnHome'); await p.waitForSelector('.hero h1', { timeout: 8000 });
     must(new URL(p.url()).pathname === '/' && await p.isVisible('.hero h1') && await p.isVisible('.nav a.pill'), 'the saved home page did not open: ' + p.url());
     must(await p.evaluate(() => document.fonts.ready.then(() => getComputedStyle(document.querySelector('.nav')).position === 'fixed' && document.fonts.check('500 40px Newsreader'))), 'the saved home page came without its style or its font');
