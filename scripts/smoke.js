@@ -82,6 +82,10 @@ function serve() {
       must(await p.locator('#soonList :is(.rhead, tr.rdiv)').count() === 0, 'By date still shows the Texas split');
       await p.click('#soonHead [data-home="tx"]'); await p.waitForTimeout(120);
       must(await p.isVisible('#soonHead details.cover'), 'the note on what Other states covers');
+      // "What Radar leaves out" says the same as that note: read once a week, and the large agencies outside Texas are read
+      const left = await p.locator('#leftoutBody').textContent();   // textContent: the details block is closed
+      must(/public records a week\./.test(left) && !/records a day/.test(left), 'what Radar leaves out: the reading is weekly');
+      must(/bid portals of \d+ large agencies/.test(left) && /Every other city, county, flood district and state bid site in other states is not read\./.test(left), 'what Radar leaves out: the large agencies in other states are read');
       if (w >= 900) must(await p.locator('#soonList table.otable').count() === 1, 'desktop table');
       if (w >= 900) { await p.click('#soonList [data-sort="money"]'); await p.waitForTimeout(100); }
       const id = await p.locator('#soonList [data-open]').first().getAttribute('data-open');

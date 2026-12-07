@@ -302,9 +302,10 @@
   function empty(t) { return '<p class="empty">' + esc(t) + '</p>'; }
   function renderLeftout() {
     if (!S.board || !S.board.hidden) return;
-    var parts = P.hiddenText(S.board.hidden);
-    $('leftoutBody').innerHTML = '<p>Radar reads about ' + Object.keys(S.recs).length.toLocaleString('en-US') + ' public records a day. Most are not something you can respond to, so they stay off these lists:</p><ul>' + parts.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' +
-      '<p><b>Other states.</b> Texas is read agency by agency. Outside Texas, Radar reads federal notices (SAM.gov)' + (forecastLists().length ? ' and the forecast lists of ' + esc(forecastLists().join(', ')) : ' and a few forecast lists') + '. City, county, flood district and state bid sites in other states are not read.</p>' +
+    var parts = P.hiddenText(S.board.hidden), ag = statePortals().length;
+    $('leftoutBody').innerHTML = '<p>Radar reads about ' + Object.keys(S.recs).length.toLocaleString('en-US') + ' public records a week. Most are not something you can respond to, so they stay off these lists:</p><ul>' + parts.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' +
+      '<p><b>Other states.</b> Texas is read agency by agency. Outside Texas, Radar reads federal notices (SAM.gov)' + (ag ? ', ' : ' and ') + (forecastLists().length ? 'the forecast lists of ' + esc(forecastLists().join(', ')) : 'a few forecast lists') +
+      (ag ? ', and the bid portals of ' + ag + ' large agencies. Every other city, county, flood district and state bid site in other states is not read.</p>' : '. City, county, flood district and state bid sites in other states are not read.</p>') +
       '<p><b>Core civil work</b> means drainage and flood, water and wastewater, roads and bridges, and general engineering on-calls. The button under each list shows the rest of the A/E work too.</p>' +
       '<p><b>Fees.</b> A dollar amount without "est." is what the source states (a fee, a contract cap, or TxDOT\'s estimated consultant contract value). "est. fee" is 5 to 10% of a stated project cost, as a rough design fee. Nothing is estimated from a design-build value.</p>';
   }
