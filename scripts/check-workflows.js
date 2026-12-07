@@ -54,6 +54,23 @@ for (const f of ['refresh-national.yml', 'refresh-opportunities.yml', 'refresh-i
   assert.ok(/continue-on-error: true\s*\n\s*timeout-minutes: \d+\s*\n\s*run: node scripts\/build-opportunities\.js states/.test(y), 'the portals step cannot fail the national refresh');
   assert.ok(y.indexOf('node scripts/build-national.js') < y.indexOf('node scripts/build-opportunities.js states'), 'the portals are read after the federal data');
 }
+{
+  // The home page numbers follow the data: they are counted again after each refresh, in a workflow of their own so that
+  // they can never fail or delay a refresh. Each name must match a refresh workflow's own name.
+  const y = fs.readFileSync(path.join(W, 'home-stats.yml'), 'utf8');
+  const names = (y.match(/workflow_run:\s*\n\s*workflows: \[([^\]]+)\]/) || [])[1] || '';
+  for (const f of ['refresh-opportunities.yml', 'refresh-national.yml', 'refresh-intel.yml']) {
+    const r = fs.readFileSync(path.join(W, f), 'utf8'), name = (r.match(/^name: (.+)$/m) || [])[1];
+    assert.ok(name && names.includes("'" + name + "'"), 'home numbers are counted after "' + name + '"');
+    assert.ok(!r.includes('build-home-stats') && !r.includes('home/stats.json'), f + ' does not write the home page numbers itself');
+  }
+  assert.ok(/types: \[completed\]/.test(y) && /workflow_dispatch/.test(y) && !/schedule:/.test(y), 'home numbers: after a refresh or by hand, no clock');
+  assert.ok(/ref: main/.test(y) && y.includes('node scripts/build-home-stats.js') && y.includes('git diff --quiet -- home/stats.json'), 'home numbers: counted on the newest data, committed only on change');
+  assert.ok(/git add home\/stats\.json\n/.test(y) && !/git add -A/.test(y), 'home numbers: the commit holds that one file');
+  assert.ok(/git pull --rebase origin main && git push origin HEAD:main/.test(y) && !/--force|push\s+-f|\+HEAD/.test(y), 'home numbers: rebase before push, never force-push');
+  assert.ok(/concurrency:\s*\n\s*group: home-stats\s*\n\s*cancel-in-progress: false/.test(y) && !/group: refresh-data/.test(y), 'home numbers never wait in, or cancel, the data refresh line');
+  assert.ok(/contents: write/.test(y) && /if: failure\(\)[\s\S]*node scripts\/alert\.js fail "Home page numbers"/.test(y) && /if: success\(\)[\s\S]*node scripts\/alert\.js ok "Home page numbers"/.test(y), 'home numbers: failure alert, closed after a good run');
+}
 const sw = fs.readFileSync(path.join(__dirname, '..', 'radar', 'sw.js'), 'utf8');
 assert.ok(/e\.respondWith\(fetch\(req\)/.test(sw), 'radar sw is network-first so refreshed data reaches installed users');
 console.log('check-workflows ok');
