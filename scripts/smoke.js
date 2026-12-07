@@ -47,10 +47,25 @@ function serve() {
 
   for (const [w, theme] of [[390, 'day'], [1300, 'night']]) {
     console.log('width ' + w + ', ' + theme);
-    await check('home', async () => {
+    await check('home: headline, today\'s numbers, the filter scene, the tour', async () => {
       const { p, ctx, errs } = await page('/', w, theme);
-      must(await p.isVisible('a.app.one'), 'Radar card');
+      must(await p.isVisible('.hero h1') && await p.isVisible('.hero a.btn[href="radar/"]'), 'headline and Open Radar');
+      must(await p.evaluate(() => document.documentElement.getAttribute('data-theme')) === 'night', 'the home page always wears the night look');
       await p.waitForFunction(() => !/Checking/.test(document.getElementById('stUS').textContent), null, { timeout: 5000 });
+      // today's numbers are counted from home/stats.json, and only then is the filter scene switched on
+      await p.waitForFunction(() => document.documentElement.classList.contains('flt'), null, { timeout: 5000 });
+      const n = await p.evaluate(async () => { const D = RadarHomeStats.derive(await (await fetch('home/stats.json')).json(), RadarHomeStats.todayCentral()); return { want: D.openNow.toLocaleString('en-US'), got: document.querySelector('.week [data-n="openNow"]').textContent, left: D.groups.length, rows: document.querySelectorAll('#fltPlainList li').length }; });
+      must(n.got === n.want && n.rows === n.left && n.left > 0, 'open now on the home page: ' + n.got + ' vs ' + n.want + ', reasons ' + n.rows + ' vs ' + n.left);
+      must(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'the home page scrolls sideways');
+      // the filter scene draws as the page scrolls: the counter runs from the records read down to what is left
+      const to = (sel, k) => p.evaluate(([q, f]) => { const r = document.querySelector(q).getBoundingClientRect(); window.scrollTo({ top: window.scrollY + r.top + (r.height - window.innerHeight) * f, behavior: 'instant' }); }, [sel, k]);
+      await to('#filter', 0.75);
+      await p.waitForFunction(() => document.getElementById('fltNumLabel').textContent === 'left on the list', null, { timeout: 3000 });
+      must(await p.evaluate(() => { const c = document.getElementById('fltDots'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; for (let i = 3; i < d.length; i += 4) if (d[i]) return true; return false; }), 'the filter scene drew nothing');
+      // the tour: on wide screens one phone stays in place and shows the screen being described, with the part outlined
+      await to('.step[data-shot="sheet"]', 0);
+      if (w >= 960) await p.waitForFunction(() => { const im = document.querySelector('#stageScreen img.on'); return !!im && /sheet\.webp$/.test(im.src) && im.naturalWidth > 0 && !!document.querySelector('#stageScreen .hl.on') && !!document.querySelector('.step[data-shot="sheet"] .calls li.on'); }, null, { timeout: 5000 });
+      else { await p.waitForFunction(() => { const im = document.querySelector('.step[data-shot="sheet"] .shot img'); return !!im && im.naturalWidth > 0; }, null, { timeout: 5000 }); must(!(await p.isVisible('.stage')), 'the pinned phone is for wide screens only'); }
       must(!errs.length, errs.join(' | ')); await ctx.close();
     });
     await check('radar: open now, coming up, sheet, save, pass, notes, pursuits, settings', async () => {
@@ -127,6 +142,25 @@ function serve() {
       }
     });
   }
+  // Reduced motion, and a week with no numbers file: nothing is pinned or hidden, and the filter is told as a plain list.
+  console.log('home page without motion, and without its numbers');
+  for (const [name, opts, block] of [['reduced motion', { reducedMotion: 'reduce' }, null], ['numbers file missing', {}, /\/home\/stats\.json$/]]) {
+    await check('home: ' + name, async () => {
+      net.fail = block;
+      const ctx = await browser.newContext(Object.assign({ viewport: { width: 1300, height: 900 }, serviceWorkers: 'block' }, opts));
+      await ctx.route('https://**', (r) => r.abort());
+      const p = await ctx.newPage(), errs = watch(p);
+      await p.goto(base + '/'); await p.waitForTimeout(1200);
+      must(!(await p.evaluate(() => document.documentElement.classList.contains('flt'))), 'the scroll scene should be off');
+      must(await p.isVisible('#fltPlain') && await p.locator('#fltPlainList li').count() >= 3, 'the plain list of what is left out');
+      must(await p.evaluate(() => getComputedStyle(document.querySelector('.filter .pin')).position !== 'sticky'), 'nothing is pinned');
+      if (opts.reducedMotion) must(await p.evaluate(() => [...document.querySelectorAll('[data-reveal], #sayText .w, #sayText')].every((e) => getComputedStyle(e).opacity === '1')) && !(await p.isVisible('.stage')), 'with reduced motion every part is shown, still');
+      must(/^\d/.test(await p.textContent('.week [data-n="openNow"]')), 'a number is still shown');
+      netOk();
+      must(!errs.length, errs.join(' | ')); await ctx.close();
+    });
+  }
+  netOk();
   // A phone on a bad connection. The detail screen must never stay on "Loading": a download that fails or goes silent ends in the
   // device's saved copy, or in a plain "did not download" with a Try again that works.
   console.log('bad connection, width 390');

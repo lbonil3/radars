@@ -59,11 +59,19 @@ assert.ok(T.setPref(ls, 'auto') && T.readPref(ls) === 'auto');
 assert.strictEqual(T.setPref(ls, 'nope'), false);
 const fs = require('fs'), path = require('path');
 const root = path.resolve(__dirname, '..');
-for (const rel of ['radar/index.html', 'index.html']) {
+for (const rel of ['radar/index.html']) {
   const html = fs.readFileSync(path.join(root, rel), 'utf8');
   assert.ok(html.includes("localStorage.getItem('radars.theme')"), rel + ' before-paint reads radars.theme');
   assert.ok(html.includes('shared/storage.js') && html.includes('shared/theme.js'), rel + ' loads storage.js and theme.js');
   assert.ok(html.includes('data-theme-set'), rel + ' has theme buttons');
+}
+// The home page always wears the night look of the showcase video (2026-12-07): no theme buttons there, and it never
+// writes the theme choice, so the Day / Night / Auto choice made in the app is left alone.
+{
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8'), js = fs.readFileSync(path.join(root, 'home/home.js'), 'utf8');
+  assert.ok(/<html lang="en" data-theme="night"/.test(html) && !html.includes('data-theme-set'), 'home: fixed night look, no theme buttons');
+  assert.ok(!/radars\.theme|RadarTheme/.test(html + js), 'home never reads or writes the theme choice');
+  assert.ok(html.includes('name="theme-color" content="' + T.COLORS.night + '"'), 'home: the browser bar matches the night color');
 }
 assert.ok(/RadarTheme\.bind/.test(fs.readFileSync(path.join(root, 'radar/app.js'), 'utf8')), 'Radar binds RadarTheme');
 console.log('shared theme tests passed');

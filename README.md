@@ -12,6 +12,7 @@ The live pages intentionally carry no links to this repository; data-source cita
 | Folder | What it is |
 |---|---|
 | [`radar/`](radar/) | The app: Open now, Coming up, My pursuits. |
+| [`home/`](home/) | The home page (`index.html` at the root): its styles, scroll scenes, fonts (SIL OFL, licenses beside them), the app pictures in `home/shots/`, and `stats.json`, this week's counts. |
 | [`national/`](national/) | Nationwide feed logic and data: `model.js` rules, `pse.js`, `roadway.js`, `srf.js`, `advance.js`, `cost.js`, `v2.js`/`v4.js` helpers, `combined.js` (merges the three snapshot files), `us-geo.js` map outlines, `data/*.json`. |
 | [`texas/`](texas/) | Texas feed logic and data: `model.js` (normalizers, consultant rule, A/E status), `texas-geo.js` county outlines used by the build, `data/opportunities.json`. |
 | [`shared/`](shared/) | Design tokens (`design.css`), briefing, format helpers, fit score, gist sync, who-wins, capture-file model, theme, storage, PWA cache lists. |
@@ -50,6 +51,7 @@ private GitHub Gist (`shared/sync.js`, `sync-ui.js`, file `radar.json`), who usu
     node scripts/build-local-awards.js    # -> radar/data/local-awards.json (Legistar web API for councils and boards, Houston PrimeGov agendas)
     node scripts/build-federal-awards.js  # -> radar/data/federal-awards.json (USAspending.gov, for the offices in national/data today)
     node scripts/build-state-awards.js    # -> radar/data/state-awards.json (DC open data, TxDOT Aviation notices, Colorado and Louisiana DOT lists)
+    node scripts/build-home-stats.js      # -> home/stats.json (the home page's numbers, counted with the app's own rules; reads no network)
     node scripts/build-us-geo.js          # one-time: national/us-geo.js state outlines
 
 `bid-cost/prices.json` is a copy of the TxDOT low-bid averages from hydraulics-tools, used for the roadway cost base.
@@ -59,13 +61,16 @@ on Sunday night US Central; all can be run by hand on any day) open a GitHub iss
 close it after a good run (`scripts/alert.js`). GitHub starts scheduled runs hours late on this repository and sometimes skips one,
 so each refresh has a second, backup slot eight hours later that does nothing when the data is under two days old
 (`scripts/refresh-due.js`). `digest.yml` posts the weekly email when the scheduled refreshes finish instead of at a fixed time.
-The email is built from the same board as the app (`radar/pursue.js`). Optional secret `SAM_API_KEY` for a SAM.gov API path (not written; the
+The email is built from the same board as the app (`radar/pursue.js`). `home-stats.yml` runs after each refresh and rewrites
+`home/stats.json`, so the home page's numbers follow the data without touching a refresh commit. The file carries each item's date and
+`home/stats.js` counts again in the browser for the day it is opened (US Central), so the page agrees with the app all week.
+The home page is always in the night look; its pictures of the app are captures (the app as it stood on 2026-12-06), not live screens. Optional secret `SAM_API_KEY` for a SAM.gov API path (not written; the
 public extract is used). Paid sources are not used. A site that disallows every crawler in robots.txt, or that answers
 with a human-verification page, is marked blocked by site and is not retried.
 
 ## Tests
 
-    node test.js            # radar, shared, national and texas data tests, digest/alerts, path / PWA / workflow checks
+    node test.js            # radar, shared, national and texas data tests, home page numbers, digest/alerts, path / PWA / workflow checks
     node scripts/smoke.js   # browser smoke test (needs Playwright); also runs in CI
 
 GitHub Pages serves `main` / root (`.nojekyll` present).

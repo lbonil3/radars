@@ -1,0 +1,62 @@
+# The numbers on the home page (home/stats.json): how many public records the last reading held, what was left off the lists
+# and why, what is open now and coming up, how many sources are read. scripts/build-home-stats.js counts them from the data
+# files in the repository with the app's own rules (radar/pursue.js), so the home page, the app and the weekly email agree.
+#
+# It follows the data, not a clock: it starts when any of the three data refreshes finishes, and commits only when a number
+# changed. It reads nothing from the network. It is a separate workflow so that it can never fail or delay a data refresh:
+# if it does not run, the home page keeps the numbers of the previous reading and says which reading they are from.
+name: Home page numbers
+on:
+  workflow_run:
+    workflows: ['Refresh Texas Opportunity data', 'Refresh National Radar data', 'Refresh Intel room data']
+    types: [completed]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  issues: write      # failure alerts (scripts/alert.js)
+concurrency:
+  group: home-stats
+  cancel-in-progress: false
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main            # the data as it is now, with what the refresh has just written
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Count
+        run: |
+          node scripts/build-home-stats.js
+          node scripts/test-home-stats.js
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- home/stats.json; then
+            echo "No change."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add home/stats.json
+            git commit -m "data(home): this week's numbers for the home page"
+            # a data refresh may push at the same moment: take its commit and try again
+            for i in 1 2 3; do
+              if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+              sleep $((i * 20))
+            done
+            exit 1
+          fi
+      - name: Open or update the failure alert
+        if: failure()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node scripts/alert.js fail "Home page numbers"
+      - name: Close the failure alert after a good run
+        if: success()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node scripts/alert.js ok "Home page numbers"

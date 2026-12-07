@@ -1,27 +1,12 @@
 <!doctype html>
-<html lang="en" data-theme-night="#0a1020">
+<html lang="en" data-theme="night" data-theme-pref="night" style="color-scheme:dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0a1020" id="themeColor">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" id="sbStyle">
-  <script>
-(function(){
-  var p='day';
-  try{
-    if(window.localStorage){
-      p=localStorage.getItem('radars.theme')||localStorage.getItem('nr.theme')||'day';
-    }
-  }catch(e){}
-  if(p!=='night'&&p!=='auto'&&p!=='day')p='day';
-  var t=p==='night'?'night':(p==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'night':'day');
-  var d=document.documentElement;d.setAttribute('data-theme',t);d.setAttribute('data-theme-pref',p);d.style.colorScheme=t==='night'?'dark':'light';
-  var dayC=d.getAttribute('data-theme-day')||'#f5f7fb', nightC=d.getAttribute('data-theme-night')||'#0a1020';
-  var m=document.getElementById('themeColor');if(m)m.setAttribute('content',t==='night'?nightC:dayC);
-  var b=document.getElementById('sbStyle');if(b)b.setAttribute('content',t==='night'?'black-translucent':'default');
-})();
-</script>
-  <title>Radars – National Radar and Texas Opportunity</title>
+  <title>Radar: engineering pursuits worth your time</title>
+  <meta name="description" content="Radar reads public bid sites once a week and keeps only the consultant engineering work you can still go after: open solicitations, forecasts, a go / no-go check and an Intel room.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -29,6 +14,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Radars">
   <script>
+// The home page always wears the night look of the showcase video. The Day / Night / Auto choice lives in the app itself.
+// Motion: html.js switches on the scroll scenes; html.rm (reduced motion) keeps every part still and fully visible.
+(function(){
+  var d=document.documentElement,rm=false;
+  try{rm=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);}catch(e){}
+  d.className+=' js'+(rm?' rm':'');
+})();
 window.RadarLoadError=function(name){
   if(document.getElementById('radar-load-error'))return;
   var p=document.createElement('p');
@@ -36,135 +28,277 @@ window.RadarLoadError=function(name){
   p.textContent='This page failed to load a required file ('+name+'). Check your connection and refresh.';
   function put(){document.body?document.body.insertBefore(p,document.body.firstChild):document.addEventListener('DOMContentLoaded',put);}
   put();
+  document.documentElement.className=document.documentElement.className.replace(/\bjs\b/,''); // show every part without the scroll scenes
 };
 </script>
+  <link rel="preload" href="home/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="home/fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="shared/design.css" onerror="RadarLoadError(this.src||this.href)">
-  <style>
-    *{box-sizing:border-box}
-    html[data-theme=day] body.home{--acc:#2456d3;--acc2:#0b7c70;--acc-ink:#fff;--hero:linear-gradient(160deg,#eaf0ff 0%,#f3f5f9 55%,#e6f6f2 100%)}
-    html[data-theme=night] body.home{--acc:#7aa7ff;--acc2:#3fd3bd;--acc-ink:#07112a;--hero:radial-gradient(900px 500px at 15% -10%,#17305f 0,transparent 60%),radial-gradient(800px 500px at 100% 100%,#0c3b33 0,transparent 60%),#0a0f1c}
-    body.home{margin:0;min-height:100vh;font:16px/1.5 var(--font);color:var(--ink);background:var(--hero);background-attachment:fixed;-webkit-font-smoothing:antialiased}
-    main{max-width:1040px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom))}
-    .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em}
-    .brand svg{width:34px;height:34px}
-    .throw{display:flex;gap:0;padding:3px;border-radius:999px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--sh-1)}
-    .throw [data-theme-set]{min-height:36px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:var(--dim);font:600 13px/1 var(--font);cursor:pointer}
-    .throw [data-theme-set].on{background:var(--acc);color:var(--acc-ink)}
-    .hero{display:grid;grid-template-columns:1fr;gap:24px;align-items:center;margin:28px 0 26px}
-    .hero h1{margin:0 0 12px;font-size:clamp(30px,5.4vw,52px);line-height:1.06;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
-    .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
-    .hero p{margin:0;max-width:560px;color:var(--dim);font-size:17px}
-    .scope{display:none;justify-self:center;width:min(300px,70vw);aspect-ratio:1}
-    @media (min-width:820px){.hero{grid-template-columns:1.4fr 1fr}.scope{display:block}}
-    .scope .ring{fill:none;stroke:var(--line2);stroke-width:1}
-    .scope .axis{stroke:var(--line);stroke-width:1}
-    .scope .sweep{transform-origin:150px 150px;animation:sweep 5s linear infinite}
-    .scope .blip{animation:blip 5s ease-out infinite}
-    @keyframes sweep{to{transform:rotate(360deg)}}
-    @keyframes blip{0%,100%{opacity:.15}8%{opacity:1}40%{opacity:.35}}
-    @media (prefers-reduced-motion:reduce){.scope .sweep,.scope .blip{animation:none}}
-    .apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
-    a.app{position:relative;display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:20px;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);box-shadow:var(--sh-2);transition:transform .15s,box-shadow .15s,border-color .15s;overflow:hidden}
-    a.app::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c)}
-    a.app:hover,a.app:focus-visible{transform:translateY(-3px);border-color:var(--c);outline:none}
-    a.app.us{--c:var(--acc)} a.app.tx{--c:var(--acc2)} a.app.one{--c:linear-gradient(90deg,var(--acc),var(--acc2))}
-    a.app.one{padding:24px}
-    a.app.one:hover,a.app.one:focus-visible{border-color:var(--acc)}
-    a.app.mini{padding:14px 16px}
-    a.app.mini .apph img{width:40px;height:40px;border-radius:11px}
-    a.app.mini .apph h2{font-size:17px}
-    .status.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px 18px}
-    .status.two b{color:var(--ink);margin-right:6px}
-    .status.two span{display:inline-flex;flex-wrap:wrap;gap:4px 12px}
-    h2.sec.small{font-size:18px;margin-top:30px}
-    .cta{margin-top:18px!important}
-    .btnp{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--acc);color:var(--acc-ink);font-weight:700;text-decoration:none;box-shadow:var(--sh-2)}
-    .apph{display:flex;gap:14px;align-items:center}
-    .apph img{width:52px;height:52px;border-radius:14px;flex:none}
-    .apph h2{margin:0;font-size:21px;letter-spacing:-.02em}
-    .apph .sub{margin:0;color:var(--dim);font-size:13.5px}
-    a.app p.desc{margin:0;font-size:15px;color:var(--ink)}
-    .status{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;color:var(--dim);padding-top:12px;border-top:1px solid var(--line)}
-    .status .dot{width:8px;height:8px;border-radius:50%;background:var(--faint);display:inline-block;margin-right:6px}
-    .status .ok .dot{background:var(--ok)} .status .bad .dot{background:var(--bad)} .status .bad{color:var(--bad);font-weight:650}
-    .go{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--c)}
-    h2.sec{margin:38px 0 6px;font-size:22px;letter-spacing:-.02em}
-    p.seclead{margin:0 0 16px;color:var(--dim);max-width:640px}
-    .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;counter-reset:s}
-    .step{padding:18px;border-radius:16px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--sh-1)}
-    .step h3{margin:0 0 6px;font-size:16px;display:flex;align-items:center;gap:10px}
-    .step h3::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--tint);color:var(--acc);font-size:13px;font-weight:800}
-    .step p{margin:0;color:var(--dim);font-size:14.5px}
-    .step b{color:var(--ink)}
-    .install{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:22px 0 0}
-    .install[hidden],#installBtn[hidden],#iosHint[hidden]{display:none}
-    #installBtn{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--acc);color:var(--acc-ink);font:700 15px/1 var(--font);cursor:pointer;box-shadow:var(--sh-2)}
-    #iosHint{margin:0;color:var(--dim);font-size:14px}
-    footer{margin-top:40px;color:var(--faint);font-size:13px}
-  </style>
+  <link rel="stylesheet" href="home/home.css" onerror="RadarLoadError(this.src||this.href)">
 </head>
 <body class="home">
-<main>
-  <div class="bar">
-    <div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><circle cx="17" cy="17" r="8" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path d="M17 17 L17 2 A15 15 0 0 1 30 9.5 Z" fill="var(--acc)" fill-opacity=".55"/><circle cx="24" cy="10" r="2.5" fill="var(--acc2)"/></svg>Radars</div>
-    <div class="throw" role="group" aria-label="Theme"><button type="button" data-theme-set="day">Day</button><button type="button" data-theme-set="night">Night</button><button type="button" data-theme-set="auto">Auto</button></div>
-  </div>
+<a class="skip" href="#sources">Skip to how it works</a>
 
-  <section class="hero">
-    <div>
-      <h1>Find the engineering pursuits <em>worth chasing</em>, early.</h1>
-      <p>One radar that reads Texas agency bid sites, federal notices, and the bid portals and forecast lists of large agencies in other states once a week, and keeps only consultant engineering work: design, drainage, and H&amp;H. Each listing links to its source, and every dollar figure is shown as the source states it.</p>
-      <p class="cta"><a class="btnp" href="radar/">Open Radar</a></p>
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="Radar, top of page"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2" opacity=".35"/><circle cx="16" cy="16" r="8.5" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/><path d="M16 16 L27 9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="16" r="2.6" fill="currentColor"/></svg><span>Radar</span></a>
+    <nav class="nav-links" aria-label="On this page">
+      <a href="#sources">How it works</a>
+      <a href="#lists">The lists</a>
+      <a href="#intel">Intel room</a>
+      <a href="#monday">Every Monday</a>
+    </nav>
+    <a class="pill" href="radar/">Open Radar</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 1. Hero: the field of public websites, and the radar that sweeps it -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <canvas id="heroField" aria-hidden="true"></canvas>
+    <div class="hero-in wrap">
+      <h1 id="heroTitle">Find the engineering pursuits <em>worth chasing</em>, early.</h1>
+      <p class="lead">Radar reads public bid sites once a week and keeps only the consultant engineering work you can still go after: design, drainage, and H&amp;H.</p>
+      <p class="cta"><a class="btn" href="radar/">Open Radar</a><a class="btn ghost" href="#sources">See how it works</a></p>
       <div class="install" id="install" hidden>
         <button type="button" id="installBtn" hidden>Install app</button>
         <p id="iosHint" hidden>To install: tap Share, then Add to Home Screen.</p>
       </div>
     </div>
-    <svg class="scope" viewBox="0 0 300 300" aria-hidden="true">
-      <defs><linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--acc)" stop-opacity="0"/><stop offset="1" stop-color="var(--acc)" stop-opacity=".45"/></linearGradient></defs>
-      <circle class="ring" cx="150" cy="150" r="140"/><circle class="ring" cx="150" cy="150" r="100"/><circle class="ring" cx="150" cy="150" r="60"/><circle class="ring" cx="150" cy="150" r="20"/>
-      <line class="axis" x1="10" y1="150" x2="290" y2="150"/><line class="axis" x1="150" y1="10" x2="150" y2="290"/>
-      <g class="sweep"><path d="M150 150 L150 10 A140 140 0 0 1 271 80 Z" fill="url(#sw)"/><line x1="150" y1="150" x2="271" y2="80" stroke="var(--acc)" stroke-width="2"/></g>
-      <circle class="blip" cx="212" cy="96" r="5" fill="var(--acc2)" style="animation-delay:.5s"/>
-      <circle class="blip" cx="96" cy="208" r="4" fill="var(--acc)" style="animation-delay:3s"/>
-      <circle class="blip" cx="200" cy="220" r="6" fill="var(--acc2)" style="animation-delay:1.7s"/>
-      <circle class="blip" cx="80" cy="90" r="3.5" fill="var(--acc)" style="animation-delay:4.1s"/>
-    </svg>
+    <!-- The numbers below are the count of the day this file was last edited; home/home.js replaces them with today's count from home/stats.json. -->
+    <div class="week wrap" aria-label="On Radar today">
+      <a class="wk" href="radar/"><b class="num" data-n="openNow">54</b><span>open now</span></a>
+      <a class="wk" href="radar/"><b class="num hot" data-n="week">10</b><span>due this week</span></a>
+      <a class="wk" href="radar/"><b class="num warm" data-n="comingUp">37</b><span>coming up</span></a>
+      <p class="asof">Core civil work, counted today from the reading of <span data-n="readDate">Dec 6, 2026</span>.</p>
+    </div>
   </section>
 
-  <a class="app one" href="radar/">
-    <div class="apph"><img src="icons/icon-192.png" alt=""><div><h2>Radar</h2><p class="sub">Texas agency by agency, plus federal notices and large agencies in other states · consultant engineering work</p></div></div>
-    <p class="desc">The short list of engineering solicitations you can respond to now, what is coming in the next few months (Texas first), and your own pursuits with notes. Each listing has a go / no-go check and an Intel room: who competes and who to team with. Repeat postings are merged and loan lists, old forecasts and construction lettings are left out.</p>
-    <div class="status two"><div><b>Other states</b> <span id="stUS">Checking data…</span></div><div><b>Texas</b> <span id="stTX">Checking data…</span></div></div>
-    <span class="go">Open Radar &rarr;</span>
-  </a>
+  <!-- 2. The problem, in four sentences that light up as you scroll -->
+  <section class="say" id="why" aria-label="Why Radar exists">
+    <p class="wrap" id="sayText">A city needs engineers for a drainage project. It posts a notice on <em>its own website</em>. So does every other agency, each on a site of its own. Most of what they post is <b>not work for a consulting engineer</b>.</p>
+  </section>
 
-  <h2 class="sec">How it works</h2>
-  <p class="seclead">Nothing is paid for and nothing is guessed. Here is what happens between a public notice and your list.</p>
-  <div class="steps">
-    <div class="step"><h3>Collect</h3><p>Once a week, on Sunday night, a script reads <b>public feeds</b>: about 50 Texas agency bid sites, federal notices on SAM.gov, the bid portals of 28 large cities, counties and districts in other states, and forecast lists from a few more. Every other city and county site outside Texas is not read. A site that blocks robots or does not answer is named in Settings.</p></div>
-    <div class="step"><h3>Screen</h3><p>It keeps <b>consultant engineering</b> (design, PS&amp;E, drainage, H&amp;H) and drops construction and supplies. Open any listing to see <b>why it's here</b>: which words or codes matched.</p></div>
-    <div class="step"><h3>Rank</h3><p>Open solicitations are sorted by <b>days left</b>, with core civil work (drainage, water, roads and bridges) first. A stated fee is shown as stated; "est. fee" is 5 to 10% of a stated project cost, never of a design-build value.</p></div>
-    <div class="step"><h3>Track</h3><p>Star a listing to save it, mark it <b>Pursue</b> or <b>Pass</b>, and write your next step and notes. It's saved on this device, can sync across your devices, and exports as a spreadsheet.</p></div>
-  </div>
+  <!-- 3. The sources -->
+  <section class="chapter sources" id="sources" aria-labelledby="srcTitle">
+    <div class="wrap">
+      <p class="eyebrow">The sources</p>
+      <h2 id="srcTitle">Radar reads the public record <em>for you</em></h2>
+      <div class="src-grid" data-reveal>
+        <div class="src" style="--c:#3fd3bd"><svg class="cluster" viewBox="-90 -90 180 180" data-cluster="texas" aria-hidden="true"></svg><b class="num" data-n="srcTexas">51</b><h3>Texas agency sites</h3><p>Cities, counties, TxDOT, flood and water agencies, each read on its own site.</p></div>
+        <div class="src" style="--c:#93a3ff"><svg class="cluster" viewBox="-90 -90 180 180" data-cluster="states" aria-hidden="true"></svg><b class="num" data-n="srcStates">28</b><h3>large agencies in <span data-n="srcStateCount">15</span> other states</h3><p>Cities, counties, sewer and water districts. The other local sites outside Texas are not read.</p></div>
+        <div class="src" style="--c:#f6bd4b"><svg class="cluster" viewBox="-90 -90 180 180" data-cluster="federal" aria-hidden="true"></svg><b class="num" data-n="srcFederal">23</b><h3>federal and forecast feeds</h3><p>SAM.gov notices, state DOT lists and the forecasts agencies publish ahead of time.</p></div>
+      </div>
+      <p class="src-sum" data-reveal><b class="num" data-n="srcTotal">102</b> public sources. No paid data. <em>Read once a week, on Sunday night.</em></p>
+    </div>
+  </section>
 
-  <footer>Data are weekly snapshots of public agency feeds; every record links to its source notice.</footer>
+  <!-- 4. The filter: every record of the week as a dot, and what is left once the rest is set aside -->
+  <section class="filter" id="filter" aria-labelledby="fltTitle">
+    <div class="pin">
+      <div class="flt-head wrap">
+        <p class="eyebrow">The filter</p>
+        <h2 id="fltTitle">Most of it is not work you can <em>answer</em></h2>
+      </div>
+      <div class="flt-body wrap">
+        <div class="flt-canvas" aria-hidden="true">
+          <canvas id="fltDots"></canvas>
+          <div class="glab" id="glabA"></div>
+          <div class="glab" id="glabB"></div>
+        </div>
+        <div class="flt-side" aria-hidden="true">
+          <div class="side-a" id="fltA">
+            <div class="cnt"><b class="num" id="fltNum">4,147</b><span id="fltNumLabel">public records read this week</span></div>
+            <ul class="gone" id="fltGone"></ul>
+          </div>
+          <ul class="legend" id="fltLegend"><li><i style="background:#8676f0"></i>General engineering</li><li><i style="background:#e8973f"></i>Roads &amp; bridges</li><li><i style="background:#3d8bf0"></i>Drainage &amp; flood</li><li><i style="background:#17b3c2"></i>Water &amp; wastewater</li></ul>
+        </div>
+      </div>
+      <p class="flt-cap wrap" id="fltCap" aria-hidden="true">Each dot is one public record from this week’s reading.</p>
+    </div>
+    <!-- The same story as plain text: shown when motion is reduced or scripts are off, and always read by screen readers -->
+    <div class="flt-plain wrap" id="fltPlain">
+      <p class="plain-lead"><b class="num" data-n="read">4,147</b> public records read this week. <b class="num acc" data-n="board">131</b> left: consultant work you can still go after.</p>
+      <ul id="fltPlainList">
+        <li><b>2,012</b> TxDOT construction lettings: the design is usually already under contract.</li>
+        <li><b>969</b> local projects still in planning: no consultant is being hired yet.</li>
+        <li><b>319</b> EPA loan-list entries: funding, not solicitations.</li>
+        <li><b>266</b> past awards: already decided.</li>
+        <li><b>249</b> bids that are not consultant work: construction, maintenance, supplies, software.</li>
+        <li><b>178</b> deadlines that have already passed.</li>
+        <li><b>23</b> repeat postings, and forecasts dated in past months.</li>
+      </ul>
+      <p class="plain-foot">The core civil work comes first: <b data-n="openNow">54</b> open now and <b data-n="comingUp">37</b> coming up. The other <b data-n="other">40</b> (buildings, inspection, testing, program management) are one tap away.</p>
+    </div>
+  </section>
+
+  <!-- 5. The app, screen by screen. Wide screens: the phone stays in place while the text scrolls. Phones: each part carries its own screen. -->
+  <section class="tour" id="lists" aria-label="The app, screen by screen">
+    <div class="tour-in wrap">
+      <div class="stage" aria-hidden="true">
+        <div class="phone" id="stagePhone"><div class="sb"></div><div class="screen" id="stageScreen"></div></div>
+        <p class="shotnote">Screens captured Dec 6, 2026. They follow one real notice from the City of Houston.</p>
+      </div>
+      <div class="steps">
+
+        <article class="step" data-shot="now">
+          <p class="eyebrow">Open now</p>
+          <h2><span class="num" data-n="openNow">54</span> solicitations you can answer <em>today</em></h2>
+          <figure class="shot"><div class="phone"><div class="sb"></div><div class="screen"><img src="home/shots/now.webp" width="720" height="1403" loading="lazy" decoding="async" alt="Radar on a phone: the Open now list, with a strip of dots for the deadlines of the next 30 days and a card for each solicitation."></div></div></figure>
+          <ul class="calls">
+            <li data-hl="14,296,362,90">Every dot is a deadline in the next 30 days.</li>
+            <li data-hl="16,246,358,42" data-tone="hot"><span class="hot"><span data-n="week">10</span> are due this week.</span></li>
+            <li data-hl="14,563,362,128">Each card shows the days left, the client and the type of work.</li>
+          </ul>
+        </article>
+
+        <article class="step" data-shot="soon">
+          <p class="eyebrow">Coming up</p>
+          <h2><span class="num" data-n="comingUp">37</span> forecasts, before the request is <em>advertised</em></h2>
+          <figure class="shot"><div class="phone"><div class="sb"></div><div class="screen"><img src="home/shots/soon.webp" width="720" height="1403" loading="lazy" decoding="async" alt="The Coming up list: a bar for each month, then the forecasts, Texas first."></div></div></figure>
+          <ul class="calls">
+            <li data-hl="14,317,362,112">When each one is expected, month by month.</li>
+            <li data-hl="16,246,358,63">A head start to talk to the client and line up a team.</li>
+            <li data-hl="14,589,362,26">Texas first. The other states follow.</li>
+          </ul>
+        </article>
+
+        <article class="step" data-shot="sheet">
+          <p class="eyebrow">One opportunity</p>
+          <h2>Tap one, and <em>decide</em></h2>
+          <figure class="shot"><div class="phone"><div class="sb"></div><div class="screen"><img src="home/shots/sheet.webp" width="720" height="1403" loading="lazy" decoding="async" alt="The detail screen of one notice: 4 days left, Open the notice, Add to calendar, then Save, Pursue or Pass, and a place for the next step and notes."></div></div></figure>
+          <ul class="calls">
+            <li data-hl="18,170,354,75">The deadline, counted in days.</li>
+            <li data-hl="18,259,354,44">Open the notice. Add it to your calendar.</li>
+            <li data-hl="18,315,354,44">Save it, pursue it, or pass.</li>
+            <li data-hl="18,373,354,200">Your next step and notes stay with it.</li>
+            <li data-hl="18,585,354,142">Why it is on the list, in plain words.</li>
+          </ul>
+        </article>
+
+        <article class="step" data-shot="gng" data-y0="760">
+          <p class="eyebrow">Go / no-go check</p>
+          <h2>Reasons <em>for</em> and <em>against</em></h2>
+          <figure class="shot"><div class="phone"><div class="sb"></div><div class="screen"><img src="home/shots/gng.webp" width="720" height="1403" loading="lazy" decoding="async" alt="The go / no-go check of the same notice: Worth a look, with the reasons for and against listed."></div></div></figure>
+          <ul class="calls marks">
+            <li class="ag" data-hl="46,897,298,20" data-tone="hot"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span><span class="vh">Against: </span>Only 4 days to respond.</span></li>
+            <li class="for" data-hl="46,923,298,20" data-tone="ok"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><span class="vh">For: </span>Core civil work: drainage and flood.</span></li>
+            <li class="for" data-hl="46,976,298,81" data-tone="ok"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><span class="vh">For: </span>An open field: this client spread 4 awards across 4 firms since 2024.</span></li>
+            <li class="neu" data-hl="46,950,298,20" data-tone="dim"><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/></svg></i><span>Fee not stated.</span></li>
+            <li class="verdict" data-hl="46,813,298,72" data-tone="warm"><span class="vpill">Worth a look</span><span class="vsum">2 for, 1 against</span></li>
+          </ul>
+          <p class="foot">Built from the listing and the award records. A checklist, not a prediction.</p>
+        </article>
+
+        <article class="step" data-shot="intel" data-y0="905" id="intel">
+          <p class="eyebrow">Intel room</p>
+          <h2>Who is in this <em>race</em>?</h2>
+          <figure class="shot"><div class="phone"><div class="sb"></div><div class="screen"><img src="home/shots/intel.webp" width="720" height="1403" loading="lazy" decoding="async" alt="The Intel room of the same notice: who wins at the City of Houston, with each firm and its awards."></div></div></figure>
+          <ul class="calls answers">
+            <li data-hl="31,951,328,35"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-7M22 20H2"/></svg><div><b>Who wins at this client</b><span>22 firms with awards at the City of Houston</span></div></li>
+            <li data-shot="field" data-y0="2300" data-hl="31,2328,328,35"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg><div><b>Likely competitors</b><span>firms that went after similar work, most wins first</span></div></li>
+            <li data-shot="field" data-y0="2300" data-hl="31,2780,328,35"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="3"/><circle cx="18" cy="7" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.6 8.6l2 6.7M15.4 8.6l-2 6.7M9 7h6"/></svg><div><b>Teaming partners</b><span>subs that keep landing on winning teams</span></div></li>
+            <li data-shot="reach" data-y0="3210" data-hl="31,3690,328,175"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg><div><b>Who to reach</b><span>the buyer named in the notice, and a contact search for each firm</span></div></li>
+          </ul>
+          <div class="evid">
+            <p>Answered from <b class="num" data-n="intelTotal">6,073</b> public award records, read again every week.</p>
+            <dl>
+              <div><dt class="num" data-n="intelCouncils">4,157</dt><dd><i data-bar="intelCouncils"></i>approvals by councils and boards</dd></div>
+              <div><dt class="num" data-n="intelFederal">1,052</dt><dd><i data-bar="intelFederal"></i>federal architect-engineer awards</dd></div>
+              <div><dt class="num" data-n="intelState">584</dt><dd><i data-bar="intelState"></i>state selections and awards</dd></div>
+              <div><dt class="num" data-n="intelTxdot">280</dt><dd><i data-bar="intelTxdot"></i>TxDOT selection results, with every firm that submitted</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="step" data-shot="mine">
+          <p class="eyebrow">My pursuits</p>
+          <h2>Your <em>short list</em></h2>
+          <figure class="shot"><div class="phone"><div class="sb"></div><div class="screen"><img src="home/shots/mine.webp" width="720" height="1403" loading="lazy" decoding="async" alt="My pursuits: how many you are pursuing, considering and have passed, the next deadline, and a card for each one."></div></div></figure>
+          <ul class="calls">
+            <li data-hl="14,136,362,130">What you are pursuing, and the next deadline.</li>
+            <li data-hl="14,309,362,133">Your decision, next step and notes on each one.</li>
+            <li data-shot="letter" data-y0="40" data-hl="14,303,362,390">And a first draft of the qualifications letter, built from the notice, your firm profile and your past projects.</li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. The rest, in tiles -->
+  <section class="chapter rest" id="rest" aria-labelledby="restTitle">
+    <div class="wrap">
+      <p class="eyebrow">The rest of the job</p>
+      <h2 id="restTitle">On your computer or your phone. <em>Day or night.</em></h2>
+      <div class="bento">
+        <figure class="tile wide" data-reveal>
+          <div class="desk"><div class="bar"></div><img src="home/shots/desk.webp" width="1600" height="949" loading="lazy" decoding="async" alt="Radar on a computer: the Open now list as a table that sorts by due date, client, place, type of work and money."></div>
+          <div class="phone day"><div class="screen"><img src="home/shots/day.webp" width="600" height="1169" loading="lazy" decoding="async" alt="Radar on a phone in the Day look."></div></div>
+        </figure>
+        <div class="tile" data-reveal><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="15.5" cy="15.5" r="1.6"/></svg><h3>Deadlines in your calendar</h3><p>One tap adds the due date to your calendar, with a reminder three days before.</p></div>
+        <div class="tile" data-reveal><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></svg><h3>Your list as a spreadsheet</h3><p>Export your pursuits with their deadlines, decisions, next steps and notes.</p></div>
+        <div class="tile" data-reveal><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="12" height="9" rx="1.5"/><path d="M1 17h15"/><rect x="17" y="8" width="5.5" height="10" rx="1.3"/></svg><h3>No account, no password</h3><p>Your list is saved on your device. Sync it between phone and computer if you want to.</p></div>
+        <div class="tile half" data-reveal><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11M7.5 10l4.5 4.5 4.5-4.5M4 17v3h16v-3"/></svg><h3>Works without a connection</h3><p>Install it like an app. The lists from your last visit stay on your phone, and a backup of your pursuits is one tap.</p></div>
+        <div class="tile half" data-reveal><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg><h3>Every listing links to its source</h3><p>Dates and dollar figures are shown as each source states them. An estimated fee is always labeled as an estimate.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. The weekly rhythm -->
+  <section class="chapter monday" id="monday" aria-labelledby="monTitle">
+    <div class="wrap">
+      <p class="eyebrow">The weekly rhythm</p>
+      <h2 id="monTitle">Fresh every <em>Monday</em></h2>
+      <div class="weekline" data-reveal aria-hidden="true">
+        <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span class="big sun">Sunday</span><span class="big mon">Monday</span>
+        <i class="head"></i>
+      </div>
+      <div class="rhythm">
+        <p class="quiet" data-reveal>One reading a week.<br>No daily noise.</p>
+        <div class="beat sun" data-reveal><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2" opacity=".35"/><circle cx="16" cy="16" r="8.5" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/><path class="hand" d="M16 16 L27 9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="16" r="2.6" fill="currentColor"/></svg><h3>Sunday night</h3><p>Radar reads every source again.</p></div>
+        <div class="beat mon" data-reveal><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg><h3>Monday morning</h3><p>Fresh lists, and one email with what is new.</p></div>
+      </div>
+      <p class="honest" data-reveal>If a source stops answering, Radar says so. <span id="srcNote">This week, 4 sites do not let Radar read them (CivCast, City of Plano, Tarrant County, City of El Paso) and 2 did not answer (City of New York, DHS).</span></p>
+    </div>
+  </section>
+
+  <!-- 8. Closing -->
+  <section class="close" aria-labelledby="closeTitle">
+    <div class="wrap">
+      <div class="lockup" id="closeTitle" role="heading" aria-level="2" aria-label="Radar"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2" opacity=".35"/><circle cx="16" cy="16" r="8.5" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/><path d="M16 16 L27 9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="16" r="2.6" fill="currentColor"/></svg><span>Radar</span></div>
+      <p class="tag">Engineering pursuits worth your time.</p>
+      <p class="cta"><a class="btn big" href="radar/">Open Radar</a></p>
+      <dl class="status" aria-label="Data status">
+        <div><dt>Texas</dt><dd id="stTX">Checking data…</dd></div>
+        <div><dt>Other states</dt><dd id="stUS">Checking data…</dd></div>
+      </dl>
+    </div>
+  </section>
 </main>
-<script src="shared/storage.js" onerror="RadarLoadError(this.src||this.href)"></script>
-<script src="shared/theme.js" onerror="RadarLoadError(this.src||this.href)"></script>
+
+<footer class="fine">
+  <div class="wrap">
+    <p>Data are weekly snapshots of public agency feeds; every record links to its source notice. Nothing is paid for and nothing is guessed.</p>
+    <p>The numbers on this page are counted from the same lists the app shows. The app screens are captures of Dec 6, 2026.</p>
+  </div>
+</footer>
+
 <script src="shared/format.js" onerror="RadarLoadError(this.src||this.href)"></script>
-<script>if (window.RadarTheme) RadarTheme.bind(document, window.localStorage);</script>
+<script src="home/stats.js" onerror="RadarLoadError(this.src||this.href)"></script>
+<script src="home/home.js" onerror="RadarLoadError(this.src||this.href)"></script>
 <script>
 (function () {
-  // Live status on each card, read from the small source-status file each refresh writes
+  // Live status of the two data sets, read from the small source-status file each refresh writes.
+  // The data is read once a week, so it is only called old when a weekly reading was missed (10 days, as in the app).
   function status(id, url) {
     var el = document.getElementById(id);
     fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (s) {
-      var f = window.RadarFormat ? RadarFormat.freshness(s.generatedAt, Date.now(), 36) : { stale: false, text: '' };
+      var f = window.RadarFormat ? RadarFormat.freshness(s.generatedAt, Date.now(), 240) : { stale: false, text: '' };
       var list = s.sources || [], ok = list.filter(function (x) { return x.health === 'fresh'; }).length;
       var used = list.filter(function (x) { return x.health !== 'disabled' && x.health !== 'blocked by site'; }).length;
-      el.innerHTML = '<span class="' + (f.stale ? 'bad' : 'ok') + '"><i class="dot"></i>' + (f.stale ? 'Data is ' + f.text.replace(' ago', ' old') : 'Updated ' + f.text) + '</span><span>' + ok + ' of ' + used + ' sources healthy</span>';
+      el.innerHTML = '<span class="' + (f.stale ? 'bad' : 'ok') + '"><i class="dot"></i>' + (f.stale ? 'Data is ' + f.text.replace(' ago', ' old') : 'Updated ' + f.text) + '</span><span>' + ok + ' of ' + used + ' sources answered</span>';
     }).catch(function () { el.innerHTML = '<span>Status unavailable offline</span>'; });
   }
   status('stUS', 'national/data/source-status.json');
