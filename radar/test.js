@@ -120,6 +120,14 @@ const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   .forEach((k) => assert.ok(html.includes(k), 'radar/index.html has ' + k));
 const home = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 assert.ok(home.includes('href="radar/"') && !home.includes('href="national/"') && !home.includes('href="texas/"'), 'home: one Radar, no old apps');
+// ---- the Home button: a real link to the home page. In the installed app the home page forwards to Radar unless asked for by
+// name (?home), the home page stays inside the installed app's window, and its saved copy is there with no connection.
+const appJs = fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8');
+assert.ok(/<a class="iconbtn line" id="btnHome" href="\.\.\/" aria-label="Home page"/.test(html), 'radar/index.html: the Home button is a link to the home page');
+assert.ok(/\[\?&\]home\\b/.test(home) && appJs.includes("homeBtn.setAttribute('href', '../?home')"), 'installed app: the home page forwards to Radar unless the Home button asks for it');
+assert.ok(appJs.includes("navigator.serviceWorker.register('../sw.js')"), 'the app asks the home page\'s worker to save the home page');
+const man = j('radar/manifest.webmanifest');
+assert.ok(man.scope === '../' && man.start_url === './index.html', 'an app installed from Radar keeps the home page inside its own window, and still starts in Radar');
 // the old addresses forward to Radar and their service workers remove themselves
 for (const a of ['national', 'texas']) {
   assert.ok(/location\.replace\('\.\.\/radar\/'/.test(fs.readFileSync(path.join(ROOT, a, 'index.html'), 'utf8')), a + ' forwards to Radar');

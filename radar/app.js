@@ -499,6 +499,20 @@
   if (window.matchMedia) { var mq = window.matchMedia('(min-width: 900px)'); var onMq = function () { render(); }; if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq); }
   var qT; $('q').addEventListener('input', function () { clearTimeout(qT); qT = setTimeout(function () { S.q = $('q').value.trim(); render(); }, 150); });
   $('btnSettings').addEventListener('click', function () { openSettings(); });
+  // Home: back to the site's front page. In the installed app that page sends you straight back to Radar unless its address says
+  // ?home, so the button says it. With no connection the front page opens from the copy saved on this device (see the end of
+  // this file); when this device has no copy yet, stay here and say why instead of landing on a browser error with no way back.
+  var homeBtn = $('btnHome');
+  if ((window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true) homeBtn.setAttribute('href', '../?home');
+  homeBtn.addEventListener('click', function (e) {
+    if (navigator.onLine !== false) return;
+    e.preventDefault();
+    var go = function () { location.href = homeBtn.href; }, home = new URL('../', location.href).href;
+    // saved = the home page's worker is in charge of that page, and it holds a copy of it
+    var saved = !window.caches || !navigator.serviceWorker ? Promise.resolve(false)
+      : Promise.all([navigator.serviceWorker.getRegistration(home), window.caches.match(home + 'index.html')]).then(function (x) { return !!(x[0] && x[0].active && x[1]); });
+    saved.then(function (yes) { if (yes) go(); else toast('You are offline, and the home page is not saved on this device yet.'); }, go);
+  });
   $('btnFirm').addEventListener('click', function () { if (TOOLS) TOOLS.openFirm(); });
   $('btnCsv').addEventListener('click', function () {
     var ids = W.ids(); if (!ids.length) { toast('Nothing saved yet.'); return; }
@@ -693,6 +707,10 @@
   try { quick = quickStart(); } catch (e) { quick = false; S.board = null; S.items = {}; }
   render();
   if (quick) openFromLink();
-  loadToday();
-  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(function () {});
+  var workers = 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost');
+  // The home page's own worker saves that page on this device, so the Home button (and the installed app, which starts on the home
+  // page) works with no connection. It is asked for after today's downloads, so it never competes with them on a slow connection.
+  var homeWorker = function () { if (workers) navigator.serviceWorker.register('../sw.js').catch(function () {}); };
+  loadToday().then(homeWorker, homeWorker);
+  if (workers) navigator.serviceWorker.register('sw.js').catch(function () {});
 })();

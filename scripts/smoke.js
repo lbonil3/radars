@@ -9,13 +9,17 @@ const ROOT = path.join(__dirname, '..');
 let chromium; try { ({ chromium } = require('playwright')); } catch (e) { console.log('smoke: playwright not installed, skipped'); process.exit(0); }
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.pdf': 'application/pdf' };
-// net.fail / net.hang: a pattern of paths the server answers with an error, or never answers (a dead connection), until told otherwise
-const net = { fail: null, hang: null, held: [] };
-function netOk() { net.fail = null; net.hang = null; net.held.splice(0).forEach((r) => r.destroy()); }
+// net.fail / net.hang: a pattern of paths the server answers with an error, or never answers (a dead connection), until told otherwise.
+// net.down: the server hangs up on every request (no connection at all). The browser's own offline mode does not reach the requests
+// a service worker makes in every Playwright version, and a worker treats an error answer and no answer differently, so the
+// no-connection checks use both.
+const net = { fail: null, hang: null, down: false, held: [] };
+function netOk() { net.fail = null; net.hang = null; net.down = false; net.held.splice(0).forEach((r) => r.destroy()); }
 function serve() {
   return new Promise((res) => {
     const s = http.createServer((q, r) => {
       let p = decodeURIComponent(new URL(q.url, 'http://x').pathname); if (p.endsWith('/')) p += 'index.html';
+      if (net.down) { q.socket.destroy(); return; }
       if (net.hang && net.hang.test(p)) { net.held.push(r); return; }
       if (net.fail && net.fail.test(p)) { r.writeHead(503); r.end(); return; }
       const f = path.join(ROOT, p); if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end(); return; }
@@ -145,7 +149,71 @@ function serve() {
         must(!errs.length, errs.join(' | ')); await ctx.close();
       }
     });
+    await check('radar: the Home button opens the home page, and Open Radar comes back', async () => {
+      const { p, ctx, errs } = await page('/radar/', w, theme);
+      const b = await p.evaluate(() => { const r = (id) => document.getElementById(id).getBoundingClientRect(), h = r('btnHome'), s = r('btnSettings'); return { w: h.width, h: h.height, left: h.left, right: h.right, top: h.top, sLeft: s.left, vw: window.innerWidth, name: document.getElementById('btnHome').getAttribute('aria-label') }; });
+      must(b.w >= 44 && b.h >= 44 && b.left > 0 && b.right <= b.sLeft && b.top >= 0 && b.top < 80, 'the Home button is not a full-size button beside Settings: ' + JSON.stringify(b));
+      must(b.name === 'Home page' && await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'the Home button has no name, or the header is too wide');
+      await p.click('#btnHome'); await p.waitForSelector('.hero h1');
+      must(new URL(p.url()).pathname === '/' && await p.isVisible('.hero h1'), 'Home did not open the home page: ' + p.url());
+      await p.click('.nav a.pill'); await p.waitForSelector('[data-open]');
+      must(/\/radar\/$/.test(new URL(p.url()).pathname), 'Open Radar did not come back to the app: ' + p.url());
+      must(!errs.length, errs.join(' | ')); await ctx.close();
+    });
   }
+  // The installed app. Its home page sends you straight to Radar, so the Home button has to ask for the home page by name (?home),
+  // or it would bounce back at once. And with no connection the button must never end on a browser error page with no way back.
+  console.log('the Home button in the installed app, and with no connection');
+  await check('installed app: Home stays on the home page, a plain start still opens Radar', async () => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    await ctx.addInitScript(() => { try { Object.defineProperty(Navigator.prototype, 'standalone', { get: () => true, configurable: true }); } catch (e) { /* */ } });   // what an iPhone reports inside an installed app
+    await ctx.route('https://**', (r) => r.abort());
+    const p = await ctx.newPage(), errs = watch(p);
+    await p.goto(base + '/'); await p.waitForSelector('[data-open]');
+    must(/\/radar\/$/.test(new URL(p.url()).pathname), 'the installed app did not open straight into Radar: ' + p.url());
+    must(/\/\?home$/.test(await p.evaluate(() => document.getElementById('btnHome').href)), 'in the installed app the Home button must ask for ?home');
+    await p.click('#btnHome'); await p.waitForSelector('.hero h1'); await p.waitForTimeout(800);
+    must(new URL(p.url()).pathname === '/' && await p.isVisible('.hero h1'), 'the home page bounced back to Radar: ' + p.url());
+    await p.click('.hero a.btn[href="radar/"]'); await p.waitForSelector('[data-open]');
+    must(/\/radar\/$/.test(new URL(p.url()).pathname), 'Open Radar did not come back to the app: ' + p.url());
+    must(!errs.length, errs.join(' | ')); await ctx.close();
+  });
+  await check('no connection: Home opens the saved home page, even if this device never opened it before', async () => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    await ctx.route('https://**', (r) => r.abort());
+    const p = await ctx.newPage(), errs = watch(p);
+    await p.goto(base + '/radar/'); await p.waitForSelector('[data-open]');
+    // the app asks the home page's worker to save that page: wait until it has, and until that worker is in charge of the home page
+    await p.evaluate(async () => {
+      for (let i = 0; i < 150; i++) {
+        const r = await navigator.serviceWorker.getRegistration('../');
+        if (r && r.active && r.active.state === 'activated' && await caches.match(new URL('../index.html', location.href).href)) return;
+        await new Promise((res) => setTimeout(res, 100));
+      }
+      throw new Error('the app did not get the home page saved');
+    });
+    net.down = true; await ctx.setOffline(true);
+    await p.click('#btnHome'); await p.waitForSelector('.hero h1', { timeout: 8000 });
+    must(new URL(p.url()).pathname === '/' && await p.isVisible('.hero h1') && await p.isVisible('.nav a.pill'), 'the saved home page did not open: ' + p.url());
+    must(await p.evaluate(() => document.fonts.ready.then(() => getComputedStyle(document.querySelector('.nav')).position === 'fixed' && document.fonts.check('500 40px Newsreader'))), 'the saved home page came without its style or its font');
+    await p.click('.nav a.pill'); await p.waitForSelector('[data-open]', { timeout: 20000 });
+    must(/\/radar\/$/.test(new URL(p.url()).pathname), 'Open Radar did not come back to the app with no connection: ' + p.url());
+    netOk(); await ctx.setOffline(false);
+    must(!errs.length, errs.join(' | ')); await ctx.close();
+  });
+  await check('no connection and no saved home page: the app says so and stays open', async () => {
+    netOk();
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+    await ctx.route('https://**', (r) => r.abort());
+    const p = await ctx.newPage(), errs = watch(p);
+    await p.goto(base + '/radar/'); await p.waitForSelector('[data-open]');
+    await ctx.setOffline(true);
+    await p.click('#btnHome'); await p.waitForSelector('#toast:not([hidden])', { timeout: 3000 });
+    must(/offline/i.test(await p.textContent('#toast')) && /\/radar\/$/.test(new URL(p.url()).pathname) && await p.locator('[data-open]').count() > 0, 'the app did not stay open with a plain message: ' + p.url());
+    await ctx.setOffline(false);
+    must(!errs.length, errs.join(' | ')); await ctx.close();
+  });
+  netOk();
   // Reduced motion, and a week with no numbers file: nothing is pinned or hidden, and the filter is told as a plain list.
   console.log('home page without motion, and without its numbers');
   for (const [name, opts, block] of [['reduced motion', { reducedMotion: 'reduce' }, null], ['numbers file missing', {}, /\/home\/stats\.json$/]]) {
