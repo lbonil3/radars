@@ -236,6 +236,29 @@ assert.ok(/DTSTART;VALUE=DATE:20261204/.test(cal) && /TRIGGER:-P3D/.test(cal) &&
   assert.ok(/as TxDOT states it/.test(money('t:pcl:1').long));
 }
 
+// ---- North Texas agencies on BidNet, and stormwater under its other names
+{
+  const sol = (o) => Object.assign({ kind: 'solicitation', svc: true, rel: 'none', eng: [] }, o);
+  const names = [{ id: 'bidnet-mesquite', name: 'City of Mesquite open solicitations (BidNet Direct public titles)' }, { id: 'bidnet-tpg', name: 'Texas Purchasing Group open solicitations (BidNet Direct public board)' }];
+  const nt = [
+    // the statewide board lists the bid without its buyer; the city's own BidNet page names it. One card, the city named, its page first.
+    sol({ id: 'bidnet:444300000001', src: 'bidnet-tpg', title: 'RFQ Stormwater Master Plan Update', agency: 'Texas Purchasing Group', solType: 'Request for qualifications', date: '2027-01-12', url: 'https://www.bidnetdirect.com/public/supplier/solicitations/statewide/444300000001/abstract' }),
+    sol({ id: 'bidnet:0000431111', src: 'bidnet-mesquite', title: 'RFQ Stormwater Master Plan Update', agency: 'City of Mesquite', county: 'Dallas', solType: 'Request for qualifications', date: '2027-01-12', url: 'https://www.bidnetdirect.com/texas/cityofmesquite/solicitations/RFQ-Stormwater-Master-Plan-Update/0000431111' }),
+    sol({ id: 'bidnet:0000431112', src: 'bidnet-mesquite', title: 'RFQ Storm Sewer Condition Assessment', agency: 'City of Mesquite', solType: 'Request for qualifications', date: '2027-01-20', url: 'https://www.bidnetdirect.com/texas/cityofmesquite/solicitations/x/0000431112' }),
+    sol({ id: 'bidnet:0000431113', src: 'bidnet-mesquite', title: 'RFQ MS4 Permit Compliance Support', agency: 'City of Mesquite', solType: 'Request for qualifications', date: '2027-01-21', url: 'https://www.bidnetdirect.com/texas/cityofmesquite/solicitations/x/0000431113' })
+  ];
+  const nb = P.board(M.build([], nt, '2026-12-08', names), '2026-12-08');
+  assert.strictEqual(nb.now.length, 3);
+  const plan = nb.now.find((it) => /Master Plan/.test(it.title));
+  assert.strictEqual(plan.copies, 2); assert.strictEqual(plan.agency, 'City of Mesquite'); assert.strictEqual(plan.clientUnknown, false);
+  assert.strictEqual(plan.id, 't:bidnet:0000431111', 'the page that names the city leads');
+  assert.ok(/cityofmesquite/.test(plan.links[0].url) && plan.links.length === 2);
+  // "storm sewer" and the stormwater permit (MS4) are drainage work, not water and wastewater or general engineering
+  assert.deepStrictEqual(nb.now.map((it) => it.type), ['drain', 'drain', 'drain']);
+  assert.strictEqual(P.typeOf({ title: 'Sanitary Sewer Evaluation Survey' }).id, 'water', 'a sanitary sewer is still water and wastewater');
+  assert.strictEqual(P.typeOf({ title: 'SWPPP Inspections for Capital Projects' }).id, 'cei', 'inspection work stays inspection');
+}
+
 const comb = NRC.merge(JSON.parse(fs.readFileSync(path.join(ROOT, 'national/data/pse.json'))), JSON.parse(fs.readFileSync(path.join(ROOT, 'national/data/national.json'))), JSON.parse(fs.readFileSync(path.join(ROOT, 'national/data/roadway.json'))));
 const txd = JSON.parse(fs.readFileSync(path.join(ROOT, 'texas/data/opportunities.json')));
 const real = P.board(M.build(comb.records, txd.records, TODAY, txd.sources), TODAY);

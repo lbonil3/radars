@@ -434,10 +434,9 @@ const SOURCES = [
       }
       return { fetched: total || listed, recs, note: 'Open solicitations on Beacon Bid for the City of Houston: ' + (total || listed) + ' listed, ' + recs.length + ' are A/E consultant work. Contacts are not requested. A verification page stops this source.' };
     } },
-  { id: 'bidnet-travis', name: 'Travis County open solicitations (BidNet Direct public titles)', agency: 'Travis County', type: 'Snapshot (HTML of the public board; no login)', page: 'https://www.bidnetdirect.com/texas/traviscounty',
-    run: () => bidnetBoard('https://www.bidnetdirect.com/texas/traviscounty', 'Travis County', 'bidnet-travis') },
-  { id: 'bidnet-dallas', name: 'Dallas County open solicitations (BidNet Direct public titles)', agency: 'Dallas County', type: 'Snapshot (HTML of the public board; no login)', page: 'https://www.bidnetdirect.com/texas/dallas-county',
-    run: () => bidnetBoard('https://www.bidnetdirect.com/texas/dallas-county', 'Dallas County', 'bidnet-dallas') },
+  // One page per agency on BidNet Direct, with the agency named (the statewide board below hides it). The list is in texas/model.js.
+  ...M.BIDNET_AGENCIES.map((a) => ({ id: 'bidnet-' + a.id, name: a.agency + ' open solicitations (BidNet Direct public titles)', agency: a.agency, type: 'Snapshot (HTML of the public board; no login)', page: 'https://www.bidnetdirect.com/texas/' + a.slug,
+    run: () => bidnetBoard('https://www.bidnetdirect.com/texas/' + a.slug, a.agency, 'bidnet-' + a.id) })),
   { id: 'bidnet-tpg', name: 'Texas Purchasing Group open solicitations (BidNet Direct public board)', agency: 'Texas Purchasing Group', type: 'Snapshot (HTML of the public open-bids pages; no login)', page: 'https://www.bidnetdirect.com/texas/solicitations/open-bids',
     run: () => bidnetBoard('https://www.bidnetdirect.com/texas/solicitations/open-bids', 'Texas Purchasing Group', 'bidnet-tpg') },
   { id: 'civcast', name: 'CivCast public project listings (Texas agencies; A/E consultant rows only)', agency: 'CivCast', type: 'Snapshot (public project board; no login). robots.txt allows the host. A human-verification page stops this source.', page: 'https://app.civcast.com/',
@@ -454,12 +453,9 @@ const SOURCES = [
     run: () => openGovBoard('pearlandtx', 'City of Pearland', 'opengov-pearland', 'Brazoria') },
   { id: 'opengov-trwd', name: 'Tarrant Regional Water District solicitations (OpenGov Procurement public list; A/E consultant rows only)', agency: 'Tarrant Regional Water District', type: 'Snapshot (JSON the public portal script posts; no login). Open, pending, and evaluation only.', page: 'https://procurement.opengov.com/portal/trwd',
     run: () => openGovBoard('trwd', 'Tarrant Regional Water District', 'opengov-trwd', 'Tarrant') },
-  { id: 'ionwave-plano', name: 'City of Plano current bids (IonWave). robots.txt disallows every crawler, so the bid list is not read.', agency: 'City of Plano', type: 'Not fetched (robots.txt Disallow: /)', page: 'https://planotx.ionwave.net/',
-    run: () => ionwaveBoard('https://planotx.ionwave.net', 'City of Plano') },
-  { id: 'ionwave-tarrant', name: 'Tarrant County current bids (IonWave). robots.txt disallows every crawler, so the bid list is not read.', agency: 'Tarrant County', type: 'Not fetched (robots.txt Disallow: /)', page: 'https://tarrantcountytx.ionwave.net/',
-    run: () => ionwaveBoard('https://tarrantcountytx.ionwave.net', 'Tarrant County') },
-  { id: 'ionwave-elpaso', name: 'City of El Paso current bids (IonWave). robots.txt disallows every crawler, so the bid list is not read.', agency: 'City of El Paso', type: 'Not fetched (robots.txt Disallow: /)', page: 'https://elpasotexas.ionwave.net/',
-    run: () => ionwaveBoard('https://elpasotexas.ionwave.net', 'City of El Paso') }
+  // City bid sites on IonWave: only robots.txt is read, and it asks every automated reader to stay out. The list is in texas/model.js.
+  ...M.IONWAVE_SITES.map((w) => ({ id: 'ionwave-' + w.id, name: w.agency + ' current bids (IonWave). robots.txt disallows every crawler, so the bid list is not read.', agency: w.agency, type: 'Not fetched (robots.txt Disallow: /)', page: w.origin + '/',
+    run: () => ionwaveBoard(w.origin, w.agency) }))
 ].concat(M.BONFIRE_PORTALS.map((p) => ({ id: 'bonfire-' + p.sub, name: p.agency + ' open solicitations (Bonfire portal ' + p.sub + '.bonfirehub.com, the portal\'s own public JSON list)', agency: p.agency, type: 'Snapshot (undocumented public JSON the portal page itself loads; robots.txt allows; no login)', page: 'https://' + p.sub + '.bonfirehub.com/portal/?tab=openOpportunities',
   run: async () => {
     const got = await bonfireList(p.sub), list = got.list;

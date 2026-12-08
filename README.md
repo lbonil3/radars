@@ -77,6 +77,12 @@ Forecasts in Texas come from three lists: TxDOT's projected contracts, the TPWD 
 documented and could not be read while its reader was written, so the reader tries two ways and its note in
 `texas/data/source-status.json` says which one answered, or what came back when neither did.
 
+North Texas: besides the Bonfire and OpenGov portals, agencies that post on BidNet Direct are read from their own page there
+(`BIDNET_AGENCIES` in `texas/model.js`: Mesquite, Rowlett, NCTCOG, Richardson, Coppell, Rockwall County), which names the
+agency; the statewide BidNet board does not. City bid sites on IonWave (`IONWAVE_SITES`: Plano, Tarrant County, Allen,
+Lancaster, Little Elm) disallow every crawler, so only their robots.txt is read and the app lists them as not read. Stormwater
+work is matched under the names agencies use (stormwater, storm water, storm sewer, storm drain, MS4, watershed, detention basin).
+
 ## Tests
 
     node test.js            # radar, shared, national and texas data tests, home page numbers, digest/alerts, path / PWA / workflow checks
