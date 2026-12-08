@@ -19,7 +19,7 @@ assert.ok(rd('index.html').includes('viewBox="0 0 ' + L.LOGO_W + ' 120"'), 'inde
 // the PNG icons exist at the sizes the script draws them
 for (const [png, , px] of L.PNGS) { const b = fs.readFileSync(path.join(ROOT, png)); assert.deepStrictEqual([b.readUInt32BE(16), b.readUInt32BE(20)], [px, px], png + ' size'); }
 // the name: no page a person sees still says plain "Radar" where the product is meant
-for (const f of ['index.html', 'radar/index.html', 'manifest.webmanifest', 'radar/manifest.webmanifest', 'national/index.html', 'texas/index.html']) {
+for (const f of ['index.html', 'radar/index.html', 'manifest.webmanifest', 'radar/manifest.webmanifest', 'national/index.html', 'texas/index.html', 'demo/index.html']) {
   const text = rd(f).replace(/<script[\s\S]*?<\/script>/g, '').replace(/Radar(LoadError|Format|HomeStats)\(?/g, '').replace(/<symbol[\s\S]*?<\/symbol>/g, '');
   const stray = text.match(/(?<![A-Za-z])Radars?(?![A-Za-z])/);
   assert.ok(!stray, f + ' still says "' + (stray && stray[0]) + '" near: ' + (stray ? text.slice(Math.max(0, stray.index - 60), stray.index + 40).replace(/\s+/g, ' ') : ''));

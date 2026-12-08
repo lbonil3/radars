@@ -13,11 +13,12 @@ The live pages intentionally carry no links to this repository; data-source cita
 |---|---|
 | [`radar/`](radar/) | The app: Open now, Coming up, My pursuits. |
 | [`home/`](home/) | The home page (`index.html` at the root): its styles, scroll scenes, fonts (SIL OFL, licenses beside them), the app pictures in `home/shots/`, and `stats.json`, this week's counts. |
+| [`demo/`](demo/) | The demo page: one five-minute video (`bonradar-demo.mp4`, 1280x720, 16 MB) that follows one notice through the app in nine steps, with its preview picture. The home page's worker does not save this folder, so the video always comes from the network. |
 | [`national/`](national/) | Nationwide feed logic and data: `model.js` rules, `pse.js`, `roadway.js`, `srf.js`, `advance.js`, `cost.js`, `v2.js`/`v4.js` helpers, `combined.js` (merges the three snapshot files), `us-geo.js` map outlines, `data/*.json`. |
 | [`texas/`](texas/) | Texas feed logic and data: `model.js` (normalizers, consultant rule, A/E status), `texas-geo.js` county outlines used by the build, `data/opportunities.json`. |
 | [`shared/`](shared/) | Design tokens (`design.css`), briefing, format helpers, fit score, gist sync, who-wins, capture-file model, theme, storage, PWA cache lists. |
 | [`scripts/`](scripts/) | Data builds, failure alerts, weekly digest, checks, browser smoke test, and `make-logo.js`, which draws the logo. |
-| [`icons/`](icons/) | The logo and the app icons. All of them, and the logo markup inside the two pages, are written by `node scripts/make-logo.js` (`--png` redraws the PNG icons); `scripts/check-logo.js` fails when a page or a file is out of step with it. |
+| [`icons/`](icons/) | The logo and the app icons. All of them, and the logo markup inside the pages, are written by `node scripts/make-logo.js` (`--png` redraws the PNG icons); `scripts/check-logo.js` fails when a page or a file is out of step with it. |
 
 `national/index.html` and `texas/index.html` are only forwarding pages to `radar/` (the two old apps were merged into
 BonRadar on 2026-12-03), and their `sw.js` files remove the old service workers. Stars from the old apps are copied into
