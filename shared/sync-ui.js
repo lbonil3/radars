@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var SY = window.RadarSync;
-  var TOKEN_URL = 'https://github.com/settings/tokens/new?scopes=gist&description=Radars%20watchlist%20sync';
+  var TOKEN_URL = 'https://github.com/settings/tokens/new?scopes=gist&description=BonRadar%20watchlist%20sync';
   function ago(iso) { if (!iso) return 'not yet'; var m = Math.round((Date.now() - Date.parse(iso)) / 60000); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : Math.round(m / 60) + ' h ago'; }
   function row(st) {
     if (!st.on) return '<div><b>Sync across devices</b> <span class="hint">Off. Your watchlist and notes stay on this device only.</span></div><button type="button" class="btn small" data-sync="setup">Set up</button>';

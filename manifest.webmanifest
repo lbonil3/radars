@@ -1,7 +1,7 @@
 {
- "name": "Radars",
- "short_name": "Radars",
- "description": "National Radar and Texas Opportunity: consultant pursuit radars from public procurement feeds.",
+ "name": "BonRadar",
+ "short_name": "BonRadar",
+ "description": "Consultant engineering opportunities, nationwide and Texas, in one list.",
  "id": "./",
  "start_url": "./",
  "scope": "./",

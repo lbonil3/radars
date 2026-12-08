@@ -78,8 +78,8 @@ assert.strictEqual(A.plan('ok', 'Texas refresh', [], ctx).action, 'none', 'a goo
   assert.ok(!D.isRecentDigest({ body: 'thanks!', created_at: '2026-12-14T10:30:00Z' }, at, D.QUIET_DAYS), 'a reply on the issue is not a digest');
   assert.ok(D.QUIET_DAYS < D.PREV_DAYS && D.PREV_DAYS < 6, '"last week" is read from a snapshot older than any email of this week, and newer than the refresh before it');
   assert.ok(D.FRESH_HOURS >= 24 && D.FRESH_HOURS <= 48, 'the two data sets may finish most of a day apart and still share one email');
-  // the issue from the daily email is found, renamed and reused; its text says how often the email comes
-  assert.ok(D.isDigestIssue({ title: 'Radars daily digest' }) && D.isDigestIssue({ title: 'Radars weekly digest' }) && !D.isDigestIssue({ title: 'Refresh failing: Weekly digest' }));
+  // the issue under its earlier names (the daily email, then "Radars") is found, renamed and reused; its text says how often the email comes
+  assert.ok(D.isDigestIssue({ title: 'Radars daily digest' }) && D.isDigestIssue({ title: 'Radars weekly digest' }) && D.isDigestIssue({ title: 'BonRadar weekly digest' }) && !D.isDigestIssue({ title: 'Refresh failing: Weekly digest' }));
   assert.ok(/^@owner once a week/.test(D.issueBody('owner')) && !/once a day|overnight/.test(D.issueBody('owner')));
   // the shipped data builds, on the same board as the app
   const built = D.build();

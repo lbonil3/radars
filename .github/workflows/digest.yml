@@ -1,4 +1,4 @@
-# Weekly email: what is new on Radar since last week and what is due this week, posted as a comment on the "Radars weekly digest"
+# Weekly email: what is new on BonRadar since last week and what is due this week, posted as a comment on the "BonRadar weekly digest"
 # issue (GitHub emails it to the owner). It uses the same lists as the app (scripts/digest.js builds the board with radar/pursue.js).
 #
 # It follows the data, not a clock. The data refreshes run once a week (Sunday night, US Central), and GitHub starts scheduled

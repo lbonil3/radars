@@ -116,7 +116,7 @@
   function parseBackup(text, appId) {
     var j; try { j = JSON.parse(String(text).replace(/^\ufeff/, '')); } catch (e) { return { ok: false, error: 'That file is not valid JSON.' }; }
     var ids = familyIds(appId);
-    if (!j || typeof j !== 'object' || Array.isArray(j) || !ids || !ids[j.app]) return { ok: false, error: 'That is not a Radar capture backup file.' };
+    if (!j || typeof j !== 'object' || Array.isArray(j) || !ids || !ids[j.app]) return { ok: false, error: 'That is not a BonRadar capture backup file.' };
     if (j.version !== 1 && j.version !== 2) return { ok: false, error: 'This backup is version ' + j.version + ', which this page does not understand.' };
     var w = {}, c = {}, skipped = 0, wi = j.watch && typeof j.watch === 'object' ? j.watch : {}, ci = j.capture && typeof j.capture === 'object' ? j.capture : {};
     Object.keys(wi).forEach(function (id) { if (id && id.length <= 200 && id !== '__proto__') w[id] = true; else skipped++; });

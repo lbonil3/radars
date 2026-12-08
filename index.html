@@ -5,14 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0a1020" id="themeColor">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" id="sbStyle">
-  <title>Radar: engineering pursuits worth your time</title>
-  <meta name="description" content="Radar reads public bid sites once a week and keeps only the consultant engineering work you can still go after: open solicitations, forecasts, a go / no-go check and an Intel room.">
+  <title>BonRadar: engineering pursuits worth your time</title>
+  <meta name="description" content="BonRadar reads public bid sites once a week and keeps only the consultant engineering work you can still go after: open solicitations, forecasts, a go / no-go check and an Intel room.">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Radars">
+  <meta name="apple-mobile-web-app-title" content="BonRadar">
   <script>
 // The home page always wears the night look of the showcase video. The Day / Night / Auto choice lives in the app itself.
 // Motion: html.js switches on the scroll scenes; html.rm (reduced motion) keeps every part still and fully visible.
@@ -38,17 +39,19 @@ window.RadarLoadError=function(name){
 </head>
 <body class="home">
 <a class="skip" href="#sources">Skip to how it works</a>
+<!-- The logo's parts, drawn once and used by the top bar and the closing. Written by scripts/make-logo.js: do not edit by hand. -->
+<!--logo:sprite--><svg class="br-sprite" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="br-mark" viewBox="0 0 120 120"><defs><linearGradient id="br-g-md" gradientUnits="userSpaceOnUse" x1="46.681" y1="19.009" x2="95.732" y2="35.899"><stop offset="0" style="stop-color:var(--acc);stop-opacity:0"/><stop offset="0.55" style="stop-color:var(--acc);stop-opacity:0.21"/><stop offset="1" style="stop-color:var(--acc);stop-opacity:0.5"/></linearGradient></defs><path d="M43.56 9.404A53.2 53.2 0 0 1 104.105 30.251L87.358 41.547A33 33 0 0 0 49.802 28.615Z" fill="url(#br-g-md)"/><circle cx="60" cy="60" r="53.2" fill="none" stroke-width="3.6" style="stroke:var(--acc);stroke-opacity:var(--br-ring,.6)"/><circle cx="60" cy="60" r="33" fill="none" stroke-width="3.6" style="stroke:var(--acc);stroke-opacity:var(--br-ring,.6)"/><path d="M87.358 41.547L104.105 30.251" fill="none" stroke-width="3.6" stroke-linecap="round" style="stroke:var(--acc)"/><circle cx="33.465" cy="26.037" r="5" style="fill:var(--warm)"/><path transform="translate(42.365 76.1) scale(0.024)" style="fill:var(--ink)" d="M393 -1219 402 -1352H809Q965 -1352 1062 -1310Q1159 -1269 1203 -1197Q1247 -1125 1247 -1034Q1247 -907 1163 -822Q1078 -737 930 -723L933 -739Q1117 -729 1222 -634Q1327 -540 1327 -394Q1327 -279 1274 -190Q1221 -101 1107 -50Q992 0 809 0H403L393 -133H724Q816 -133 880 -161Q944 -188 978 -248Q1012 -307 1012 -402Q1012 -476 983 -532Q953 -588 892 -620Q830 -652 732 -652H391L393 -781H723Q827 -781 886 -837Q946 -894 946 -1009Q946 -1072 920 -1119Q893 -1166 839 -1193Q785 -1219 702 -1219H393ZM77 0V-56L229 -112V-1240L77 -1296V-1352H530V0H77Z"/></symbol><symbol id="br-mark-lg" viewBox="0 0 120 120"><defs><linearGradient id="br-g-lg" gradientUnits="userSpaceOnUse" x1="43.33" y1="18.74" x2="96.892" y2="35.116"><stop offset="0" style="stop-color:var(--acc);stop-opacity:0"/><stop offset="0.55" style="stop-color:var(--acc);stop-opacity:0.21"/><stop offset="1" style="stop-color:var(--acc);stop-opacity:0.5"/></linearGradient></defs><path d="M39.771 9.932A54 54 0 0 1 104.768 29.804L89.016 40.428A35 35 0 0 0 46.889 27.549Z" fill="url(#br-g-lg)"/><circle cx="60" cy="60" r="54" fill="none" stroke-width="1.9" style="stroke:var(--acc);stroke-opacity:var(--br-ring,.6)"/><circle cx="60" cy="60" r="35" fill="none" stroke-width="1.9" style="stroke:var(--acc);stroke-opacity:var(--br-ring,.6)"/><path d="M89.016 40.428L104.768 29.804" fill="none" stroke-width="1.9" stroke-linecap="round" style="stroke:var(--acc)"/><circle cx="32.603" cy="24.934" r="3.5" style="fill:var(--warm)"/><path transform="translate(42.454 76.3) scale(0.025)" style="fill:var(--ink)" d="M384 -1225 392 -1352H786Q941 -1352 1037 -1310Q1133 -1269 1176 -1197Q1220 -1125 1220 -1034Q1220 -907 1136 -822Q1053 -737 906 -723L909 -739Q1091 -729 1195 -635Q1300 -542 1300 -397Q1300 -281 1247 -191Q1194 -101 1081 -51Q968 0 786 0H393L384 -127H717Q811 -127 877 -155Q943 -183 978 -244Q1012 -304 1012 -400Q1012 -475 983 -533Q953 -590 889 -623Q825 -655 725 -655H383L384 -779H715Q823 -779 885 -836Q946 -893 946 -1011Q946 -1076 919 -1124Q892 -1171 836 -1198Q780 -1225 694 -1225H384ZM80 0V-55L234 -109V-1243L80 -1297V-1352H508V0H80Z"/></symbol><symbol id="br-word" viewBox="0 0 368 72"><path transform="translate(1.731 65) scale(0.044)" style="fill:var(--acc)" d="M591 -1255 623 -1352H916Q1038 -1352 1112 -1316Q1186 -1281 1220 -1221Q1254 -1161 1254 -1090Q1254 -993 1209 -912Q1164 -831 1077 -778Q990 -726 864 -716L855 -732Q997 -722 1072 -646Q1147 -571 1147 -460Q1147 -343 1084 -238Q1022 -132 897 -66Q772 0 583 0H210L241 -98H548Q685 -98 780 -144Q875 -190 925 -274Q975 -358 975 -471Q975 -562 916 -616Q858 -669 727 -669H411L445 -767H763Q866 -767 941 -808Q1016 -848 1057 -918Q1098 -989 1098 -1079Q1098 -1136 1073 -1175Q1048 -1214 998 -1234Q947 -1255 872 -1255H591ZM499 -1252 357 -1303 373 -1352H691L278 0H-39L-23 -49L147 -100L499 -1252ZM1781 -901Q1869 -901 1931 -864Q1993 -828 2026 -761Q2059 -694 2059 -599Q2059 -478 2022 -366Q1984 -255 1918 -168Q1851 -81 1762 -30Q1672 20 1567 20Q1481 20 1418 -16Q1356 -53 1322 -120Q1289 -188 1289 -282Q1289 -403 1326 -514Q1364 -625 1431 -712Q1498 -799 1588 -850Q1677 -901 1781 -901ZM1570 -57Q1626 -57 1676 -91Q1727 -125 1770 -183Q1812 -241 1844 -316Q1875 -390 1892 -472Q1910 -555 1910 -635Q1910 -731 1878 -778Q1846 -824 1779 -824Q1723 -824 1672 -790Q1621 -756 1578 -698Q1536 -640 1504 -566Q1473 -491 1456 -408Q1438 -326 1438 -245Q1438 -151 1470 -104Q1503 -57 1570 -57ZM2192 -607 2161 -620Q2200 -729 2250 -790Q2299 -850 2357 -875Q2415 -900 2477 -900Q2496 -900 2514 -898Q2532 -896 2550 -892Q2568 -889 2586 -883L2454 -462H2455Q2506 -555 2561 -634Q2616 -714 2676 -773Q2735 -832 2798 -865Q2860 -898 2926 -898Q3013 -898 3048 -860Q3082 -822 3082 -762Q3082 -729 3072 -687Q3061 -645 3040 -592L2837 -73L2835 -115Q2870 -114 2912 -128Q2955 -141 3002 -168Q3049 -195 3095 -232L3128 -193Q3051 -112 2986 -65Q2922 -18 2869 1Q2816 20 2769 20Q2704 20 2688 0Q2673 -21 2697 -80L2912 -626Q2923 -653 2929 -675Q2935 -697 2935 -714Q2935 -741 2917 -756Q2899 -772 2856 -772Q2803 -772 2740 -730Q2677 -688 2615 -614Q2553 -539 2500 -442Q2448 -344 2415 -235L2342 0H2198L2430 -767Q2426 -767 2423 -767Q2420 -767 2416 -767Q2375 -767 2338 -753Q2301 -739 2265 -704Q2229 -670 2192 -607Z"/><path transform="translate(141.435 65) scale(0.044)" style="fill:var(--ink)" d="M679 -737Q799 -737 875 -800Q952 -863 952 -987Q952 -1067 918 -1122Q884 -1178 806 -1207Q728 -1236 596 -1236H296L311 -1352H707Q876 -1352 979 -1307Q1082 -1262 1129 -1185Q1176 -1108 1176 -1012Q1176 -923 1136 -853Q1096 -783 1019 -736Q942 -690 827 -675V-681Q906 -677 953 -654Q1001 -632 1031 -586Q1061 -541 1085 -466L1168 -214Q1190 -149 1211 -119Q1231 -89 1260 -82Q1289 -74 1334 -74V1Q1225 8 1158 5Q1091 3 1052 -16Q1013 -35 990 -74Q967 -112 947 -177L870 -426Q846 -504 824 -546Q801 -589 766 -606Q731 -624 670 -624H309L293 -737H679ZM463 -1352V-105L623 -52V0H84V-52L245 -105V-1247L84 -1300V-1352H463ZM1958 -562 1962 -476Q1848 -453 1776 -428Q1704 -403 1665 -376Q1625 -350 1611 -319Q1596 -287 1596 -250Q1596 -184 1633 -149Q1670 -115 1729 -115Q1775 -115 1813 -137Q1850 -159 1872 -195Q1894 -231 1894 -273V-639Q1894 -714 1857 -756Q1819 -798 1732 -798Q1698 -798 1659 -790Q1620 -783 1586 -767L1636 -824Q1631 -786 1625 -755Q1618 -724 1610 -701Q1603 -679 1590 -665Q1574 -643 1548 -633Q1522 -624 1491 -624Q1451 -624 1430 -640Q1408 -657 1408 -683Q1408 -718 1441 -756Q1475 -794 1532 -827Q1589 -860 1661 -880Q1733 -900 1812 -900Q1915 -900 1976 -870Q2038 -839 2065 -782Q2092 -724 2092 -643V-192Q2092 -161 2101 -141Q2110 -121 2127 -112Q2145 -102 2171 -102Q2193 -102 2218 -109Q2242 -116 2268 -129V-70Q2222 -26 2171 -3Q2119 20 2073 20Q2017 20 1978 -5Q1939 -29 1919 -75Q1899 -120 1899 -186L1906 -192Q1891 -125 1854 -78Q1817 -30 1763 -4Q1710 22 1646 22Q1534 22 1466 -37Q1397 -96 1397 -209Q1397 -267 1421 -316Q1444 -364 1505 -406Q1566 -448 1676 -486Q1786 -524 1958 -562ZM3009 -610Q3009 -696 2956 -751Q2903 -806 2795 -806Q2711 -806 2652 -765Q2593 -723 2562 -644Q2531 -564 2531 -451Q2531 -339 2564 -264Q2597 -188 2658 -151Q2718 -113 2800 -113Q2869 -113 2936 -134Q3003 -155 3067 -200V-129Q2991 -82 2939 -52Q2887 -22 2848 -6Q2809 10 2776 16Q2744 22 2710 22Q2582 22 2493 -31Q2405 -84 2360 -179Q2316 -274 2316 -399Q2316 -519 2355 -613Q2395 -707 2464 -773Q2533 -838 2623 -873Q2713 -907 2812 -907Q2866 -907 2915 -899Q2964 -890 3016 -873Q3067 -855 3126 -825L3009 -780V-1227Q2996 -1241 2973 -1255Q2951 -1270 2922 -1283Q2894 -1297 2864 -1310V-1346L3190 -1432H3219L3206 -1246V-167Q3216 -157 3232 -146Q3248 -136 3268 -125Q3287 -115 3307 -107Q3326 -99 3343 -95V-59L3065 20H3038L3009 -147V-610ZM3991 -562 3995 -476Q3881 -453 3809 -428Q3737 -403 3698 -376Q3658 -350 3644 -319Q3629 -287 3629 -250Q3629 -184 3666 -149Q3703 -115 3762 -115Q3808 -115 3846 -137Q3883 -159 3905 -195Q3927 -231 3927 -273V-639Q3927 -714 3890 -756Q3852 -798 3765 -798Q3731 -798 3692 -790Q3653 -783 3619 -767L3669 -824Q3664 -786 3658 -755Q3651 -724 3643 -701Q3636 -679 3623 -665Q3607 -643 3581 -633Q3555 -624 3524 -624Q3484 -624 3463 -640Q3441 -657 3441 -683Q3441 -718 3474 -756Q3508 -794 3565 -827Q3622 -860 3694 -880Q3766 -900 3845 -900Q3948 -900 4009 -870Q4071 -839 4098 -782Q4125 -724 4125 -643V-192Q4125 -161 4134 -141Q4143 -121 4160 -112Q4178 -102 4204 -102Q4226 -102 4251 -109Q4275 -116 4301 -129V-70Q4255 -26 4204 -3Q4152 20 4106 20Q4050 20 4011 -5Q3972 -29 3952 -75Q3932 -120 3932 -186L3939 -192Q3924 -125 3887 -78Q3850 -30 3796 -4Q3743 22 3679 22Q3567 22 3499 -37Q3430 -96 3430 -209Q3430 -267 3454 -316Q3477 -364 3538 -406Q3599 -448 3709 -486Q3819 -524 3991 -562ZM4966 -900Q5021 -900 5047 -871Q5073 -843 5073 -798Q5073 -743 5042 -712Q5010 -681 4964 -681Q4932 -681 4904 -688Q4876 -696 4848 -703Q4819 -710 4786 -710Q4763 -710 4737 -704Q4712 -699 4686 -688Q4661 -676 4640 -660L4616 -701Q4679 -754 4729 -792Q4780 -830 4823 -854Q4865 -877 4901 -889Q4936 -900 4966 -900ZM4673 -713V-98L4827 -49V0H4329V-49L4475 -97V-681Q4461 -696 4440 -709Q4418 -723 4390 -737Q4361 -751 4326 -765V-798L4620 -908H4648L4673 -713Z"/></symbol><symbol id="br-logo" viewBox="0 0 436 120"><use href="#br-mark-lg" width="120" height="120"/><use href="#br-word" x="147" y="32.583" width="288.267" height="56.4"/></symbol></svg><!--/logo:sprite-->
 
 <header class="nav" id="nav">
   <div class="nav-in">
-    <a class="brand" href="#top" aria-label="Radar, top of page"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2" opacity=".35"/><circle cx="16" cy="16" r="8.5" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/><path d="M16 16 L27 9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="16" r="2.6" fill="currentColor"/></svg><span>Radar</span></a>
+    <a class="brand" href="#top" aria-label="BonRadar, top of page"><svg class="logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#br-mark"/></svg><svg class="word" viewBox="0 0 368 72" width="368" height="72" aria-hidden="true"><use href="#br-word"/></svg></a>
     <nav class="nav-links" aria-label="On this page">
       <a href="#sources">How it works</a>
       <a href="#lists">The lists</a>
       <a href="#intel">Intel room</a>
       <a href="#monday">Every Monday</a>
     </nav>
-    <a class="pill" href="radar/">Open Radar</a>
+    <a class="pill" href="radar/">Open BonRadar</a>
   </div>
 </header>
 
@@ -59,15 +62,15 @@ window.RadarLoadError=function(name){
     <canvas id="heroField" aria-hidden="true"></canvas>
     <div class="hero-in wrap">
       <h1 id="heroTitle">Find the engineering pursuits <em>worth chasing</em>, early.</h1>
-      <p class="lead">Radar reads public bid sites once a week and keeps only the consultant engineering work you can still go after: design, drainage, and H&amp;H.</p>
-      <p class="cta"><a class="btn" href="radar/">Open Radar</a><a class="btn ghost" href="#sources">See how it works</a></p>
+      <p class="lead">BonRadar reads public bid sites once a week and keeps only the consultant engineering work you can still go after: design, drainage, and H&amp;H.</p>
+      <p class="cta"><a class="btn" href="radar/">Open BonRadar</a><a class="btn ghost" href="#sources">See how it works</a></p>
       <div class="install" id="install" hidden>
         <button type="button" id="installBtn" hidden>Install app</button>
         <p id="iosHint" hidden>To install: tap Share, then Add to Home Screen.</p>
       </div>
     </div>
     <!-- The numbers below are the count of the day this file was last edited; home/home.js replaces them with today's count from home/stats.json. -->
-    <div class="week wrap" aria-label="On Radar today">
+    <div class="week wrap" aria-label="On BonRadar today">
       <a class="wk" href="radar/"><b class="num" data-n="openNow">54</b><span>open now</span></a>
       <a class="wk" href="radar/"><b class="num hot" data-n="week">10</b><span>due this week</span></a>
       <a class="wk" href="radar/"><b class="num warm" data-n="comingUp">37</b><span>coming up</span></a>
@@ -76,7 +79,7 @@ window.RadarLoadError=function(name){
   </section>
 
   <!-- 2. The problem, in four sentences that light up as you scroll -->
-  <section class="say" id="why" aria-label="Why Radar exists">
+  <section class="say" id="why" aria-label="Why BonRadar exists">
     <p class="wrap" id="sayText">A city needs engineers for a drainage project. It posts a notice on <em>its own website</em>. So does every other agency, each on a site of its own. Most of what they post is <b>not work for a consulting engineer</b>.</p>
   </section>
 
@@ -84,7 +87,7 @@ window.RadarLoadError=function(name){
   <section class="chapter sources" id="sources" aria-labelledby="srcTitle">
     <div class="wrap">
       <p class="eyebrow">The sources</p>
-      <h2 id="srcTitle">Radar reads the public record <em>for you</em></h2>
+      <h2 id="srcTitle">BonRadar reads the public record <em>for you</em></h2>
       <div class="src-grid" data-reveal>
         <div class="src" style="--c:#3fd3bd"><svg class="cluster" viewBox="-90 -90 180 180" data-cluster="texas" aria-hidden="true"></svg><b class="num" data-n="srcTexas">51</b><h3>Texas agency sites</h3><p>Cities, counties, TxDOT, flood and water agencies, each read on its own site.</p></div>
         <div class="src" style="--c:#93a3ff"><svg class="cluster" viewBox="-90 -90 180 180" data-cluster="states" aria-hidden="true"></svg><b class="num" data-n="srcStates">28</b><h3>large agencies in <span data-n="srcStateCount">15</span> other states</h3><p>Cities, counties, sewer and water districts. The other local sites outside Texas are not read.</p></div>
@@ -145,7 +148,7 @@ window.RadarLoadError=function(name){
         <article class="step" data-shot="now">
           <p class="eyebrow">Open now</p>
           <h2><span class="num" data-n="openNow">54</span> solicitations you can answer <em>today</em></h2>
-          <figure class="shot"><div class="phone"><div class="sb"></div><div class="screen"><img src="home/shots/now.webp" width="720" height="1403" loading="lazy" decoding="async" alt="Radar on a phone: the Open now list, with a strip of dots for the deadlines of the next 30 days and a card for each solicitation."></div></div></figure>
+          <figure class="shot"><div class="phone"><div class="sb"></div><div class="screen"><img src="home/shots/now.webp" width="720" height="1403" loading="lazy" decoding="async" alt="BonRadar on a phone: the Open now list, with a strip of dots for the deadlines of the next 30 days and a card for each solicitation."></div></div></figure>
           <ul class="calls">
             <li data-hl="14,296,362,90">Every dot is a deadline in the next 30 days.</li>
             <li data-hl="16,246,358,42" data-tone="hot"><span class="hot"><span data-n="week">10</span> are due this week.</span></li>
@@ -234,8 +237,8 @@ window.RadarLoadError=function(name){
       <h2 id="restTitle">On your computer or your phone. <em>Day or night.</em></h2>
       <div class="bento">
         <figure class="tile wide" data-reveal>
-          <div class="desk"><div class="bar"></div><img src="home/shots/desk.webp" width="1600" height="949" loading="lazy" decoding="async" alt="Radar on a computer: the Open now list as a table that sorts by due date, client, place, type of work and money."></div>
-          <div class="phone day"><div class="screen"><img src="home/shots/day.webp" width="600" height="1169" loading="lazy" decoding="async" alt="Radar on a phone in the Day look."></div></div>
+          <div class="desk"><div class="bar"></div><img src="home/shots/desk.webp" width="1600" height="949" loading="lazy" decoding="async" alt="BonRadar on a computer: the Open now list as a table that sorts by due date, client, place, type of work and money."></div>
+          <div class="phone day"><div class="screen"><img src="home/shots/day.webp" width="600" height="1169" loading="lazy" decoding="async" alt="BonRadar on a phone in the Day look."></div></div>
         </figure>
         <div class="tile" data-reveal><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="15.5" cy="15.5" r="1.6"/></svg><h3>Deadlines in your calendar</h3><p>One tap adds the due date to your calendar, with a reminder three days before.</p></div>
         <div class="tile" data-reveal><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></svg><h3>Your list as a spreadsheet</h3><p>Export your pursuits with their deadlines, decisions, next steps and notes.</p></div>
@@ -257,19 +260,19 @@ window.RadarLoadError=function(name){
       </div>
       <div class="rhythm">
         <p class="quiet" data-reveal>One reading a week.<br>No daily noise.</p>
-        <div class="beat sun" data-reveal><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2" opacity=".35"/><circle cx="16" cy="16" r="8.5" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/><path class="hand" d="M16 16 L27 9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="16" r="2.6" fill="currentColor"/></svg><h3>Sunday night</h3><p>Radar reads every source again.</p></div>
+        <div class="beat sun" data-reveal><!--logo:sweep--><svg class="logo" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="br-g-sun" gradientUnits="userSpaceOnUse" x1="46.681" y1="19.009" x2="95.732" y2="35.899"><stop offset="0" style="stop-color:var(--acc);stop-opacity:0"/><stop offset="0.55" style="stop-color:var(--acc);stop-opacity:0.21"/><stop offset="1" style="stop-color:var(--acc);stop-opacity:0.5"/></linearGradient></defs><g class="hand"><path d="M43.56 9.404A53.2 53.2 0 0 1 104.105 30.251L87.358 41.547A33 33 0 0 0 49.802 28.615Z" fill="url(#br-g-sun)"/><path d="M87.358 41.547L104.105 30.251" fill="none" stroke-width="3.6" stroke-linecap="round" style="stroke:var(--acc)"/></g><circle cx="60" cy="60" r="53.2" fill="none" stroke-width="3.6" style="stroke:var(--acc);stroke-opacity:var(--br-ring,.6)"/><circle cx="60" cy="60" r="33" fill="none" stroke-width="3.6" style="stroke:var(--acc);stroke-opacity:var(--br-ring,.6)"/><circle cx="33.465" cy="26.037" r="5" style="fill:var(--warm)"/><path transform="translate(42.365 76.1) scale(0.024)" style="fill:var(--ink)" d="M393 -1219 402 -1352H809Q965 -1352 1062 -1310Q1159 -1269 1203 -1197Q1247 -1125 1247 -1034Q1247 -907 1163 -822Q1078 -737 930 -723L933 -739Q1117 -729 1222 -634Q1327 -540 1327 -394Q1327 -279 1274 -190Q1221 -101 1107 -50Q992 0 809 0H403L393 -133H724Q816 -133 880 -161Q944 -188 978 -248Q1012 -307 1012 -402Q1012 -476 983 -532Q953 -588 892 -620Q830 -652 732 -652H391L393 -781H723Q827 -781 886 -837Q946 -894 946 -1009Q946 -1072 920 -1119Q893 -1166 839 -1193Q785 -1219 702 -1219H393ZM77 0V-56L229 -112V-1240L77 -1296V-1352H530V0H77Z"/></svg><!--/logo:sweep--><h3>Sunday night</h3><p>BonRadar reads every source again.</p></div>
         <div class="beat mon" data-reveal><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg><h3>Monday morning</h3><p>Fresh lists, and one email with what is new.</p></div>
       </div>
-      <p class="honest" data-reveal>If a source stops answering, Radar says so. <span id="srcNote">This week, 4 sites do not let Radar read them (CivCast, City of Plano, Tarrant County, City of El Paso) and 2 did not answer (City of New York, DHS).</span></p>
+      <p class="honest" data-reveal>If a source stops answering, BonRadar says so. <span id="srcNote">This week, 4 sites do not let BonRadar read them (CivCast, City of Plano, Tarrant County, City of El Paso) and 2 did not answer (City of New York, DHS).</span></p>
     </div>
   </section>
 
   <!-- 8. Closing -->
   <section class="close" aria-labelledby="closeTitle">
     <div class="wrap">
-      <div class="lockup" id="closeTitle" role="heading" aria-level="2" aria-label="Radar"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2" opacity=".35"/><circle cx="16" cy="16" r="8.5" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/><path d="M16 16 L27 9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="16" r="2.6" fill="currentColor"/></svg><span>Radar</span></div>
+      <div class="lockup" id="closeTitle" role="heading" aria-level="2" aria-label="BonRadar"><svg viewBox="0 0 436 120" width="436" height="120" aria-hidden="true"><use href="#br-logo"/></svg></div>
       <p class="tag">Engineering pursuits worth your time.</p>
-      <p class="cta"><a class="btn big" href="radar/">Open Radar</a></p>
+      <p class="cta"><a class="btn big" href="radar/">Open BonRadar</a></p>
       <dl class="status" aria-label="Data status">
         <div><dt>Texas</dt><dd id="stTX">Checking data…</dd></div>
         <div><dt>Other states</dt><dd id="stUS">Checking data…</dd></div>
@@ -281,7 +284,7 @@ window.RadarLoadError=function(name){
 <footer class="fine">
   <div class="wrap">
     <p>Data are weekly snapshots of public agency feeds; every record links to its source notice. Nothing is paid for and nothing is guessed.</p>
-    <p>The numbers on this page are counted from the same lists the app shows. The app screens are captures of Dec 6, 2026.</p>
+    <p>The numbers on this page are counted from the same lists the app shows. The app screens are captures of Dec 6, 2026, shown with today's name and logo.</p>
   </div>
 </footer>
 
