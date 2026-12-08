@@ -80,8 +80,12 @@
   function moneyOf(r) {
     var raw = r.raw || {};
     if (r.fee && r.fee.v > 0) return { kind: 'stated', v: r.fee.v, short: money(r.fee.v), long: money(r.fee.v) + ': ' + r.fee.label.toLowerCase() + ', as the source states it.' };
-    // TxDOT states the consultant contract value itself on its projected contracts list
-    if (r.value && r.value.v > 0 && /consultant/i.test(raw.costLabel || '')) return { kind: 'stated', v: r.value.v, short: 'up to ' + money(r.value.v), long: 'Up to ' + money(r.value.v) + ': ' + raw.costLabel + ', as TxDOT states it.' };
+    // An agency's forecast states the consultant contract value itself: TxDOT a maximum on its projected contracts list ("up to"),
+    // TPWD an estimated award on its solicitation forecast. Shown as stated; never turned into a fee estimate.
+    if (r.value && r.value.v > 0 && /consultant/i.test(raw.costLabel || '')) {
+      var cap = /\bmax/i.test(raw.costLabel), by = /parks and wildlife/i.test(r.agency || '') ? 'TPWD' : (r.agency || 'the agency');
+      return { kind: 'stated', v: r.value.v, short: (cap ? 'up to ' : '') + money(r.value.v), long: (cap ? 'Up to ' : '') + money(r.value.v) + ': ' + raw.costLabel + ', as ' + by + ' states it.' };
+    }
     if (r.value && r.value.v > 0 && /design-build/i.test(r.value.label)) return { kind: 'db', v: 0, short: '', long: money(r.value.v) + ' design-build value. That includes construction, so no design fee is estimated from it.' };
     if (r.value && r.value.v > 0) {
       var lo = r.value.v * 0.05, hi = r.value.v * 0.10, base = r.value.label.replace(/\s*\(not a fee\)/i, '').toLowerCase();
@@ -104,6 +108,8 @@
     // Texas, the same title is two jobs. (Texas rows are still matched across feeds: BidNet and ESBD repeat an agency's bid.)
     if (a.state && b.state && a.state !== b.state) return false;
     if ((a.origin === 'state' || b.origin === 'state') && a.agency && b.agency && a.agency !== b.agency) return false;
+    // a state advance notice carries no date, so its title is all there is to go by: the same words from two agencies are two jobs
+    if ((NOTICE_SRC[a.src] || NOTICE_SRC[b.src]) && a.agency && b.agency && agencyKey(a.agency) !== agencyKey(b.agency)) return false;
     var d = daysBetween(a.due || a.date, b.due || b.date);
     if (d !== null && Math.abs(d) > 3) return false;   // same title, different dates: different jobs (e.g. one notice per airport)
     var an = numOf(a), bn = numOf(b);
@@ -119,11 +125,46 @@
       for (var i = 0; i < bucket.length; i++) if (sameListing(bucket[i].rec, r)) { bucket[i].all.push(r); return; }
       var it = { rec: r, all: [r] }; bucket.push(it); out.push(it);
     });
-    return out.map(function (it) {
+    return foldNotices(out).map(function (it) {
       it.all.sort(function (a, b) { return rank(a) - rank(b); });
       it.rec = it.all[0];
       return it;
     });
+  }
+  // A state agency can announce one job twice: on its own forecast page and as a pre-solicitation notice on the state board, under
+  // titles worded differently ("Statewide Architectural and Engineering Professional Services" on TPWD's forecast, "Statewide
+  // Professional Architectural and Engineering Services (RFQ, IDIQ)" on the notice). When the agency is the same and every word of
+  // the shorter title is in the longer one, the notice is folded into the forecast row, which keeps its month and its dollar figure.
+  var NOTICE_SRC = { 'esbd-pre': 1 };
+  var NOTICE_WORDS = /\b(pre|presolicitation|notice|notification|upcoming|idiq|indefinite|delivery|quantity|qualifications?|proposals?|request)\b/g;
+  function titleWords(t) {
+    var o = {}, n = 0;
+    String(t || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').replace(NOISE, ' ').replace(NOTICE_WORDS, ' ').split(' ').forEach(function (w) {
+      if (w.length < 3) return; w = w.slice(0, 6); if (!o[w]) { o[w] = 1; n++; }
+    });
+    return { has: o, n: n };
+  }
+  function agencyKey(a) { return String(a || '').toLowerCase().replace(/\btxdot\b/, 'transportation').replace(/[^a-z]+/g, ' ').replace(/\b(texas|department|dept|of|the|and|commission|state)\b/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function sameWords(a, b) {
+    var small = a.n <= b.n ? a : b, big = small === a ? b : a;
+    return small.n >= 3 && Object.keys(small.has).every(function (w) { return big.has[w]; });
+  }
+  function foldNotices(items) {
+    if (!items.some(function (it) { return NOTICE_SRC[it.rec.src]; })) return items;
+    var gone = [];
+    items.forEach(function (n, i) {
+      if (!NOTICE_SRC[n.rec.src] || n.rec.stage !== 'forecast') return;
+      var ak = agencyKey(n.rec.agency), w = titleWords(n.rec.title);
+      if (!ak) return;
+      for (var j = 0; j < items.length; j++) {
+        var f = items[j];
+        if (j === i || gone.indexOf(j) >= 0 || NOTICE_SRC[f.rec.src] || f.rec.stage !== 'forecast' || agencyKey(f.rec.agency) !== ak) continue;
+        if (!sameWords(w, titleWords(f.rec.title))) continue;
+        n.all.forEach(function (x) { f.all.push(x); });
+        gone.push(i); return;
+      }
+    });
+    return items.filter(function (it, i) { return gone.indexOf(i) < 0; });
   }
 
   // BidNet's public list for the Texas Purchasing Group names the portal, not the buyer: the buying agency is shown to registered members only.

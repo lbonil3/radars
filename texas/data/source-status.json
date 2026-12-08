@@ -2,7 +2,7 @@
  "generatedAt": "2026-12-07T20:54:15.907Z",
  "group": "texas",
  "counts": {
-  "fresh": 51,
+  "fresh": 52,
   "stale": 0,
   "failing": 0,
   "skipped": 0,
@@ -189,6 +189,19 @@
    "lastSuccess": "2026-12-07T20:48:48.716Z",
    "records": 16,
    "fetched": 423,
+   "error": null,
+   "failingSince": null
+  },
+  {
+   "id": "tpwd-forecast",
+   "name": "TPWD Design & Construction Solicitation Forecast (HTML table; A/E consultant rows only)",
+   "agency": "Texas Parks and Wildlife Department",
+   "group": "texas",
+   "health": "fresh",
+   "lastAttempt": "2026-12-08T22:04:00.000Z",
+   "lastSuccess": "2026-12-08T22:04:00.000Z",
+   "records": 1,
+   "fetched": 6,
    "error": null,
    "failingSince": null
   },

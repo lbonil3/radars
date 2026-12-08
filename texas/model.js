@@ -413,6 +413,68 @@
     return out;
   }
 
+  // ---- TPWD Design & Construction Solicitation Forecast (one plain HTML table; the columns are found by their header text) ----
+  // The page lists what TPWD's Infrastructure Division expects to advertise: construction (CSP, IFB, CMR, JOC, D/B) and
+  // professional services (RFQ). Rows the page marks Awarded, Closed or Cancelled are no longer a forecast and are left out.
+  // Only A/E consultant rows are kept, by the same rule as every other feed (isConsultant).
+  var TPWD_FORECAST_PAGE = 'https://tpwd.texas.gov/business/bidops/current_bid_opportunities/construction/projects.phtml';
+  var TPWD_NAME = 'Texas Parks and Wildlife Department';
+  var TPWD_DELIVERY = { CSP: 'Competitive sealed proposals', IFB: 'Invitation for bids', 'D/B': 'Design/build', CMR: 'Construction manager at risk', RFQ: 'Request for qualifications', JOC: 'Job order contract' };
+  var MONTH_NAMES = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+  /** "March 2027" or "Mar. 2027" -> 2027-03-01. The first day stands for the month; the screens show the month. null when none is given ("TBD"). */
+  function monthIso(text) {
+    var m = /\b([A-Za-z]{3,9})\.?,?\s+(\d{4})\b/.exec(String(text || '')); if (!m) return null;
+    var w = m[1].toLowerCase(), i = MONTH_NAMES.findIndex(function (n) { return n === w || (w.length >= 3 && n.slice(0, w.length) === w); });
+    return i < 0 ? null : m[2] + '-' + ('0' + (i + 1)).slice(-2) + '-01';
+  }
+  /** The largest dollar figure in a cell: "$20,000,000" -> 20000000; "$1,000,000 - $5,000,000" -> 5000000 (the upper end). */
+  function topDollar(text) {
+    var best = null, m, re = /\$\s*(\d[\d,]*(?:\.\d+)?)\s*(million|m\b|k\b)?/gi;
+    while ((m = re.exec(String(text || '')))) {
+      var v = Number(m[1].replace(/,/g, '')) * (/^m/i.test(m[2] || '') ? 1e6 : /^k/i.test(m[2] || '') ? 1e3 : 1);
+      if (isFinite(v) && v > 0 && (best === null || v > best)) best = v;
+    }
+    return best;
+  }
+  function parseTpwdForecast(html) {
+    var out = [], seen = {}; out.listed = 0; out.upcoming = 0;
+    htmlTables(html).forEach(function (rows) {
+      if (rows.length < 2) return;
+      var head = rows[0].cells.map(function (c) { return c.toLowerCase(); });
+      function col(re) { return head.findIndex(function (h) { return re.test(h); }); }
+      var iNum = col(/project number/), iSite = col(/site/), iDesc = col(/description/), iAmt = col(/award/), iHow = col(/delivery/), iWhen = col(/schedule/), iPer = col(/performance/), iStat = col(/status/);
+      if (iNum < 0 || iDesc < 0 || iHow < 0 || iWhen < 0 || iStat < 0) return;
+      rows.slice(1).forEach(function (r) {
+        var num = str(r.cells[iNum]), desc = str(r.cells[iDesc]);
+        if (!num || !desc || seen[num]) return;
+        seen[num] = 1; out.listed++;
+        var status = str(r.cells[iStat]) || 'not stated';
+        if (/award|closed|cancel|complete|withdrawn/i.test(status)) return;
+        out.upcoming++;
+        var how = (str(r.cells[iHow]) || '').toUpperCase(), label = TPWD_DELIVERY[how] || null, qual = how === 'RFQ';
+        var site = iSite >= 0 ? str(r.cells[iSite]) : null, when = str(r.cells[iWhen]), amt = iAmt >= 0 ? str(r.cells[iAmt]) : null, per = iPer >= 0 ? str(r.cells[iPer]) : null;
+        var statewide = !site || /^statewide$/i.test(site);
+        var title = desc + (statewide || desc.toLowerCase().indexOf(site.toLowerCase()) >= 0 ? '' : ', ' + site);
+        var date = monthIso(when), cost = topDollar(amt), range = cost && /\d\s*(-|–|to)\s*\$?\s*\d/.test(amt || '');
+        var c = classify([title], { likely: false });
+        var rec = {
+          id: 'tpwd-fc:' + num.replace(/\s+/g, ''), src: 'tpwd-forecast', agency: TPWD_NAME, kind: 'procurement', phase: 'procure',
+          title: title, stage: 'Solicitation forecast (TPWD lists it as ' + status + ')', status: status,
+          solType: qual ? 'Request for qualifications' : label ? 'Bid / construction-type (' + label + ')' : 'Type not stated', solNum: num, svc: false, eng: matchEng(title),
+          county: null, lat: null, lon: null, date: date, dateLabel: date ? 'Est. solicitation month (TPWD, tentative)' : 'Solicitation month not set (TPWD)',
+          cost: cost, costLabel: cost ? (range ? 'Upper end of the estimated range for award' : 'Estimated range for award') + (qual ? ' (consultant contract, TPWD)' : ' (TPWD)') : null,
+          work: label || how || null,
+          desc: (statewide ? 'Statewide.' : 'Site: ' + site + '.') + (per ? ' Estimated performance period: ' + per + '.' : '') + ' TPWD states that its forecast is for planning only and is not a commitment to procure.',
+          url: TPWD_FORECAST_PAGE, rel: c.rel, kw: c.kw, why: c.why,
+          extra: [['Project number', num], ['Site', site || 'not listed'], ['Delivery method', how ? how + (label ? ' (' + label + ')' : '') : 'not listed'], ['Tentative solicitation schedule', when || 'not listed'], ['Estimated range for award', amt || 'not listed'], ['Estimated performance period', per || 'not listed'], ['Status (as listed)', status]]
+        };
+        rec.svc = isConsultant(rec);
+        if (rec.svc) out.push(rec);
+      });
+    });
+    return out;
+  }
+
   // ---- TWDB Flood Infrastructure Fund commitments (table mirrored on a Pape-Dawson ArcGIS server; no coordinates) ----
   var FIF_URL = 'https://maps.pape-dawson.com/server1/rest/services/Hydrology/HYDROLOGY__TWDB_FIF_Projects/MapServer/6';
   var FIF_PAGE = 'https://www.twdb.texas.gov/financial/programs/fif/dashboard.asp';
@@ -529,7 +591,8 @@
     if (r && r.src === 'hcfcd-bids' && /request for qualifications|\brfq\b/i.test(r.stage || '')) return true;
     if (r && r.src === 'ctrma' && /engineering|PS&E|architect|survey/i.test(text)) return true;
     // an open listing whose title names the service ("Traffic Engineering Services", "... Siting Study"); a planned project or a funding row with "study" in its name is not a request
-    return !!r && (!r.kind || r.kind === 'solicitation') && !!namesAService(r.title);
+    // an advance notice on a forecast list is a request to come, so its title is read the same way
+    return !!r && (!r.kind || r.kind === 'solicitation' || !!FORECAST_SRC[r.src]) && !!namesAService(r.title);
   }
   function isConsultant(r) {
     if (!r) return false;
@@ -546,11 +609,13 @@
     return hasAeWording(titleBits) || namesAService(r.title) === 'core';
   }
   // Open is still accepting submittals. Forecast is a plan. Past is awarded, selected, closed, or the due date has passed.
+  // Feeds that are forecast lists by nature: every row on them is work an agency expects to advertise, not an open request.
+  var FORECAST_SRC = { 'txdot-pcl': 1, 'tpwd-forecast': 1, 'esbd-pre': 1 };
   function aeStatus(r, today) {
     if (!isConsultant(r)) return null;
     today = today || new Date().toISOString().slice(0, 10);
     var blob = ((r.stage || '') + ' ' + (r.status || ''));
-    if (r.src === 'txdot-pcl' || /\b(projected|forthcoming|forecast)\b/i.test(blob)) return 'forecast';
+    if (FORECAST_SRC[r.src] || /\b(projected|forthcoming|forecast)\b/i.test(blob)) return 'forecast';
     if (r.src === 'hcfcd-bids') return (r.date && r.date >= today) ? 'open' : 'past';
     if (/\b(awarded|selected|closed|cancelled|canceled|no award)\b/i.test(blob)) return 'past';
     if (r.date && r.date < today) return 'past';
@@ -806,6 +871,101 @@
       out.push(rec);
     }
     out.posted = posted;
+    return out;
+  }
+
+  // ---- ESBD pre-solicitation notices: the advance notices a state agency posts before it advertises ----
+  // They sit on their own board of Texas SmartBuy (txsmartbuy.gov/esbd-presolicitations), served by the same service as the posted
+  // solicitations with urlRoot "esbd-presolicitations". A notice number starts with "Pre-" (Pre-701-26-027). A notice gives no
+  // solicitation date: the date it carries is the notice's own, so it is kept as a fact and never shown as a due date.
+  // Only A/E consultant notices are kept, by the same rule as the posted list.
+  var ESBD_PRE_PAGE = 'https://www.txsmartbuy.gov/esbd-presolicitations';
+  var ESBD_PRE_ROOT = 'esbd-presolicitations';
+  var ESBD_STATUS = { '1': 'Posted', '2': 'Awarded', '3': 'Posting Cancelled', '5': 'Closed', '6': 'Addendum Posted', '10': 'Expired', '11': 'No Award' };
+  function esbdPreRecord(f, map) {
+    var title = str(f.title), sol = str(f.sol);
+    if (!title || !sol) return null;
+    // "Pre-Solicitation Notice: Engineering Services for ..." -> the name of the work; the stage already says it is a notice
+    var bare = title.replace(/^\s*pre[- ]?solicitation(\s+(notice|notification|announcement))?\s*(for|of|regarding)?\s*[:\-–]?\s*/i, '');
+    if (bare.length >= 12) title = bare;
+    var num = str(f.agencyNum) || '', nigp = str(f.nigp) || '';
+    var status = str(f.status) || 'Posted'; if (ESBD_STATUS[status]) status = ESBD_STATUS[status];
+    var agency = (map && map[num.toUpperCase()]) || str(f.agencyName) || (num ? 'Texas agency ' + num : 'Texas agency');
+    agency = agency.replace(/\s*-\s*[A-Za-z]?\d+\s*$/, '').trim();
+    var nigpAe = /(^|[^\d])(906|907|925)\d*/.test(nigp);
+    var type = solType(title + ' ' + sol), kw = matchKeywords(title + ' ' + nigp);
+    var rec = {
+      id: 'esbd-pre:' + sol, src: 'esbd-pre', agency: agency, kind: 'procurement', phase: 'procure',
+      title: title, stage: 'ESBD pre-solicitation notice (' + status + ')', status: status, solType: type.label, solNum: sol, nigpAe: nigpAe, svc: false, eng: matchEng(title + ' ' + nigp),
+      county: null, lat: null, lon: null, date: null, dateLabel: 'Solicitation date not announced', cost: null, costLabel: null,
+      work: 'Pre-solicitation notice', desc: nigp || null, url: ESBD_PRE_PAGE + '/' + encodeURIComponent(sol), rel: kw.length ? 'direct' : 'none', kw: kw, why: '',
+      extra: [['Notice number', sol], ['Agency number', num || 'not listed'], ['Status (as listed)', status], ['Posted', str(f.posted) || 'not listed'], ['Date on the notice (as listed)', str(f.noticeDate) || 'not listed'], ['NIGP', nigp || 'not listed']]
+    };
+    rec.svc = isConsultant(rec);
+    if (!rec.svc) return null;
+    rec.why = 'An advance notice, before the solicitation is advertised. In the Consultant services focus: ' + (nigpAe ? 'NIGP class 906, 907, or 925 (professional architecture or engineering).' : 'Engineering, architecture, surveying, or design wording.');
+    return rec;
+  }
+  function isPreId(sol) { return /^pre[-_ ]/i.test(String(sol || '').trim()); }
+  /** The CSV of the board's Export to CSV button. Columns are found by their header text, as the posted list names them. */
+  function parseEsbdPreCsv(csv, agencies) {
+    var rows = parseCsv(String(csv || '').replace(/^﻿/, '')), out = [], map = esbdAgencyMap(agencies), seen = {};
+    out.listed = 0; out.pre = 0; out.head = [];
+    if (!rows.length) return out;
+    var head = rows[0].map(function (h) { return String(h || '').trim().toLowerCase(); });
+    out.head = head;
+    function col(re) { return head.findIndex(function (h) { return re.test(h); }); }
+    var iName = col(/^(name|title)$/), iId = col(/solicitation id|notice id|^id$/), iDue = col(/due date|response date|close date|expir/), iNum = col(/member number|agency/), iStat = col(/^status/), iPost = col(/posting date|posted/), iNigp = col(/nigp/);
+    if (iName < 0 || iId < 0) return out;
+    for (var i = 1; i < rows.length; i++) {
+      var r = rows[i], sol = str(r[iId]);
+      if (!str(r[iName]) || !sol || seen[sol]) continue;
+      seen[sol] = 1; out.listed++; if (isPreId(sol)) out.pre++;
+      var rec = esbdPreRecord({ title: r[iName], sol: sol, agencyNum: iNum >= 0 ? r[iNum] : null, status: iStat >= 0 ? r[iStat] : null, posted: iPost >= 0 ? r[iPost] : null, noticeDate: iDue >= 0 ? r[iDue] : null, nigp: iNigp >= 0 ? r[iNigp] : null }, map);
+      if (rec) out.push(rec);
+    }
+    return out;
+  }
+  /** The rows of the list the board itself loads (JSON). The service is not documented, so a field is found by its name, loosely:
+      the first key that matches and holds a value. out.keys lists the field names seen, for the source note. */
+  function esbdLines(j) {
+    if (!j || typeof j !== 'object') return null;
+    var names = ['lines', 'records', 'results', 'items', 'data'], i, k;
+    for (i = 0; i < names.length; i++) if (Array.isArray(j[names[i]])) return j[names[i]];
+    for (k in j) if (Array.isArray(j[k]) && j[k].length && j[k][0] && typeof j[k][0] === 'object' && !/agenc/i.test(k)) return j[k];
+    return null;
+  }
+  function pickField(o, res) {
+    var keys = Object.keys(o || {}), i, j, v;
+    for (i = 0; i < res.length; i++) for (j = 0; j < keys.length; j++) {
+      if (!res[i].test(keys[j])) continue;
+      v = o[keys[j]];
+      if (Array.isArray(v)) v = v.map(function (x) { return x && typeof x === 'object' ? [x.code, x.name || x.description || x.label].filter(Boolean).join('-') || JSON.stringify(x) : x; }).join('; ');
+      else if (v && typeof v === 'object') v = v.name || v.text || v.label || v.value || null;
+      if (v !== null && v !== undefined && String(v).trim() !== '') return String(v);
+    }
+    return null;
+  }
+  function parseEsbdPreLines(lines, agencies) {
+    var out = [], map = esbdAgencyMap(agencies), seen = {};
+    out.listed = 0; out.pre = 0; out.keys = lines && lines[0] && typeof lines[0] === 'object' ? Object.keys(lines[0]) : [];
+    (lines || []).forEach(function (l) {
+      if (!l || typeof l !== 'object') return;
+      var sol = pickField(l, [/^solicitation_?id$/i, /^solicitation_?(number|num|no)$/i, /solicitation_?id/i]);
+      var title = pickField(l, [/^title$/i, /^name$/i, /^solicitation_?(title|name)$/i, /title/i]);
+      if (!sol || !title || seen[sol]) return;
+      seen[sol] = 1; out.listed++; if (isPreId(sol)) out.pre++;
+      var rec = esbdPreRecord({
+        title: title, sol: sol,
+        agencyNum: pickField(l, [/^agency_?(number|num|no)$/i, /member_?number/i, /agency_?(number|num|no)/i]),
+        agencyName: pickField(l, [/^agency_?name$/i, /^agency$/i, /agency_?name/i]),
+        status: pickField(l, [/^status_?(name|text|label)$/i, /^status$/i, /status/i]),
+        posted: pickField(l, [/^post(ing|ed)_?date$/i, /post(ing|ed)/i]),
+        noticeDate: pickField(l, [/^(response|due|close|closing|expiration|expire)_?date$/i, /(response|due|clos|expir)\w*date/i]),
+        nigp: pickField(l, [/^nigp_?codes?$/i, /nigp/i])
+      }, map);
+      if (rec) out.push(rec);
+    });
     return out;
   }
 
@@ -1255,7 +1415,7 @@
   var api = {
     KEYWORDS: KEYWORDS, PHASES: PHASES, AGENCIES: AGENCIES, HOUSTON_AREA: HOUSTON_AREA, TXDOT_KEEP_STAGES: TXDOT_KEEP_STAGES, TXDOT_SELECT: TXDOT_SELECT, TXDOT_DATASET: TXDOT_DATASET, TRACKER_FIELDS: TRACKER_FIELDS,
     COH_LAYERS: COH_LAYERS, COH_BASE: COH_BASE, COH_SWMB_BASE: COH_SWMB_BASE, HCFCD_LJA: HCFCD_LJA, HCFCD_PAGE: HCFCD_PAGE, HCFCD_BIDS_PAGE: HCFCD_BIDS_PAGE, PEPS_SELECTED_PAGE: PEPS_SELECTED_PAGE, PEPS_MEETINGS_PAGE: PEPS_MEETINGS_PAGE, FIF_URL: FIF_URL, FIF_PAGE: FIF_PAGE,
-    matchKeywords: matchKeywords, kwLabel: kwLabel, ENG_KEYWORDS: ENG_KEYWORDS, matchEng: matchEng, engLabel: engLabel, solType: solType, isConsultant: isConsultant, aeStatus: aeStatus, hasAeWording: hasAeWording, isClearNonEng: isClearNonEng, svcRule: svcRule, isContractorWork: isContractorWork, namesAService: namesAService, typeOfRecord: typeOfRecord, isoFromSerial: isoFromSerial, BONFIRE_PORTALS: BONFIRE_PORTALS, bonfireRecord: bonfireRecord, AUSTIN_SOL_PAGE: AUSTIN_SOL_PAGE, AUSTIN_SOL_XLSX: AUSTIN_SOL_XLSX, parseAustinActive: parseAustinActive, AUSTIN_CONTRACTS_URL: AUSTIN_CONTRACTS_URL, AUSTIN_CONTRACTS_PAGE: AUSTIN_CONTRACTS_PAGE, normAustinContracts: normAustinContracts, SA_PAGE: SA_PAGE, parseSanAntonio: parseSanAntonio, ESBD_PAGE: ESBD_PAGE, ESBD_CSV_URL: ESBD_CSV_URL, parseEsbdCsv: parseEsbdCsv, AGGIE_PAGE: AGGIE_PAGE, parseAggieBid: parseAggieBid, CTRMA_PAGE: CTRMA_PAGE, parseCtrma: parseCtrma, isSiteChallenge: isSiteChallenge, robotsDisallowAll: robotsDisallowAll, NTTA_PAGE: NTTA_PAGE, parseNtta: parseNtta, parseBeaconOpen: parseBeaconOpen, parseBidNet: parseBidNet, parseOpenGovPublic: parseOpenGovPublic, mergeDuplicates: mergeDuplicates, classify: classify, phaseLabel: phaseLabel, phaseColor: phaseColor, agencyColor: agencyColor,
+    matchKeywords: matchKeywords, kwLabel: kwLabel, ENG_KEYWORDS: ENG_KEYWORDS, matchEng: matchEng, engLabel: engLabel, solType: solType, isConsultant: isConsultant, aeStatus: aeStatus, hasAeWording: hasAeWording, isClearNonEng: isClearNonEng, svcRule: svcRule, isContractorWork: isContractorWork, namesAService: namesAService, typeOfRecord: typeOfRecord, isoFromSerial: isoFromSerial, BONFIRE_PORTALS: BONFIRE_PORTALS, bonfireRecord: bonfireRecord, AUSTIN_SOL_PAGE: AUSTIN_SOL_PAGE, AUSTIN_SOL_XLSX: AUSTIN_SOL_XLSX, parseAustinActive: parseAustinActive, AUSTIN_CONTRACTS_URL: AUSTIN_CONTRACTS_URL, AUSTIN_CONTRACTS_PAGE: AUSTIN_CONTRACTS_PAGE, normAustinContracts: normAustinContracts, SA_PAGE: SA_PAGE, parseSanAntonio: parseSanAntonio, ESBD_PAGE: ESBD_PAGE, ESBD_CSV_URL: ESBD_CSV_URL, parseEsbdCsv: parseEsbdCsv, ESBD_PRE_PAGE: ESBD_PRE_PAGE, ESBD_PRE_ROOT: ESBD_PRE_ROOT, parseEsbdPreCsv: parseEsbdPreCsv, parseEsbdPreLines: parseEsbdPreLines, esbdLines: esbdLines, isPreId: isPreId, TPWD_FORECAST_PAGE: TPWD_FORECAST_PAGE, parseTpwdForecast: parseTpwdForecast, monthIso: monthIso, topDollar: topDollar, FORECAST_SRC: FORECAST_SRC, AGGIE_PAGE: AGGIE_PAGE, parseAggieBid: parseAggieBid, CTRMA_PAGE: CTRMA_PAGE, parseCtrma: parseCtrma, isSiteChallenge: isSiteChallenge, robotsDisallowAll: robotsDisallowAll, NTTA_PAGE: NTTA_PAGE, parseNtta: parseNtta, parseBeaconOpen: parseBeaconOpen, parseBidNet: parseBidNet, parseOpenGovPublic: parseOpenGovPublic, mergeDuplicates: mergeDuplicates, classify: classify, phaseLabel: phaseLabel, phaseColor: phaseColor, agencyColor: agencyColor,
     normTxdotPI: normTxdotPI, mergeTracker: mergeTracker, normCohCip: normCohCip, normSwmb: normSwmb, normHcfcdMaint: normHcfcdMaint, normFif: normFif, geomCenter: geomCenter,
     htmlTables: htmlTables, decodeHtml: decodeHtml, parseHcfcdBids: parseHcfcdBids, parsePepsSelected: parsePepsSelected, parsePepsMeetings: parsePepsMeetings, parseProjectedContracts: parseProjectedContracts,
     countyCentroids: countyCentroids, applyApprox: applyApprox, inHoustonArea: inHoustonArea,

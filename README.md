@@ -68,7 +68,14 @@ The email is built from the same board as the app (`radar/pursue.js`). `home-sta
 `home/stats.js` counts again in the browser for the day it is opened (US Central), so the page agrees with the app all week.
 The home page is always in the night look; its pictures of the app are captures (the app as it stood on 2026-12-06), not live screens. Optional secret `SAM_API_KEY` for a SAM.gov API path (not written; the
 public extract is used). Paid sources are not used. A site that disallows every crawler in robots.txt, or that answers
-with a human-verification page, is marked blocked by site and is not retried.
+with a human-verification page, is marked blocked by site and is not retried. The one exception is Texas SmartBuy (ESBD), whose
+robots.txt disallows the host: the weekly refresh makes the calls its public pages make, with no login, for the posted
+solicitations (one request) and for the pre-solicitation notices (one request, at most six if the export does not answer).
+
+Forecasts in Texas come from three lists: TxDOT's projected contracts, the TPWD Design & Construction Solicitation Forecast
+(`tpwd-forecast`), and the state's pre-solicitation notices on Texas SmartBuy (`esbd-pre`). The pre-solicitation service is not
+documented and could not be read while its reader was written, so the reader tries two ways and its note in
+`texas/data/source-status.json` says which one answered, or what came back when neither did.
 
 ## Tests
 

@@ -198,6 +198,44 @@ assert.ok(/DTSTART;VALUE=DATE:20261204/.test(cal) && /TRIGGER:-P3D/.test(cal) &&
 }
 
 // ---- shipped data: the lists are short and real
+// ---- a state agency's own forecast (TPWD) and the state's advance notices (ESBD pre-solicitations) are Coming up in Texas
+{
+  const TXM = require('../texas/model.js');
+  const fc = TXM.parseTpwdForecast(fs.readFileSync(path.join(ROOT, 'texas/test-fixtures/forecast/tpwd-forecast.html'), 'utf8'));
+  const notices = TXM.parseEsbdPreLines([
+    { title: 'Statewide Professional Architectural and Engineering Services (RFQ, IDIQ)', solicitationId: 'Pre-2027Statewide-ProfessionalDesignServices', agencyNumber: '802', agencyName: 'Parks and Wildlife Department - 802', nigpCodes: '90607-Architect Services; 92500-Engineering Services, Professional' },
+    { title: 'Request for Qualifications: Statewide Architectural and Engineering Professional Services', solicitationId: 'Pre-303-27-01', agencyNumber: '303', agencyName: 'Texas Facilities Commission - 303' },
+    { title: 'Engineering Services for Dam Rehabilitation', solicitationId: 'Pre-802-27-77', agencyNumber: '802', agencyName: 'Parks and Wildlife Department - 802' }
+  ], []);
+  const DAY = '2026-12-08';
+  const names = [{ id: 'tpwd-forecast', name: 'TPWD Design & Construction Solicitation Forecast (HTML table; A/E consultant rows only)' }, { id: 'esbd-pre', name: 'Texas SmartBuy ESBD pre-solicitation notices (advance notices from state agencies; professional A/E only)' }];
+  const fb = P.board(M.build([], fc.concat(notices), DAY, names), DAY);
+  assert.strictEqual(fb.now.length, 0, 'a forecast is never listed as open');
+  const tp = fb.soon.find((it) => it.id === 't:tpwd-fc:2026-StatewideAEServices');
+  assert.ok(tp, 'the TPWD statewide A/E contract is on Coming up');
+  assert.strictEqual(tp.agency, 'Texas Parks and Wildlife Department'); assert.strictEqual(tp.origin, 'texas');
+  assert.strictEqual(tp.date, '2027-03-01'); assert.strictEqual(tp.due, null, 'the expected month is not a deadline'); assert.strictEqual(tp.undated, false);
+  assert.strictEqual(tp.type, 'civil'); assert.strictEqual(tp.core, true, 'a multi-discipline A/E contract is general engineering');
+  assert.strictEqual(tp.money.kind, 'stated'); assert.strictEqual(tp.money.short, '$20.0M', 'the award TPWD states, with no "up to" and no fee estimate');
+  assert.ok(/as TPWD states it/.test(tp.money.long));
+  // the same job announced on the state board is the same card: the forecast keeps its month and its figure, and both pages are linked
+  assert.strictEqual(tp.copies, 2);
+  assert.deepStrictEqual(tp.links.map((l) => l.label), ['TPWD Design & Construction Solicitation Forecast', 'Texas SmartBuy ESBD pre-solicitation notices']);
+  assert.strictEqual(fb.hidden.dupes, 1);
+  // another agency's notice with the same words is another job; so is a different job from the same agency
+  const tfc = fb.soon.find((it) => it.id === 't:esbd-pre:Pre-303-27-01'), dam = fb.soon.find((it) => it.id === 't:esbd-pre:Pre-802-27-77');
+  assert.ok(tfc && tfc.copies === 1 && tfc.agency === 'Texas Facilities Commission');
+  assert.ok(dam && dam.copies === 1);
+  assert.ok(tfc.undated && dam.undated && tfc.date === null, 'a notice has no solicitation date: listed under "no date given"');
+  assert.strictEqual(dam.type, 'drain');
+  assert.strictEqual(fb.soon.length, 3);
+  // a forecast month that has passed leaves the list, like every other forecast
+  const later = P.board(M.build([], fc, '2027-04-02', names), '2027-04-02');
+  assert.strictEqual(later.soon.length, 0); assert.strictEqual(later.hidden.oldForecast, 1);
+  // TxDOT's wording is unchanged
+  assert.ok(/as TxDOT states it/.test(money('t:pcl:1').long));
+}
+
 const comb = NRC.merge(JSON.parse(fs.readFileSync(path.join(ROOT, 'national/data/pse.json'))), JSON.parse(fs.readFileSync(path.join(ROOT, 'national/data/national.json'))), JSON.parse(fs.readFileSync(path.join(ROOT, 'national/data/roadway.json'))));
 const txd = JSON.parse(fs.readFileSync(path.join(ROOT, 'texas/data/opportunities.json')));
 const real = P.board(M.build(comb.records, txd.records, TODAY, txd.sources), TODAY);
