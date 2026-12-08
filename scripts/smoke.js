@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Browser smoke test: loads the home page and Radar in Chromium at phone and desktop widths, in Day and Night,
+// Browser smoke test: loads the home page and the app (BonRadar) in Chromium at phone and desktop widths, in Day and Night,
 // and walks every view and the main controls, failing on any page error or console error.
 // This tests behavior, not source text, so the big app files can be split up safely later.
 // Needs Playwright (npm i --no-save playwright && npx playwright install chromium). Run: node scripts/smoke.js
@@ -53,7 +53,7 @@ function serve() {
     console.log('width ' + w + ', ' + theme);
     await check('home: headline, today\'s numbers, the filter scene, the tour', async () => {
       const { p, ctx, errs } = await page('/', w, theme);
-      must(await p.isVisible('.hero h1') && await p.isVisible('.hero a.btn[href="radar/"]'), 'headline and Open Radar');
+      must(await p.isVisible('.hero h1') && await p.isVisible('.hero a.btn[href="radar/"]'), 'headline and Open BonRadar');
       must(await p.evaluate(() => document.documentElement.getAttribute('data-theme')) === 'night', 'the home page always wears the night look');
       await p.waitForFunction(() => !/Checking/.test(document.getElementById('stUS').textContent), null, { timeout: 5000 });
       // today's numbers are counted from home/stats.json, and only then is the filter scene switched on
@@ -149,7 +149,7 @@ function serve() {
         must(!errs.length, errs.join(' | ')); await ctx.close();
       }
     });
-    await check('radar: the Home button opens the home page, and Open Radar comes back', async () => {
+    await check('radar: the Home button opens the home page, and Open BonRadar comes back', async () => {
       const { p, ctx, errs } = await page('/radar/', w, theme);
       const b = await p.evaluate(() => { const r = (id) => document.getElementById(id).getBoundingClientRect(), h = r('btnHome'), s = r('btnSettings'); return { w: h.width, h: h.height, left: h.left, right: h.right, top: h.top, sLeft: s.left, vw: window.innerWidth, name: document.getElementById('btnHome').getAttribute('aria-label') }; });
       must(b.w >= 44 && b.h >= 44 && b.left > 0 && b.right <= b.sLeft && b.top >= 0 && b.top < 80, 'the Home button is not a full-size button beside Settings: ' + JSON.stringify(b));
@@ -157,7 +157,7 @@ function serve() {
       await p.click('#btnHome'); await p.waitForSelector('.hero h1');
       must(new URL(p.url()).pathname === '/' && await p.isVisible('.hero h1'), 'Home did not open the home page: ' + p.url());
       await p.click('.nav a.pill'); await p.waitForSelector('[data-open]');
-      must(/\/radar\/$/.test(new URL(p.url()).pathname), 'Open Radar did not come back to the app: ' + p.url());
+      must(/\/radar\/$/.test(new URL(p.url()).pathname), 'Open BonRadar did not come back to the app: ' + p.url());
       must(!errs.length, errs.join(' | ')); await ctx.close();
     });
   }
@@ -175,7 +175,7 @@ function serve() {
     await p.click('#btnHome'); await p.waitForSelector('.hero h1'); await p.waitForTimeout(800);
     must(new URL(p.url()).pathname === '/' && await p.isVisible('.hero h1'), 'the home page bounced back to Radar: ' + p.url());
     await p.click('.hero a.btn[href="radar/"]'); await p.waitForSelector('[data-open]');
-    must(/\/radar\/$/.test(new URL(p.url()).pathname), 'Open Radar did not come back to the app: ' + p.url());
+    must(/\/radar\/$/.test(new URL(p.url()).pathname), 'Open BonRadar did not come back to the app: ' + p.url());
     must(!errs.length, errs.join(' | ')); await ctx.close();
   });
   await check('no connection: Home opens the saved home page, even if this device never opened it before', async () => {
@@ -197,7 +197,7 @@ function serve() {
     must(new URL(p.url()).pathname === '/' && await p.isVisible('.hero h1') && await p.isVisible('.nav a.pill'), 'the saved home page did not open: ' + p.url());
     must(await p.evaluate(() => document.fonts.ready.then(() => getComputedStyle(document.querySelector('.nav')).position === 'fixed' && document.fonts.check('500 40px Newsreader'))), 'the saved home page came without its style or its font');
     await p.click('.nav a.pill'); await p.waitForSelector('[data-open]', { timeout: 20000 });
-    must(/\/radar\/$/.test(new URL(p.url()).pathname), 'Open Radar did not come back to the app with no connection: ' + p.url());
+    must(/\/radar\/$/.test(new URL(p.url()).pathname), 'Open BonRadar did not come back to the app with no connection: ' + p.url());
     netOk(); await ctx.setOffline(false);
     must(!errs.length, errs.join(' | ')); await ctx.close();
   });

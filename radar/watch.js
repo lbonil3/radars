@@ -57,14 +57,14 @@
     var tries = [[APP, ''], [CP.APPS.national.id, 'n:'], [CP.APPS.texas.id, 't:']];
     for (var i = 0; i < tries.length; i++) {
       var p = CP.parseBackup(text, tries[i][0]);
-      if (!p.ok) { if (/not a Radar capture/.test(p.error)) continue; return p; }
+      if (!p.ok) { if (/not a BonRadar capture/.test(p.error)) continue; return p; }
       var pre = tries[i][1], w = {}, c = {};
       Object.keys(p.watch).forEach(function (id) { w[pre && id.indexOf(pre) !== 0 ? pre + id : id] = true; });
       Object.keys(p.capture).forEach(function (id) { c[pre && id.indexOf(pre) !== 0 ? pre + id : id] = p.capture[id]; });
       var j = {}; try { j = JSON.parse(String(text).replace(/^﻿/, '')); } catch (e) { j = {}; }
-      return { ok: true, watch: w, capture: c, skipped: p.skipped, from: pre === 'n:' ? 'National Radar' : pre === 't:' ? 'Texas Opportunity' : 'Radar', filtersets: Array.isArray(j.filtersets) ? j.filtersets : [] };
+      return { ok: true, watch: w, capture: c, skipped: p.skipped, from: pre === 'n:' ? 'National Radar' : pre === 't:' ? 'Texas Opportunity' : 'BonRadar', filtersets: Array.isArray(j.filtersets) ? j.filtersets : [] };
     }
-    return { ok: false, error: 'That is not a Radar backup file.' };
+    return { ok: false, error: 'That is not a BonRadar backup file.' };
   }
 
   /** A small store object: the app calls these and never touches localStorage keys itself. */

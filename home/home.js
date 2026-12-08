@@ -1,4 +1,4 @@
-/* Radar home page: today's numbers (home/stats.json) and the scroll scenes. Vanilla, no dependencies.
+/* BonRadar home page: today's numbers (home/stats.json) and the scroll scenes. Vanilla, no dependencies.
    The page is complete without this file: the numbers in the HTML are the count of the day it was last edited,
    and every part reads as plain content. This file brings the numbers up to today and adds the motion:
      1. the hero field: public websites as clusters of dots, swept by the radar
@@ -40,7 +40,7 @@
     var note = $('#srcNote');
     if (note) {
       var parts = [], names = function (a) { return a.length > 6 ? '' : ' (' + a.map(esc).join(', ') + ')'; };
-      if (D.blocked.length) parts.push(D.blocked.length + (D.blocked.length === 1 ? ' site does' : ' sites do') + ' not let Radar read ' + (D.blocked.length === 1 ? 'it' : 'them') + names(D.blocked));
+      if (D.blocked.length) parts.push(D.blocked.length + (D.blocked.length === 1 ? ' site does' : ' sites do') + ' not let BonRadar read ' + (D.blocked.length === 1 ? 'it' : 'them') + names(D.blocked));
       if (D.quiet.length) parts.push(D.quiet.length + ' did not answer' + names(D.quiet));
       note.innerHTML = parts.length ? 'This week, ' + parts.join(' and ') + '.' : 'This week, every source answered.';
     }
@@ -192,7 +192,7 @@
     var before = [], acc = 0; D.groups.forEach(function (g) { before.push(acc); acc += g.n; });
     gone.innerHTML = D.groups.map(function (g) { return '<li><b>' + fmt(g.n) + '</b><span>' + esc(g.label) + '</span></li>'; }).join('');
     var goneLis = $$('li', gone);
-    var caps = ['Each dot is one public record from this week’s reading.', 'Radar sorts them by <em>what they are</em>.']
+    var caps = ['Each dot is one public record from this week’s reading.', 'BonRadar sorts them by <em>what they are</em>.']
       .concat(D.groups.map(function (g) { return g.why; }))
       .concat(['<b>' + fmt(K) + '</b> left: consultant work you can still go after.', 'The core civil work comes first. The rest is <em>one tap away</em>.', 'Some can be answered today. Others are still on the way.']);
 

@@ -4,7 +4,7 @@
   if (typeof module === 'object' && module.exports) module.exports = api; else root.RadarCache = api;
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VERSION = 45;
+  var VERSION = 46;
   var SHARED = ['storage.js', 'theme.js', 'capture.js', 'cache.js', 'format.js', 'briefing.js', 'design.css', 'fit.js', 'fit-ui.js', 'sync.js', 'sync-ui.js', 'compete.js'];
   function shared(prefix) { return SHARED.map(function (f) { return prefix + f; }); }
   function name(app) {
@@ -15,11 +15,11 @@
     if (app === 'home') {
       // The home page's own files (style, scripts, the three fonts) are saved with the shell. Its pictures and the week's numbers
       // (home/shots/, home/stats.json) are saved the first time they are shown: see sw.js.
-      return ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png',
+      return ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon.svg', './icons/favicon-32.png',
         './home/home.css', './home/home.js', './home/stats.js', './home/fonts/newsreader-latin-wght-normal.woff2', './home/fonts/newsreader-latin-wght-italic.woff2', './home/fonts/inter-latin-opsz-normal.woff2'].concat(shared('./shared/'));
     }
     if (app === 'radar') {
-      return ['./', './index.html', './style.css', './model.js', './pursue.js', './watch.js', './gonogo.js', './firm.js', './tools-ui.js', './intel.js', './intel-ui.js', './data/peps.json', './data/local-awards.json', './data/federal-awards.json', './data/state-awards.json', './app.js', './manifest.webmanifest', '../national/combined.js', '../texas/model.js', '../national/data/national.json', '../national/data/roadway.json', '../national/data/pse.json', '../national/data/source-status.json', '../national/data/portals.json', '../national/data/portals-status.json', '../texas/data/opportunities.json', '../texas/data/source-status.json', '../icons/icon-192.png', '../icons/icon-512.png', '../icons/apple-touch-icon.png'].concat(shared('../shared/'));
+      return ['./', './index.html', './style.css', './model.js', './pursue.js', './watch.js', './gonogo.js', './firm.js', './tools-ui.js', './intel.js', './intel-ui.js', './data/peps.json', './data/local-awards.json', './data/federal-awards.json', './data/state-awards.json', './app.js', './manifest.webmanifest', '../national/combined.js', '../texas/model.js', '../national/data/national.json', '../national/data/roadway.json', '../national/data/pse.json', '../national/data/source-status.json', '../national/data/portals.json', '../national/data/portals-status.json', '../texas/data/opportunities.json', '../texas/data/source-status.json', '../icons/icon-192.png', '../icons/icon-512.png', '../icons/apple-touch-icon.png', '../icons/favicon.svg', '../icons/favicon-32.png'].concat(shared('../shared/'));
     }
     return [];
   }

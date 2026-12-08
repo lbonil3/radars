@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Weekly email: what is new since last week and what is due this week, on the same lists the app shows.
 // It builds the board with radar/pursue.js (consultant work only, repeats merged, core civil work first), so the
-// email and the app never disagree. Posted as a comment on the "Radars weekly digest" issue, which GitHub emails
+// email and the app never disagree. Posted as a comment on the "BonRadar weekly digest" issue, which GitHub emails
 // to the owner (who is @-mentioned in the issue and therefore subscribed).
 //   node scripts/digest.js                         print the email (dry run)
 //   node scripts/digest.js --post                  also post it (needs GITHUB_TOKEN, GITHUB_REPOSITORY)
@@ -17,7 +17,7 @@ const F = require('../shared/format.js');
 const M = require('../radar/model.js'), P = require('../radar/pursue.js');
 const SITE = 'https://lbonil3.github.io/radars/';
 // The label and the old title are kept so the issue opened when the email was daily is found, renamed and reused.
-const LABEL = 'daily-digest', TITLE = 'Radars weekly digest', OLD_TITLE = 'Radars daily digest';
+const LABEL = 'daily-digest', TITLE = 'BonRadar weekly digest', OLD_TITLES = ['Radars weekly digest', 'Radars daily digest'];
 // FRESH_HOURS: both data sets count as "just refreshed" within this time. QUIET_DAYS: no second email within this time.
 // PREV_DAYS: how far back "last week" is at least.
 const MAX = 12, FRESH_HOURS = 36, QUIET_DAYS = 4, PREV_DAYS = 5;
@@ -76,7 +76,7 @@ function compose(o) {
   list('New', fresh);
   list('Due this week', week);
   list('New on Coming up', freshSoon, 'Not open yet: forecasts and early notices.');
-  out.push('[Open Radar](' + o.app + ')', '', '<sub>The same lists as the app: consultant work only, each bid once. Amounts and dates are as each source states them. Every link goes to the source notice.</sub>', '');
+  out.push('[Open BonRadar](' + o.app + ')', '', '<sub>The same lists as the app: consultant work only, each bid once. Amounts and dates are as each source states them. Every link goes to the source notice.</sub>', '');
   return { md: out.join('\n'), newCount: fresh.length + freshSoon.length, weekCount: week.length, stale: !!(o.stale && o.stale.length) };
 }
 
@@ -116,16 +116,16 @@ async function post(md, force) {
     issue = await gh('POST', '/issues', { title: TITLE, labels: [LABEL], body: issueBody(user) });
     console.log('opened digest issue #' + issue.number);
   } else if (issue.title !== TITLE || !/once a week/.test(issue.body || '')) {
-    await gh('PATCH', '/issues/' + issue.number, { title: TITLE, body: issueBody(user) });   // the issue from the daily email: same issue, new name and text
+    await gh('PATCH', '/issues/' + issue.number, { title: TITLE, body: issueBody(user) });   // the issue under an earlier name (Radars, or the daily email): same issue, new name and text
   }
   if (!force && await postedLately(issue.number)) { console.log('This week\'s digest is already posted; nothing sent.'); return; }
   await gh('POST', '/issues/' + issue.number + '/comments', { body: md });
   console.log('posted digest to #' + issue.number);
 }
 function issueBody(user) {
-  return '@' + user + ' once a week, right after the weekly data update (Sunday night, US Central), a comment here lists what is new on Radar since last week and what is due this week. It uses the same lists as the app. GitHub emails each comment to you. Unsubscribe from this issue to stop the emails; close it to stop the digest.';
+  return '@' + user + ' once a week, right after the weekly data update (Sunday night, US Central), a comment here lists what is new on BonRadar since last week and what is due this week. It uses the same lists as the app. GitHub emails each comment to you. Unsubscribe from this issue to stop the emails; close it to stop the digest.';
 }
-function isDigestIssue(i) { return i.title === TITLE || i.title === OLD_TITLE; }
+function isDigestIssue(i) { return i.title === TITLE || OLD_TITLES.indexOf(i.title) >= 0; }
 /** Is this comment a digest posted in the last `days` days? A digest comment starts with a "## Weekday, Month D" heading. */
 function isRecentDigest(comment, now, days) { const t = Date.parse(comment.created_at); return /^## /.test(comment.body || '') && now - t < days * 864e5; }
 async function postedLately(number) {

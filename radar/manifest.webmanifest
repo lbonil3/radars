@@ -1,6 +1,6 @@
 {
- "name": "Radar",
- "short_name": "Radar",
+ "name": "BonRadar",
+ "short_name": "BonRadar",
  "description": "Consultant engineering opportunities, nationwide and Texas, in one list.",
  "start_url": "./index.html",
  "scope": "../",

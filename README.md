@@ -1,6 +1,6 @@
-# Radars
+# BonRadar
 
-**Radar**: one static, phone-first, installable (PWA) pursuit radar built from public procurement feeds, nationwide and
+**BonRadar** (called Radar until 2026-12-08; the repository, the `radar/` folder and the names inside the code keep the old word): one static, phone-first, installable (PWA) pursuit radar built from public procurement feeds, nationwide and
 across Texas. Split out of [hydraulics-tools](https://github.com/lbonil3/hydraulics-tools).
 
 Live: https://lbonil3.github.io/radars/ (the installed app opens straight into `radar/`; the app's Home button goes back to the home page, asking for it as `?home` when installed)
@@ -16,13 +16,14 @@ The live pages intentionally carry no links to this repository; data-source cita
 | [`national/`](national/) | Nationwide feed logic and data: `model.js` rules, `pse.js`, `roadway.js`, `srf.js`, `advance.js`, `cost.js`, `v2.js`/`v4.js` helpers, `combined.js` (merges the three snapshot files), `us-geo.js` map outlines, `data/*.json`. |
 | [`texas/`](texas/) | Texas feed logic and data: `model.js` (normalizers, consultant rule, A/E status), `texas-geo.js` county outlines used by the build, `data/opportunities.json`. |
 | [`shared/`](shared/) | Design tokens (`design.css`), briefing, format helpers, fit score, gist sync, who-wins, capture-file model, theme, storage, PWA cache lists. |
-| [`scripts/`](scripts/) | Data builds, failure alerts, weekly digest, checks, browser smoke test. |
+| [`scripts/`](scripts/) | Data builds, failure alerts, weekly digest, checks, browser smoke test, and `make-logo.js`, which draws the logo. |
+| [`icons/`](icons/) | The logo and the app icons. All of them, and the logo markup inside the two pages, are written by `node scripts/make-logo.js` (`--png` redraws the PNG icons); `scripts/check-logo.js` fails when a page or a file is out of step with it. |
 
 `national/index.html` and `texas/index.html` are only forwarding pages to `radar/` (the two old apps were merged into
-Radar on 2026-12-03), and their `sw.js` files remove the old service workers. Stars from the old apps are copied into
-Radar the first time it opens on a device.
+BonRadar on 2026-12-03), and their `sw.js` files remove the old service workers. Stars from the old apps are copied into
+BonRadar the first time it opens on a device.
 
-## Radar (`radar/`)
+## The app (`radar/`)
 
 Small files, one job each, no build step:
 

@@ -19,8 +19,12 @@ body.radar.sheet-open{overflow:hidden}
 /* header */
 .rtop{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 6px}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
-.brand .logo{width:34px;height:34px;color:var(--acc);flex:none}
-.brand h1{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+/* the logo: its parts are drawn once in a hidden sheet (see scripts/make-logo.js) and follow the Day and Night colors */
+.br-sprite{position:absolute;width:0;height:0;overflow:hidden}
+html[data-theme=day] body[data-app=radar]{--br-ring:.8}
+.brand .logo{width:34px;height:34px;flex:none}
+.brand h1{font-size:22px;line-height:1.1}
+.brand h1 .word{display:block;width:auto;height:21px;margin:1.6px 0}
 .radar .fresh{margin:2px 0 0;font-size:12.5px;color:var(--dim);display:flex;align-items:center;gap:6px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--faint);flex:none;display:inline-block}
 .dot.ok{background:var(--ok)}.dot.bad{background:var(--bad)}
