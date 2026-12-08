@@ -282,10 +282,28 @@ function serve() {
     const { p, ctx, errs } = await phone(true); await p.clock.install();
     await p.goto(base + '/radar/'); await p.waitForSelector('#nowList [data-open]', { timeout: 15000 });
     const id = await p.locator('#nowList [data-open]').first().getAttribute('data-open');
-    await p.waitForFunction(async () => { if (!navigator.serviceWorker.controller) return false; const u = (f) => new URL(f, location.href).href; return !!(await caches.match(u('data/local-awards.json'))) && !!(await caches.match(u('../texas/data/opportunities.json'))); }, null, { timeout: 20000 });
+    // Wait until this device really holds its saved copy: the app's own worker is in control and every data file is kept.
+    // (A waitForFunction with an async condition does not wait: it asks once and returns the answer, so this asks again by hand.)
+    const kept = () => p.evaluate(async () => {
+      const c = navigator.serviceWorker.controller; if (!c || !/\/radar\/sw\.js$/.test(c.scriptURL)) return false;
+      const files = ['data/peps.json', 'data/local-awards.json', 'data/federal-awards.json', 'data/state-awards.json', '../national/data/national.json', '../national/data/roadway.json', '../national/data/pse.json', '../texas/data/opportunities.json', '../national/data/source-status.json', '../texas/data/source-status.json', '../national/data/portals.json', '../national/data/portals-status.json'];
+      for (const f of files) if (!(await caches.match(new URL(f, location.href).href))) return false;
+      return true;
+    });
+    for (const t0 = Date.now(); !(await kept());) { if (Date.now() - t0 > 30000) throw new Error('this device never saved its copy of the data (the app\'s worker did not finish in 30 seconds)'); await new Promise((r) => setTimeout(r, 100)); }
     net.hang = DATA;
     await p.goto(base + '/radar/#' + encodeURIComponent(id)); await p.reload(); await p.waitForSelector('#sheetDeep details');
-    await p.waitForFunction(() => document.querySelectorAll('#sheetDeep details[data-ready]').length === 2, null, { timeout: 10000 });   // well before any time limit: the device's copy
+    try {
+      await p.waitForFunction(() => document.querySelectorAll('#sheetDeep details[data-ready]').length === 2, null, { timeout: 10000 });   // well before any time limit: the device's copy
+    } catch (e) {   // say what the screen showed and what the device held, so a failure here can be read from the log alone
+      const seen = await state(p).catch((x) => ({ error: String(x) }));
+      const kept = await p.evaluate(async () => {
+        const out = {}, files = ['data/peps.json', 'data/local-awards.json', 'data/federal-awards.json', 'data/state-awards.json', '../national/data/national.json', '../national/data/roadway.json', '../national/data/pse.json', '../texas/data/opportunities.json', '../national/data/source-status.json', '../texas/data/source-status.json', '../national/data/portals.json', '../national/data/portals-status.json'];
+        for (const f of files) { const t = Date.now(); let v; try { const r = await Promise.race([caches.match(new URL(f, location.href).href, { ignoreVary: true }), new Promise((res) => setTimeout(() => res('slow'), 4000))]); v = r === 'slow' ? 'slow' : r ? (r.ok ? 'kept, ' + (await Promise.race([r.text().then((x) => x.length + ' chars'), new Promise((res) => setTimeout(() => res('body slow'), 4000))])) : 'status ' + r.status) : 'none'; } catch (x) { v = 'error ' + x.message; } out[f.replace(/^\.\.\//, '')] = v + ', ' + (Date.now() - t) + ' ms'; }
+        return { files: out, caches: await caches.keys(), worker: !!navigator.serviceWorker.controller };
+      }).catch((x) => ({ error: String(x) }));
+      throw new Error(String(e.message).split('\n')[0] + ' | screen: ' + JSON.stringify({ gng: seen.gng, intel: seen.intel, fresh: seen.fresh, alert: seen.alert, deep: String(seen.deep || '').slice(0, 300) }) + ' | device: ' + JSON.stringify(kept) + ' | errors: ' + errs.join(' ; '));
+    }
     let s = await state(p);
     must(/checking for newer/.test(s.fresh), 'the saved copy should show while the download is still tried: ' + s.fresh);
     await ahead(p, 60);

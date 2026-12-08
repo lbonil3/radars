@@ -221,7 +221,7 @@ data.records.forEach((r) => {
   if (r.alat !== undefined) assert.ok(r.src === 'txdot-pi' && r.lat === undefined, 'approx only for TxDOT rows without coordinates ' + r.id);
   assert.ok(['direct', 'likely', 'none'].includes(r.rel), 'rel ' + r.id);
   if (r.rel !== 'none') assert.ok(r.why, 'relevance basis stated ' + r.id);
-  if (r.rel === 'none') assert.ok(r.src === 'txdot-pcl' || r.kind === 'solicitation' || r.kind === 'contract', 'only the projected-contracts list and consultant solicitations keep rows without a drainage word');
+  if (r.rel === 'none') assert.ok(M.FORECAST_SRC[r.src] || r.kind === 'solicitation' || r.kind === 'contract', 'only the forecast lists and consultant solicitations keep rows without a drainage word');
   if (r.kind === 'solicitation' || r.kind === 'contract') { assert.ok(r.status && r.solType && r.dateLabel, 'status/type/date label given ' + r.id); assert.strictEqual(r.lat, undefined, 'solicitations are not mapped'); assert.ok(r.eng === undefined || Array.isArray(r.eng), 'eng match list ' + r.id); }
 });
 ['txdot-pi', 'coh-cip', 'coh-swmb', 'hcfcd-maint', 'austin-active', 'austin-contracts', 'sa-bids', 'bonfire-harriscountytx', 'esbd', 'aggiebid', 'ctrma', 'bonfire-arlingtontx', 'bonfire-dentoncounty', 'bonfire-wilco', 'bonfire-ntmwd', 'bonfire-lcra', 'bonfire-sara-tx', 'bonfire-utexas', 'houston-beacon', 'bidnet-travis', 'bidnet-tpg'].filter((s) => !data.records.some((r) => r.src === s || (r.also || []).indexOf(s) >= 0)).forEach((s, i, quiet) => {
@@ -255,4 +255,5 @@ require('./test-wave1.js');
 require('./test-wave2.js');
 require('./test-wave3.js');
 require('./test-rule.js');
+require('./test-forecast.js');
 console.log('ok ' + data.records.length + ' records, ' + data.sources.length + ' sources');

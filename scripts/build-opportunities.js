@@ -386,6 +386,15 @@ const SOURCES = [
       const recs = M.parseEsbdCsv(j.csv, j.agencies);
       return { fetched: recs.posted || recs.length, recs, note: 'One POST of the public Export to CSV button for status Posted (including addenda): ' + (recs.posted || recs.length) + ' solicitations, of which ' + recs.length + ' are professional architecture or engineering (NIGP class 906, 907, or 925, or A/E wording). txsmartbuy.gov robots.txt disallows the host; this single daily call is that export and needs no login. The extension path can change when the Comptroller republishes the site.' };
     } },
+  { id: 'esbd-pre', name: 'Texas SmartBuy ESBD pre-solicitation notices (advance notices from state agencies; professional A/E only)', agency: 'Texas SmartBuy pre-solicitation notices', type: 'Snapshot (the service behind the public pre-solicitation board; no login)', page: M.ESBD_PRE_PAGE,
+    run: () => esbdPreRead((body) => postJson(M.ESBD_CSV_URL, body), () => sleep(jitter(1500))) },
+  { id: 'tpwd-forecast', name: 'TPWD Design & Construction Solicitation Forecast (HTML table; A/E consultant rows only)', agency: 'Texas Parks and Wildlife Department', type: 'Snapshot (HTML of a public page; robots.txt allows it)', page: M.TPWD_FORECAST_PAGE,
+    run: async () => {
+      const html = await get(M.TPWD_FORECAST_PAGE);
+      const recs = M.parseTpwdForecast(html);
+      if (!recs.listed) throw new Error('TPWD forecast table not found (page layout may have changed)');
+      return { fetched: recs.listed, recs, note: recs.listed + ' rows on the forecast, ' + recs.upcoming + ' not yet awarded or closed, of which ' + recs.length + (recs.length === 1 ? ' is' : ' are') + ' A/E consultant work and ' + (recs.length === 1 ? 'is' : 'are') + ' kept. Construction rows (sealed proposals, bids, construction manager at risk, job order contracts) are left out. TPWD states the forecast is for planning only. The solicitation itself is posted on ESBD and in the TPWD Collaboration Gateway.' };
+    } },
   { id: 'aggiebid', name: 'Texas A&M AggieBid open bids (public list; RFQ and RFP only)', agency: 'TAMU', type: 'Snapshot (HTML of the public open-for-bid list; no login)', page: M.AGGIE_PAGE,
     run: async () => {
       const html = await get(M.AGGIE_PAGE);
@@ -460,6 +469,52 @@ const SOURCES = [
     return { fetched: list.length, recs, note: 'All open opportunities on the portal (' + list.length + '); ' + recs.filter(M.isConsultant).length + ' are in the Consultant services focus.' + (hctra ? ' ' + hctra + ' are labeled HCTRA because the title or department names the Harris County Toll Road Authority.' : '') + (p.sub === 'txdot' ? ' Department names come from the list. A department named Professional Engineering (PEPS) is A/E; internal codes such as PRO_Services are not. This run: ' + peps + ' PEPS.' : '') + ' Close times are not labeled with a time zone by the portal, so only the date is used. Bonfire opportunity pages return HTTP 403 to scripts but open in a browser.' };
   } })));
 
+
+// ---- ESBD pre-solicitation board. It is served by the same service as the posted list (urlRoot "esbd-presolicitations"). That
+// service is not documented and could not be read while this was written, so two ways are tried, and the note (or the error) says
+// which one answered and what it returned. A notice number starts with "Pre-": an answer whose numbers do not is the posted list
+// again, and is not used. post(body) sends one request and returns the parsed JSON; wait() is the pause between pages.
+// The host's robots.txt disallows crawlers. Like the posted list, this read makes only the calls the public page itself makes,
+// once a week and with no login: one request when the export answers, at most six when it does not.
+const ESBD_PRE_WHY = ' A notice gives no solicitation date, so each is listed as coming up with no date until the state takes it down. txsmartbuy.gov robots.txt disallows the host; this weekly read uses the calls the public page makes and needs no login.';
+async function esbdPreRead(post, wait) {
+  const seen = [];
+  const usable = (r) => r.listed === 0 || r.pre * 2 >= r.listed;
+  const kept = (n) => ', of which ' + n + (n === 1 ? ' is' : ' are') + ' professional architecture or engineering.';
+  // 1) the Export to CSV call, asked for the pre-solicitation board: one request
+  try {
+    const j = await post({ isCSV: true, status: '1', urlRoot: M.ESBD_PRE_ROOT });
+    if (j && typeof j.csv === 'string' && j.csv.trim()) {
+      const r = M.parseEsbdPreCsv(j.csv, j.agencies);
+      if (r.listed > 0 && usable(r)) return { fetched: r.listed, recs: r, note: 'One Export to CSV call for the pre-solicitation board: ' + r.listed + ' notices posted' + kept(r.length) + ESBD_PRE_WHY };
+      seen.push('CSV export: ' + r.listed + ' rows, ' + r.pre + ' numbered "Pre-" (columns: ' + r.head.join(', ') + ')');
+    } else seen.push('CSV export: no csv (fields: ' + Object.keys(j || {}).join(', ') + ')');
+  } catch (e) { seen.push('CSV export: ' + String(e.message).slice(0, 70)); }
+  // 2) the list the board's own page loads, 24 notices a page
+  const recs = [], ids = {}; let listed = 0, pre = 0, pages = 0, keys = [];
+  for (let p = 1; p <= 5; p++) {   // at most five requests (120 notices)
+    await wait();
+    let j;
+    try { j = await post({ lines: [], page: p, urlRoot: M.ESBD_PRE_ROOT, status: '1' }); }
+    catch (e) { if (p === 1) seen.push('list: ' + String(e.message).slice(0, 70)); break; }
+    const lines = M.esbdLines(j);
+    if (!lines) { if (p === 1) seen.push('list: no rows (fields: ' + Object.keys(j || {}).join(', ') + ')'); break; }
+    const r = M.parseEsbdPreLines(lines, j.agencies);
+    if (p === 1) keys = r.keys;
+    if (lines.length && !r.listed) { if (p === 1) seen.push('list: ' + lines.length + ' rows without a title and a number (fields: ' + keys.join(', ') + ')'); break; }
+    // the same page again (the service ignored the page number): stop, and count nothing twice
+    const fresh = lines.filter((l) => { const k = 'l:' + JSON.stringify(l).slice(0, 300); if (ids[k]) return false; ids[k] = 1; return true; }).length;
+    if (!fresh && p > 1) break;
+    pages++;
+    r.forEach((x) => { if (!ids[x.id]) { ids[x.id] = 1; recs.push(x); } });
+    listed += r.listed; pre += r.pre;
+    if (lines.length < 24) break;   // the last page
+  }
+  if (pages && usable({ listed, pre })) return { fetched: listed, recs, note: 'Read from the list the pre-solicitation board itself loads (' + pages + (pages === 1 ? ' page' : ' pages') + '; fields: ' + keys.join(', ').slice(0, 160) + '): ' + listed + ' notices posted' + kept(recs.length) + ESBD_PRE_WHY };
+  if (pages) seen.push('list: ' + listed + ' rows, ' + pre + ' numbered "Pre-" (fields: ' + keys.join(', ') + ')');
+  console.log('  esbd-pre, what the service returned:', seen.join(' | '));   // in full in the run log; the status file keeps the first 300 characters
+  throw new Error('pre-solicitation board not readable. ' + seen.join('; '));
+}
 
 // ---- Large agencies outside Texas: the same two portal systems, read the same way. Only A/E consultant rows are kept, and each
 //      row carries the portal owner's state and city (the portal lists neither).
@@ -554,4 +609,4 @@ async function main(set) {
   console.log('wrote', OUT, records.length, 'records,', (fs.statSync(OUT).size / 1024).toFixed(0) + ' KB,', ok + '/' + statuses.length, 'sources ok');
 }
 if (require.main === module) main(process.argv[2]).catch((e) => { console.error(e); process.exit(1); });
-module.exports = { xlsxRows, unzip, SOURCES, STATE_SOURCES, stateRows, HOST_GAP_MS };
+module.exports = { xlsxRows, unzip, SOURCES, STATE_SOURCES, stateRows, HOST_GAP_MS, esbdPreRead };

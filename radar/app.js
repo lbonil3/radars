@@ -307,7 +307,7 @@
       '<p><b>Other states.</b> Texas is read agency by agency. Outside Texas, BonRadar reads federal notices (SAM.gov)' + (ag ? ', ' : ' and ') + (forecastLists().length ? 'the forecast lists of ' + esc(forecastLists().join(', ')) : 'a few forecast lists') +
       (ag ? ', and the bid portals of ' + ag + ' large agencies. Every other city, county, flood district and state bid site in other states is not read.</p>' : '. City, county, flood district and state bid sites in other states are not read.</p>') +
       '<p><b>Core civil work</b> means drainage and flood, water and wastewater, roads and bridges, and general engineering on-calls. The button under each list shows the rest of the A/E work too.</p>' +
-      '<p><b>Fees.</b> A dollar amount without "est." is what the source states (a fee, a contract cap, or TxDOT\'s estimated consultant contract value). "est. fee" is 5 to 10% of a stated project cost, as a rough design fee. Nothing is estimated from a design-build value.</p>';
+      '<p><b>Fees.</b> A dollar amount without "est." is what the source states (a fee, a contract cap, or the consultant contract value on an agency\'s forecast, such as TxDOT\'s or TPWD\'s). "est. fee" is 5 to 10% of a stated project cost, as a rough design fee. Nothing is estimated from a design-build value.</p>';
   }
   function render() {
     ['now', 'soon', 'mine'].forEach(function (t) { $('v' + t[0].toUpperCase() + t.slice(1)).hidden = S.tab !== t; });
