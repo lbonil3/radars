@@ -282,7 +282,15 @@ function serve() {
     const { p, ctx, errs } = await phone(true); await p.clock.install();
     await p.goto(base + '/radar/'); await p.waitForSelector('#nowList [data-open]', { timeout: 15000 });
     const id = await p.locator('#nowList [data-open]').first().getAttribute('data-open');
-    await p.waitForFunction(async () => { if (!navigator.serviceWorker.controller) return false; const u = (f) => new URL(f, location.href).href; return !!(await caches.match(u('data/local-awards.json'))) && !!(await caches.match(u('../texas/data/opportunities.json'))); }, null, { timeout: 20000 });
+    // Wait until this device really holds its saved copy: the app's own worker is in control and every data file is kept.
+    // (A waitForFunction with an async condition does not wait: it asks once and returns the answer, so this asks again by hand.)
+    const kept = () => p.evaluate(async () => {
+      const c = navigator.serviceWorker.controller; if (!c || !/\/radar\/sw\.js$/.test(c.scriptURL)) return false;
+      const files = ['data/peps.json', 'data/local-awards.json', 'data/federal-awards.json', 'data/state-awards.json', '../national/data/national.json', '../national/data/roadway.json', '../national/data/pse.json', '../texas/data/opportunities.json', '../national/data/source-status.json', '../texas/data/source-status.json', '../national/data/portals.json', '../national/data/portals-status.json'];
+      for (const f of files) if (!(await caches.match(new URL(f, location.href).href))) return false;
+      return true;
+    });
+    for (const t0 = Date.now(); !(await kept());) { if (Date.now() - t0 > 30000) throw new Error('this device never saved its copy of the data (the app\'s worker did not finish in 30 seconds)'); await new Promise((r) => setTimeout(r, 100)); }
     net.hang = DATA;
     await p.goto(base + '/radar/#' + encodeURIComponent(id)); await p.reload(); await p.waitForSelector('#sheetDeep details');
     try {
