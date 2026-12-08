@@ -285,7 +285,17 @@ function serve() {
     await p.waitForFunction(async () => { if (!navigator.serviceWorker.controller) return false; const u = (f) => new URL(f, location.href).href; return !!(await caches.match(u('data/local-awards.json'))) && !!(await caches.match(u('../texas/data/opportunities.json'))); }, null, { timeout: 20000 });
     net.hang = DATA;
     await p.goto(base + '/radar/#' + encodeURIComponent(id)); await p.reload(); await p.waitForSelector('#sheetDeep details');
-    await p.waitForFunction(() => document.querySelectorAll('#sheetDeep details[data-ready]').length === 2, null, { timeout: 10000 });   // well before any time limit: the device's copy
+    try {
+      await p.waitForFunction(() => document.querySelectorAll('#sheetDeep details[data-ready]').length === 2, null, { timeout: 10000 });   // well before any time limit: the device's copy
+    } catch (e) {   // say what the screen showed and what the device held, so a failure here can be read from the log alone
+      const seen = await state(p).catch((x) => ({ error: String(x) }));
+      const kept = await p.evaluate(async () => {
+        const out = {}, files = ['data/peps.json', 'data/local-awards.json', 'data/federal-awards.json', 'data/state-awards.json', '../national/data/national.json', '../national/data/roadway.json', '../national/data/pse.json', '../texas/data/opportunities.json', '../national/data/source-status.json', '../texas/data/source-status.json', '../national/data/portals.json', '../national/data/portals-status.json'];
+        for (const f of files) { const t = Date.now(); let v; try { const r = await Promise.race([caches.match(new URL(f, location.href).href, { ignoreVary: true }), new Promise((res) => setTimeout(() => res('slow'), 4000))]); v = r === 'slow' ? 'slow' : r ? (r.ok ? 'kept, ' + (await Promise.race([r.text().then((x) => x.length + ' chars'), new Promise((res) => setTimeout(() => res('body slow'), 4000))])) : 'status ' + r.status) : 'none'; } catch (x) { v = 'error ' + x.message; } out[f.replace(/^\.\.\//, '')] = v + ', ' + (Date.now() - t) + ' ms'; }
+        return { files: out, caches: await caches.keys(), worker: !!navigator.serviceWorker.controller };
+      }).catch((x) => ({ error: String(x) }));
+      throw new Error(String(e.message).split('\n')[0] + ' | screen: ' + JSON.stringify({ gng: seen.gng, intel: seen.intel, fresh: seen.fresh, alert: seen.alert, deep: String(seen.deep || '').slice(0, 300) }) + ' | device: ' + JSON.stringify(kept) + ' | errors: ' + errs.join(' ; '));
+    }
     let s = await state(p);
     must(/checking for newer/.test(s.fresh), 'the saved copy should show while the download is still tried: ' + s.fresh);
     await ahead(p, 60);
