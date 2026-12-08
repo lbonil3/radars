@@ -82,6 +82,7 @@ const sweeping = () => '<svg class="logo" viewBox="0 0 120 120" aria-hidden="tru
 const BLOCKS = {
   'index.html': { sprite: sprite(['br-mark', 'br-mark-lg', 'br-word', 'br-logo']), sweep: sweeping() },
   'radar/index.html': { sprite: sprite(['br-mark', 'br-word']) },
+  'demo/index.html': { sprite: sprite(['br-mark', 'br-word']) },
 };
 /** html with every <!--logo:name-->...<!--/logo:name--> block of that page filled in. */
 function fill(file, html) {
