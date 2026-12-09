@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!-- A stand-in for a CivicPlus "Bid Postings" page (/Bids.aspx). It is NOT a saved copy of a city's page: the real markup
+     could not be fetched where the reader was written. The labels and the first row are as the City of Mansfield's page
+     read on 2026-12-08 ("Bid No.", "Status:", "Closes:", bid 2026-20-99-03 "Geyer Commons - 3 Cottages", bidID=205).
+     The other rows are made up to exercise the reader. -->
+<html lang="en"><head><meta charset="utf-8"><title>Bid Postings &bull; Mansfield, TX &bull; CivicEngage</title></head>
+<body>
+<div id="moduleContent">
+<h1>Bid Postings</h1>
+<form action="/Bids.aspx" method="get">
+<label for="showMe">Show Me</label> <select id="showMe"><option selected>Open Bids</option><option>All Bids</option></select>
+<label for="sortedBy">Sorted By</label> <select id="sortedBy"><option>Category</option><option>Bid Title</option><option>Closing Date</option></select>
+<label>Show Closed/Awarded/Cancelled Bids:</label> <input type="checkbox" name="showAllBids">
+</form>
+<div class="listItems">
+<h2 class="bidsHeader">Parks &amp; Recreation <span>1 Bid</span></h2>
+<div class="listItemsRow bid">
+  <div class="bidTitle">
+    <span><strong>Bid No.</strong> 2026-20-99-03</span>
+    <span><strong>Bid Title:</strong> <a href="bids.aspx?bidID=205">Geyer Commons - 3 Cottages</a></span>
+    <span>Construction of three cottages at Geyer Commons. <a href="bids.aspx?bidID=205">[Read&nbsp;on]</a></span>
+  </div>
+  <div class="bidStatus">
+    <div><span><strong>Status:</strong></span><br><span><strong>Closes:</strong></span></div>
+    <div><span>Open</span><br><span>12/10/2026 10:00 AM</span></div>
+  </div>
+</div>
+<h2 class="bidsHeader">Engineering <span>3 Bids</span></h2>
+<div class="listItemsRow bid">
+  <div class="bidTitle">
+    <span><strong>Bid No.</strong> 2027-20-01-04</span>
+    <span><strong>Bid Title:</strong> <a href="bids.aspx?bidID=211">RFQ - Professional Engineering Services for the Walnut Creek Drainage Study</a></span>
+    <span>Statements of qualifications are requested from engineering firms. <a href="bids.aspx?bidID=211">[Read&nbsp;on]</a></span>
+  </div>
+  <div class="bidStatus">
+    <div><span><strong>Status:</strong></span><br><span><strong>Closes:</strong></span></div>
+    <div><span>Open</span><br><span>1/14/2027 2:00 PM</span></div>
+  </div>
+</div>
+<div class="listItemsRow bid">
+  <div class="bidTitle">
+    <span><strong>Bid No.</strong> 2027-20-01-05</span>
+    <span><strong>Bid Title:</strong> <a href="bids.aspx?bidID=212">Storm Drain Inlet Repair, Various Locations</a></span>
+  </div>
+  <div class="bidStatus">
+    <div><span><strong>Status:</strong></span><br><span><strong>Closes:</strong></span></div>
+    <div><span>Open</span><br><span>1/7/2027 10:00 AM</span></div>
+  </div>
+</div>
+<div class="listItemsRow bid">
+  <div class="bidTitle">
+    <span><strong>Bid No.</strong> 2026-20-01-02</span>
+    <span><strong>Bid Title:</strong> <a href="bids.aspx?bidID=198">RFQ - Stormwater Master Plan Update</a></span>
+  </div>
+  <div class="bidStatus">
+    <div><span><strong>Status:</strong></span><br><span><strong>Closes:</strong></span></div>
+    <div><span>Awarded</span><br><span>9/3/2026 2:00 PM</span></div>
+  </div>
+</div>
+</div>
+</div>
+</body></html>

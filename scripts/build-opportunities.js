@@ -194,6 +194,40 @@ async function ionwaveBoard(site, read) {
   const more = list.pages > 1 ? ' Only the first of ' + list.pages + ' pages was read (' + list.listed + ' of ' + list.total + ' bids, the ones closing soonest).' : '';
   return { fetched: list.listed, recs: Array.from(list), note: 'IonWave public list of current bids for ' + site.agency + ': ' + list.listed + ' listed, ' + list.length + (list.length === 1 ? ' is' : ' are') + ' A/E consultant work.' + more + ' One request a week, no login. The site\'s robots.txt disallows crawlers; it is read by the owner\'s decision.' };
 }
+/** One request: the "Bid Postings" page of a city website built on CivicPlus (/Bids.aspx), no login. The site's robots.txt
+ *  allows that page to ordinary crawlers. A block (HTTP 401/403 or a verification page) is reported and left alone. */
+async function civicBoard(site, read) {
+  const url = site.origin.replace(/\/$/, '') + M.CIVIC_BIDS_PATH, src = 'civic-' + site.id;
+  const page = await (read || readResponse)(url, { accept: 'text/html,application/xhtml+xml' });
+  const size = 'HTTP ' + page.status + ', ' + String(page.text || '').length + ' characters';
+  if (page.status === 401 || page.status === 403) return { status: 'blocked by site', note: blockedNote(site.agency + ' website', size) };
+  const list = page.status === 200 ? M.parseCivicBids(page.text, site, src) : null;
+  if (!list) {
+    if (M.isSiteChallenge(page.text)) return { status: 'blocked by site', note: blockedNote(site.agency + ' website', 'verification page, ' + size) };
+    if (page.status !== 200) throw new Error('HTTP ' + page.status + ' for ' + url);
+    throw new Error(site.agency + ' bid page was not the list of bid postings. ' + M.ionwaveSeen(page.text));
+  }
+  return { fetched: list.listed, recs: Array.from(list), note: 'Bid postings on the ' + site.agency + ' website: ' + list.listed + ' listed, ' + list.open + ' open, ' + list.length + (list.length === 1 ? ' is' : ' are') + ' A/E consultant work. One request a week, no login.' };
+}
+/** Bexar County's projected contracts list: one PDF, read as text (scripts/pdf-text.js). Only the contracts under its heading
+ *  "Professional Engineering Services" are kept. readFile(url) resolves to a Buffer; the tests pass their own. */
+async function bexarPcl(readFile) {
+  let buf;
+  try { buf = await (readFile || ((u) => get(u, { binary: true, accept: 'application/pdf,*/*' })))(M.BEXAR_PCL_URL); }
+  catch (e) { if (e && (e.status === 401 || e.status === 403)) return { status: 'blocked by site', note: blockedNote('Bexar County website', 'HTTP ' + e.status) }; throw e; }
+  const headText = Buffer.from(buf).subarray(0, 5000).toString('latin1');
+  if (headText.indexOf('%PDF-') < 0) {
+    if (M.isSiteChallenge(headText)) return { status: 'blocked by site', note: blockedNote('Bexar County website', 'verification page, ' + buf.length + ' bytes') };
+    throw new Error('Bexar County projected contracts list did not come back as a PDF (' + buf.length + ' bytes, starts "' + headText.slice(0, 60).replace(/\s+/g, ' ') + '")');
+  }
+  const text = require('./pdf-text.js').pdfText(buf);
+  const list = M.parseBexarPcl(text.lines, M.BEXAR_PCL_URL);
+  const seen = text.lines.slice(0, 6).join(' / ').slice(0, 200);
+  if (!list) throw new Error('The PDF at the Bexar County address is not the projected contracts list. It starts: ' + seen);
+  if (!readFile) console.log('  bexar-pcl, the list as read:', text.lines.length, 'lines;', seen);   // in the run log, so a first read that goes wrong can be understood
+  if (!list.section) return { fetched: 0, recs: [], note: 'Bexar County projected contracts list' + (list.edition ? ', ' + list.edition : '') + ': ' + text.lines.length + ' lines of text read, and no part headed Professional Engineering Services was found on it. Construction rows are not kept.' };
+  return { fetched: list.listed, recs: Array.from(list), note: 'Bexar County projected contracts list' + (list.edition ? ', ' + list.edition : '') + ': ' + list.listed + (list.listed === 1 ? ' contract is' : ' contracts are') + ' listed under Professional Engineering Services, and ' + (list.listed === 1 ? 'it is' : 'they are') + ' kept as coming up. The construction table is left out. The county states no advertise date for them unless one is shown. One request a week.' };
+}
 /** A Bonfire portal's own public list of open opportunities (the JSON its portal page loads). */
 async function bonfireList(sub) {
   const j = JSON.parse(await get('https://' + sub + '.bonfirehub.com/PublicPortal/getOpenPublicOpportunitiesSectionData', { accept: 'application/json' }));
@@ -462,8 +496,13 @@ const SOURCES = [
     run: () => openGovBoard('pearlandtx', 'City of Pearland', 'opengov-pearland', 'Brazoria') },
   { id: 'opengov-trwd', name: 'Tarrant Regional Water District solicitations (OpenGov Procurement public list; A/E consultant rows only)', agency: 'Tarrant Regional Water District', type: 'Snapshot (JSON the public portal script posts; no login). Open, pending, and evaluation only.', page: 'https://procurement.opengov.com/portal/trwd',
     run: () => openGovBoard('trwd', 'Tarrant Regional Water District', 'opengov-trwd', 'Tarrant') },
+  { id: 'bexar-pcl', name: 'Bexar County Public Works Projected Contracts List (PDF; the Professional Engineering Services part only)', agency: 'Bexar County', type: 'Snapshot (text of a public PDF; no login)', page: M.BEXAR_PCL_URL,
+    run: () => bexarPcl() },
+  // City websites on CivicPlus: one request a site for its "Bid Postings" page. The sites are in texas/model.js.
+  ...M.CIVIC_SITES.map((w) => ({ id: 'civic-' + w.id, name: w.agency + ' bid postings (the bid page of the city website)', agency: w.agency, type: 'Snapshot (HTML of a public page; no login; robots.txt allows it to ordinary crawlers)', page: w.origin + M.CIVIC_BIDS_PATH,
+    run: () => civicBoard(w) })),
   // City bid sites on IonWave: one request a site for its public list of current bids. The sites are in texas/model.js.
-  ...M.IONWAVE_SITES.map((w) => ({ id: 'ionwave-' + w.id, name: w.agency + ' current bids (IonWave public list, read once a week although its robots.txt asks crawlers to stay out)', agency: w.agency, type: 'Snapshot (HTML of the public list; no login; robots.txt disallows crawlers)', page: w.origin + M.IONWAVE_LIST_PATH,
+  ...M.IONWAVE_SITES.map((w) => ({ id: 'ionwave-' + w.id, name: (w.shared ? w.agency + ' (one site shared by several agencies, the San Jacinto River Authority among them)' : w.agency) + ' current bids (IonWave public list, read once a week although its robots.txt asks crawlers to stay out)', agency: w.agency, type: 'Snapshot (HTML of the public list; no login; robots.txt disallows crawlers)', page: w.origin + M.IONWAVE_LIST_PATH,
     run: () => ionwaveBoard(w) }))
 ].concat(M.BONFIRE_PORTALS.map((p) => ({ id: 'bonfire-' + p.sub, name: p.agency + ' open solicitations (Bonfire portal ' + p.sub + '.bonfirehub.com, the portal\'s own public JSON list)', agency: p.agency, type: 'Snapshot (undocumented public JSON the portal page itself loads; robots.txt allows; no login)', page: 'https://' + p.sub + '.bonfirehub.com/portal/?tab=openOpportunities',
   run: async () => {
@@ -614,4 +653,4 @@ async function main(set) {
   console.log('wrote', OUT, records.length, 'records,', (fs.statSync(OUT).size / 1024).toFixed(0) + ' KB,', ok + '/' + statuses.length, 'sources ok');
 }
 if (require.main === module) main(process.argv[2]).catch((e) => { console.error(e); process.exit(1); });
-module.exports = { xlsxRows, unzip, SOURCES, STATE_SOURCES, stateRows, HOST_GAP_MS, esbdPreRead, ionwaveBoard };
+module.exports = { xlsxRows, unzip, SOURCES, STATE_SOURCES, stateRows, HOST_GAP_MS, esbdPreRead, ionwaveBoard, civicBoard, bexarPcl };

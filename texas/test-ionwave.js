@@ -8,12 +8,12 @@ const garland = M.IONWAVE_SITES.find((s) => s.id === 'garland');
 const LIST = '/SourcingEvents.aspx?SourceType=1';
 
 // ---- the sites, and one source each that asks for the list page and nothing else
-const ids = ['plano', 'tarrant', 'elpaso', 'allen', 'lancaster', 'littleelm', 'carrollton', 'garland'];
+const ids = ['plano', 'tarrant', 'elpaso', 'allen', 'lancaster', 'littleelm', 'carrollton', 'garland', 'irving', 'denton', 'elliscounty', 'flowermound', 'grapevine', 'prosper', 'utrwd', 'brazosvalley'];
 assert.deepStrictEqual(M.IONWAVE_SITES.map((s) => s.id), ids);
 assert.strictEqual(M.IONWAVE_LIST_PATH, LIST);
 M.IONWAVE_SITES.forEach((w) => {
-  assert.ok(/^https:\/\/[a-z]+\.ionwave\.net$/.test(w.origin), w.origin);
-  assert.ok(w.agency && w.county, w.id + ' names its agency and county');
+  assert.ok(/^https:\/\/[a-z-]+\.ionwave\.net$/.test(w.origin), w.origin);
+  assert.ok(w.agency && (w.county || w.shared), w.id + ' names its agency and county (a site shared by several agencies has no single county)');
   const s = B.SOURCES.find((x) => x.id === 'ionwave-' + w.id);
   assert.ok(s && typeof s.run === 'function', 'ionwave-' + w.id + ' is a source');
   assert.strictEqual(s.page, w.origin + LIST);
