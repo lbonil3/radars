@@ -234,6 +234,19 @@ assert.ok(/DTSTART;VALUE=DATE:20261204/.test(cal) && /TRIGGER:-P3D/.test(cal) &&
   assert.strictEqual(later.soon.length, 0); assert.strictEqual(later.hidden.oldForecast, 1);
   // TxDOT's wording is unchanged
   assert.ok(/as TxDOT states it/.test(money('t:pcl:1').long));
+  // The notice as the state board really words it (first read, 2026-12-09): "design" for "architectural and engineering", and
+  // "Parks & Wildlife Department" for the agency. It is the same job, so it is the same card.
+  const realNotice = TXM.parseEsbdPreLines([
+    { title: 'Notice of Intent to Procure Statewide IDIQ Professional Design Services', solicitationId: 'Pre-2027Statewide-ProfessionalDesignServices_R1', agencyNumber: '802', agencyName: 'Parks & Wildlife Department - 802', nigpCodes: '90607-Architect Services; 92500-Engineering Services, Professional' },
+    { title: 'Notice of Intent to Procure Professional Design Services for Dam Repairs', solicitationId: 'Pre-802-27-78', agencyNumber: '802', agencyName: 'Parks & Wildlife Department - 802', nigpCodes: '92500-Engineering Services, Professional' }
+  ], []);
+  assert.strictEqual(realNotice.length, 2);
+  const rb = P.board(M.build([], fc.concat(realNotice), DAY, names), DAY);
+  const one = rb.soon.find((it) => it.id === 't:tpwd-fc:2026-StatewideAEServices');
+  assert.ok(one && one.copies === 2, 'the forecast and the notice of intent are one card');
+  assert.strictEqual(one.money.short, '$20.0M'); assert.strictEqual(one.date, '2027-03-01');
+  assert.strictEqual(rb.soon.length, 2, 'a notice for another job of the same agency stays its own card');
+  assert.ok(rb.soon.some((it) => it.id === 't:esbd-pre:Pre-802-27-78' && it.copies === 1));
 }
 
 // ---- North Texas agencies on BidNet, and stormwater under its other names
