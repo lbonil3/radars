@@ -480,6 +480,8 @@
   // advertise quarter) and, under the heading "Professional Engineering Services", the consultant contracts it expects to
   // advertise. Only that part is kept. The file could not be opened when this was written (it was read as a summary), so the
   // rows are found by the heading, not by a position: every line after it, up to the contact lines, is one contract.
+  // First real read, 2026-12-09 (November 2026 list): the engineering part comes first, as a table "Project | Advertise Date",
+  // and the date cell is a quarter, a month ("Nov-26") or a due date ("Due 12-11-2026"). bexarWhen reads the three.
   var BEXAR_PCL_URL = 'https://www.bexar.org/DocumentCenter/View/42955/Bexar-County-Public-Works-TransportationFlood-ControlAlamo-RMA-Projected-Contracts';
   var BEXAR_PCL_END = /@|\bwww\.|https?:|\(\d{3}\)\s*\d{3}|\b\d{3}[-.]\d{3}[-.]\d{4}\b|^\s*(contacts?|for (more|additional) information|questions|online bidding|notes?|page \d+|construction services|capital projects|flood projects|transportation projects)\b|\bprojects?\s*:\s*$/i;
   function quarterIso(text) {
@@ -488,10 +490,36 @@
     var y = m[2].length === 2 ? '20' + m[2] : m[2];
     return y + '-' + ('0' + ((+m[1] - 1) * 3 + 1)).slice(-2) + '-01';
   }
+  /** One cell of the list's "Advertise Date" column. The November 2026 list, the first one read, writes it three ways:
+   *  "4Q 2027" (a quarter), "Nov-26" (a month and a year, the way a spreadsheet prints them) and "Due 12-11-2026" (the request
+   *  is out: the day submittals are due). Returns { due, text } | { date, text, quarter } | null.
+   *  A quarter's date is the first day of its last month, the same rule the other quarterly forecast lists follow: it sorts the
+   *  row and tells when the quarter has passed, and the screen shows the quarter, never a made-up day. */
+  function bexarWhen(text) {
+    var t = String(text || ''), m, y;
+    function two(n) { return ('0' + n).slice(-2); }
+    if ((m = /\bdue\b\D{0,12}?(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4}|\d{2})\b/i.exec(t)) && +m[1] >= 1 && +m[1] <= 12 && +m[2] >= 1 && +m[2] <= 31) {
+      return { due: (m[3].length === 2 ? '20' + m[3] : m[3]) + '-' + two(+m[1]) + '-' + two(+m[2]), text: m[0].replace(/\s+/g, ' ') };
+    }
+    if ((m = /\b([1-4])\s*Q(?:TR)?\.?\s*['’]?(\d{4}|\d{2})\b/i.exec(t) || /\bQ(?:TR)?\.?\s*([1-4])\s*['’]?(\d{4}|\d{2})\b/i.exec(t))) {
+      y = m[2].length === 2 ? '20' + m[2] : m[2];
+      return { date: y + '-' + two(+m[1] * 3) + '-01', text: m[1] + ['st', 'nd', 'rd', 'th'][+m[1] - 1] + ' Quarter ' + y, quarter: true };
+    }
+    var iso = monthIso(t);   // "November 2026", "Nov. 2026"
+    if (iso) return { date: iso, text: MONTH_NAMES[+iso.slice(5, 7) - 1].replace(/^./, function (c) { return c.toUpperCase(); }) + ' ' + iso.slice(0, 4) };
+    // "Nov-26", "Nov-2026", "Nov '26". A space alone ("Nov 26") could be a day of the month, so it is not read as a year.
+    if ((m = /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]{0,6}\.?\s*[-'’]\s*(\d{4}|\d{2})\b/i.exec(t))) {
+      var i = MONTH_NAMES.findIndex(function (n) { return n.slice(0, 3) === m[1].toLowerCase(); });
+      y = m[2].length === 2 ? '20' + m[2] : m[2];
+      return { date: y + '-' + two(i + 1) + '-01', text: MONTH_NAMES[i].replace(/^./, function (c) { return c.toUpperCase(); }) + ' ' + y };
+    }
+    return null;
+  }
   /** Consultant contracts on the list. lines = the text of the PDF, one string a line (a tab where the page leaves a wide gap).
    *  Returns null when the text is not the projected contracts list. .edition = "November 2026", .section = false when the list
    *  has no Professional Engineering Services part this month. */
-  function parseBexarPcl(lines, url) {
+  function parseBexarPcl(lines, url, today) {
+    today = today || new Date().toISOString().slice(0, 10);
     lines = (lines || []).map(function (l) { return String(l || '').replace(/[  ]+/g, ' ').trim(); }).filter(Boolean);
     var head = lines.slice(0, 40).join(' \n ');
     if (!/projected\s+contracts?/i.test(head) || !/bexar|alamo rma|flood control/i.test(lines.join(' ').slice(0, 4000))) return null;
@@ -525,18 +553,35 @@
       var key = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70);
       if (seen[key]) return; seen[key] = 1;
       var agency = /alamo rma|regional mobility/i.test(owner || '') ? 'Alamo RMA' : /\bMPO\b|metropolitan planning/i.test(owner || '') ? 'Alamo Area MPO' : 'Bexar County';
-      var tail = it.rest.join(' '), date = quarterIso(tail), cost = topDollar(tail), kw = matchKeywords(title);
+      var tail = it.rest.join(' '), when = bexarWhen(tail), cost = topDollar(tail), kw = matchKeywords(title);
+      // What the list says about timing decides what the row is:
+      //   a due date        the request is out: an open request, due that day (the request itself is on a site that is not read)
+      //   a month, a quarter  a plan, coming up that month or quarter
+      //   one that has passed  still on the county's list, so still a lead, but with no date: it may be out already
+      //   nothing             a plan with no date
+      var isOut = !!(when && when.due), late = !!(when && when.date && when.date.slice(0, 7) < today.slice(0, 7)), dated = !!(when && when.date) && !late;
+      var edition = out.edition ? ', ' + out.edition : '';
+      // the words here are ours, not the county's, so they name no kind of work: the title alone decides the type on the board
+      var listed = 'Listed under Professional Engineering Services on the projected contracts list of Bexar County Public Works' + (owner ? ', for ' + owner : '') + '.';
       var rec = {
-        id: 'bexar-pcl:' + key, src: 'bexar-pcl', agency: agency, kind: 'procurement', phase: 'procure',
-        title: title, stage: 'Projected contract (Bexar County Public Works list' + (out.edition ? ', ' + out.edition : '') + ')', status: 'Projected',
+        id: 'bexar-pcl:' + key, src: 'bexar-pcl', agency: agency, kind: isOut ? 'solicitation' : 'procurement', phase: 'procure',
+        title: title,
+        stage: isOut ? 'Advertised, with a due date (Bexar County Public Works contracts list' + edition + ')' : 'Projected contract (Bexar County Public Works list' + edition + ')',
+        status: isOut ? 'Open' : 'Projected',
         solType: 'Type not stated', solNum: null, svc: true, eng: matchEng(title), county: 'Bexar', lat: null, lon: null,
-        date: date, dateLabel: date ? 'Est. advertise date (Bexar County, tentative)' : 'Advertise date not stated',
+        date: isOut ? when.due : dated ? when.date : null,
+        dateText: dated && when.quarter ? when.text : null,
+        dateLabel: isOut ? 'Due date (as Bexar County\'s list states it)'
+          : dated ? 'Est. advertise ' + (when.quarter ? 'quarter' : 'month') + ' (Bexar County, tentative)'
+          : late ? 'The advertise date on the county\'s list, ' + when.text + ', has passed'
+          : 'Advertise date not stated',
         cost: cost, costLabel: cost ? 'Amount as the list states it' : null, work: 'Professional engineering services',
-        // the words here are ours, not the county's, so they name no kind of work: the title alone decides the type on the board
-        desc: 'Listed under Professional Engineering Services on the projected contracts list of Bexar County Public Works' + (owner ? ', for ' + owner : '') + '. The list is a plan, not a commitment to advertise.',
+        desc: listed + (isOut ? ' The list gives a due date, so the request is out. The request itself is on the county\'s bid sites, which BonRadar does not read; the link opens the county\'s list.'
+          : late ? ' The list gives ' + when.text + ' as the advertise date. That has passed, so the request may already be out on the county\'s bid sites, which BonRadar does not read.'
+          : ' The list is a plan, not a commitment to advertise.'),
         url: url || BEXAR_PCL_URL, rel: kw.length ? 'direct' : 'none', kw: kw,
         why: 'In the Consultant services focus: the county lists it under Professional Engineering Services.',
-        extra: [['List edition', out.edition || 'not stated'], ['For (as listed)', owner || 'not listed'], ['Other columns (as listed)', tail || 'none']]
+        extra: [['List edition', out.edition || 'not stated'], ['For (as listed)', owner || 'not listed'], ['Advertise date column (as listed)', tail || 'blank']]
       };
       out.push(rec);
     });
@@ -693,7 +738,8 @@
     if (!isConsultant(r)) return null;
     today = today || new Date().toISOString().slice(0, 10);
     var blob = ((r.stage || '') + ' ' + (r.status || ''));
-    if (FORECAST_SRC[r.src] || /\b(projected|forthcoming|forecast)\b/i.test(blob)) return 'forecast';
+    // a forecast list can also say that a request is out (Bexar County gives its due date): that row is a solicitation, judged below
+    if ((FORECAST_SRC[r.src] && r.kind !== 'solicitation') || /\b(projected|forthcoming|forecast)\b/i.test(blob)) return 'forecast';
     if (r.src === 'hcfcd-bids') return (r.date && r.date >= today) ? 'open' : 'past';
     if (/\b(awarded|selected|closed|cancelled|canceled|no award)\b/i.test(blob)) return 'past';
     if (r.date && r.date < today) return 'past';
@@ -1681,7 +1727,7 @@
   var api = {
     KEYWORDS: KEYWORDS, PHASES: PHASES, AGENCIES: AGENCIES, HOUSTON_AREA: HOUSTON_AREA, TXDOT_KEEP_STAGES: TXDOT_KEEP_STAGES, TXDOT_SELECT: TXDOT_SELECT, TXDOT_DATASET: TXDOT_DATASET, TRACKER_FIELDS: TRACKER_FIELDS,
     COH_LAYERS: COH_LAYERS, COH_BASE: COH_BASE, COH_SWMB_BASE: COH_SWMB_BASE, HCFCD_LJA: HCFCD_LJA, HCFCD_PAGE: HCFCD_PAGE, HCFCD_BIDS_PAGE: HCFCD_BIDS_PAGE, PEPS_SELECTED_PAGE: PEPS_SELECTED_PAGE, PEPS_MEETINGS_PAGE: PEPS_MEETINGS_PAGE, FIF_URL: FIF_URL, FIF_PAGE: FIF_PAGE,
-    matchKeywords: matchKeywords, kwLabel: kwLabel, ENG_KEYWORDS: ENG_KEYWORDS, matchEng: matchEng, engLabel: engLabel, solType: solType, isConsultant: isConsultant, aeStatus: aeStatus, hasAeWording: hasAeWording, isClearNonEng: isClearNonEng, svcRule: svcRule, isContractorWork: isContractorWork, namesAService: namesAService, typeOfRecord: typeOfRecord, isoFromSerial: isoFromSerial, BONFIRE_PORTALS: BONFIRE_PORTALS, BIDNET_AGENCIES: BIDNET_AGENCIES, IONWAVE_SITES: IONWAVE_SITES, IONWAVE_LIST_PATH: IONWAVE_LIST_PATH, parseIonWave: parseIonWave, ionwaveSeen: ionwaveSeen, CIVIC_SITES: CIVIC_SITES, CIVIC_BIDS_PATH: CIVIC_BIDS_PATH, parseCivicBids: parseCivicBids, bonfireRecord: bonfireRecord, AUSTIN_SOL_PAGE: AUSTIN_SOL_PAGE, AUSTIN_SOL_XLSX: AUSTIN_SOL_XLSX, parseAustinActive: parseAustinActive, AUSTIN_CONTRACTS_URL: AUSTIN_CONTRACTS_URL, AUSTIN_CONTRACTS_PAGE: AUSTIN_CONTRACTS_PAGE, normAustinContracts: normAustinContracts, SA_PAGE: SA_PAGE, parseSanAntonio: parseSanAntonio, ESBD_PAGE: ESBD_PAGE, ESBD_CSV_URL: ESBD_CSV_URL, parseEsbdCsv: parseEsbdCsv, ESBD_PRE_PAGE: ESBD_PRE_PAGE, ESBD_PRE_ROOT: ESBD_PRE_ROOT, parseEsbdPreCsv: parseEsbdPreCsv, parseEsbdPreLines: parseEsbdPreLines, esbdLines: esbdLines, isPreId: isPreId, TPWD_FORECAST_PAGE: TPWD_FORECAST_PAGE, parseTpwdForecast: parseTpwdForecast, BEXAR_PCL_URL: BEXAR_PCL_URL, parseBexarPcl: parseBexarPcl, quarterIso: quarterIso, monthIso: monthIso, topDollar: topDollar, FORECAST_SRC: FORECAST_SRC, AGGIE_PAGE: AGGIE_PAGE, parseAggieBid: parseAggieBid, CTRMA_PAGE: CTRMA_PAGE, parseCtrma: parseCtrma, isSiteChallenge: isSiteChallenge, robotsDisallowAll: robotsDisallowAll, NTTA_PAGE: NTTA_PAGE, parseNtta: parseNtta, parseBeaconOpen: parseBeaconOpen, parseBidNet: parseBidNet, parseOpenGovPublic: parseOpenGovPublic, mergeDuplicates: mergeDuplicates, classify: classify, phaseLabel: phaseLabel, phaseColor: phaseColor, agencyColor: agencyColor,
+    matchKeywords: matchKeywords, kwLabel: kwLabel, ENG_KEYWORDS: ENG_KEYWORDS, matchEng: matchEng, engLabel: engLabel, solType: solType, isConsultant: isConsultant, aeStatus: aeStatus, hasAeWording: hasAeWording, isClearNonEng: isClearNonEng, svcRule: svcRule, isContractorWork: isContractorWork, namesAService: namesAService, typeOfRecord: typeOfRecord, isoFromSerial: isoFromSerial, BONFIRE_PORTALS: BONFIRE_PORTALS, BIDNET_AGENCIES: BIDNET_AGENCIES, IONWAVE_SITES: IONWAVE_SITES, IONWAVE_LIST_PATH: IONWAVE_LIST_PATH, parseIonWave: parseIonWave, ionwaveSeen: ionwaveSeen, CIVIC_SITES: CIVIC_SITES, CIVIC_BIDS_PATH: CIVIC_BIDS_PATH, parseCivicBids: parseCivicBids, bonfireRecord: bonfireRecord, AUSTIN_SOL_PAGE: AUSTIN_SOL_PAGE, AUSTIN_SOL_XLSX: AUSTIN_SOL_XLSX, parseAustinActive: parseAustinActive, AUSTIN_CONTRACTS_URL: AUSTIN_CONTRACTS_URL, AUSTIN_CONTRACTS_PAGE: AUSTIN_CONTRACTS_PAGE, normAustinContracts: normAustinContracts, SA_PAGE: SA_PAGE, parseSanAntonio: parseSanAntonio, ESBD_PAGE: ESBD_PAGE, ESBD_CSV_URL: ESBD_CSV_URL, parseEsbdCsv: parseEsbdCsv, ESBD_PRE_PAGE: ESBD_PRE_PAGE, ESBD_PRE_ROOT: ESBD_PRE_ROOT, parseEsbdPreCsv: parseEsbdPreCsv, parseEsbdPreLines: parseEsbdPreLines, esbdLines: esbdLines, isPreId: isPreId, TPWD_FORECAST_PAGE: TPWD_FORECAST_PAGE, parseTpwdForecast: parseTpwdForecast, BEXAR_PCL_URL: BEXAR_PCL_URL, parseBexarPcl: parseBexarPcl, bexarWhen: bexarWhen, quarterIso: quarterIso, monthIso: monthIso, topDollar: topDollar, FORECAST_SRC: FORECAST_SRC, AGGIE_PAGE: AGGIE_PAGE, parseAggieBid: parseAggieBid, CTRMA_PAGE: CTRMA_PAGE, parseCtrma: parseCtrma, isSiteChallenge: isSiteChallenge, robotsDisallowAll: robotsDisallowAll, NTTA_PAGE: NTTA_PAGE, parseNtta: parseNtta, parseBeaconOpen: parseBeaconOpen, parseBidNet: parseBidNet, parseOpenGovPublic: parseOpenGovPublic, mergeDuplicates: mergeDuplicates, classify: classify, phaseLabel: phaseLabel, phaseColor: phaseColor, agencyColor: agencyColor,
     normTxdotPI: normTxdotPI, mergeTracker: mergeTracker, normCohCip: normCohCip, normSwmb: normSwmb, normHcfcdMaint: normHcfcdMaint, normFif: normFif, geomCenter: geomCenter,
     htmlTables: htmlTables, decodeHtml: decodeHtml, parseHcfcdBids: parseHcfcdBids, parsePepsSelected: parsePepsSelected, parsePepsMeetings: parsePepsMeetings, parseProjectedContracts: parseProjectedContracts,
     countyCentroids: countyCentroids, applyApprox: applyApprox, inHoustonArea: inHoustonArea,

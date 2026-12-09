@@ -193,6 +193,7 @@
       id: r.id, ids: g.all.map(function (x) { return x.id; }), rec: r,
       title: r.title, agency: agency, clientUnknown: !named && clientHidden(r), num: num, place: [r.place, r.state].filter(Boolean).join(', '),
       origin: r.origin, due: r.due || null, date: date, days: date ? daysBetween(today, date) : null, dateLabel: undated ? '' : (r.dateLabel || ''), dateText: undated ? '' : (r.dateText || ''), undated: undated,
+      noDateWhy: undated && r.dateLabel && r.dateLabel !== 'Posted' ? r.dateLabel : '',   // what the list says in place of a date
       type: ty.id, typeLabel: ty.label, core: ty.core, designBuild: isDesignBuild(r), early: noticeKind(r) === 'early',
       money: m, links: links, copies: g.all.length, detail: detail, why: r.why || ''
     };
