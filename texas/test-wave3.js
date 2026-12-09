@@ -59,7 +59,8 @@ assert.strictEqual(hidalgoPool.county, 'Hidalgo');
 assert.strictEqual(hidalgoPool.src, 'opengov-hidalgo');
 
 const buildJs = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'build-opportunities.js'), 'utf8');
-assert.ok(!/CurrentSourcingEvents|SourcingEvents\.aspx|PublicDetail\.aspx/.test(buildJs), 'IonWave bid pages are not requested');
+// IonWave: since 2026-12-09 the list of current bids is read once a week (texas/test-ionwave.js). A bid's own page never is.
+assert.ok(!/PublicDetail\.aspx|CurrentSourcingEvents/.test(buildJs), 'IonWave bid detail pages are not requested');
 assert.ok(!/fetch\([^)]*api-prod-app\.civcast\.com/.test(buildJs), 'the CivCast API host behind the WAF is not called');
 
 const snap = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'opportunities.json'), 'utf8'));
@@ -67,7 +68,7 @@ const snap = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'opportunit
   const s = snap.sources.find((x) => x.id === id);
   assert.ok(s, 'snapshot lists ' + id);
 });
-['civcast', 'ionwave-plano', 'ionwave-tarrant', 'ionwave-elpaso'].forEach((id) => {
+['civcast'].forEach((id) => {
   const s = snap.sources.find((x) => x.id === id);
   assert.strictEqual(s.status, 'blocked by site', id);
   assert.ok(/not requested|was not called|Disallow|human verification/i.test(s.note || ''), id + ' note');
@@ -84,7 +85,7 @@ snap.records.filter((r) => r.src === 'opengov-hidalgo' || r.src === 'opengov-hga
   assert.ok(!JSON.stringify(r).includes('@'), r.id + ' has no email');
 });
 const status = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'source-status.json'), 'utf8'));
-['civcast', 'ionwave-plano', 'ionwave-tarrant', 'ionwave-elpaso'].forEach((id) => {
+['civcast'].forEach((id) => {
   const s = status.sources.find((x) => x.id === id);
   assert.ok(s && s.health === 'blocked by site', id + ' health');
   assert.ok(s.health !== 'failing' && s.health !== 'stale');

@@ -734,17 +734,87 @@
     { slug: 'rockwallcounty', id: 'rockwallcounty', agency: 'Rockwall County', county: 'Rockwall' }
   ];
   function bidnetCounty(agency) { for (var i = 0; i < BIDNET_AGENCIES.length; i++) if (BIDNET_AGENCIES[i].agency === agency) return BIDNET_AGENCIES[i].county; return null; }
-  // City bid sites on IonWave. Each one's robots.txt asks every automated reader to stay out, so the bid list is never requested;
-  // the refresh only reads robots.txt and records that the site is not read.
+  // City bid sites on IonWave. Each one's robots.txt asks every automated reader to stay out. Since 2026-12-09, by the owner's
+  // decision, the weekly refresh opens each site's public list of current bids once: one request a site a week, no login.
+  var IONWAVE_LIST_PATH = '/SourcingEvents.aspx?SourceType=1';
   var IONWAVE_SITES = [
-    { id: 'plano', origin: 'https://planotx.ionwave.net', agency: 'City of Plano' },
-    { id: 'tarrant', origin: 'https://tarrantcountytx.ionwave.net', agency: 'Tarrant County' },
-    { id: 'elpaso', origin: 'https://elpasotexas.ionwave.net', agency: 'City of El Paso' },
+    { id: 'plano', origin: 'https://planotx.ionwave.net', agency: 'City of Plano', county: 'Collin' },
+    { id: 'tarrant', origin: 'https://tarrantcountytx.ionwave.net', agency: 'Tarrant County', county: 'Tarrant' },
+    { id: 'elpaso', origin: 'https://elpasotexas.ionwave.net', agency: 'City of El Paso', county: 'El Paso' },
     // added 2026-12-08 for the North Texas client list
-    { id: 'allen', origin: 'https://allentx.ionwave.net', agency: 'City of Allen' },
-    { id: 'lancaster', origin: 'https://ltxebid.ionwave.net', agency: 'City of Lancaster' },
-    { id: 'littleelm', origin: 'https://littleelm.ionwave.net', agency: 'Town of Little Elm' }
+    { id: 'allen', origin: 'https://allentx.ionwave.net', agency: 'City of Allen', county: 'Collin' },
+    { id: 'lancaster', origin: 'https://ltxebid.ionwave.net', agency: 'City of Lancaster', county: 'Dallas' },
+    { id: 'littleelm', origin: 'https://littleelm.ionwave.net', agency: 'Town of Little Elm', county: 'Denton' },
+    // added 2026-12-09: both cities' bid documents carry these addresses
+    { id: 'carrollton', origin: 'https://carrolltonbids.ionwave.net', agency: 'City of Carrollton', county: 'Dallas' },
+    { id: 'garland', origin: 'https://garlandtx.ionwave.net', agency: 'City of Garland', county: 'Dallas' }
   ];
+  // The public "Current Bid Opportunities" page is one grid: a heading row (Bid Number, Bid Title, Bid Type, Organization,
+  // Bid Issue Date, Bid Close Date/Time), one row a bid, and a footer "9 items in 1 pages". The page's script carries each row's
+  // bid id ("clientKeyValues":{"0":{"BidID":"4180"},...}), which is what the bid's own page is addressed by. The columns are found
+  // by their headings, so a site that leaves one out or reorders them still reads. Seen on garlandtx.ionwave.net, 2026-12-09.
+  function ionText(h) { return decodeHtml(String(h || '').replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim(); }
+  function ionCells(rowHtml, tag) {
+    var out = [], m, re = new RegExp('<' + tag + '\\b[^>]*>([\\s\\S]*?)<\\/' + tag + '>', 'gi');
+    while ((m = re.exec(rowHtml))) out.push(m[1]);
+    return out;
+  }
+  function ionCol(heads, re) { for (var i = 0; i < heads.length; i++) if (re.test(heads[i])) return i; return -1; }
+  function ionDay(s) { var m = /\b(\d{1,2}\/\d{1,2}\/\d{2,4})\b/.exec(String(s || '')); return m ? isoFromMDY(m[1]) : isoFromText(String(s || '').trim()); }
+  /** What a page that is not the bid list looked like, for the error a failed read leaves behind. */
+  function ionwaveSeen(html) {
+    var t = String(html || ''), title = ionText((/<title[^>]*>([\s\S]*?)<\/title>/i.exec(t) || [])[1]).slice(0, 80);
+    var heads = ionCells(t, 'th').map(ionText).filter(Boolean).slice(0, 10);
+    return 'Page title "' + title + '", ' + t.length + ' characters, ' + (heads.length ? 'column headings: ' + heads.join(' | ').slice(0, 120) : 'no column headings') + '.';
+  }
+  /** Rows of an IonWave current-bids page that are A/E consultant work. Returns null when the page has no bid grid.
+   *  .listed = rows on the page, .total / .pages = what the footer states (null when it states nothing). */
+  function parseIonWave(html, site, src) {
+    var text = String(html || ''), origin = String(site.origin || '').replace(/\/$/, ''), listUrl = origin + IONWAVE_LIST_PATH;
+    var rows = [], m, re = /<tr\b[^>]*>((?:(?!<tr\b)[\s\S])*?)<\/tr>/gi;      // innermost rows only: the pager nests a table in some skins
+    while ((m = re.exec(text))) rows.push(m[0]);
+    var hi = -1, heads = [];
+    for (var i = 0; i < rows.length && hi < 0; i++) {
+      var h = ionCells(rows[i], 'th').map(ionText);
+      if (h.length >= 3 && ionCol(h, /title|description/i) >= 0 && (ionCol(h, /number|bid\s*(#|no\b)/i) >= 0 || ionCol(h, /clos|due|deadline/i) >= 0)) { hi = i; heads = h; }
+    }
+    var out = [];
+    out.listed = 0; out.total = null; out.pages = null; out.heads = heads;
+    if (hi < 0) return /no (records|bids?|bid opportunities|sourcing events)[^<]{0,40}(to display|found|available|at this time)/i.test(text) && /SourcingEvents|rgBidList|Bid Opportunities/i.test(text) ? out : null;
+    var foot = /<strong>\s*(\d+)\s*<\/strong>\s*items? in\s*<strong>\s*(\d+)\s*<\/strong>\s*pages?/i.exec(text) || /\b(\d+)\s+items? in\s+(\d+)\s+pages?/i.exec(text.replace(/<[^>]+>/g, ' '));
+    if (foot) { out.total = +foot[1]; out.pages = +foot[2]; }
+    var keys = {}, km = /"clientKeyValues"\s*:\s*\{([\s\S]*?)\}\s*\}/.exec(text), kre = /"(\d+)"\s*:\s*\{\s*"BidID"\s*:\s*"?(\d+)"?/gi, k;
+    if (km) while ((k = kre.exec(km[1] + '}'))) keys[k[1]] = k[2];
+    var iNum = ionCol(heads, /number|bid\s*(#|no\b)/i), iTitle = ionCol(heads, /title|description/i), iType = ionCol(heads, /type/i), iOrg = ionCol(heads, /organi[sz]ation|department|work ?group/i);
+    var iIssue = ionCol(heads, /issue|posted|publish|release|open date/i), iClose = ionCol(heads, /clos|due|deadline/i), n = -1;
+    rows.slice(hi + 1).forEach(function (row) {
+      var c = ionCells(row, 'td');
+      if (c.length !== heads.length) return;                                    // the pager row is one wide cell
+      var title = ionText(c[iTitle]);
+      if (!title) return;                                                       // the filter row holds text boxes only
+      n++; out.listed++;
+      var numRaw = iNum >= 0 ? ionText(c[iNum]) : '', add = /\s+Addend(?:um|a)\s+(\d+)\s*$/i.exec(numRaw), num = add ? numRaw.slice(0, add.index).trim() : numRaw;
+      var typeTxt = iType >= 0 ? ionText(c[iType]) : '', org = iOrg >= 0 ? ionText(c[iOrg]) : '';
+      var closeRaw = iClose >= 0 ? ionText(c[iClose]) : '', issueRaw = iIssue >= 0 ? ionText(c[iIssue]) : '';
+      var idx = (/<tr\b[^>]*\bid="[^"]*__(\d+)"/i.exec(row) || [])[1], bidId = (/bidID=(\d+)/i.exec(row) || [])[1] || keys[idx !== undefined ? idx : String(n)] || null;
+      // The site's own type column comes first: RFB (request for bids) and CSP are price competitions whatever the title says.
+      var listed = solType(typeTxt), type = listed.cls !== 'unk' ? listed : /\b(RFB|IFB|bids?|quotes?|quotations?)\b/i.test(typeTxt) ? { code: 'Bid', label: 'Bid / construction-type', cls: 'bid' } : solType(title + ' ' + num);
+      var eng = matchEng(title), kw = matchKeywords(title);
+      var rec = {
+        id: 'ionwave:' + site.id + ':' + (bidId || (num || title).replace(/\s+/g, '')), src: src || 'ionwave-' + site.id, agency: site.agency, kind: 'solicitation', phase: 'procure',
+        title: title, stage: 'Open solicitation (IonWave public list)', status: 'Open', solType: type.label, solNum: num || null, dept: org || null, svc: false, eng: eng,
+        county: site.county || null, lat: null, lon: null, date: ionDay(closeRaw), dateLabel: 'Close date (as listed on IonWave)',
+        cost: null, costLabel: null, work: type.label, desc: null, url: bidId ? origin + '/PublicDetail.aspx?bidID=' + bidId + '&SourceType=1' : listUrl,
+        rel: kw.length ? 'direct' : 'none', kw: kw, why: '',
+        extra: [['Solicitation number', num || 'not listed'], ['Type (as listed)', typeTxt || 'not listed'], ['Organization (as listed)', org || 'not listed'], ['Issued', ionDay(issueRaw) || 'not listed'], ['Closes (as listed)', closeRaw || 'not listed']].concat(add ? [['Addenda', add[1]]] : [])
+      };
+      rec.svc = isConsultant(rec);
+      if (!rec.svc) return;
+      rec.why = 'In the Consultant services focus: IonWave public bid list row with engineering, architecture, surveying, or design wording.';
+      out.push(rec);
+    });
+    return out;
+  }
   function bonfireDeptName(departments, id) {
     if (!departments || id === null || id === undefined || id === '') return '';
     var d = departments[id] || departments[String(id)];
@@ -1452,7 +1522,7 @@
   var api = {
     KEYWORDS: KEYWORDS, PHASES: PHASES, AGENCIES: AGENCIES, HOUSTON_AREA: HOUSTON_AREA, TXDOT_KEEP_STAGES: TXDOT_KEEP_STAGES, TXDOT_SELECT: TXDOT_SELECT, TXDOT_DATASET: TXDOT_DATASET, TRACKER_FIELDS: TRACKER_FIELDS,
     COH_LAYERS: COH_LAYERS, COH_BASE: COH_BASE, COH_SWMB_BASE: COH_SWMB_BASE, HCFCD_LJA: HCFCD_LJA, HCFCD_PAGE: HCFCD_PAGE, HCFCD_BIDS_PAGE: HCFCD_BIDS_PAGE, PEPS_SELECTED_PAGE: PEPS_SELECTED_PAGE, PEPS_MEETINGS_PAGE: PEPS_MEETINGS_PAGE, FIF_URL: FIF_URL, FIF_PAGE: FIF_PAGE,
-    matchKeywords: matchKeywords, kwLabel: kwLabel, ENG_KEYWORDS: ENG_KEYWORDS, matchEng: matchEng, engLabel: engLabel, solType: solType, isConsultant: isConsultant, aeStatus: aeStatus, hasAeWording: hasAeWording, isClearNonEng: isClearNonEng, svcRule: svcRule, isContractorWork: isContractorWork, namesAService: namesAService, typeOfRecord: typeOfRecord, isoFromSerial: isoFromSerial, BONFIRE_PORTALS: BONFIRE_PORTALS, BIDNET_AGENCIES: BIDNET_AGENCIES, IONWAVE_SITES: IONWAVE_SITES, bonfireRecord: bonfireRecord, AUSTIN_SOL_PAGE: AUSTIN_SOL_PAGE, AUSTIN_SOL_XLSX: AUSTIN_SOL_XLSX, parseAustinActive: parseAustinActive, AUSTIN_CONTRACTS_URL: AUSTIN_CONTRACTS_URL, AUSTIN_CONTRACTS_PAGE: AUSTIN_CONTRACTS_PAGE, normAustinContracts: normAustinContracts, SA_PAGE: SA_PAGE, parseSanAntonio: parseSanAntonio, ESBD_PAGE: ESBD_PAGE, ESBD_CSV_URL: ESBD_CSV_URL, parseEsbdCsv: parseEsbdCsv, ESBD_PRE_PAGE: ESBD_PRE_PAGE, ESBD_PRE_ROOT: ESBD_PRE_ROOT, parseEsbdPreCsv: parseEsbdPreCsv, parseEsbdPreLines: parseEsbdPreLines, esbdLines: esbdLines, isPreId: isPreId, TPWD_FORECAST_PAGE: TPWD_FORECAST_PAGE, parseTpwdForecast: parseTpwdForecast, monthIso: monthIso, topDollar: topDollar, FORECAST_SRC: FORECAST_SRC, AGGIE_PAGE: AGGIE_PAGE, parseAggieBid: parseAggieBid, CTRMA_PAGE: CTRMA_PAGE, parseCtrma: parseCtrma, isSiteChallenge: isSiteChallenge, robotsDisallowAll: robotsDisallowAll, NTTA_PAGE: NTTA_PAGE, parseNtta: parseNtta, parseBeaconOpen: parseBeaconOpen, parseBidNet: parseBidNet, parseOpenGovPublic: parseOpenGovPublic, mergeDuplicates: mergeDuplicates, classify: classify, phaseLabel: phaseLabel, phaseColor: phaseColor, agencyColor: agencyColor,
+    matchKeywords: matchKeywords, kwLabel: kwLabel, ENG_KEYWORDS: ENG_KEYWORDS, matchEng: matchEng, engLabel: engLabel, solType: solType, isConsultant: isConsultant, aeStatus: aeStatus, hasAeWording: hasAeWording, isClearNonEng: isClearNonEng, svcRule: svcRule, isContractorWork: isContractorWork, namesAService: namesAService, typeOfRecord: typeOfRecord, isoFromSerial: isoFromSerial, BONFIRE_PORTALS: BONFIRE_PORTALS, BIDNET_AGENCIES: BIDNET_AGENCIES, IONWAVE_SITES: IONWAVE_SITES, IONWAVE_LIST_PATH: IONWAVE_LIST_PATH, parseIonWave: parseIonWave, ionwaveSeen: ionwaveSeen, bonfireRecord: bonfireRecord, AUSTIN_SOL_PAGE: AUSTIN_SOL_PAGE, AUSTIN_SOL_XLSX: AUSTIN_SOL_XLSX, parseAustinActive: parseAustinActive, AUSTIN_CONTRACTS_URL: AUSTIN_CONTRACTS_URL, AUSTIN_CONTRACTS_PAGE: AUSTIN_CONTRACTS_PAGE, normAustinContracts: normAustinContracts, SA_PAGE: SA_PAGE, parseSanAntonio: parseSanAntonio, ESBD_PAGE: ESBD_PAGE, ESBD_CSV_URL: ESBD_CSV_URL, parseEsbdCsv: parseEsbdCsv, ESBD_PRE_PAGE: ESBD_PRE_PAGE, ESBD_PRE_ROOT: ESBD_PRE_ROOT, parseEsbdPreCsv: parseEsbdPreCsv, parseEsbdPreLines: parseEsbdPreLines, esbdLines: esbdLines, isPreId: isPreId, TPWD_FORECAST_PAGE: TPWD_FORECAST_PAGE, parseTpwdForecast: parseTpwdForecast, monthIso: monthIso, topDollar: topDollar, FORECAST_SRC: FORECAST_SRC, AGGIE_PAGE: AGGIE_PAGE, parseAggieBid: parseAggieBid, CTRMA_PAGE: CTRMA_PAGE, parseCtrma: parseCtrma, isSiteChallenge: isSiteChallenge, robotsDisallowAll: robotsDisallowAll, NTTA_PAGE: NTTA_PAGE, parseNtta: parseNtta, parseBeaconOpen: parseBeaconOpen, parseBidNet: parseBidNet, parseOpenGovPublic: parseOpenGovPublic, mergeDuplicates: mergeDuplicates, classify: classify, phaseLabel: phaseLabel, phaseColor: phaseColor, agencyColor: agencyColor,
     normTxdotPI: normTxdotPI, mergeTracker: mergeTracker, normCohCip: normCohCip, normSwmb: normSwmb, normHcfcdMaint: normHcfcdMaint, normFif: normFif, geomCenter: geomCenter,
     htmlTables: htmlTables, decodeHtml: decodeHtml, parseHcfcdBids: parseHcfcdBids, parsePepsSelected: parsePepsSelected, parsePepsMeetings: parsePepsMeetings, parseProjectedContracts: parseProjectedContracts,
     countyCentroids: countyCentroids, applyApprox: applyApprox, inHoustonArea: inHoustonArea,

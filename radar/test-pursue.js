@@ -259,6 +259,30 @@ assert.ok(/DTSTART;VALUE=DATE:20261204/.test(cal) && /TRIGGER:-P3D/.test(cal) &&
   assert.strictEqual(P.typeOf({ title: 'SWPPP Inspections for Capital Projects' }).id, 'cei', 'inspection work stays inspection');
 }
 
+{
+  // A city's IonWave list names the city. A row read from it shows as that city's open request and opens the bid's own page;
+  // the statewide BidNet copy of the same bid, which hides its buyer, folds under it.
+  const TXM = require('../texas/model.js');
+  const garland = TXM.IONWAVE_SITES.find((x) => x.id === 'garland');
+  const pageHtml = '<table><thead><tr><th>&nbsp;</th><th>Bid Number</th><th>Bid Title</th><th>Bid Type</th><th>Organization</th><th>Bid Issue Date</th><th>Bid Close Date/Time</th></tr></thead><tbody>' +
+    '<tr class="rgRow" id="ctl00_mainContent_rgBidList_ctl00__0"><td></td><td>REQ00009001</td><td>Professional Engineering Services for the Stormwater Master Plan</td><td>RFQ</td><td>Purchasing</td><td>12/1/2026</td><td>1/12/2027 03:00:00 PM (CT)</td></tr>' +
+    '</tbody></table><script>x({"clientKeyValues":{"0":{"BidID":"5001"}},"_controlToFocus":""})</script>';
+  const rows = Array.from(TXM.parseIonWave(pageHtml, garland, 'ionwave-garland'));
+  assert.strictEqual(rows.length, 1);
+  rows.forEach((r) => Object.keys(r).forEach((k) => { if (r[k] === null || (Array.isArray(r[k]) && !r[k].length)) delete r[k]; }));   // as the refresh stores them
+  const statewide = { id: 'bidnet:444300000009', src: 'bidnet-tpg', agency: 'Texas Purchasing Group', kind: 'solicitation', phase: 'procure', title: 'Professional Engineering Services for the Stormwater Master Plan',
+    stage: 'Open solicitation (BidNet Direct public list)', status: 'Open', solType: 'Type not stated', svc: true, date: '2027-01-12', dateLabel: 'Closing date (BidNet)', rel: 'direct', kw: ['stormwater'], why: 'x',
+    url: 'https://www.bidnetdirect.com/public/supplier/solicitations/statewide/444300000009/abstract' };
+  const names = [{ id: 'ionwave-garland', name: 'City of Garland current bids' }, { id: 'bidnet-tpg', name: 'Texas Purchasing Group' }];
+  const gb = P.board(M.build([], [statewide].concat(rows), '2026-12-09', names), '2026-12-09');
+  assert.strictEqual(gb.now.length, 1, 'one card for the bid');
+  const it = gb.now[0];
+  assert.strictEqual(it.agency, 'City of Garland'); assert.strictEqual(it.clientUnknown, false); assert.strictEqual(it.copies, 2);
+  assert.strictEqual(it.id, 't:ionwave:garland:5001', 'the city\'s own list leads');
+  assert.strictEqual(it.links[0].url, 'https://garlandtx.ionwave.net/PublicDetail.aspx?bidID=5001&SourceType=1');
+  assert.strictEqual(it.type, 'drain'); assert.strictEqual(it.due, '2027-01-12');
+}
+
 const comb = NRC.merge(JSON.parse(fs.readFileSync(path.join(ROOT, 'national/data/pse.json'))), JSON.parse(fs.readFileSync(path.join(ROOT, 'national/data/national.json'))), JSON.parse(fs.readFileSync(path.join(ROOT, 'national/data/roadway.json'))));
 const txd = JSON.parse(fs.readFileSync(path.join(ROOT, 'texas/data/opportunities.json')));
 const real = P.board(M.build(comb.records, txd.records, TODAY, txd.sources), TODAY);

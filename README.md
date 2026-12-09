@@ -68,9 +68,12 @@ The email is built from the same board as the app (`radar/pursue.js`). `home-sta
 `home/stats.js` counts again in the browser for the day it is opened (US Central), so the page agrees with the app all week.
 The home page is always in the night look; its pictures of the app are captures (the app as it stood on 2026-12-06), not live screens. Optional secret `SAM_API_KEY` for a SAM.gov API path (not written; the
 public extract is used). Paid sources are not used. A site that disallows every crawler in robots.txt, or that answers
-with a human-verification page, is marked blocked by site and is not retried. The one exception is Texas SmartBuy (ESBD), whose
-robots.txt disallows the host: the weekly refresh makes the calls its public pages make, with no login, for the posted
-solicitations (one request) and for the pre-solicitation notices (one request, at most six if the export does not answer).
+with a human-verification page, is marked blocked by site and is not retried. There are two exceptions, both the owner's
+decision, both without a login. Texas SmartBuy (ESBD), whose robots.txt disallows the host: the weekly refresh makes the calls
+its public pages make for the posted solicitations (one request) and for the pre-solicitation notices (one request, at most
+six if the export does not answer). And the city bid sites on IonWave (since 2026-12-09), whose robots.txt disallows every
+crawler: the weekly refresh opens each site's public list of current bids once (one request a site a week) and never a bid's
+own page. A site that answers with HTTP 401 or 403 or a verification page is still marked blocked and left alone.
 
 Forecasts in Texas come from three lists: TxDOT's projected contracts, the TPWD Design & Construction Solicitation Forecast
 (`tpwd-forecast`), and the state's pre-solicitation notices on Texas SmartBuy (`esbd-pre`). The pre-solicitation service is not
@@ -79,8 +82,11 @@ documented and could not be read while its reader was written, so the reader tri
 
 North Texas: besides the Bonfire and OpenGov portals, agencies that post on BidNet Direct are read from their own page there
 (`BIDNET_AGENCIES` in `texas/model.js`: Mesquite, Rowlett, NCTCOG, Richardson, Coppell, Rockwall County), which names the
-agency; the statewide BidNet board does not. City bid sites on IonWave (`IONWAVE_SITES`: Plano, Tarrant County, Allen,
-Lancaster, Little Elm) disallow every crawler, so only their robots.txt is read and the app lists them as not read. Stormwater
+agency; the statewide BidNet board does not. City bid sites on IonWave (`IONWAVE_SITES`: Garland, Carrollton, Allen,
+Lancaster, Little Elm, Plano, Tarrant County, El Paso) are read from their "Current Bid Opportunities" page
+(`parseIonWave`, which finds the columns by their headings; layout seen on Garland's page, kept as
+`texas/test-fixtures/ionwave/garland-current.html`). Only the first page of a list is read (20 bids, the ones closing
+soonest); the source's note says so when a site has more. Stormwater
 work is matched under the names agencies use (stormwater, storm water, storm sewer, storm drain, MS4, watershed, detention basin).
 
 ## Tests

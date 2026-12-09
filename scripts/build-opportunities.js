@@ -176,14 +176,17 @@ async function openGovBoard(code, agency, src, county) {
   }
   return { fetched: fetched, recs: recs, note: 'OpenGov public list for ' + agency + ' (open, pending, and evaluation): ' + fetched + ' listed, ' + recs.length + (recs.length === 1 ? ' is' : ' are') + ' A/E consultant work. Closed and award-pending rows are not read. Summaries are not stored.' };
 }
-async function ionwaveBoard(origin, agency) {
-  const robotsUrl = origin.replace(/\/$/, '') + '/robots.txt';
-  let page;
-  try { page = await readResponse(robotsUrl); }
-  catch (e) { throw new Error('Could not read ' + robotsUrl + '. The bid list was not requested. ' + String(e.message || e).slice(0, 160)); }
-  if (responseBlocked(page)) return { status: 'blocked by site', note: blockedNote(agency + ' IonWave', M.isSiteChallenge(page.text) ? 'verification page' : 'HTTP ' + page.status) + ' The bid list was not requested.' };
-  if (M.robotsDisallowAll(page.text)) return { status: 'blocked by site', note: agency + ' IonWave robots.txt is User-agent: * / Disallow: /. The bid list was not requested.' };
-  throw new Error(agency + ' IonWave robots.txt does not disallow the host. The bid list was not requested.');
+/** One request: an IonWave site's public list of current bids, no login. The site's robots.txt disallows every crawler;
+ *  reading the list anyway, once a week, is the owner's decision of 2026-12-09 (README). A block is reported and left alone. */
+async function ionwaveBoard(site, read) {
+  const url = site.origin.replace(/\/$/, '') + M.IONWAVE_LIST_PATH, src = 'ionwave-' + site.id;
+  const page = await (read || readResponse)(url, { accept: 'text/html,application/xhtml+xml' });
+  if (responseBlocked(page)) return { status: 'blocked by site', note: blockedNote(site.agency + ' IonWave', M.isSiteChallenge(page.text) ? 'verification page' : 'HTTP ' + page.status) };
+  if (page.status !== 200) throw new Error('HTTP ' + page.status + ' for ' + url);
+  const list = M.parseIonWave(page.text, site, src);
+  if (!list) throw new Error(site.agency + ' IonWave page was not the list of current bids. ' + M.ionwaveSeen(page.text));
+  const more = list.pages > 1 ? ' Only the first of ' + list.pages + ' pages was read (' + list.listed + ' of ' + list.total + ' bids, the ones closing soonest).' : '';
+  return { fetched: list.listed, recs: Array.from(list), note: 'IonWave public list of current bids for ' + site.agency + ': ' + list.listed + ' listed, ' + list.length + (list.length === 1 ? ' is' : ' are') + ' A/E consultant work.' + more + ' One request a week, no login. The site\'s robots.txt disallows crawlers; it is read by the owner\'s decision.' };
 }
 /** A Bonfire portal's own public list of open opportunities (the JSON its portal page loads). */
 async function bonfireList(sub) {
@@ -453,9 +456,9 @@ const SOURCES = [
     run: () => openGovBoard('pearlandtx', 'City of Pearland', 'opengov-pearland', 'Brazoria') },
   { id: 'opengov-trwd', name: 'Tarrant Regional Water District solicitations (OpenGov Procurement public list; A/E consultant rows only)', agency: 'Tarrant Regional Water District', type: 'Snapshot (JSON the public portal script posts; no login). Open, pending, and evaluation only.', page: 'https://procurement.opengov.com/portal/trwd',
     run: () => openGovBoard('trwd', 'Tarrant Regional Water District', 'opengov-trwd', 'Tarrant') },
-  // City bid sites on IonWave: only robots.txt is read, and it asks every automated reader to stay out. The list is in texas/model.js.
-  ...M.IONWAVE_SITES.map((w) => ({ id: 'ionwave-' + w.id, name: w.agency + ' current bids (IonWave). robots.txt disallows every crawler, so the bid list is not read.', agency: w.agency, type: 'Not fetched (robots.txt Disallow: /)', page: w.origin + '/',
-    run: () => ionwaveBoard(w.origin, w.agency) }))
+  // City bid sites on IonWave: one request a site for its public list of current bids. The sites are in texas/model.js.
+  ...M.IONWAVE_SITES.map((w) => ({ id: 'ionwave-' + w.id, name: w.agency + ' current bids (IonWave public list, read once a week although its robots.txt asks crawlers to stay out)', agency: w.agency, type: 'Snapshot (HTML of the public list; no login; robots.txt disallows crawlers)', page: w.origin + M.IONWAVE_LIST_PATH,
+    run: () => ionwaveBoard(w) }))
 ].concat(M.BONFIRE_PORTALS.map((p) => ({ id: 'bonfire-' + p.sub, name: p.agency + ' open solicitations (Bonfire portal ' + p.sub + '.bonfirehub.com, the portal\'s own public JSON list)', agency: p.agency, type: 'Snapshot (undocumented public JSON the portal page itself loads; robots.txt allows; no login)', page: 'https://' + p.sub + '.bonfirehub.com/portal/?tab=openOpportunities',
   run: async () => {
     const got = await bonfireList(p.sub), list = got.list;
@@ -605,4 +608,4 @@ async function main(set) {
   console.log('wrote', OUT, records.length, 'records,', (fs.statSync(OUT).size / 1024).toFixed(0) + ' KB,', ok + '/' + statuses.length, 'sources ok');
 }
 if (require.main === module) main(process.argv[2]).catch((e) => { console.error(e); process.exit(1); });
-module.exports = { xlsxRows, unzip, SOURCES, STATE_SOURCES, stateRows, HOST_GAP_MS, esbdPreRead };
+module.exports = { xlsxRows, unzip, SOURCES, STATE_SOURCES, stateRows, HOST_GAP_MS, esbdPreRead, ionwaveBoard };
