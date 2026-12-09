@@ -475,6 +475,74 @@
     return out;
   }
 
+  // ---- Bexar County Public Works "Projected Contracts List" (transportation, flood control, Alamo RMA) ----
+  // A short PDF the county replaces about once a month: a table of construction projects (design status, estimated cost,
+  // advertise quarter) and, under the heading "Professional Engineering Services", the consultant contracts it expects to
+  // advertise. Only that part is kept. The file could not be opened when this was written (it was read as a summary), so the
+  // rows are found by the heading, not by a position: every line after it, up to the contact lines, is one contract.
+  var BEXAR_PCL_URL = 'https://www.bexar.org/DocumentCenter/View/42955/Bexar-County-Public-Works-TransportationFlood-ControlAlamo-RMA-Projected-Contracts';
+  var BEXAR_PCL_END = /@|\bwww\.|https?:|\(\d{3}\)\s*\d{3}|\b\d{3}[-.]\d{3}[-.]\d{4}\b|^\s*(contacts?|for (more|additional) information|questions|online bidding|notes?|page \d+|construction services|capital projects|flood projects|transportation projects)\b|\bprojects?\s*:\s*$/i;
+  function quarterIso(text) {
+    var t = String(text || ''), m = /\b([1-4])\s*Q(?:TR)?\.?\s*(?:FY\s*)?['’]?(\d{4}|\d{2})\b/i.exec(t) || /\bQ(?:TR)?\.?\s*([1-4])\s*(?:FY\s*)?['’]?(\d{4}|\d{2})\b/i.exec(t);
+    if (!m) return monthIso(t);
+    var y = m[2].length === 2 ? '20' + m[2] : m[2];
+    return y + '-' + ('0' + ((+m[1] - 1) * 3 + 1)).slice(-2) + '-01';
+  }
+  /** Consultant contracts on the list. lines = the text of the PDF, one string a line (a tab where the page leaves a wide gap).
+   *  Returns null when the text is not the projected contracts list. .edition = "November 2026", .section = false when the list
+   *  has no Professional Engineering Services part this month. */
+  function parseBexarPcl(lines, url) {
+    lines = (lines || []).map(function (l) { return String(l || '').replace(/[  ]+/g, ' ').trim(); }).filter(Boolean);
+    var head = lines.slice(0, 40).join(' \n ');
+    if (!/projected\s+contracts?/i.test(head) || !/bexar|alamo rma|flood control/i.test(lines.join(' ').slice(0, 4000))) return null;
+    var out = []; out.listed = 0; out.section = false;
+    var ed = /\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{4})\b/i.exec(head);
+    out.edition = ed ? ed[1].charAt(0).toUpperCase() + ed[1].slice(1).toLowerCase() + ' ' + ed[2] : null;
+    var start = -1;
+    for (var i = 0; i < lines.length; i++) if (/^(professional|engineering|consultant|a\/e)\b[^\t]{0,60}\bservices\b\s*:?$/i.test(lines[i]) && lines[i].length <= 70) { start = i; break; }
+    if (start < 0) return out;
+    out.section = true;
+    var items = [];
+    for (var j = start + 1; j < lines.length; j++) {
+      var line = lines[j];
+      if (BEXAR_PCL_END.test(line)) break;
+      var cells = line.split('\t').map(function (c) { return c.trim(); }).filter(Boolean);
+      var first = (cells[0] || '').replace(/^[•·▪●‣–\-*o]\s+/, '').replace(/^\(?\d{1,2}[.)]\s+/, '');
+      if (!first) continue;
+      if (/^(project|description|contract|title|item)s?( name)?$/i.test(first)) continue;                 // a row of column headings
+      if (/\b(preliminary|intermediate|final|utilities|row)\b|\d{1,3}\s*%/i.test(cells.slice(1).join(' '))) continue;   // a construction row (it has a design status), if the page mixes the two parts
+      var last = items[items.length - 1], bulleted = first !== (cells[0] || '');
+      // a title that runs onto a second line: the first line left a parenthesis open, or the next one starts in lower case
+      if (last && !bulleted && cells.length === 1 && ((last.title.split('(').length > last.title.split(')').length) || /^[a-z(]/.test(first))) { last.title += ' ' + first; continue; }
+      items.push({ title: first, rest: cells.slice(1) });
+    }
+    var seen = {};
+    items.forEach(function (it) {
+      var raw = it.title.replace(/\s+/g, ' ').trim(), own = /\s*\(([^()]{2,60})\)\s*$/.exec(raw);
+      var owner = own ? own[1].trim() : null, title = own ? raw.slice(0, own.index).trim() : raw;
+      if (title.length < 6) return;
+      out.listed++;
+      var key = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70);
+      if (seen[key]) return; seen[key] = 1;
+      var agency = /alamo rma|regional mobility/i.test(owner || '') ? 'Alamo RMA' : /\bMPO\b|metropolitan planning/i.test(owner || '') ? 'Alamo Area MPO' : 'Bexar County';
+      var tail = it.rest.join(' '), date = quarterIso(tail), cost = topDollar(tail), kw = matchKeywords(title);
+      var rec = {
+        id: 'bexar-pcl:' + key, src: 'bexar-pcl', agency: agency, kind: 'procurement', phase: 'procure',
+        title: title, stage: 'Projected contract (Bexar County Public Works list' + (out.edition ? ', ' + out.edition : '') + ')', status: 'Projected',
+        solType: 'Type not stated', solNum: null, svc: true, eng: matchEng(title), county: 'Bexar', lat: null, lon: null,
+        date: date, dateLabel: date ? 'Est. advertise date (Bexar County, tentative)' : 'Advertise date not stated',
+        cost: cost, costLabel: cost ? 'Amount as the list states it' : null, work: 'Professional engineering services',
+        // the words here are ours, not the county's, so they name no kind of work: the title alone decides the type on the board
+        desc: 'Listed under Professional Engineering Services on the projected contracts list of Bexar County Public Works' + (owner ? ', for ' + owner : '') + '. The list is a plan, not a commitment to advertise.',
+        url: url || BEXAR_PCL_URL, rel: kw.length ? 'direct' : 'none', kw: kw,
+        why: 'In the Consultant services focus: the county lists it under Professional Engineering Services.',
+        extra: [['List edition', out.edition || 'not stated'], ['For (as listed)', owner || 'not listed'], ['Other columns (as listed)', tail || 'none']]
+      };
+      out.push(rec);
+    });
+    return out;
+  }
+
   // ---- TWDB Flood Infrastructure Fund commitments (table mirrored on a Pape-Dawson ArcGIS server; no coordinates) ----
   var FIF_URL = 'https://maps.pape-dawson.com/server1/rest/services/Hydrology/HYDROLOGY__TWDB_FIF_Projects/MapServer/6';
   var FIF_PAGE = 'https://www.twdb.texas.gov/financial/programs/fif/dashboard.asp';
@@ -606,7 +674,7 @@
   }
   function isConsultant(r) {
     if (!r) return false;
-    if (r.src === 'txdot-pcl' || r.src === 'txdot-peps') return true;
+    if (r.src === 'txdot-pcl' || r.src === 'txdot-peps' || r.src === 'bexar-pcl') return true;   // lists of consultant contracts by their own heading
     if (isPepsDept(r.dept)) return true;
     // Wording has to be in the title or the work type. NIGP code descriptions say "engineering" on many unrelated buys, and a TxDOT project stage of PS&E is not an open solicitation.
     var titleBits = [r.title, r.solType, r.work].filter(Boolean).join(' ');
@@ -620,7 +688,7 @@
   }
   // Open is still accepting submittals. Forecast is a plan. Past is awarded, selected, closed, or the due date has passed.
   // Feeds that are forecast lists by nature: every row on them is work an agency expects to advertise, not an open request.
-  var FORECAST_SRC = { 'txdot-pcl': 1, 'tpwd-forecast': 1, 'esbd-pre': 1 };
+  var FORECAST_SRC = { 'txdot-pcl': 1, 'tpwd-forecast': 1, 'esbd-pre': 1, 'bexar-pcl': 1 };
   function aeStatus(r, today) {
     if (!isConsultant(r)) return null;
     today = today || new Date().toISOString().slice(0, 10);
@@ -718,7 +786,10 @@
     { sub: 'midlandtexas', agency: 'City of Midland', county: 'Midland' },
     { sub: 'brownsvilletx', agency: 'City of Brownsville', county: 'Cameron' },
     // added 2026-12-08 for the North Texas client list (the portal address was found by search; its first read is the next refresh)
-    { sub: 'cityoflewisville', agency: 'City of Lewisville', county: 'Denton' }
+    { sub: 'cityoflewisville', agency: 'City of Lewisville', county: 'Denton' },
+    // added 2026-12-09 from the list of clients still missing: each county's purchasing page names its portal
+    { sub: 'parkercountytx', agency: 'Parker County', county: 'Parker' },
+    { sub: 'johnsoncountytx', agency: 'Johnson County', county: 'Johnson' }
   ];
   // Agencies whose own page on BidNet Direct lists their open solicitations with the agency named (the statewide board hides it).
   // The page is bidnetdirect.com/texas/<slug>, the same layout as the statewide board.
@@ -731,7 +802,11 @@
     { slug: 'nctcog', id: 'nctcog', agency: 'NCTCOG', county: null },
     { slug: 'cityofrichardson', id: 'richardson', agency: 'City of Richardson', county: 'Dallas' },
     { slug: 'cityofcoppell', id: 'coppell', agency: 'City of Coppell', county: 'Dallas' },
-    { slug: 'rockwallcounty', id: 'rockwallcounty', agency: 'Rockwall County', county: 'Rockwall' }
+    { slug: 'rockwallcounty', id: 'rockwallcounty', agency: 'Rockwall County', county: 'Rockwall' },
+    // added 2026-12-09 from the list of clients still missing
+    { slug: 'kaufmancounty', id: 'kaufmancounty', agency: 'Kaufman County', county: 'Kaufman' },
+    { slug: 'montgomery-county', id: 'montgomerycounty', agency: 'Montgomery County', county: 'Montgomery' },
+    { slug: 'brazosriverauthority', id: 'brazosriver', agency: 'Brazos River Authority', county: null }
   ];
   function bidnetCounty(agency) { for (var i = 0; i < BIDNET_AGENCIES.length; i++) if (BIDNET_AGENCIES[i].agency === agency) return BIDNET_AGENCIES[i].county; return null; }
   // City bid sites on IonWave. Each one's robots.txt asks every automated reader to stay out. Since 2026-12-09, by the owner's
@@ -747,7 +822,18 @@
     { id: 'littleelm', origin: 'https://littleelm.ionwave.net', agency: 'Town of Little Elm', county: 'Denton' },
     // added 2026-12-09: both cities' bid documents carry these addresses
     { id: 'carrollton', origin: 'https://carrolltonbids.ionwave.net', agency: 'City of Carrollton', county: 'Dallas' },
-    { id: 'garland', origin: 'https://garlandtx.ionwave.net', agency: 'City of Garland', county: 'Dallas' }
+    { id: 'garland', origin: 'https://garlandtx.ionwave.net', agency: 'City of Garland', county: 'Dallas' },
+    // added 2026-12-09 from the list of clients still missing: each address is the one the agency's own purchasing page links to
+    { id: 'irving', origin: 'https://cityofirving.ionwave.net', agency: 'City of Irving', county: 'Dallas' },
+    { id: 'denton', origin: 'https://dentontx.ionwave.net', agency: 'City of Denton', county: 'Denton' },
+    { id: 'elliscounty', origin: 'https://elliscounty.ionwave.net', agency: 'Ellis County', county: 'Ellis' },
+    { id: 'flowermound', origin: 'https://flower-mound.ionwave.net', agency: 'Town of Flower Mound', county: 'Denton' },
+    { id: 'grapevine', origin: 'https://gpvine.ionwave.net', agency: 'City of Grapevine', county: 'Tarrant' },
+    { id: 'prosper', origin: 'https://prospertx.ionwave.net', agency: 'Town of Prosper', county: 'Collin' },
+    { id: 'utrwd', origin: 'https://utrwd.ionwave.net', agency: 'Upper Trinity Regional Water District', county: 'Denton' },
+    // One site shared by several agencies: each row names its own in the Organization column, and that name is the client.
+    // The San Jacinto River Authority posts here; the other agencies on the site come with it.
+    { id: 'brazosvalley', origin: 'https://brazosbid.ionwave.net', agency: 'Brazos Valley e-Marketplace', county: null, shared: true, counties: { 'san jacinto river authority': 'Montgomery', 'city of college station': 'Brazos', 'city of bryan': 'Brazos', 'brazos county': 'Brazos' } }
   ];
   // The public "Current Bid Opportunities" page is one grid: a heading row (Bid Number, Bid Title, Bid Type, Organization,
   // Bid Issue Date, Bid Close Date/Time), one row a bid, and a footer "9 items in 1 pages". The page's script carries each row's
@@ -801,9 +887,9 @@
       var listed = solType(typeTxt), type = listed.cls !== 'unk' ? listed : /\b(RFB|IFB|bids?|quotes?|quotations?)\b/i.test(typeTxt) ? { code: 'Bid', label: 'Bid / construction-type', cls: 'bid' } : solType(title + ' ' + num);
       var eng = matchEng(title), kw = matchKeywords(title);
       var rec = {
-        id: 'ionwave:' + site.id + ':' + (bidId || (num || title).replace(/\s+/g, '')), src: src || 'ionwave-' + site.id, agency: site.agency, kind: 'solicitation', phase: 'procure',
+        id: 'ionwave:' + site.id + ':' + (bidId || (num || title).replace(/\s+/g, '')), src: src || 'ionwave-' + site.id, agency: site.shared && org ? org : site.agency, kind: 'solicitation', phase: 'procure',
         title: title, stage: 'Open solicitation (IonWave public list)', status: 'Open', solType: type.label, solNum: num || null, dept: org || null, svc: false, eng: eng,
-        county: site.county || null, lat: null, lon: null, date: ionDay(closeRaw), dateLabel: 'Close date (as listed on IonWave)',
+        county: (site.shared && org && site.counties && site.counties[org.toLowerCase()]) || site.county || null, lat: null, lon: null, date: ionDay(closeRaw), dateLabel: 'Close date (as listed on IonWave)',
         cost: null, costLabel: null, work: type.label, desc: null, url: bidId ? origin + '/PublicDetail.aspx?bidID=' + bidId + '&SourceType=1' : listUrl,
         rel: kw.length ? 'direct' : 'none', kw: kw, why: '',
         extra: [['Solicitation number', num || 'not listed'], ['Type (as listed)', typeTxt || 'not listed'], ['Organization (as listed)', org || 'not listed'], ['Issued', ionDay(issueRaw) || 'not listed'], ['Closes (as listed)', closeRaw || 'not listed']].concat(add ? [['Addenda', add[1]]] : [])
@@ -811,6 +897,79 @@
       rec.svc = isConsultant(rec);
       if (!rec.svc) return;
       rec.why = 'In the Consultant services focus: IonWave public bid list row with engineering, architecture, surveying, or design wording.';
+      out.push(rec);
+    });
+    return out;
+  }
+  // ---- City websites built on CivicPlus: the "Bid Postings" page (/Bids.aspx) ----
+  // One page lists the open bids: a number ("Bid No. 2026-20-99-03"), a title that links to Bids.aspx?bidID=205, "Status: Open"
+  // and "Closes: 12/10/2026 10:00 AM". The markup was not seen when this was written (the page was read as text), so nothing here
+  // depends on class names: a bid is found by its link, and its number, status and closing date by their labels around the link.
+  // The robots.txt of these sites allows the bid page to ordinary crawlers (it keeps them out of search, login and RSS pages).
+  var CIVIC_BIDS_PATH = '/Bids.aspx';
+  var CIVIC_SITES = [
+    { id: 'mansfield', origin: 'https://www.mansfieldtexas.gov', agency: 'City of Mansfield', county: 'Tarrant' },
+    // Celina uses the same page. Its site turned a scripted request away on 2026-12-08, so this may show as blocked by site.
+    { id: 'celina', origin: 'https://www.celina-tx.gov', agency: 'City of Celina', county: 'Collin' }
+  ];
+  function civicText(h) { return decodeHtml(String(h || '').replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, '  ').replace(/<[^>]+>/g, '  ')).replace(/[ \t\r\n]/g, ' '); }
+  /** Bids on a CivicPlus "Bid Postings" page that are A/E consultant work. Returns null when the page is not that page.
+   *  .listed = bids on the page (open or not), .open = the ones the page lists as open. */
+  function parseCivicBids(html, site, src) {
+    var text = String(html || ''), origin = String(site.origin || '').replace(/\/$/, '');
+    var out = []; out.listed = 0; out.open = 0;
+    var marks = [], at = {}, m, re = /<a\b[^>]*\bhref\s*=\s*["']?[^"'>\s]*bids\.aspx\?[^"'>\s]*\bbidID=(\d+)[^>]*>([\s\S]*?)<\/a>/gi;
+    while ((m = re.exec(text))) {
+      var label = civicText(m[2]).replace(/\s+/g, ' ').trim(), isTitle = label.length > 3 && !/^\[?\s*(read\s*on|read\s*more|more|details?|view)\b/i.test(label);
+      if (at[m[1]] === undefined) { at[m[1]] = marks.length; marks.push({ id: m[1], from: m.index, end: m.index + m[0].length, title: isTitle ? label : '' }); }
+      else { var k = marks[at[m[1]]]; k.end = m.index + m[0].length; if (!k.title && isTitle) k.title = label; }
+    }
+    if (!marks.length) {
+      var plain = civicText(text);
+      if (!/bid postings|bids\.aspx/i.test(text) || !/(show me|sorted by|closed\/awarded\/cancell?ed|bid postings)/i.test(plain)) return null;
+      return /there are no (open )?bid/i.test(plain) || /no (open )?bid postings/i.test(plain) || /show me/i.test(plain) ? out : null;
+    }
+    // Where each bid's own part of the page starts and stops. With a row marker on the page, a bid is its row. Without one,
+    // the page is read by its labels: when the number comes before the title ("Bid No. 27-01" and then the link), a bid starts
+    // at its number label; when it comes after, a bid starts at its link. Either way it stops where the next one starts.
+    var rowStarts = [], rm, rre = /<(div|tr|li)\b[^>]*\bclass\s*=\s*["'][^"']*\b(listItemsRow|bidItem|bid-item|bidRow)\b[^"']*["'][^>]*>/gi;
+    while ((rm = rre.exec(text))) rowStarts.push(rm.index);
+    var labelRe = /Bid(?:\s|&nbsp;|<[^>]+>)*(?:No\b\.?|Number\b|#)/gi;
+    function lastLabel(from, to) { var seg = text.slice(from, to), at = -1, x; labelRe.lastIndex = 0; while ((x = labelRe.exec(seg))) at = x.index; return at < 0 ? -1 : from + at; }
+    var numFirst = lastLabel(Math.max(0, marks[0].from - 600), marks[0].from) >= 0;
+    function startOf(i) {
+      var k = marks[i], prev = marks[i - 1];
+      var rows = rowStarts.filter(function (p) { return p <= k.from && (!prev || p > prev.from); });
+      if (rows.length) return rows[rows.length - 1];
+      if (!numFirst) return k.from;
+      var at = lastLabel(prev ? prev.end : Math.max(0, k.from - 600), k.from);
+      return at >= 0 ? at : k.from;
+    }
+    marks.forEach(function (k, i) {
+      var start = startOf(i), stop = marks[i + 1] ? Math.max(k.end, startOf(i + 1)) : Math.min(text.length, k.end + 4000);
+      var before = civicText(text.slice(start, k.from)), after = civicText(text.slice(k.from, stop));
+      var numRe = /Bid\s*(?:No\.?|Number|#)\s*:?\s*([A-Za-z0-9][^\s]*(?:\s[^\s]+)*?)(?=\s{2,}|\s+Bid\s+Title|\s+Status\b|\s+Closes\b|\s*$)/i;
+      var num = (numRe.exec(after) || numRe.exec(before) || [])[1] || '';
+      if (/^title\b/i.test(num)) num = '';
+      var status = (/Status\s*:?\s[\s\S]{0,80}?\b(Open|Closed|Awarded|Cancell?ed|Pending|Under\s+Review|Evaluation)\b/i.exec(after) || [])[1] || '';
+      var closes = (/Closes?\s*:?\s[\s\S]{0,120}?(\d{1,2}\/\d{1,2}\/\d{2,4}(?:\s+\d{1,2}:\d{2}(?::\d{2})?\s*[AP]\.?M\.?)?)/i.exec(after) || [])[1] || '';
+      var title = k.title;
+      if (!title) return;
+      out.listed++;
+      if (status && !/^open$/i.test(status)) return;
+      out.open++;
+      var type = solType(title + ' ' + num), eng = matchEng(title), kw = matchKeywords(title);
+      var rec = {
+        id: 'civic:' + site.id + ':' + k.id, src: src || 'civic-' + site.id, agency: site.agency, kind: 'solicitation', phase: 'procure',
+        title: title, stage: 'Open solicitation (bid page of the city website)', status: 'Open', solType: type.label, solNum: num || null, dept: null, svc: false, eng: eng,
+        county: site.county || null, lat: null, lon: null, date: closes ? isoFromMDY((/\d{1,2}\/\d{1,2}\/\d{2,4}/.exec(closes) || [])[0]) : null, dateLabel: 'Close date (as listed on the city bid page)',
+        cost: null, costLabel: null, work: type.label, desc: null, url: origin + CIVIC_BIDS_PATH + '?bidID=' + k.id,
+        rel: kw.length ? 'direct' : 'none', kw: kw, why: '',
+        extra: [['Bid number', num || 'not listed'], ['Status (as listed)', status || 'not listed'], ['Closes (as listed)', closes || 'not listed']]
+      };
+      rec.svc = isConsultant(rec);
+      if (!rec.svc) return;
+      rec.why = 'In the Consultant services focus: a bid posting on the city website with engineering, architecture, surveying, or design wording.';
       out.push(rec);
     });
     return out;
@@ -1522,7 +1681,7 @@
   var api = {
     KEYWORDS: KEYWORDS, PHASES: PHASES, AGENCIES: AGENCIES, HOUSTON_AREA: HOUSTON_AREA, TXDOT_KEEP_STAGES: TXDOT_KEEP_STAGES, TXDOT_SELECT: TXDOT_SELECT, TXDOT_DATASET: TXDOT_DATASET, TRACKER_FIELDS: TRACKER_FIELDS,
     COH_LAYERS: COH_LAYERS, COH_BASE: COH_BASE, COH_SWMB_BASE: COH_SWMB_BASE, HCFCD_LJA: HCFCD_LJA, HCFCD_PAGE: HCFCD_PAGE, HCFCD_BIDS_PAGE: HCFCD_BIDS_PAGE, PEPS_SELECTED_PAGE: PEPS_SELECTED_PAGE, PEPS_MEETINGS_PAGE: PEPS_MEETINGS_PAGE, FIF_URL: FIF_URL, FIF_PAGE: FIF_PAGE,
-    matchKeywords: matchKeywords, kwLabel: kwLabel, ENG_KEYWORDS: ENG_KEYWORDS, matchEng: matchEng, engLabel: engLabel, solType: solType, isConsultant: isConsultant, aeStatus: aeStatus, hasAeWording: hasAeWording, isClearNonEng: isClearNonEng, svcRule: svcRule, isContractorWork: isContractorWork, namesAService: namesAService, typeOfRecord: typeOfRecord, isoFromSerial: isoFromSerial, BONFIRE_PORTALS: BONFIRE_PORTALS, BIDNET_AGENCIES: BIDNET_AGENCIES, IONWAVE_SITES: IONWAVE_SITES, IONWAVE_LIST_PATH: IONWAVE_LIST_PATH, parseIonWave: parseIonWave, ionwaveSeen: ionwaveSeen, bonfireRecord: bonfireRecord, AUSTIN_SOL_PAGE: AUSTIN_SOL_PAGE, AUSTIN_SOL_XLSX: AUSTIN_SOL_XLSX, parseAustinActive: parseAustinActive, AUSTIN_CONTRACTS_URL: AUSTIN_CONTRACTS_URL, AUSTIN_CONTRACTS_PAGE: AUSTIN_CONTRACTS_PAGE, normAustinContracts: normAustinContracts, SA_PAGE: SA_PAGE, parseSanAntonio: parseSanAntonio, ESBD_PAGE: ESBD_PAGE, ESBD_CSV_URL: ESBD_CSV_URL, parseEsbdCsv: parseEsbdCsv, ESBD_PRE_PAGE: ESBD_PRE_PAGE, ESBD_PRE_ROOT: ESBD_PRE_ROOT, parseEsbdPreCsv: parseEsbdPreCsv, parseEsbdPreLines: parseEsbdPreLines, esbdLines: esbdLines, isPreId: isPreId, TPWD_FORECAST_PAGE: TPWD_FORECAST_PAGE, parseTpwdForecast: parseTpwdForecast, monthIso: monthIso, topDollar: topDollar, FORECAST_SRC: FORECAST_SRC, AGGIE_PAGE: AGGIE_PAGE, parseAggieBid: parseAggieBid, CTRMA_PAGE: CTRMA_PAGE, parseCtrma: parseCtrma, isSiteChallenge: isSiteChallenge, robotsDisallowAll: robotsDisallowAll, NTTA_PAGE: NTTA_PAGE, parseNtta: parseNtta, parseBeaconOpen: parseBeaconOpen, parseBidNet: parseBidNet, parseOpenGovPublic: parseOpenGovPublic, mergeDuplicates: mergeDuplicates, classify: classify, phaseLabel: phaseLabel, phaseColor: phaseColor, agencyColor: agencyColor,
+    matchKeywords: matchKeywords, kwLabel: kwLabel, ENG_KEYWORDS: ENG_KEYWORDS, matchEng: matchEng, engLabel: engLabel, solType: solType, isConsultant: isConsultant, aeStatus: aeStatus, hasAeWording: hasAeWording, isClearNonEng: isClearNonEng, svcRule: svcRule, isContractorWork: isContractorWork, namesAService: namesAService, typeOfRecord: typeOfRecord, isoFromSerial: isoFromSerial, BONFIRE_PORTALS: BONFIRE_PORTALS, BIDNET_AGENCIES: BIDNET_AGENCIES, IONWAVE_SITES: IONWAVE_SITES, IONWAVE_LIST_PATH: IONWAVE_LIST_PATH, parseIonWave: parseIonWave, ionwaveSeen: ionwaveSeen, CIVIC_SITES: CIVIC_SITES, CIVIC_BIDS_PATH: CIVIC_BIDS_PATH, parseCivicBids: parseCivicBids, bonfireRecord: bonfireRecord, AUSTIN_SOL_PAGE: AUSTIN_SOL_PAGE, AUSTIN_SOL_XLSX: AUSTIN_SOL_XLSX, parseAustinActive: parseAustinActive, AUSTIN_CONTRACTS_URL: AUSTIN_CONTRACTS_URL, AUSTIN_CONTRACTS_PAGE: AUSTIN_CONTRACTS_PAGE, normAustinContracts: normAustinContracts, SA_PAGE: SA_PAGE, parseSanAntonio: parseSanAntonio, ESBD_PAGE: ESBD_PAGE, ESBD_CSV_URL: ESBD_CSV_URL, parseEsbdCsv: parseEsbdCsv, ESBD_PRE_PAGE: ESBD_PRE_PAGE, ESBD_PRE_ROOT: ESBD_PRE_ROOT, parseEsbdPreCsv: parseEsbdPreCsv, parseEsbdPreLines: parseEsbdPreLines, esbdLines: esbdLines, isPreId: isPreId, TPWD_FORECAST_PAGE: TPWD_FORECAST_PAGE, parseTpwdForecast: parseTpwdForecast, BEXAR_PCL_URL: BEXAR_PCL_URL, parseBexarPcl: parseBexarPcl, quarterIso: quarterIso, monthIso: monthIso, topDollar: topDollar, FORECAST_SRC: FORECAST_SRC, AGGIE_PAGE: AGGIE_PAGE, parseAggieBid: parseAggieBid, CTRMA_PAGE: CTRMA_PAGE, parseCtrma: parseCtrma, isSiteChallenge: isSiteChallenge, robotsDisallowAll: robotsDisallowAll, NTTA_PAGE: NTTA_PAGE, parseNtta: parseNtta, parseBeaconOpen: parseBeaconOpen, parseBidNet: parseBidNet, parseOpenGovPublic: parseOpenGovPublic, mergeDuplicates: mergeDuplicates, classify: classify, phaseLabel: phaseLabel, phaseColor: phaseColor, agencyColor: agencyColor,
     normTxdotPI: normTxdotPI, mergeTracker: mergeTracker, normCohCip: normCohCip, normSwmb: normSwmb, normHcfcdMaint: normHcfcdMaint, normFif: normFif, geomCenter: geomCenter,
     htmlTables: htmlTables, decodeHtml: decodeHtml, parseHcfcdBids: parseHcfcdBids, parsePepsSelected: parsePepsSelected, parsePepsMeetings: parsePepsMeetings, parseProjectedContracts: parseProjectedContracts,
     countyCentroids: countyCentroids, applyApprox: applyApprox, inHoustonArea: inHoustonArea,

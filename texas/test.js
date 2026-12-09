@@ -258,4 +258,5 @@ require('./test-rule.js');
 require('./test-forecast.js');
 require('./test-northtexas.js');
 require('./test-ionwave.js');
+require('./test-newclients.js');
 console.log('ok ' + data.records.length + ' records, ' + data.sources.length + ' sources');

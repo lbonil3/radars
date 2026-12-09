@@ -75,19 +75,37 @@ six if the export does not answer). And the city bid sites on IonWave (since 202
 crawler: the weekly refresh opens each site's public list of current bids once (one request a site a week) and never a bid's
 own page. A site that answers with HTTP 401 or 403 or a verification page is still marked blocked and left alone.
 
-Forecasts in Texas come from three lists: TxDOT's projected contracts, the TPWD Design & Construction Solicitation Forecast
-(`tpwd-forecast`), and the state's pre-solicitation notices on Texas SmartBuy (`esbd-pre`). The pre-solicitation service is not
+Forecasts in Texas come from four lists: TxDOT's projected contracts, the TPWD Design & Construction Solicitation Forecast
+(`tpwd-forecast`), the state's pre-solicitation notices on Texas SmartBuy (`esbd-pre`), and Bexar County Public Works'
+projected contracts list (`bexar-pcl`). The pre-solicitation service is not
 documented and could not be read while its reader was written, so the reader tries two ways and its note in
 `texas/data/source-status.json` says which one answered, or what came back when neither did.
 
+The Bexar County list is a PDF. `scripts/pdf-text.js` turns a PDF into lines of text with Node's own modules (no package
+is installed): it reads Flate, ASCII85 and hex streams, object streams, simple and two-byte fonts, and the text operators,
+and it says so plainly when a file is scanned, encrypted or uses fonts without a character map. Only the contracts under
+the list's heading "Professional Engineering Services" are kept (`parseBexarPcl`); the construction table is left out. The
+county's own file could not be downloaded where the reader was written, so the tests use a stand-in made in the list's
+shape (`texas/test-fixtures/bexar/`), and the first real read is the weekly refresh.
+
 North Texas: besides the Bonfire and OpenGov portals, agencies that post on BidNet Direct are read from their own page there
-(`BIDNET_AGENCIES` in `texas/model.js`: Mesquite, Rowlett, NCTCOG, Richardson, Coppell, Rockwall County), which names the
-agency; the statewide BidNet board does not. City bid sites on IonWave (`IONWAVE_SITES`: Garland, Carrollton, Allen,
-Lancaster, Little Elm, Plano, Tarrant County, El Paso) are read from their "Current Bid Opportunities" page
+(`BIDNET_AGENCIES` in `texas/model.js`: Mesquite, Rowlett, NCTCOG, Richardson, Coppell, Rockwall County, and since
+2026-12-09 Kaufman County, Montgomery County and the Brazos River Authority), which names the
+agency; the statewide BidNet board does not. Bid sites on IonWave (`IONWAVE_SITES`: Garland, Carrollton, Allen,
+Lancaster, Little Elm, Plano, Tarrant County, El Paso, and since 2026-12-09 Irving, Denton, Ellis County, Flower Mound,
+Grapevine, Prosper and the Upper Trinity Regional Water District) are read from their "Current Bid Opportunities" page
 (`parseIonWave`, which finds the columns by their headings; layout seen on Garland's page, kept as
 `texas/test-fixtures/ionwave/garland-current.html`). Only the first page of a list is read (20 bids, the ones closing
-soonest); the source's note says so when a site has more. Stormwater
+soonest); the source's note says so when a site has more. One IonWave site is shared by several agencies (the Brazos Valley
+e-Marketplace, where the San Jacinto River Authority posts): there each row's Organization column names the client.
+Parker County and Johnson County are two more Bonfire portals. Stormwater
 work is matched under the names agencies use (stormwater, storm water, storm sewer, storm drain, MS4, watershed, detention basin).
+
+City websites built on CivicPlus list their bids on one page, `/Bids.aspx` (`CIVIC_SITES`: Mansfield and Celina;
+`parseCivicBids`). The robots.txt of these sites allows that page to ordinary crawlers. The page's markup could not be
+fetched where the reader was written, so it finds a bid by its link (`Bids.aspx?bidID=`) and its number, status and closing
+date by their labels, not by class names; the tests use a stand-in page (`texas/test-fixtures/civic/`). One request a site a
+week. Celina's site turned a scripted request away on 2026-12-08, so it may show as blocked by site.
 
 ## Tests
 

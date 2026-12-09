@@ -296,6 +296,32 @@ assert.ok(/DTSTART;VALUE=DATE:20261204/.test(cal) && /TRIGGER:-P3D/.test(cal) &&
   assert.strictEqual(it.type, 'drain'); assert.strictEqual(it.due, '2027-01-12');
 }
 
+{
+  // The clients added on 2026-12-09. A request on a city's own bid page is that city's open request. A contract on Bexar
+  // County's projected list is coming up with no date. A row on a bid site shared by several agencies belongs to the agency
+  // its row names.
+  const TXM = require('../texas/model.js'), PDF = require('../scripts/pdf-text.js');
+  const strip = (r) => { Object.keys(r).forEach((k) => { if (r[k] === null || (Array.isArray(r[k]) && !r[k].length)) delete r[k]; }); return r; };   // as the refresh stores them
+  const civic = Array.from(TXM.parseCivicBids(fs.readFileSync(path.join(ROOT, 'texas/test-fixtures/civic/bid-postings-shape.html.txt'), 'utf8'), TXM.CIVIC_SITES.find((x) => x.id === 'mansfield'), 'civic-mansfield')).map(strip);
+  const bexar = Array.from(TXM.parseBexarPcl(PDF.pdfText(fs.readFileSync(path.join(ROOT, 'texas/test-fixtures/bexar/projected-contracts-shape.pdf'))).lines)).map(strip);
+  const shared = Array.from(TXM.parseIonWave('<table><thead><tr><th>Bid Number</th><th>Bid Title</th><th>Bid Type</th><th>Organization</th><th>Bid Close Date/Time</th></tr></thead><tbody>' +
+    '<tr class="rgRow" id="g__0"><td>RFQ 27-0012</td><td>Engineering Services for Lake Conroe Dam Spillway Assessment</td><td>RFQ</td><td>San Jacinto River Authority</td><td>1/12/2027 02:00:00 PM (CT)</td></tr></tbody></table>',
+    TXM.IONWAVE_SITES.find((x) => x.id === 'brazosvalley'), 'ionwave-brazosvalley')).map(strip);
+  assert.strictEqual(civic.length, 1); assert.strictEqual(bexar.length, 3); assert.strictEqual(shared.length, 1);
+  const names = [{ id: 'civic-mansfield', name: 'City of Mansfield bid postings (the bid page of the city website)' }, { id: 'bexar-pcl', name: 'Bexar County Public Works Projected Contracts List' }, { id: 'ionwave-brazosvalley', name: 'Brazos Valley e-Marketplace current bids' }];
+  const nb = P.board(M.build([], civic.concat(bexar, shared), '2026-12-09', names), '2026-12-09');
+  assert.deepStrictEqual(nb.now.map((x) => x.agency).sort(), ['City of Mansfield', 'San Jacinto River Authority']);
+  const mf = nb.now.find((x) => x.agency === 'City of Mansfield');
+  assert.strictEqual(mf.id, 't:civic:mansfield:211'); assert.strictEqual(mf.due, '2027-01-14'); assert.strictEqual(mf.type, 'drain'); assert.strictEqual(mf.clientUnknown, false);
+  assert.strictEqual(mf.links[0].url, 'https://www.mansfieldtexas.gov/Bids.aspx?bidID=211');
+  assert.strictEqual(nb.soon.length, 3, 'the three projected engineering contracts');
+  nb.soon.forEach((x) => { assert.strictEqual(x.undated, true, 'the county states no advertise date'); assert.strictEqual(x.due, null); assert.strictEqual(x.origin, 'texas'); });
+  assert.deepStrictEqual(nb.soon.map((x) => x.agency).sort(), ['Alamo Area MPO', 'Alamo RMA', 'Bexar County']);
+  assert.ok(nb.soon.some((x) => /Subregional Planning Studies/.test(x.title)));
+  // the list is the county's "transportation, flood control" list; that name must not make every row a drainage job
+  assert.deepStrictEqual(nb.soon.map((x) => x.type).sort(), ['cei', 'civil', 'civil'], 'the title decides the type, not the name of the list');
+}
+
 const comb = NRC.merge(JSON.parse(fs.readFileSync(path.join(ROOT, 'national/data/pse.json'))), JSON.parse(fs.readFileSync(path.join(ROOT, 'national/data/national.json'))), JSON.parse(fs.readFileSync(path.join(ROOT, 'national/data/roadway.json'))));
 const txd = JSON.parse(fs.readFileSync(path.join(ROOT, 'texas/data/opportunities.json')));
 const real = P.board(M.build(comb.records, txd.records, TODAY, txd.sources), TODAY);
