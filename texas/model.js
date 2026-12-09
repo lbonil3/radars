@@ -8,7 +8,7 @@
   var KEYWORDS = [
     { id: 'drainage', label: 'drainage', re: /drain/i },
     { id: 'storm-sewer', label: 'storm sewer', re: /storm\s*sewer|storm\s*drain/i },
-    { id: 'stormwater', label: 'stormwater', re: /storm\s*water|\bstorms?\b(?!\s*(sewer|drain))/i },
+    { id: 'stormwater', label: 'stormwater', re: /storm\s*water|\bMS4\b|\bstorms?\b(?!\s*(sewer|drain))/i },
     { id: 'culvert', label: 'culvert', re: /culvert/i },
     { id: 'flood', label: 'flood', re: /flood/i },
     { id: 'channel', label: 'channel', re: /channel(?!iz)/i },
@@ -535,10 +535,13 @@
   function dropBuyerNames(text) {
     return String(text || '').replace(/\b(office of the )?(county|city|district|state) engineer(?:'s)?( office)?\b/ig, ' ').replace(/\b(engineering|public works) (department|division|office)\b|\bdepartment of (engineering|transportation)\b|\bcorps of engineers\b|\btransportation services is\b/ig, ' ');
   }
+  var STORM_WORDS = /\bstorm\s*(?:sewers?|drains?|drainage)\b|\bMS4\b|\bwatersheds?\b|\bdetention (?:basins?|ponds?)\b|\b(?:storm\s*water|flood|regional) detention\b|\bculverts?\b|\blevees?\b|\bdams?\b|\bflood (?:control|protection|management|planning|reduction|damage reduction|stud(?:y|ies))\b/i;
   function hasAeWording(text) {
     var t = dropBuyerNames(String(text || '').replace(/\bhydraulic cement\b/ig, ' '));
     if (/\b(web\s*page design|website design|graphic design|logo design|instructional design)\b/i.test(t)) return false;
     if (/\b(engineers?|engineering|architects?|architectural|architecture|survey(?:ing|or|ors)?|\bcivil\b|drainage|hydraul(?:ic|ics)|hydrolog(?:y|ical)|wastewater|storm\s*water|stormwater|\bwater\b|transportation|roadway|\bbridges?\b|structural|geotech(?:nical)?|environmental|schematic|PS&E|flood mitigation|flood risk|floodplain)\b/i.test(t)) return true;
+    // stormwater work under its other names: storm sewer, storm drain, MS4 (the stormwater permit), watershed, detention basin, culvert, levee, dam
+    if (STORM_WORDS.test(t)) return true;
     if (/\belevated storage\b|\bstorage tank\b|\bMG\b/i.test(t) && /tank|reservoir|water/i.test(t)) return true;
     if (/\bdesign\b/i.test(t) && !/\bdesign[- ]build\b/i.test(t)) return true;
     if (/redesign/i.test(t)) return true;
@@ -560,10 +563,17 @@
   // "... IH-35E Design"), or names a study or a management / testing service for drainage, water, road or structural work.
   var SERVICE_STRONG = /\b(engineering|architectural|architecture|surveying|geotechnical|design|planning|consulting|consultant) services\b|\bdesign review\b|\b(design|engineering)\s*$/i;
   var SERVICE_WEAK = /\b(inspection|testing|management|oversight|review) services\b|\bstud(y|ies)\b|\bmaster plan\b|\bfeasibility\b/i;
-  var CORE_SUBJECT = /drainage|flood|storm ?water|storm sewer|hydraul|hydrolog|wastewater|water (treatment|system|supply|lines?|mains?|plant|reclamation)|roadway|\bbridges?\b|traffic|structural|geotech|materials testing|\bcivil\b|engineer|architect|survey/i;
+  var CORE_SUBJECT = /drainage|flood|storm ?water|storm ?sewer|storm ?drain|\bms4\b|watershed|detention (basin|pond)|culvert|\blevees?\b|\bdams?\b|hydraul|hydrolog|wastewater|water (treatment|system|supply|lines?|mains?|plant|reclamation)|roadway|\bbridges?\b|traffic|structural|geotech|materials testing|\bcivil\b|engineer|architect|survey/i;
+  // Stormwater program work is consultant work under names with no "engineering" word in them: a stormwater management plan, a
+  // utility fee or rate study, MS4 permit support, a drainage criteria manual, flood or watershed modeling and mapping. Many
+  // agencies say "stormwater" where others say "drainage". Cleaning, televising and repair of the same pipes is contractor work.
+  var STORM_SUBJECT = /storm\s*water|\bstorm\s*(?:sewers?|drains?|drainage)\b|\bdrainage\b|\bflood|\bwatersheds?\b|\bMS4\b/i;
+  var STORM_SERVICE = /\b(?:master plan|management plan|management program|plan update|utility (?:fee|rate)|(?:fee|rate) stud(?:y|ies)|criteria manual|design manual|modell?ing|mapping|assessments?|evaluations?|analys[ie]s|permit (?:support|compliance|assistance|renewal)|program (?:support|assistance|development|update|management)|compliance (?:support|services|assistance)|consult\w*)\b/i;
+  var STORM_UPKEEP = /\b(?:cleaning|televis\w*|cctv|mowing|repairs?|installation|replacement|construction of|supplies|equipment|parts)\b/i;
   function namesAService(title) {
     var t = dropBuyerNames(String(title || '').replace(/\s*[-(]\s*re-?(bid|advertis\w*)\)?\s*$/i, ''));
     if (SERVICE_WEAK.test(t) && CORE_SUBJECT.test(t)) return 'core';   // a study, plan, inspection or testing service on an engineering subject
+    if (STORM_SUBJECT.test(t) && STORM_SERVICE.test(t) && !STORM_UPKEEP.test(t)) return 'core';
     return SERVICE_STRONG.test(t) ? 'service' : '';
   }
   function recordText(r) {
@@ -706,7 +716,34 @@
     { sub: 'lubbock', agency: 'City of Lubbock', county: 'Lubbock' },
     { sub: 'amarillo', agency: 'City of Amarillo', county: 'Potter' },
     { sub: 'midlandtexas', agency: 'City of Midland', county: 'Midland' },
-    { sub: 'brownsvilletx', agency: 'City of Brownsville', county: 'Cameron' }
+    { sub: 'brownsvilletx', agency: 'City of Brownsville', county: 'Cameron' },
+    // added 2026-12-08 for the North Texas client list (the portal address was found by search; its first read is the next refresh)
+    { sub: 'cityoflewisville', agency: 'City of Lewisville', county: 'Denton' }
+  ];
+  // Agencies whose own page on BidNet Direct lists their open solicitations with the agency named (the statewide board hides it).
+  // The page is bidnetdirect.com/texas/<slug>, the same layout as the statewide board.
+  var BIDNET_AGENCIES = [
+    { slug: 'traviscounty', id: 'travis', agency: 'Travis County', county: 'Travis' },
+    { slug: 'dallas-county', id: 'dallas', agency: 'Dallas County', county: 'Dallas' },
+    // added 2026-12-08 for the North Texas client list
+    { slug: 'cityofmesquite', id: 'mesquite', agency: 'City of Mesquite', county: 'Dallas' },
+    { slug: 'cityofrowlett', id: 'rowlett', agency: 'City of Rowlett', county: 'Dallas' },
+    { slug: 'nctcog', id: 'nctcog', agency: 'NCTCOG', county: null },
+    { slug: 'cityofrichardson', id: 'richardson', agency: 'City of Richardson', county: 'Dallas' },
+    { slug: 'cityofcoppell', id: 'coppell', agency: 'City of Coppell', county: 'Dallas' },
+    { slug: 'rockwallcounty', id: 'rockwallcounty', agency: 'Rockwall County', county: 'Rockwall' }
+  ];
+  function bidnetCounty(agency) { for (var i = 0; i < BIDNET_AGENCIES.length; i++) if (BIDNET_AGENCIES[i].agency === agency) return BIDNET_AGENCIES[i].county; return null; }
+  // City bid sites on IonWave. Each one's robots.txt asks every automated reader to stay out, so the bid list is never requested;
+  // the refresh only reads robots.txt and records that the site is not read.
+  var IONWAVE_SITES = [
+    { id: 'plano', origin: 'https://planotx.ionwave.net', agency: 'City of Plano' },
+    { id: 'tarrant', origin: 'https://tarrantcountytx.ionwave.net', agency: 'Tarrant County' },
+    { id: 'elpaso', origin: 'https://elpasotexas.ionwave.net', agency: 'City of El Paso' },
+    // added 2026-12-08 for the North Texas client list
+    { id: 'allen', origin: 'https://allentx.ionwave.net', agency: 'City of Allen' },
+    { id: 'lancaster', origin: 'https://ltxebid.ionwave.net', agency: 'City of Lancaster' },
+    { id: 'littleelm', origin: 'https://littleelm.ionwave.net', agency: 'Town of Little Elm' }
   ];
   function bonfireDeptName(departments, id) {
     if (!departments || id === null || id === undefined || id === '') return '';
@@ -1201,7 +1238,7 @@
         id: 'bidnet:' + (doc || String(agency || 'board').replace(/\s+/g, '') + ':' + (num || title).replace(/\s+/g, '')),
         src: src || null, agency: agency || 'BidNet', kind: 'solicitation', phase: 'procure',
         title: title, stage: 'Open solicitation (BidNet Direct public list)', status: 'Open', solType: type.label, solNum: num || null, svc: false, eng: eng,
-        county: agency === 'Travis County' ? 'Travis' : agency === 'Dallas County' ? 'Dallas' : null,
+        county: bidnetCounty(agency),
         lat: null, lon: null, date: closeRaw ? isoFromMDY(closeRaw) : null, dateLabel: 'Closing date (BidNet)',
         cost: null, costLabel: null, work: type.label, desc: null, url: url, rel: kw.length ? 'direct' : 'none', kw: kw, why: '',
         extra: (num ? [['Solicitation number', num]] : []).concat([['Published', pubRaw ? isoFromMDY(pubRaw) : 'not listed'], ['Type (read from title)', type.label]])
@@ -1415,7 +1452,7 @@
   var api = {
     KEYWORDS: KEYWORDS, PHASES: PHASES, AGENCIES: AGENCIES, HOUSTON_AREA: HOUSTON_AREA, TXDOT_KEEP_STAGES: TXDOT_KEEP_STAGES, TXDOT_SELECT: TXDOT_SELECT, TXDOT_DATASET: TXDOT_DATASET, TRACKER_FIELDS: TRACKER_FIELDS,
     COH_LAYERS: COH_LAYERS, COH_BASE: COH_BASE, COH_SWMB_BASE: COH_SWMB_BASE, HCFCD_LJA: HCFCD_LJA, HCFCD_PAGE: HCFCD_PAGE, HCFCD_BIDS_PAGE: HCFCD_BIDS_PAGE, PEPS_SELECTED_PAGE: PEPS_SELECTED_PAGE, PEPS_MEETINGS_PAGE: PEPS_MEETINGS_PAGE, FIF_URL: FIF_URL, FIF_PAGE: FIF_PAGE,
-    matchKeywords: matchKeywords, kwLabel: kwLabel, ENG_KEYWORDS: ENG_KEYWORDS, matchEng: matchEng, engLabel: engLabel, solType: solType, isConsultant: isConsultant, aeStatus: aeStatus, hasAeWording: hasAeWording, isClearNonEng: isClearNonEng, svcRule: svcRule, isContractorWork: isContractorWork, namesAService: namesAService, typeOfRecord: typeOfRecord, isoFromSerial: isoFromSerial, BONFIRE_PORTALS: BONFIRE_PORTALS, bonfireRecord: bonfireRecord, AUSTIN_SOL_PAGE: AUSTIN_SOL_PAGE, AUSTIN_SOL_XLSX: AUSTIN_SOL_XLSX, parseAustinActive: parseAustinActive, AUSTIN_CONTRACTS_URL: AUSTIN_CONTRACTS_URL, AUSTIN_CONTRACTS_PAGE: AUSTIN_CONTRACTS_PAGE, normAustinContracts: normAustinContracts, SA_PAGE: SA_PAGE, parseSanAntonio: parseSanAntonio, ESBD_PAGE: ESBD_PAGE, ESBD_CSV_URL: ESBD_CSV_URL, parseEsbdCsv: parseEsbdCsv, ESBD_PRE_PAGE: ESBD_PRE_PAGE, ESBD_PRE_ROOT: ESBD_PRE_ROOT, parseEsbdPreCsv: parseEsbdPreCsv, parseEsbdPreLines: parseEsbdPreLines, esbdLines: esbdLines, isPreId: isPreId, TPWD_FORECAST_PAGE: TPWD_FORECAST_PAGE, parseTpwdForecast: parseTpwdForecast, monthIso: monthIso, topDollar: topDollar, FORECAST_SRC: FORECAST_SRC, AGGIE_PAGE: AGGIE_PAGE, parseAggieBid: parseAggieBid, CTRMA_PAGE: CTRMA_PAGE, parseCtrma: parseCtrma, isSiteChallenge: isSiteChallenge, robotsDisallowAll: robotsDisallowAll, NTTA_PAGE: NTTA_PAGE, parseNtta: parseNtta, parseBeaconOpen: parseBeaconOpen, parseBidNet: parseBidNet, parseOpenGovPublic: parseOpenGovPublic, mergeDuplicates: mergeDuplicates, classify: classify, phaseLabel: phaseLabel, phaseColor: phaseColor, agencyColor: agencyColor,
+    matchKeywords: matchKeywords, kwLabel: kwLabel, ENG_KEYWORDS: ENG_KEYWORDS, matchEng: matchEng, engLabel: engLabel, solType: solType, isConsultant: isConsultant, aeStatus: aeStatus, hasAeWording: hasAeWording, isClearNonEng: isClearNonEng, svcRule: svcRule, isContractorWork: isContractorWork, namesAService: namesAService, typeOfRecord: typeOfRecord, isoFromSerial: isoFromSerial, BONFIRE_PORTALS: BONFIRE_PORTALS, BIDNET_AGENCIES: BIDNET_AGENCIES, IONWAVE_SITES: IONWAVE_SITES, bonfireRecord: bonfireRecord, AUSTIN_SOL_PAGE: AUSTIN_SOL_PAGE, AUSTIN_SOL_XLSX: AUSTIN_SOL_XLSX, parseAustinActive: parseAustinActive, AUSTIN_CONTRACTS_URL: AUSTIN_CONTRACTS_URL, AUSTIN_CONTRACTS_PAGE: AUSTIN_CONTRACTS_PAGE, normAustinContracts: normAustinContracts, SA_PAGE: SA_PAGE, parseSanAntonio: parseSanAntonio, ESBD_PAGE: ESBD_PAGE, ESBD_CSV_URL: ESBD_CSV_URL, parseEsbdCsv: parseEsbdCsv, ESBD_PRE_PAGE: ESBD_PRE_PAGE, ESBD_PRE_ROOT: ESBD_PRE_ROOT, parseEsbdPreCsv: parseEsbdPreCsv, parseEsbdPreLines: parseEsbdPreLines, esbdLines: esbdLines, isPreId: isPreId, TPWD_FORECAST_PAGE: TPWD_FORECAST_PAGE, parseTpwdForecast: parseTpwdForecast, monthIso: monthIso, topDollar: topDollar, FORECAST_SRC: FORECAST_SRC, AGGIE_PAGE: AGGIE_PAGE, parseAggieBid: parseAggieBid, CTRMA_PAGE: CTRMA_PAGE, parseCtrma: parseCtrma, isSiteChallenge: isSiteChallenge, robotsDisallowAll: robotsDisallowAll, NTTA_PAGE: NTTA_PAGE, parseNtta: parseNtta, parseBeaconOpen: parseBeaconOpen, parseBidNet: parseBidNet, parseOpenGovPublic: parseOpenGovPublic, mergeDuplicates: mergeDuplicates, classify: classify, phaseLabel: phaseLabel, phaseColor: phaseColor, agencyColor: agencyColor,
     normTxdotPI: normTxdotPI, mergeTracker: mergeTracker, normCohCip: normCohCip, normSwmb: normSwmb, normHcfcdMaint: normHcfcdMaint, normFif: normFif, geomCenter: geomCenter,
     htmlTables: htmlTables, decodeHtml: decodeHtml, parseHcfcdBids: parseHcfcdBids, parsePepsSelected: parsePepsSelected, parsePepsMeetings: parsePepsMeetings, parseProjectedContracts: parseProjectedContracts,
     countyCentroids: countyCentroids, applyApprox: applyApprox, inHoustonArea: inHoustonArea,

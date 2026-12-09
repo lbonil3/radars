@@ -20,7 +20,7 @@
     { id: 'geo', label: 'Geotech & materials', core: false, re: /geotech|materials (engineering|testing)|\(mat\)|\(geo\)/ },
     { id: 'pm', label: 'Program management', core: false, re: /program management|pm support|procurement engineer|staff augmentation|\bgec\b|general engineering consultant/ },
     { id: 'lab', label: 'Testing & sampling', core: false, re: /\blab\b|laborator|sampling|testing services/ },
-    { id: 'drain', label: 'Drainage & flood', core: true, re: /drain|flood|storm ?water|hydraul|hydrolog|\bh&h\b|detention(?! (center|facilit|officer|services))|channel|culvert|levee|\bdams?\b|watershed|erosion|coastal|resilien|outfall|\blid\b|green infrastructure|\bgi\b|natural and hybrid|nature.based|natural infrastructure/ },
+    { id: 'drain', label: 'Drainage & flood', core: true, re: /drain|flood|storm ?water|storm ?sewer|\bms4\b|\bswppp\b|hydraul|hydrolog|\bh&h\b|detention(?! (center|facilit|officer|services))|channel|culvert|levee|\bdams?\b|watershed|erosion|coastal|resilien|outfall|\blid\b|green infrastructure|\bgi\b|natural and hybrid|nature.based|natural infrastructure/ },
     { id: 'water', label: 'Water & wastewater', core: true, re: /water|sewer|wastewater|utilit|\bwtp\b|\bwwtp\b|lift station|pipeline/ },
     { id: 'road', label: 'Roads & bridges', core: true, re: /\broads?\b|roadway|street|highway|bridge|paving|ps&e|plans, specifications|interchange|\b(ih|us|sh|fm|sl|rm|i)[ -]?\d|traffic|transportation|sidewalk|\btrails?\b|quiet zone|\brail|airport|aviation|tunnel|mobility|ped\/bike/ },
     { id: 'env', label: 'Environmental', core: false, re: /environmental|remediation|ecolog/ },
@@ -117,7 +117,8 @@
     var ad = a.raw && a.raw.desc, bd = b.raw && b.raw.desc;
     return !(ad && bd && a.src === b.src && ad !== bd);
   }
-  function rank(r) { return (r.url ? 0 : 4) + (/bidnet|tpg/i.test(r.src) ? 2 : 0) + (r.origin === 'national' ? 1 : 0); } // agency's own page first
+  // the agency's own page first; then its page on BidNet, which names it; last the statewide BidNet board, which does not
+  function rank(r) { return (r.url ? 0 : 8) + (clientHidden(r) ? 4 : /bidnet|tpg/i.test(r.src) ? 2 : 0) + (r.origin === 'national' ? 1 : 0); }
   function group(list) {
     var out = [], byKey = {};
     list.forEach(function (r) {
