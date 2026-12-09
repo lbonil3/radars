@@ -85,8 +85,11 @@ The Bexar County list is a PDF. `scripts/pdf-text.js` turns a PDF into lines of 
 is installed): it reads Flate, ASCII85 and hex streams, object streams, simple and two-byte fonts, and the text operators,
 and it says so plainly when a file is scanned, encrypted or uses fonts without a character map. Only the contracts under
 the list's heading "Professional Engineering Services" are kept (`parseBexarPcl`); the construction table is left out. The
-county's own file could not be downloaded where the reader was written, so the tests use a stand-in made in the list's
-shape (`texas/test-fixtures/bexar/`), and the first real read is the weekly refresh.
+list's "Advertise Date" column decides what a contract is (`bexarWhen`): a quarter or a month is a plan for that time, on
+Coming up; "Due 12-11-2026" means the request is out, so the row is an open request due that day (the request itself is on
+the county's bid sites, which are not read, and the link opens the list); a month that has passed stays as a lead with no
+date, because it may be out already. The county's own file cannot be downloaded where the tests run, so they use a
+stand-in in the list's shape (`texas/test-fixtures/bexar/`), corrected after the first real read on December 9, 2026.
 
 North Texas: besides the Bonfire and OpenGov portals, agencies that post on BidNet Direct are read from their own page there
 (`BIDNET_AGENCIES` in `texas/model.js`: Mesquite, Rowlett, NCTCOG, Richardson, Coppell, Rockwall County, and since

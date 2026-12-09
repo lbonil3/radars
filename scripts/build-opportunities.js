@@ -210,8 +210,9 @@ async function civicBoard(site, read) {
   return { fetched: list.listed, recs: Array.from(list), note: 'Bid postings on the ' + site.agency + ' website: ' + list.listed + ' listed, ' + list.open + ' open, ' + list.length + (list.length === 1 ? ' is' : ' are') + ' A/E consultant work. One request a week, no login.' };
 }
 /** Bexar County's projected contracts list: one PDF, read as text (scripts/pdf-text.js). Only the contracts under its heading
- *  "Professional Engineering Services" are kept. readFile(url) resolves to a Buffer; the tests pass their own. */
-async function bexarPcl(readFile) {
+ *  "Professional Engineering Services" are kept. readFile(url) resolves to a Buffer; the tests pass their own.
+ *  The list's Advertise Date column decides what a row is: out with a due date, coming up, or a plan with no date (model.js bexarWhen). */
+async function bexarPcl(readFile, today) {
   let buf;
   try { buf = await (readFile || ((u) => get(u, { binary: true, accept: 'application/pdf,*/*' })))(M.BEXAR_PCL_URL); }
   catch (e) { if (e && (e.status === 401 || e.status === 403)) return { status: 'blocked by site', note: blockedNote('Bexar County website', 'HTTP ' + e.status) }; throw e; }
@@ -221,12 +222,20 @@ async function bexarPcl(readFile) {
     throw new Error('Bexar County projected contracts list did not come back as a PDF (' + buf.length + ' bytes, starts "' + headText.slice(0, 60).replace(/\s+/g, ' ') + '")');
   }
   const text = require('./pdf-text.js').pdfText(buf);
-  const list = M.parseBexarPcl(text.lines, M.BEXAR_PCL_URL);
+  const list = M.parseBexarPcl(text.lines, M.BEXAR_PCL_URL, today);   // today: the tests pass a fixed day
   const seen = text.lines.slice(0, 6).join(' / ').slice(0, 200);
   if (!list) throw new Error('The PDF at the Bexar County address is not the projected contracts list. It starts: ' + seen);
   if (!readFile) console.log('  bexar-pcl, the list as read:', text.lines.length, 'lines;', seen);   // in the run log, so a first read that goes wrong can be understood
   if (!list.section) return { fetched: 0, recs: [], note: 'Bexar County projected contracts list' + (list.edition ? ', ' + list.edition : '') + ': ' + text.lines.length + ' lines of text read, and no part headed Professional Engineering Services was found on it. Construction rows are not kept.' };
-  return { fetched: list.listed, recs: Array.from(list), note: 'Bexar County projected contracts list' + (list.edition ? ', ' + list.edition : '') + ': ' + list.listed + (list.listed === 1 ? ' contract is' : ' contracts are') + ' listed under Professional Engineering Services, and ' + (list.listed === 1 ? 'it is' : 'they are') + ' kept as coming up. The construction table is left out. The county states no advertise date for them unless one is shown. One request a week.' };
+  // what the list says about each one's timing, counted for the note on the Sources list
+  const recs = Array.from(list), n = { out: 0, dated: 0, late: 0, none: 0 };
+  recs.forEach((r) => { n[r.kind === 'solicitation' ? 'out' : r.date ? 'dated' : /has passed/.test(r.dateLabel || '') ? 'late' : 'none']++; });
+  const parts = [];
+  if (n.out) parts.push(n.out + ' with a due date (open now)');
+  if (n.dated) parts.push(n.dated + ' with an advertise month or quarter (coming up)');
+  if (n.late) parts.push(n.late + ' whose advertise date has passed (kept with no date; it may be out)');
+  if (n.none) parts.push(n.none + ' with no date');
+  return { fetched: list.listed, recs: recs, note: 'Bexar County projected contracts list' + (list.edition ? ', ' + list.edition : '') + ': ' + list.listed + (list.listed === 1 ? ' contract is' : ' contracts are') + ' listed under Professional Engineering Services' + (parts.length ? ': ' + parts.join(', ') : '') + '. The construction table is left out. A request that is out is on the county\'s bid sites, which are not read. One request a week.' };
 }
 /** A Bonfire portal's own public list of open opportunities (the JSON its portal page loads). */
 async function bonfireList(sub) {

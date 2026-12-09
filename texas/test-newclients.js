@@ -96,9 +96,10 @@ const src = (id) => B.SOURCES.find((s) => s.id === id);
   const shape = fs.readFileSync(fx('bexar', 'projected-contracts-shape.pdf'));
   const txt = PDF.pdfText(shape);
   assert.strictEqual(txt.pages.length, 1);
-  assert.deepStrictEqual(txt.lines.slice(0, 5), ['Bexar County', 'Construction Services', 'Transportation/Flood Control/Alamo RMA', 'Projected Contracts List', 'November 2026']);
+  // the first six lines are the county's own, as the first real read printed them in the run log (2026-12-09)
+  assert.deepStrictEqual(txt.lines.slice(0, 6), ['BEXAR COUNTY', 'Transportation/Flood Control/Alamo RMA', 'Projected Contracts List', 'November 2026', 'Professional Engineering Services', 'Project\tAdvertise Date']);
   assert.ok(txt.lines.indexOf('4\tCrownwood Subdivision Phase II\t95%\t$8.5M\t1Q 2027') > 0, 'a table row keeps its cells apart');
-  assert.ok(txt.lines.indexOf('Construction Engineering & Inspection Services for Grosenbacher Road North (Bexar County)') > 0, 'words are not glued or split');
+  assert.ok(txt.lines.indexOf('Construction Engineering & Inspection Services for Grosenbacher Road North (Bexar County)\t4Q 2027') > 0, 'words are not glued or split');
   // a file made by hand: a standard font with no widths and no character map, the page and font kept in an object stream,
   // every text operator, and a second stream packed as ASCII85 over Flate
   const hand = (() => {
@@ -127,25 +128,50 @@ const src = (id) => B.SOURCES.find((s) => s.id === id);
   assert.strictEqual(cm.bytes, 2); assert.strictEqual(cm.map[0x24], 'A'); assert.strictEqual(cm.map[0x27], 'D'); assert.strictEqual(cm.map[0x30], 'fi'); assert.strictEqual(cm.map[0x31], '•');
 
   // ---- Bexar County's list: the contracts under "Professional Engineering Services", and nothing else
-  const bx = M.parseBexarPcl(txt.lines);
+  // The Advertise Date column decides what a row is. Read on Dec 8, 2026: "Nov-26" has passed, "Due 12-11-2026" is out,
+  // "4Q 2027" is a plan.
+  const bx = M.parseBexarPcl(txt.lines, null, '2026-12-08');
   assert.strictEqual(bx.edition, 'November 2026'); assert.strictEqual(bx.section, true); assert.strictEqual(bx.listed, 3); assert.strictEqual(bx.length, 3);
-  assert.deepStrictEqual(bx.map((r) => r.title), ['West & East Bexar County Subregional Planning Studies', 'Construction Engineering & Inspection Services for Grosenbacher Road North', 'Arterial Expansion Projects']);
-  assert.deepStrictEqual(bx.map((r) => r.agency), ['Alamo Area MPO', 'Bexar County', 'Alamo RMA']);
+  assert.deepStrictEqual(bx.map((r) => r.title), ['West & East Bexar County Subregional Planning Studies', 'Arterial Expansion Projects', 'Construction Engineering & Inspection Services for Grosenbacher Road North']);
+  assert.deepStrictEqual(bx.map((r) => r.agency), ['Alamo Area MPO', 'Alamo RMA', 'Bexar County']);
   bx.forEach((r) => {
-    assert.strictEqual(r.src, 'bexar-pcl'); assert.strictEqual(r.county, 'Bexar'); assert.strictEqual(r.date, null); assert.strictEqual(r.dateLabel, 'Advertise date not stated');
+    assert.strictEqual(r.src, 'bexar-pcl'); assert.strictEqual(r.county, 'Bexar');
     assert.ok(M.isConsultant(r), 'the county lists it as engineering services: ' + r.title);
-    assert.strictEqual(M.aeStatus(r, '2026-12-08'), 'forecast', 'a projected contract is never an open request');
     assert.strictEqual(r.url, M.BEXAR_PCL_URL); assert.ok(/November 2026/.test(r.stage));
+    assert.ok(!/flood|drain|road|water/i.test(r.desc), 'our own words name no kind of work');
   });
+  const [late, isOut, plan] = bx;
+  assert.strictEqual(late.kind, 'procurement'); assert.strictEqual(late.date, null); assert.strictEqual(late.dateLabel, 'The advertise date on the county\'s list, November 2026, has passed');
+  assert.ok(/may already be out/.test(late.desc)); assert.strictEqual(M.aeStatus(late, '2026-12-08'), 'forecast');
+  assert.strictEqual(isOut.kind, 'solicitation'); assert.strictEqual(isOut.status, 'Open'); assert.strictEqual(isOut.date, '2026-12-11'); assert.strictEqual(isOut.dateLabel, 'Due date (as Bexar County\'s list states it)');
+  assert.ok(!/projected|forecast/i.test(isOut.stage + ' ' + isOut.status), 'a request that is out is not worded as a plan');
+  assert.strictEqual(M.aeStatus(isOut, '2026-12-08'), 'open', 'a due date on the list is an open request');
+  assert.strictEqual(M.aeStatus(isOut, '2026-12-11'), 'open', 'open through its due day'); assert.strictEqual(M.aeStatus(isOut, '2026-12-12'), 'past', 'and closed after it');
+  assert.strictEqual(plan.kind, 'procurement'); assert.strictEqual(plan.date, '2027-12-01', 'a quarter is kept by its last month'); assert.strictEqual(plan.dateText, '4th Quarter 2027');
+  assert.strictEqual(plan.dateLabel, 'Est. advertise quarter (Bexar County, tentative)'); assert.strictEqual(M.aeStatus(plan, '2026-12-08'), 'forecast', 'a projected contract is never an open request');
+  assert.deepStrictEqual(bx.map((r) => r.extra[2][1]), ['Nov-26', 'Due 12-11-2026', '4Q 2027'], 'the cell as the county wrote it stays on the record');
+  // the same list read in November: the month has not passed, so the first row is a plan for that month
+  const nov = M.parseBexarPcl(txt.lines, null, '2026-11-10');
+  assert.strictEqual(nov[0].date, '2026-11-01'); assert.strictEqual(nov[0].dateText, null); assert.strictEqual(nov[0].dateLabel, 'Est. advertise month (Bexar County, tentative)');
+  // the date cell on its own
+  assert.deepStrictEqual(M.bexarWhen('Nov-26'), { date: '2026-11-01', text: 'November 2026' });
+  assert.deepStrictEqual(M.bexarWhen('Due 12-11-2026'), { due: '2026-12-11', text: 'Due 12-11-2026' });
+  assert.deepStrictEqual(M.bexarWhen('Due: 1/5/27'), { due: '2027-01-05', text: 'Due: 1/5/27' });
+  assert.deepStrictEqual(M.bexarWhen('4Q 2027'), { date: '2027-12-01', text: '4th Quarter 2027', quarter: true });
+  assert.deepStrictEqual(M.bexarWhen('Q1 2028'), { date: '2028-03-01', text: '1st Quarter 2028', quarter: true });
+  assert.deepStrictEqual(M.bexarWhen('March 2027'), { date: '2027-03-01', text: 'March 2027' });
+  assert.strictEqual(M.bexarWhen('Nov 26'), null, 'a month and a bare number could be a day: not read as a year');
+  assert.strictEqual(M.bexarWhen('Due 13-40-2026'), null); assert.strictEqual(M.bexarWhen('TBD'), null); assert.strictEqual(M.bexarWhen(''), null);
   assert.ok(!bx.some((r) => /Crownwood|Talley|Cagnon/.test(r.title)), 'construction projects are left out');
   // the same list as plain lines: bullets, a title on two lines, a stated quarter, a construction row mixed in, the same job twice
   const by = M.parseBexarPcl(['BEXAR COUNTY PUBLIC WORKS', 'Projected Contracts List', 'December 2026', 'Professional Services:', 'Project\tAdvertise Date',
     '• Cibolo Creek Watershed Master Plan (Flood', 'Control)', '1. Drainage Criteria Manual Update\t2Q 2027\t$1,200,000', 'Talley Road Phase III\tIntermediate/ROW\t$17.1M\t1Q 2028',
-    '- Cibolo Creek Watershed Master Plan (Flood Control)', 'For more information call (210) 555-0100', 'Low Water Crossing Study (not a row: it is after the contacts)']);
+    '- Cibolo Creek Watershed Master Plan (Flood Control)', 'For more information call (210) 555-0100', 'Low Water Crossing Study (not a row: it is after the contacts)'], null, '2026-12-08');
   assert.strictEqual(by.edition, 'December 2026'); assert.strictEqual(by.listed, 3); assert.strictEqual(by.length, 2, 'the repeated job is one record');
   assert.strictEqual(by[0].title, 'Cibolo Creek Watershed Master Plan'); assert.ok(/for Flood Control/.test(by[0].desc)); assert.strictEqual(by[0].agency, 'Bexar County');
-  assert.strictEqual(by[1].title, 'Drainage Criteria Manual Update'); assert.strictEqual(by[1].date, '2027-04-01'); assert.strictEqual(by[1].cost, 1200000);
-  assert.strictEqual(by[1].dateLabel, 'Est. advertise date (Bexar County, tentative)');
+  assert.strictEqual(by[1].title, 'Drainage Criteria Manual Update'); assert.strictEqual(by[1].date, '2027-06-01'); assert.strictEqual(by[1].dateText, '2nd Quarter 2027'); assert.strictEqual(by[1].cost, 1200000);
+  assert.strictEqual(by[1].dateLabel, 'Est. advertise quarter (Bexar County, tentative)');
+  assert.strictEqual(by[0].date, null); assert.strictEqual(by[0].dateLabel, 'Advertise date not stated', 'a row with no date cell is a plan with no date');
   // a month with no engineering part is an empty list; another document is not the list
   const empty = M.parseBexarPcl(['Bexar County', 'Projected Contracts List', 'January 2027', 'Precinct\tProject', '4\tCrownwood Subdivision Phase II\t95%\t$8.5M\t1Q 2027']);
   assert.ok(empty && empty.length === 0 && empty.section === false);
@@ -154,9 +180,10 @@ const src = (id) => B.SOURCES.find((s) => s.id === id);
   // the source: one request for the file
   asked = [];
   const file = (answer) => async (url) => { asked.push(url); if (answer instanceof Error) throw answer; return answer; };
-  res = await B.bexarPcl(file(shape));
+  res = await B.bexarPcl(file(shape), '2026-12-08');
   assert.deepStrictEqual(asked, [M.BEXAR_PCL_URL]);
-  assert.strictEqual(res.fetched, 3); assert.strictEqual(res.recs.length, 3); assert.ok(/November 2026: 3 contracts are listed under Professional Engineering Services/.test(res.note));
+  assert.strictEqual(res.fetched, 3); assert.strictEqual(res.recs.length, 3);
+  assert.ok(/November 2026: 3 contracts are listed under Professional Engineering Services: 1 with a due date \(open now\), 1 with an advertise month or quarter \(coming up\), 1 whose advertise date has passed/.test(res.note), res.note);
   res = await B.bexarPcl(file(Object.assign(new Error('HTTP 403'), { status: 403 })));
   assert.strictEqual(res.status, 'blocked by site');
   res = await B.bexarPcl(file(Buffer.from('<html><head><title>Just a moment...</title></head><body><script src="https://challenges.cloudflare.com/x.js"></script></body></html>')));

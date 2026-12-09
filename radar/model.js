@@ -89,7 +89,7 @@
       // the Texas Purchasing Group is BidNet's portal, not a client: its public list does not name the buying agency
       title: F.tidyTitle(r.title), agency: r.src === 'bidnet-tpg' ? '' : (r.agency || ''), noClient: r.src === 'bidnet-tpg', sub: '', state: 'TX', place: r.county ? r.county + ' County' : '',
       stage: txStage(r, today), consult: !!TXM.isConsultant(r),
-      due: sol && r.date ? r.date : null, date: r.date || null, dateLabel: r.dateLabel || '',
+      due: sol && r.date ? r.date : null, date: r.date || null, dateLabel: r.dateLabel || '', dateText: r.dateText || '',   // dateText: a quarter in the list's own words
       fee: null, value: r.cost ? { v: r.cost, label: (r.costLabel || 'Cost') + ' (not a fee)' } : null,
       awardee: '', url: r.url || '', why: F.whyTexas(r, TXM.engLabel, TXM.kwLabel) || (r.why ? F.clip(r.why, 150) : ''),
       phase: TXM.phaseLabel(r.phase), lat: typeof r.lat === 'number' ? r.lat : r.alat, lon: typeof r.lon === 'number' ? r.lon : r.alon,

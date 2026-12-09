@@ -327,7 +327,7 @@
     var d = decOf(it), cap = d ? W.cap(d.id) : CP.blank(), cur = d ? d.dec : '';
     var cd = it.days;
     var due = it.due ? '<div class="bigdue ' + (cd <= 2 ? 'hot' : cd <= 7 ? 'warm' : '') + '"><b>' + (cd === 0 ? 'Due today' : cd === 1 ? 'Due tomorrow' : cd > 365 ? 'Open all year' : cd !== null && cd >= 0 ? cd + ' days left' : 'Deadline passed') + '</b><span>' + esc(fmtDate(it.due)) + (it.dateLabel ? ' · ' + esc(it.dateLabel) : '') + '</span></div>'
-      : it.undated ? '<div class="bigdue"><b>No date given</b><span>On the agency\'s forecast list, with no expected date</span></div>'
+      : it.undated ? '<div class="bigdue"><b>No date given</b><span>' + esc(it.noDateWhy || 'On the agency\'s forecast list, with no expected date') + '</span></div>'
       : it.date ? '<div class="bigdue"><b>' + esc(it.dateText || (/wave|est/i.test(it.dateLabel) && /-01$/.test(it.date) ? P.monthLabel(it.date) : fmtDate(it.date))) + '</b><span>' + esc(it.dateLabel || 'Expected') + '</span></div>' : '';
     var stat = [['Undecided', 'Save'], ['Go', 'Pursue'], ['No-go', 'Pass']].map(function (s) { return '<button type="button" class="seg1' + (cur === s[0] ? ' on' : '') + '" data-dec="' + s[0] + '" aria-pressed="' + (cur === s[0]) + '">' + s[1] + '</button>'; }).join('');
     var same = !$('sheet').hidden && $('sheet').getAttribute('data-id') === it.id, open = same ? foldsOpen() : null;   // redrawn after a decision: keep what was unfolded
