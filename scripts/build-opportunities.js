@@ -181,10 +181,16 @@ async function openGovBoard(code, agency, src, county) {
 async function ionwaveBoard(site, read) {
   const url = site.origin.replace(/\/$/, '') + M.IONWAVE_LIST_PATH, src = 'ionwave-' + site.id;
   const page = await (read || readResponse)(url, { accept: 'text/html,application/xhtml+xml' });
-  if (responseBlocked(page)) return { status: 'blocked by site', note: blockedNote(site.agency + ' IonWave', M.isSiteChallenge(page.text) ? 'verification page' : 'HTTP ' + page.status) };
-  if (page.status !== 200) throw new Error('HTTP ' + page.status + ' for ' + url);
-  const list = M.parseIonWave(page.text, site, src);
-  if (!list) throw new Error(site.agency + ' IonWave page was not the list of current bids. ' + M.ionwaveSeen(page.text));
+  const size = 'HTTP ' + page.status + ', ' + String(page.text || '').length + ' characters';
+  if (page.status === 401 || page.status === 403) return { status: 'blocked by site', note: blockedNote(site.agency + ' IonWave', size) };
+  // A page that carries the bid list is the list, whatever else is on it (a site can load a verification script on every page).
+  // Only a page without the list is judged: a verification page is a block, anything else is an error that says what came back.
+  const list = page.status === 200 ? M.parseIonWave(page.text, site, src) : null;
+  if (!list) {
+    if (M.isSiteChallenge(page.text)) return { status: 'blocked by site', note: blockedNote(site.agency + ' IonWave', 'verification page, ' + size) };
+    if (page.status !== 200) throw new Error('HTTP ' + page.status + ' for ' + url);
+    throw new Error(site.agency + ' IonWave page was not the list of current bids. ' + M.ionwaveSeen(page.text));
+  }
   const more = list.pages > 1 ? ' Only the first of ' + list.pages + ' pages was read (' + list.listed + ' of ' + list.total + ' bids, the ones closing soonest).' : '';
   return { fetched: list.listed, recs: Array.from(list), note: 'IonWave public list of current bids for ' + site.agency + ': ' + list.listed + ' listed, ' + list.length + (list.length === 1 ? ' is' : ' are') + ' A/E consultant work.' + more + ' One request a week, no login. The site\'s robots.txt disallows crawlers; it is read by the owner\'s decision.' };
 }

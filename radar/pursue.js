@@ -133,14 +133,16 @@
     });
   }
   // A state agency can announce one job twice: on its own forecast page and as a pre-solicitation notice on the state board, under
-  // titles worded differently ("Statewide Architectural and Engineering Professional Services" on TPWD's forecast, "Statewide
-  // Professional Architectural and Engineering Services (RFQ, IDIQ)" on the notice). When the agency is the same and every word of
-  // the shorter title is in the longer one, the notice is folded into the forecast row, which keeps its month and its dollar figure.
+  // titles worded differently ("Statewide Architectural and Engineering Professional Services" on TPWD's forecast, "Notice of
+  // Intent to Procure Statewide IDIQ Professional Design Services" on its notice, as read on 2026-12-09). When the agency is the
+  // same and every word of the shorter title is in the longer one, the notice is folded into the forecast row, which keeps its
+  // month and its dollar figure. "Architectural and engineering", "A/E" and "design" count as one word: they name the same service.
   var NOTICE_SRC = { 'esbd-pre': 1 };
-  var NOTICE_WORDS = /\b(pre|presolicitation|notice|notification|upcoming|idiq|indefinite|delivery|quantity|qualifications?|proposals?|request)\b/g;
+  var NOTICE_WORDS = /\b(pre|presolicitation|notice|notification|intent|intends?|procure|procurement|upcoming|idiq|indefinite|delivery|quantity|qualifications?|proposals?|request)\b/g;
+  var AE_WORDS = /\b(architect\w*|engineer\w*|design\w*|a e)\b/g;
   function titleWords(t) {
     var o = {}, n = 0;
-    String(t || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').replace(NOISE, ' ').replace(NOTICE_WORDS, ' ').split(' ').forEach(function (w) {
+    String(t || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').replace(AE_WORDS, ' aework ').replace(NOISE, ' ').replace(NOTICE_WORDS, ' ').split(' ').forEach(function (w) {
       if (w.length < 3) return; w = w.slice(0, 6); if (!o[w]) { o[w] = 1; n++; }
     });
     return { has: o, n: n };

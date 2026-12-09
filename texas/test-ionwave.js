@@ -94,10 +94,16 @@ assert.ok(/Page title "Garland, TX Contracts - Login", \d+ characters, no column
 
   calls.length = 0;
   r = await B.ionwaveBoard(garland, answer({ status: 403, text: 'Forbidden' }));
-  assert.strictEqual(r.status, 'blocked by site'); assert.ok(/HTTP 403/.test(r.note) && /does not try to get around it/.test(r.note));
+  assert.strictEqual(r.status, 'blocked by site'); assert.ok(/HTTP 403, 9 characters/.test(r.note) && /does not try to get around it/.test(r.note));
   r = await B.ionwaveBoard(garland, answer({ status: 200, text: '<html><title>Just a moment...</title><script src="https://challenges.cloudflare.com/x"></script></html>' }));
-  assert.strictEqual(r.status, 'blocked by site'); assert.ok(/verification page/.test(r.note));
-  assert.strictEqual(calls.length, 2, 'a block is not retried');
+  assert.strictEqual(r.status, 'blocked by site'); assert.ok(/verification page, HTTP 200, \d+ characters/.test(r.note), r.note);
+  r = await B.ionwaveBoard(garland, answer({ status: 202, text: '<html><script src="https://x.token.awswaf.com/x/challenge.js"></script></html>' }));
+  assert.strictEqual(r.status, 'blocked by site'); assert.ok(/verification page, HTTP 202/.test(r.note), 'a verification answer is a block whatever its status');
+  assert.strictEqual(calls.length, 3, 'a block is not retried');
+  // On 2026-12-09 five sites were reported as "verification page" with nothing to tell a real check from a normal page that only
+  // loads a verification script. A page that carries the bid list is read; the note of a block now gives the status and the size.
+  r = await B.ionwaveBoard(garland, answer({ status: 200, text: made.replace('<head>', '<head><script src="https://x.token.awswaf.com/x/challenge.js" defer></script>') }));
+  assert.strictEqual(r.status, undefined); assert.strictEqual(r.fetched, 9); assert.strictEqual(r.recs.length, 3, 'the list is on the page, so it is read');
 
   await assert.rejects(B.ionwaveBoard(garland, answer({ status: 500, text: 'oops' })), /HTTP 500 for https:\/\/garlandtx\.ionwave\.net/);
   await assert.rejects(B.ionwaveBoard(garland, answer({ status: 200, text: login })), /City of Garland IonWave page was not the list of current bids\. Page title "Garland, TX Contracts - Login"/);
