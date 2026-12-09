@@ -1,4 +1,4 @@
-// North Texas agencies (their own pages on BidNet, a Bonfire portal, IonWave sites that are not read) and stormwater wording.
+// North Texas agencies (their own pages on BidNet, a Bonfire portal, city sites on IonWave) and stormwater wording.
 // Run: node texas/test-northtexas.js
 'use strict';
 const assert = require('assert'), fs = require('fs'), path = require('path');
@@ -34,15 +34,12 @@ assert.ok(lew && lew.county === 'Denton' && src('bonfire-cityoflewisville'));
 const lr = M.bonfireRecord({ ProjectID: '7', ReferenceID: 'RFQ 27-03', ProjectName: 'Stormwater Master Plan Update', DateClose: '2027-01-15 20:00:00' }, lew);
 assert.strictEqual(lr.agency, 'City of Lewisville'); assert.ok(M.isConsultant(lr)); assert.strictEqual(M.aeStatus(lr, '2026-12-08'), 'open');
 
-// ---- IonWave city sites: listed so the app can say they are not read; the bid list is never requested
-['plano', 'tarrant', 'elpaso', 'allen', 'lancaster', 'littleelm'].forEach((id) => {
+// ---- IonWave city sites: read once a week since 2026-12-09; their own tests are in texas/test-ionwave.js
+['allen', 'lancaster', 'littleelm', 'carrollton', 'garland'].forEach((id) => {
   const w = M.IONWAVE_SITES.find((x) => x.id === id), s = src('ionwave-' + id);
   assert.ok(w && s, 'ionwave-' + id + ' is a source');
-  assert.ok(/^https:\/\/[a-z]+\.ionwave\.net$/.test(w.origin), w.origin);
-  assert.ok(/not read/.test(s.name) && /Not fetched/.test(s.type));
+  assert.strictEqual(s.page, w.origin + M.IONWAVE_LIST_PATH);
 });
-const buildJs = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'build-opportunities.js'), 'utf8');
-assert.ok(!/SourcingEvents|PublicDetail\.aspx/.test(buildJs), 'IonWave bid pages are not requested');
 
 // ---- stormwater under the names agencies use
 const t = (title, extra) => Object.assign({ src: 'bidnet-tpg', agency: 'x', kind: 'solicitation', title: title, solType: M.solType(title).label }, extra || {});

@@ -4,9 +4,9 @@ const fs = require('fs'), path = require('path');
 const C = require('./cache.js');
 const root = path.resolve(__dirname, '..');
 
-assert.strictEqual(C.VERSION, 48);
-assert.strictEqual(C.name('home'), 'radars-home-v48');
-assert.strictEqual(C.name('radar'), 'radars-radar-v48');
+assert.strictEqual(C.VERSION, 49);
+assert.strictEqual(C.name('home'), 'radars-home-v49');
+assert.strictEqual(C.name('radar'), 'radars-radar-v49');
 
 const dirOf = { home: root, radar: path.join(root, 'radar') };
 for (const app of ['home', 'radar']) {
