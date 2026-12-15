@@ -281,6 +281,7 @@ html[data-theme] body.radar .btn.pri{background:var(--acc);border-color:var(--ac
 .intel h4{font-size:15px;margin:18px 0 2px;padding-top:12px;border-top:1px solid var(--line)}
 .intel h5{font-size:13px;margin:10px 0 6px;color:var(--dim);font-weight:700}
 .ibasis{font-size:13.5px;line-height:1.45;margin:0 0 10px}
+.note.ifrozen{margin:0 0 10px}.ifrozen a{color:inherit;font-weight:600}
 .istats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
 .istats.two{grid-template-columns:repeat(2,1fr)}
 .istats.four{grid-template-columns:repeat(2,1fr)}
