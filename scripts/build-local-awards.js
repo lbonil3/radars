@@ -46,6 +46,20 @@ const CLIENTS = [
 const MODIFIED_DAYS = 45;      // after the first full read, only items changed in this window are read again
 const READER = 2;              // raise this when the reading rules change: the next run then reads every client's items again in full
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+/** The day from which a client's changed items are read again. Usually MODIFIED_DAYS back. When the earlier runs could not read
+    the client (its site was down, or closed to outside readers for weeks), it reaches back to two days before the last good read,
+    so nothing that changed in between is lost. Null means "read every item again": runs were missed and the last good read is unknown.
+    was: the client's entry in the previous file's sources. Pure, for tests. */
+function sinceFor(was, now) {
+  const usual = now - MODIFIED_DAYS * 864e5, day = (t) => new Date(t).toISOString().slice(0, 10);
+  if (!was || !was.stale) return day(usual);
+  const t = Date.parse(was.readAt);
+  return isNaN(t) ? null : day(Math.min(usual, t - 2 * 864e5));
+}
+/** When a source was last read in full: now when this run read it, else what the previous file says. */
+function lastRead(ok, was, prevGeneratedAt, nowIso) { return ok ? nowIso : (was && (was.readAt || (!was.stale && prevGeneratedAt))) || null; }
+/** The site refused the reader (HTTP 401 or 403), as opposed to being down or slow. */
+function refused(message) { return /^HTTP 40[13]\b/.test(message || ''); }
 /** One request, tried up to three times: a dropped connection or a busy server (5xx) is usually gone a few seconds later. */
 async function ask(url, as) {
   let last = null;
@@ -87,14 +101,14 @@ async function legistar(cl, from, prev, keep) {
   const base = 'https://webapi.legistar.com/v1/' + cl.api, cfg = { c: cl.c, client: cl.client, site: cl.api + '.legistar.com', dept: false, accept: cl.accept, today: new Date().toISOString().slice(0, 10) };
   const old = !from && prev && prev.reader === READER && prev.sources && prev.sources[cl.c] && prev.sources[cl.c].full ? unpack(prev, cl.c) : null;
   const byId = {};
-  let texts = {};
+  let texts = {}, since = null;
   if (from) {
     const f = path.join(from, 'legistar', cl.api + '.json'); if (!fs.existsSync(f)) throw new Error('no dump for ' + cl.api);
     JSON.parse(fs.readFileSync(f, 'utf8')).forEach((m) => { byId[m.MatterId] = m; });
     const tf = path.join(from, 'legistar-texts.json');
     if (cl.text && fs.existsSync(tf)) (JSON.parse(fs.readFileSync(tf, 'utf8'))[cl.api] || []).forEach((x) => { texts[x.id] = x.plain; });
   } else {
-    const since = old ? new Date(Date.now() - MODIFIED_DAYS * 864e5).toISOString().slice(0, 10) : null;
+    since = old ? sinceFor(prev.sources[cl.c], Date.now()) : null;
     for (const w of WORDS) {
       for (let skip = 0; skip < 30000; skip += 1000) {
         const q = "$filter=substringof('" + w + "',MatterTitle) and MatterIntroDate ge datetime'" + SINCE + "'" + (since ? " and MatterLastModifiedUtc ge datetime'" + since + "'" : '') + '&$top=1000&$skip=' + skip;
@@ -126,7 +140,7 @@ async function legistar(cl, from, prev, keep) {
     if (rec) fresh.push(rec);
   }
   const kept = (old || []).filter((r) => !reread[r.id]);
-  return { matters: all.length, texts: asked, awards: LP.tidyLegistar(kept.concat(fresh)), full: !from, changedOnly: !!old };
+  return { matters: all.length, texts: asked, awards: LP.tidyLegistar(kept.concat(fresh)), full: !from, changedOnly: !!old && !!since };
 }
 
 async function houston(from, prev) {
@@ -206,30 +220,33 @@ async function main() {
   const only = process.argv.indexOf('--only') > 0 ? process.argv[process.argv.indexOf('--only') + 1].split(',') : null;
   const saveTexts = process.argv.indexOf('--save-texts') > 0 ? process.argv[process.argv.indexOf('--save-texts') + 1] : null, keep = saveTexts ? {} : null;
   const prev = fs.existsSync(OUT) && (!from || only) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : null;
-  const problems = [], want = (c) => !only || only.indexOf(c) >= 0;
+  const problems = [], why = {}, want = (c) => !only || only.indexOf(c) >= 0;
   let hc = null, hou = null, list = [];
-  if (want('hc')) { try { hc = await harris(from && fs.existsSync(path.join(from, 'hc')) ? from : null); hc.awards.forEach((a) => { a.c = 'hc'; }); } catch (e) { problems.push('Harris County: ' + e.message); } }
-  if (want('hou')) { try { hou = await houston(from && fs.existsSync(path.join(from, 'hou3')) ? from : null, prev); hou.awards.forEach((a) => { a.c = 'hou'; }); } catch (e) { problems.push('Houston: ' + e.message); } }
+  if (want('hc')) { try { hc = await harris(from && fs.existsSync(path.join(from, 'hc')) ? from : null); hc.awards.forEach((a) => { a.c = 'hc'; }); } catch (e) { why.hc = e.message; problems.push('Harris County: ' + e.message); } }
+  if (want('hou')) { try { hou = await houston(from && fs.existsSync(path.join(from, 'hou3')) ? from : null, prev); hou.awards.forEach((a) => { a.c = 'hou'; }); } catch (e) { why.hou = e.message; problems.push('Houston: ' + e.message); } }
   // a source that fails keeps its previous records
   list = (hc ? hc.awards : unpack(prev, 'hc')).concat(hou ? hou.awards : unpack(prev, 'hou'));
   const got = {};
   for (const cl of CLIENTS) {
-    if (want(cl.c)) { try { got[cl.c] = await legistar(cl, from, prev, keep); } catch (e) { problems.push(cl.client + ': ' + e.message); } }
+    if (want(cl.c)) { try { got[cl.c] = await legistar(cl, from, prev, keep); } catch (e) { why[cl.c] = e.message; problems.push(cl.client + ': ' + e.message); } }
     list = list.concat(got[cl.c] ? got[cl.c].awards : unpack(prev, cl.c));
   }
   if (!list.length) throw new Error('No local awards read: ' + problems.join('; '));
   const packed = pack(list);
+  // readAt: when the source was last read in full. blocked: this run was refused by the site (the app says so next to the records).
+  const nowIso = new Date().toISOString(), wasSrc = (c) => (prev && prev.sources && prev.sources[c]) || null;
+  const state = (c, ok) => ({ stale: !ok, readAt: lastRead(ok, wasSrc(c), prev && prev.generatedAt, nowIso), blocked: !ok && refused(why[c]) ? true : undefined });
   const sources = {
-    hc: Object.assign({ name: 'Harris County Commissioners Court', page: 'https://harriscountytx.legistar.com/Legislation.aspx', api: LEGISTAR, read: hc ? hc.matters : null, stale: !hc }, span(packed.awards, 'hc')),
-    hou: Object.assign({ name: 'Houston City Council agendas', page: PRIMEGOV + '/public/portal', read: hou ? hou.meetings : null, stale: !hou }, span(packed.awards, 'hou'))
+    hc: Object.assign({ name: 'Harris County Commissioners Court', page: 'https://harriscountytx.legistar.com/Legislation.aspx', api: LEGISTAR, read: hc ? hc.matters : null }, state('hc', !!hc), span(packed.awards, 'hc')),
+    hou: Object.assign({ name: 'Houston City Council agendas', page: PRIMEGOV + '/public/portal', read: hou ? hou.meetings : null }, state('hou', !!hou), span(packed.awards, 'hou'))
   };
   CLIENTS.forEach((cl) => {
     const g = got[cl.c], was = prev && prev.sources && prev.sources[cl.c];
     sources[cl.c] = Object.assign({ name: cl.client + ' ' + cl.court, client: cl.client, court: cl.court, srcs: cl.srcs, agency: cl.agency || undefined,
-      site: cl.api + '.legistar.com', page: 'https://' + cl.api + '.legistar.com/Legislation.aspx', api: 'https://webapi.legistar.com/v1/' + cl.api, read: g ? g.matters : null, stale: !g, full: g ? g.full : !!(was && was.full && prev.reader === READER) }, span(packed.awards, cl.c));
+      site: cl.api + '.legistar.com', page: 'https://' + cl.api + '.legistar.com/Legislation.aspx', api: 'https://webapi.legistar.com/v1/' + cl.api, read: g ? g.matters : null, full: g ? g.full : !!(was && was.full && prev.reader === READER) }, state(cl.c, !!g), span(packed.awards, cl.c));
   });
   const out = {
-    generatedAt: new Date().toISOString(), reader: READER,
+    generatedAt: nowIso, reader: READER,
     sources,
     note: 'Approved engineering-type contracts, amendments and selections, read from the items\' own wording. Most name the winner only; where a record lists the firms that competed, they are kept as written. No record lists subconsultants.',
     problems, firms: packed.firms, awards: packed.awards, houstonDocs: hou ? hou.docs.filter((d) => d && d.id) : (prev && prev.houstonDocs) || []
@@ -237,8 +254,8 @@ async function main() {
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, JSON.stringify(out));
   if (saveTexts) fs.writeFileSync(saveTexts, JSON.stringify(keep));
-  console.log('local awards:', Object.keys(sources).map((c) => c + ' ' + sources[c].awards + (sources[c].stale ? ' (kept)' : got[c] && got[c].changedOnly ? ' (' + got[c].matters + ' changed items read)' : '')).join(', '), problems.length ? '\n  ' + problems.join('\n  ') : '');
+  console.log('local awards:', Object.keys(sources).map((c) => c + ' ' + sources[c].awards + (sources[c].stale ? (sources[c].blocked ? ' (kept, refused by the site)' : ' (kept)') : got[c] && got[c].changedOnly ? ' (' + got[c].matters + ' changed items read)' : '')).join(', '), problems.length ? '\n  ' + problems.join('\n  ') : '');
 }
 
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
-module.exports = { pack, unpack, span, CLIENTS, ACRONYM };
+module.exports = { pack, unpack, span, sinceFor, lastRead, refused, MODIFIED_DAYS, CLIENTS, ACRONYM };

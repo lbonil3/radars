@@ -4,8 +4,8 @@
 #   radar/data/federal-awards.json  architect-engineer awards by the federal offices with a notice on the board (USAspending.gov)
 #   radar/data/state-awards.json    DC contract awards, TxDOT Aviation, Colorado DOT and Louisiana DOTD consultant selections
 # Each reader keeps what it had when a source does not answer, so one quiet or broken site never fails the refresh.
-# Only new or changed records are fetched after the first read (TxDOT: the last 120 days; councils: items changed in 45 days),
-# so a weekly run misses nothing. Two slots, the weekly one and a backup that does nothing when the first one ran: see
+# Only new or changed records are fetched after the first read (TxDOT: the last 120 days; councils: items changed in 45 days,
+# or since the last good read when a council's records site was closed for longer), so a weekly run misses nothing. Two slots, the weekly one and a backup that does nothing when the first one ran: see
 # refresh-opportunities.yml. Started by hand (Run workflow), it always refreshes.
 name: Refresh Intel room data
 on:

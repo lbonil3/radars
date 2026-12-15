@@ -11,6 +11,7 @@
   function lookup(firm) { return '<a class="ilook" href="https://www.google.com/search?q=' + encodeURIComponent('"' + firm + '" Texas office contact') + '" target="_blank" rel="noopener">Find contact</a>'; }
   function short(n) { return String(n).replace(/,?\s+(Inc\.?|LLC|L\.L\.C\.|LLP|PLLC|Corporation|Corp\.?|Ltd\.?|L\.P\.|LP|P\.C\.)$/i, ''); }
   function plural(n, a, b) { return n + ' ' + (n === 1 ? a : (b || a + 's')); }
+  function fmtDay(s) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+m[2] - 1] + ' ' + (+m[3]) + ', ' + m[1] : ''; }
   function fmtDate(s) { var m = /^(\d{4})-(\d{2})/.exec(s || ''); return m ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+m[2] - 1] + ' ' + m[1] : ''; }
 
   function fieldChart(x) {
@@ -77,11 +78,21 @@
   function money(v) { return v >= 1e6 ? '$' + (v / 1e6).toFixed(v >= 1e7 ? 0 : 1) + 'M' : v >= 1e3 ? '$' + Math.round(v / 1e3) + 'K' : '$' + Math.round(v); }
   var KIND = { award: 'Awarded', selected: 'Selected to negotiate', amendment: 'Amendment', renewal: 'Renewal', task: 'Task order', short: 'Short list' };
 
+  /** A source the last refresh could not read (source.stale): say so next to its records, with the day of the last good read
+      (source.readAt) and whether the site refused the reader (source.blocked) or just did not answer. Empty when it was read. */
+  function frozenNote(src) {
+    if (!src || !src.stale) return '';
+    var day = fmtDay(src.readAt);
+    return '<p class="note ifrozen"><b>Not updated' + (day ? ' since ' + esc(day) : ' at the last refresh') + '.</b> ' +
+      (src.blocked ? 'The site that holds these records is refusing automated reading for now' : 'The site that holds these records did not answer at the last refresh') +
+      ', so newer records are missing here.' + (src.page ? ' <a href="' + esc(src.page) + '" target="_blank" rel="noopener">See the newest at the source</a>.' : '') + '</p>';
+  }
   // the client's own award records: who wins there, and the latest items with links
   function localBlock(L) {
     var span = L.from && L.to ? fmtDate(L.from) + ' to ' + fmtDate(L.to) : '', unit = L.unit || ((L.court ? L.court + ' ' : '') + 'approval');
     var srcName = (L.source && L.source.name) || L.court || L.client;
-    if (!L.n) return '<h4>Who wins at ' + esc(L.client) + '</h4><p class="ibasis">' + esc(srcName) + ' is read every week, and it holds no engineering-type ' + esc(unit) + ' for ' + esc(L.client) + ' yet.</p>';
+    var frozen = frozenNote(L.source), readHow = frozen ? (fmtDay(L.source.readAt) ? 'last read ' + fmtDay(L.source.readAt) : 'not read at the last refresh') : 'read weekly';
+    if (!L.n) return '<h4>Who wins at ' + esc(L.client) + '</h4><p class="ibasis">' + esc(srcName) + (frozen ? ' (' + esc(readHow) + ')' : ' is read every week, and it') + ' holds no engineering-type ' + esc(unit) + ' for ' + esc(L.client) + ' yet.</p>' + frozen;
     var top = L.winners.slice(0, 8), max = Math.max.apply(null, top.map(function (w) { return w.awards + w.amend; }).concat([1]));
     var lists = L.fieldN || 0, amend = L.n - L.newAwards - (L.shortLists || 0);
     var cells = ['<div><b>' + L.newAwards + '</b><span>new awards or selections</span></div>'];
@@ -93,7 +104,7 @@
     return '<h4>Who wins at ' + esc(L.client) + '</h4>' +
       '<p class="ibasis">From <b>' + plural(L.n, esc(unit)) + '</b>' + (L.scope.length ? ' for <b>' + esc(L.scope.join(', ')) + '</b>' : ' for engineering-type work') + (span ? ', ' + esc(span) : '') + '.' +
       (L.wide ? ' Too few matched this kind of work, so this is all of the client\'s engineering ' + esc(unit) + 's.' : '') +
-      (lists ? ' ' + (lists === L.n ? (lists === 1 ? 'It also lists' : 'They also list') : lists === 1 ? 'One of them also lists' : lists + ' of them also list') + ' the firms that competed.' : ' These records name the winner only.') + '</p>' +
+      (lists ? ' ' + (lists === L.n ? (lists === 1 ? 'It also lists' : 'They also list') : lists === 1 ? 'One of them also lists' : lists + ' of them also list') + ' the firms that competed.' : ' These records name the winner only.') + '</p>' + frozen +
       '<div class="istats' + (cells.length === 4 ? ' four' : cells.length === 2 ? ' two' : '') + '">' + cells.join('') + '</div>' +
       (top.length ? '<ol class="clist">' + top.map(function (w) {
         return '<li class="crow"><div class="cname"><b>' + esc(short(w.firm)) + '</b>' + (w.txdot ? '<span class="chip" title="Times this firm was selected as prime in TxDOT results since FY2022">TxDOT prime ' + w.txdot + '</span>' : '') + '</div>' +
@@ -110,7 +121,7 @@
         var who = a.firms.length ? '<b>' + esc(a.firms.map(short).join(', ')) + '</b>' : '';
         var others = a.also && a.also.length ? ' <span class="hint">' + (a.firms.length ? 'also competed: ' : 'short-listed: ') + esc(a.also.map(short).join(', ')) + '</span>' : '';
         return '<li><a href="' + esc(a.url) + '" target="_blank" rel="noopener">' + esc(fmtDate(a.date)) + ' · ' + esc(KIND[a.kind] || a.kind) + '</a> ' + who + (a.amount ? ' <span class="hint">' + money(a.amount) + '</span>' : '') + (a.offers ? ' <span class="hint">' + plural(a.offers, 'firm') + ' submitted</span>' : '') + others + '<br><span class="hint">' + esc(String(a.title).slice(0, 180)) + '</span></li>';
-      }).join('') + '</ul><p class="hint">Source: ' + esc(srcName) + ', read weekly' + (L.court ? ' (approved items and consent-agenda items)' : '') + '. Firm names as written in each record.</p></details>';
+      }).join('') + '</ul><p class="hint">Source: ' + esc(srcName) + ', ' + esc(readHow) + (L.court ? ' (approved items and consent-agenda items)' : '') + '. Firm names as written in each record.</p></details>';
   }
 
   /** One line for the folded Intel room: what the evidence is, before you open it. */

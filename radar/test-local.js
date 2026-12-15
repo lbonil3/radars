@@ -54,9 +54,41 @@ assert.ok(few.local.wide && few.local.n === 4, 'too few for the kind of work: al
 assert.strictEqual(X.forItem(Object.assign({}, it, { agency: 'City of Dallas', rec: { src: 'bonfire-dallascityhall', origin: 'texas', raw: {} } }), {}).local, undefined, 'no local records for other clients');
 assert.strictEqual(I.clientOf({ agency: 'City of Houston', rec: { src: 'beacon' } }).c, 'hou');
 
+// ---- a source the last refresh could not read: the Intel room says so next to its records, and says since when
+{
+  const roomFor = (src) => UI.html(I.build({ firms: [], recs: [] }, { firms: local.firms, awards: local.awards, sources: { hc: Object.assign({ name: 'Harris County Commissioners Court', page: 'https://harriscountytx.legistar.com/Legislation.aspx' }, src) } }).forItem(it, {}), { agency: it.agency });
+  const read = roomFor({ stale: false, readAt: '2026-12-14T16:21:41Z' });
+  assert.ok(/Source: Harris County Commissioners Court, read weekly/.test(read) && !/Not updated|ifrozen/.test(read), 'a source that was read carries no warning');
+  const refusedPage = roomFor({ stale: true, blocked: true, readAt: '2026-12-06T07:29:30.341Z' });
+  assert.ok(/<p class="note ifrozen"><b>Not updated since Dec 6, 2026\.<\/b> The site that holds these records is refusing automated reading for now, so newer records are missing here\./.test(refusedPage), 'refused: says so, and since when');
+  assert.ok(/href="https:\/\/harriscountytx\.legistar\.com\/Legislation\.aspx"[^>]*>See the newest at the source<\/a>/.test(refusedPage), 'and links to the source for the newest records');
+  assert.ok(/Source: Harris County Commissioners Court, last read Dec 6, 2026/.test(refusedPage) && !/read weekly/.test(refusedPage), 'the source line no longer claims a weekly read');
+  assert.ok(refusedPage.indexOf('ifrozen') < refusedPage.indexOf('istats'), 'the warning sits above the numbers it qualifies');
+  const down = roomFor({ stale: true });
+  assert.ok(/<b>Not updated at the last refresh\.<\/b> The site that holds these records did not answer at the last refresh/.test(down) && /not read at the last refresh/.test(down), 'down, last good read unknown: no date is invented');
+  // the reader: how far back the next good read reaches, so a long closure loses nothing
+  const now = Date.parse('2027-02-01T12:00:00Z');
+  assert.strictEqual(LB.MODIFIED_DAYS, 45);
+  assert.strictEqual(LB.sinceFor({ stale: false, readAt: '2027-01-25T12:00:00Z' }, now), '2026-12-18', 'read last week: the usual 45 days');
+  assert.strictEqual(LB.sinceFor(undefined, now), '2026-12-18', 'no earlier entry: the usual 45 days');
+  assert.strictEqual(LB.sinceFor({ stale: true, readAt: '2027-01-18T12:00:00Z' }, now), '2026-12-18', 'missed one run: the usual window still covers it');
+  assert.strictEqual(LB.sinceFor({ stale: true, readAt: '2026-12-06T07:29:30.341Z' }, now), '2026-12-04', 'closed for eight weeks: back to two days before the last good read');
+  assert.strictEqual(LB.sinceFor({ stale: true }, now), null, 'missed runs and no record of the last good read: read everything again');
+  assert.strictEqual(LB.lastRead(true, { readAt: 'old' }, 'prev', 'now'), 'now');
+  assert.strictEqual(LB.lastRead(false, { stale: true, readAt: '2026-12-06T07:29:30.341Z' }, '2026-12-14T16:21:41Z', 'now'), '2026-12-06T07:29:30.341Z', 'a missed run keeps the day of the last good read');
+  assert.strictEqual(LB.lastRead(false, { stale: false }, '2026-12-14T16:21:41Z', 'now'), '2026-12-14T16:21:41Z', 'first miss: the previous file was the last good read');
+  assert.strictEqual(LB.lastRead(false, { stale: true }, '2026-12-14T16:21:41Z', 'now'), null, 'unknown stays unknown');
+  assert.ok(LB.refused('HTTP 403 https://webapi.legistar.com/v1/x/matters') && LB.refused('HTTP 401 x') && !LB.refused('HTTP 500 x') && !LB.refused('fetch failed') && !LB.refused(undefined));
+}
+
 // ---- committed snapshot: every record belongs to a listed source, names known firms, and has a link
 const snap = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'local-awards.json'), 'utf8'));
 assert.ok(snap.sources.hc.awards >= 300 && snap.sources.hou.awards >= 50, 'Harris County and Houston have records');
+Object.keys(snap.sources).forEach((c) => {
+  const s = snap.sources[c];
+  assert.ok(Date.parse(s.readAt) <= Date.parse(snap.generatedAt), c + ' says when it was last read');
+  if (!s.stale) assert.ok(s.readAt === snap.generatedAt && !s.blocked, c + ' was read by the run that wrote the file');
+});
 snap.awards.forEach((a) => {
   const src = snap.sources[a.c];
   assert.ok(src && a.f.every((i) => snap.firms[i]) && (a.b || []).every((i) => snap.firms[i]), 'known client and firms: ' + a.c);
