@@ -13,7 +13,7 @@ The live pages intentionally carry no links to this repository; data-source cita
 |---|---|
 | [`radar/`](radar/) | The app: Open now, Coming up, My pursuits. |
 | [`home/`](home/) | The home page (`index.html` at the root): its styles, scroll scenes, fonts (SIL OFL, licenses beside them), the app pictures in `home/shots/`, and `stats.json`, this week's counts. |
-| [`demo/`](demo/) | The demo page: one five-minute video (`bonradar-demo.mp4`, 1280x720, 16 MB) that follows one notice through the app in nine steps, with its preview picture. The home page's worker does not save this folder, so the video always comes from the network. |
+| [`demo/`](demo/) | The demo page: one five-minute video (`bonradar-demo.mp4`, 1600x900, 20 MB) that follows one notice through the app on a computer in nine steps, with its preview picture. The home page's worker does not save this folder, so the video always comes from the network. |
 | [`national/`](national/) | Nationwide feed logic and data: `model.js` rules, `pse.js`, `roadway.js`, `srf.js`, `advance.js`, `cost.js`, `v2.js`/`v4.js` helpers, `combined.js` (merges the three snapshot files), `us-geo.js` map outlines, `data/*.json`. |
 | [`texas/`](texas/) | Texas feed logic and data: `model.js` (normalizers, consultant rule, A/E status), `texas-geo.js` county outlines used by the build, `data/opportunities.json`. |
 | [`shared/`](shared/) | Design tokens (`design.css`), briefing, format helpers, fit score, gist sync, who-wins, capture-file model, theme, storage, PWA cache lists. |
