@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // The BonRadar logo: one drawing, written out as every file and piece of markup the site uses.
 //   node scripts/make-logo.js          rewrites icons/*.svg and the logo markup inside index.html and radar/index.html
-//   node scripts/make-logo.js --png    also redraws the PNG icons (needs Playwright with Chromium, as scripts/smoke.js does)
+//   node scripts/make-logo.js --png    also redraws the PNG icons and the email's logo (needs Playwright with Chromium, as scripts/smoke.js does)
+//   node scripts/make-logo.js --png=email   redraws only the PNG whose name holds that word
 // The mark is a radar with a B at its center: two rings, a sweep that fades toward its tail, one warm blip. It is drawn three
 // times, because thin lines vanish when small: "large" (hairlines, 96 px and up), "medium" (thicker lines, 24 to 95 px) and
 // "small" (one ring and the B, browser tabs). The word is "Bon" in italic and "Radar" upright.
@@ -109,24 +110,34 @@ const FILES = {
   'icons/app-icon-maskable.svg': icon(.58, 'large', 0),   // icon-maskable-512.png: the mark stays inside the safe circle
   'icons/favicon.svg': icon(.84, 'small', 112),           // browser tab; favicon-32.png is its 32 px picture
 };
+// [file, drawn from, width in pixels, height if not square]
+// email-logo.png: the logo in the weekly email (scripts/digest-email.js shows it 131 x 36; three times that for sharp screens),
+// on no background, for the email's night band. Mail programs show no SVG, so the email carries this picture.
+const EMAIL_LOGO = { w: 131, h: 36, scale: 3 };
 const PNGS = [['icons/icon-512.png', 'icons/app-icon.svg', 512], ['icons/icon-192.png', 'icons/app-icon.svg', 192], ['icons/apple-touch-icon.png', 'icons/app-icon.svg', 180],
-  ['icons/icon-maskable-512.png', 'icons/app-icon-maskable.svg', 512], ['icons/favicon-32.png', 'icons/favicon.svg', 32]];
+  ['icons/icon-maskable-512.png', 'icons/app-icon-maskable.svg', 512], ['icons/favicon-32.png', 'icons/favicon.svg', 32],
+  ['icons/email-logo.png', 'icons/bonradar-logo.svg', EMAIL_LOGO.w * EMAIL_LOGO.scale, EMAIL_LOGO.h * EMAIL_LOGO.scale]];
 
-async function pngs() {
+/** Redraws the PNG files. only: part of a file name, to redraw just that one (--png=email). */
+async function pngs(only) {
   const { chromium } = require('playwright');
   const b = await chromium.launch();
-  for (const [out, src, px] of PNGS) {
-    const p = await b.newPage({ viewport: { width: px, height: px }, deviceScaleFactor: 1 });
-    await p.setContent('<body style="margin:0;background:transparent">' + FILES[src].replace('<svg ', '<svg width="' + px + '" height="' + px + '" style="display:block" ') + '</body>');
-    await p.screenshot({ path: path.join(ROOT, out), omitBackground: true, clip: { x: 0, y: 0, width: px, height: px } });
-    await p.close();
+  let count = 0;
+  for (const [out, src, w, h = w] of PNGS) {
+    if (only && out.indexOf(only) < 0) continue;
+    const p = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
+    await p.setContent('<body style="margin:0;background:transparent">' + FILES[src].replace('<svg ', '<svg width="' + w + '" height="' + h + '" style="display:block" ') + '</body>');
+    await p.screenshot({ path: path.join(ROOT, out), omitBackground: true, clip: { x: 0, y: 0, width: w, height: h } });
+    await p.close(); count++;
   }
   await b.close();
+  return count;
 }
-module.exports = { FILES, PNGS, BLOCKS, fill, WORD_W, WORD_H, LOGO_W };
+module.exports = { FILES, PNGS, BLOCKS, fill, WORD_W, WORD_H, LOGO_W, EMAIL_LOGO };
 if (require.main === module) {
   for (const f of Object.keys(FILES)) fs.writeFileSync(path.join(ROOT, f), FILES[f]);
   for (const f of Object.keys(BLOCKS)) fs.writeFileSync(path.join(ROOT, f), fill(f, fs.readFileSync(path.join(ROOT, f), 'utf8')));
-  const done = () => console.log('make-logo: ' + Object.keys(FILES).length + ' svg files, ' + Object.keys(BLOCKS).length + ' pages' + (process.argv.includes('--png') ? ', ' + PNGS.length + ' png icons' : '') + ' (word ' + WORD_W + ' x ' + WORD_H + ', logo ' + LOGO_W + ' x 120)');
-  if (process.argv.includes('--png')) pngs().then(done, (e) => { console.error(e); process.exit(1); }); else done();
+  const png = process.argv.find((a) => /^--png(=|$)/.test(a));
+  const done = (count) => console.log('make-logo: ' + Object.keys(FILES).length + ' svg files, ' + Object.keys(BLOCKS).length + ' pages' + (png ? ', ' + count + ' png files' : '') + ' (word ' + WORD_W + ' x ' + WORD_H + ', logo ' + LOGO_W + ' x 120)');
+  if (png) pngs(png.split('=')[1]).then(done, (e) => { console.error(e); process.exit(1); }); else done();
 }

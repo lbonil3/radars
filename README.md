@@ -62,8 +62,12 @@ Refresh workflows in `.github/workflows/` (refresh-opportunities.yml, refresh-na
 on Sunday night US Central; all can be run by hand on any day) open a GitHub issue that @-mentions the owner when a run fails and
 close it after a good run (`scripts/alert.js`). GitHub starts scheduled runs hours late on this repository and sometimes skips one,
 so each refresh has a second, backup slot eight hours later that does nothing when the data is under two days old
-(`scripts/refresh-due.js`). `digest.yml` posts the weekly email when the scheduled refreshes finish instead of at a fixed time.
-The email is built from the same board as the app (`radar/pursue.js`). `home-stats.yml` runs after each refresh and rewrites
+(`scripts/refresh-due.js`). `digest.yml` sends the weekly email when the scheduled refreshes finish instead of at a fixed time.
+The email is built from the same board as the app (`radar/pursue.js`). With the repository secret `DIGEST_MAIL` set (one line:
+a Gmail address, a space, a Google app password) it is a designed email (`scripts/digest-email.js`), sent from that account to
+itself by `scripts/send-mail.js`, or to the addresses in the optional secret `DIGEST_TO`. Without the secret, or when the mail
+account refuses, it is a comment on the "BonRadar weekly digest" issue, which GitHub emails as plain text. Closing that issue
+stops the email either way. `node scripts/digest.js --html out.html` writes the designed email to a file to look at. `home-stats.yml` runs after each refresh and rewrites
 `home/stats.json`, so the home page's numbers follow the data without touching a refresh commit. The file carries each item's date and
 `home/stats.js` counts again in the browser for the day it is opened (US Central), so the page agrees with the app all week.
 The home page is always in the night look; its pictures of the app are captures (the app as it stood on 2026-12-06), not live screens. Optional secret `SAM_API_KEY` for a SAM.gov API path (not written; the
@@ -112,7 +116,7 @@ week. Celina's site turned a scripted request away on 2026-12-08, so it may show
 
 ## Tests
 
-    node test.js            # radar, shared, national and texas data tests, home page numbers, digest/alerts, path / PWA / workflow checks
+    node test.js            # radar, shared, national and texas data tests, home page numbers, digest/alerts, the weekly email, path / PWA / workflow checks
     node scripts/smoke.js   # browser smoke test (needs Playwright); also runs in CI
 
 GitHub Pages serves `main` / root (`.nojekyll` present).

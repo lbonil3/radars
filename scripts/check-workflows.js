@@ -47,6 +47,10 @@ for (const f of ['refresh-national.yml', 'refresh-opportunities.yml', 'refresh-i
   assert.ok((y.match(/- cron: '[^']+'/g) || []).length === 1 && (y.match(WEEKLY) || []).length === 1, 'digest keeps one weekly safety-net slot');
   assert.ok(y.includes("if: github.event_name != 'workflow_run' || github.event.workflow_run.event == 'schedule'"), 'a refresh started by hand sends no email');
   assert.ok(/^name: Weekly digest$/m.test(y) && y.includes('node scripts/alert.js fail "Weekly digest"'), 'the email workflow is named for what it does');
+  // the designed email: the mail account reaches the script as a secret, and only the step that sends
+  assert.ok(y.includes('DIGEST_MAIL: ${{ secrets.DIGEST_MAIL }}') && y.includes('DIGEST_TO: ${{ secrets.DIGEST_TO }}'), 'the digest step gets the mail account from the repository secrets');
+  assert.strictEqual(y.split('secrets.DIGEST_MAIL').length - 1, 1, 'and no other step does');
+  assert.ok(!/contents: write/.test(y), 'the digest workflow writes nothing to the repository');
 }
 {
   // The portals outside Texas ride along with the national refresh and can never fail it.
