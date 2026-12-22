@@ -137,4 +137,5 @@ require('./test-tools.js');
 require('./test-pursue.js');
 require('./test-intel.js');
 require('./test-local.js');
+require('./test-contacts.js');
 console.log('radar tests passed');

@@ -1,6 +1,7 @@
 /* Intel room markup for the detail sheet (browser global RadarIntelUI; Node module for tests).
-   Takes RadarIntel.forItem() output and draws it: field size, likely competitors, teaming partners, who to reach,
-   and the documents behind every number. Plain HTML + CSS bars; no chart library. */
+   Takes RadarIntel.forItem() output and draws it: the client's key contacts (people, the contact on the notice, news and
+   appointments), field size, likely competitors, teaming partners, and the documents behind every number.
+   Plain HTML + CSS bars; no chart library. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.RadarIntelUI = factory();
@@ -52,14 +53,61 @@
       }).join('') + '</ul>' : '') + '</div></div>';
   }
 
-  function contacts(x, noticeUrl) {
+  // ---- Client key contacts: the people to know at the client and what changed there lately (RadarContacts), plus the contact on the notice
+  var NEWS_KIND = { appointment: 'Appointment', departure: 'Departure', funding: 'Funding', program: 'Program', org: 'Reorganization', news: 'News' };
+  function site(u) { var m = /^https?:\/\/(?:www\.)?([^\/?#]+)/.exec(u || ''); return m ? m[1] : ''; }
+  function srcLink(p) { return p.url ? '<a class="ksrc" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.src || site(p.url)) + '</a>' : ''; }
+  function mail(e) { return '<a href="mailto:' + esc(e) + '">' + esc(e) + '</a>'; }
+  function tel(n) { return '<a href="tel:' + esc(String(n).replace(/[^\d+]/g, '')) + '">' + esc(n) + '</a>'; }
+  function search(q, label) { return '<a class="ilook" href="https://www.google.com/search?q=' + encodeURIComponent(q) + '" target="_blank" rel="noopener">' + label + '</a>'; }
+  /** The contact the notice itself lists (SAM.gov puts it in its data; most bid sites show it on the page only). */
+  function noticeContacts(x, noticeUrl) {
     var c = x.contacts || [];
     return '<ul class="who">' + c.map(function (p) {
       return '<li><span class="hint">' + esc(p.role) + '</span><b>' + esc(p.name || '') + '</b>' + (p.title ? ' <span class="hint">' + esc(p.title) + '</span>' : '') +
-        (p.email ? '<br><a href="mailto:' + esc(p.email) + '">' + esc(p.email) + '</a>' : '') + (p.phone ? '<br><a href="tel:' + esc(String(p.phone).replace(/[^\d+]/g, '')) + '">' + esc(p.phone) + '</a>' : '') + '</li>';
+        (p.email ? '<br>' + mail(p.email) : '') + (p.phone ? '<br>' + tel(p.phone) : '') + '</li>';
     }).join('') +
-      (c.some(function (p) { return p.email || p.phone; }) ? '' : '<li><span class="hint">Buyer contact</span>The notice names who to contact; it is not in the data feed. ' + (noticeUrl ? '<a href="' + esc(noticeUrl) + '" target="_blank" rel="noopener">Open the notice</a>' : '') + '</li>') +
-      (x.kind === 'txdot' ? '<li><span class="hint">Partner firms</span>Each firm above has a <b>Find contact</b> link: a web search for its Texas office. No partner contact is stored here.</li>' : '') + '</ul>';
+      (c.some(function (p) { return p.email || p.phone; }) ? '' : '<li><span class="hint">Buyer contact</span>The notice names who to contact; it is not in the data feed. ' + (noticeUrl ? '<a href="' + esc(noticeUrl) + '" target="_blank" rel="noopener">Open the notice</a>' : '') + '</li>') + '</ul>';
+  }
+  function personRow(p) {
+    var reach = [p.email ? mail(p.email) : '', p.phone ? tel(p.phone) : '', srcLink(p) ? 'Read at ' + srcLink(p) : ''].filter(Boolean).join(' · ');
+    return '<li><div class="cname"><b>' + esc(p.name) + '</b>' + (p.since ? '<span class="chip since">since ' + esc(fmtDate(p.since) || p.since) + '</span>' : '') + '</div>' +
+      '<div class="ktitle">' + esc(p.title) + '</div>' + (p.note ? '<p>' + esc(p.note) + '</p>' : '') + (reach ? '<p class="kreach">' + reach + '</p>' : '') + '</li>';
+  }
+  function newsRow(n) {
+    var when = /^\d{4}-\d{2}-\d{2}/.test(n.date || '') ? fmtDay(n.date) : fmtDate(n.date);
+    return '<li><div class="khead"><span class="kdate">' + esc(when) + '</span><span class="chip k-' + esc(n.kind) + '">' + esc(NEWS_KIND[n.kind] || 'News') + '</span></div>' +
+      '<p>' + esc(n.text) + (srcLink(n) ? ' ' + srcLink(n) : '') + '</p></li>';
+  }
+  /** x.client: RadarContacts.forItem() result, or null when the contacts file is not here. o: { noticeUrl, agency, clientUnknown, open } */
+  function clientBlock(x, o) {
+    var c = x.client, name = (c && c.client) || (o.clientUnknown ? '' : o.agency || ''), lead, left = [], right = [];
+    if (!c) lead = 'The list of client contacts did not load, so only the contact on the notice is shown.';
+    else if (c.known) {
+      lead = 'Who to know at <b>' + esc(name) + '</b>: ' + plural(c.people, 'person', 'people') + (c.news.length ? ' and ' + plural(c.news.length, 'news item') : '') + ', read from public pages' +
+        (c.checked ? ' and last checked on <b>' + esc(fmtDay(c.checked)) + '</b>' : '') + '. Each line links to the page it was read from.' + (c.stale ? ' That check is a while ago and people move: confirm before you call.' : '');
+    } else if (o.clientUnknown || !name) lead = '<b>BidNet does not name the client, so there is nobody to look up yet.</b> The notice itself names the buyer.';
+    else {
+      lead = '<b>Nobody has looked up ' + esc(name) + ' yet.</b> Only the contact on the notice is shown. Two searches to start from: ' +
+        search('"' + name + '" director OR "chief engineer" OR "city engineer" OR "executive director"', 'its leadership') + ' and ' + search('"' + name + '" appointed OR named OR hires OR retires director engineer', 'its news') + '.';
+    }
+    var rule = c && c.rule;
+    var caution = o.open ? '<p class="note kopen"><b>This solicitation is open.</b> Many public clients take questions only through the contact on the notice until the contract is awarded, and reaching other staff about it can disqualify a firm. Read the rule in the notice before you call.' +
+      (rule ? ' ' + esc(rule.text) + ' <a href="' + esc(rule.url) + '" target="_blank" rel="noopener">' + esc(rule.src || 'Source') + '</a>' : '') + '</p>' : '';
+    var own = c && c.item;
+    if (own && ((own.people && own.people.length) || own.note)) left.push('<h5>About this job</h5>' + (own.note ? '<p class="knote">' + esc(own.note) + (srcLink(own) ? ' <span class="hint">Read at ' + srcLink(own) + '</span>' : '') + '</p>' : '') + (own.people && own.people.length ? '<ul class="kp">' + own.people.map(personRow).join('') + '</ul>' : ''));
+    ((c && c.groups) || []).forEach(function (g) {
+      if (!g.people.length && !g.pages.length) return;
+      left.push('<h5>' + esc(g.name) + '</h5>' + (g.people.length ? '<ul class="kp">' + g.people.map(personRow).join('') + '</ul>' : '') +
+        (g.pages.length ? '<p class="hint kpages">Check it yourself: ' + g.pages.map(function (p) { return '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.label) + '</a>'; }).join(' · ') + '</p>' : ''));
+    });
+    right.push('<h5>On the notice</h5>' + noticeContacts(x, o.noticeUrl));
+    var news = (c && c.news) || [];
+    if (news.length) right.push('<h5>News and appointments</h5><ul class="knews">' + news.slice(0, 4).map(newsRow).join('') + '</ul>' +
+      (news.length > 4 ? '<details class="imore"><summary>All ' + news.length + ' news items</summary><ul class="knews">' + news.slice(4).map(newsRow).join('') + '</ul></details>' : ''));
+    else if (c && c.known) right.push('<h5>News and appointments</h5><p class="hint">Nothing recorded for this client yet.</p>');
+    return '<div class="kclient"><h3>Client key contacts</h3><p class="ibasis">' + lead + '</p>' + caution +
+      '<div class="kgrid' + (left.length ? '' : ' one') + '">' + (left.length ? '<div class="kcol">' + left.join('') + '</div>' : '') + '<div class="kcol">' + right.join('') + '</div></div></div>';
   }
 
   // the three calls the evidence points to first: two subs (one HUB/DBE when there is one) and one prime
@@ -131,14 +179,17 @@
     if (x.local && x.local.n) bits.push(plural(x.local.winners.length, 'firm') + ' with awards at ' + x.local.client + (x.local.offers ? ', about ' + x.local.offers.typical + ' submit' : ''));
     if (x.kind === 'txdot') bits.push((x.scope && x.scope.proxy ? 'similar TxDOT work: ' : '') + 'about ' + plural(x.typical, 'firm') + ' submit, ' + x.typicalWon + ' selected');
     else if (!(x.local && x.local.n) && x.awards && x.awards.firms.length) bits.push(plural(x.awards.firms.length, 'past winner') + ' at ' + x.awards.scope);
+    var who = x.client && x.client.people ? plural(x.client.people, 'key contact') + (bits.length ? '' : ' at ' + x.client.client) : '';
+    if (who) bits.push(who);
     return bits.join(' · ') || 'No selection or award records for this client yet';
   }
 
-  /** x: RadarIntel.forItem() result. o: { noticeUrl, agency, clientUnknown } */
+  /** x: RadarIntel.forItem() result. o: { noticeUrl, agency, clientUnknown, open } (open: the solicitation is taking responses now) */
   function html(x, o) {
     o = o || {};
     var s = x.scope || {}, parts = [];
-    var head = '<div class="ihead"><span class="eyebrow">Intel room</span><h3>' + (x.kind === 'txdot' || (x.local && x.local.n) ? 'Who is in this race' : 'What the data knows') + '</h3></div>';
+    var head = '<div class="ihead"><span class="eyebrow">Intel room</span></div>' + clientBlock(x, o) +
+      '<h3 class="irace">' + (x.kind === 'txdot' || (x.local && x.local.n) ? 'Who is in this race' : 'What the award records know') + '</h3>';
     if (x.local) parts.push(localBlock(x.local));
     if (x.local && x.kind === 'txdot') parts.push('<h4 class="isub">Teaming evidence from TxDOT</h4>');
     if (x.kind === 'txdot') {
@@ -151,7 +202,7 @@
       parts.push(startHere(x));
       if (x.you) parts.push('<p class="iyou">' + (x.you.inData ? (x.you.notHere ? '<b>' + esc(short(x.you.firm)) + '</b> appears in TxDOT results, but not on these.' : '<b>' + (s.proxy ? 'Your firm in this TxDOT work' : 'Your firm here') + ':</b> tried ' + x.you.tries + ', won ' + x.you.won + (x.you.asSub ? ', on ' + plural(x.you.asSub, 'winning team') + ' as a sub' : '') + '.') : '<b>' + esc(x.you.firm) + '</b> (your firm in Settings) is not in any TxDOT selection result since FY2022.') + '</p>');
       parts.push('<h4>Likely competitors</h4><p class="hint">Firms that submitted on these procurements, most wins first.</p>' + competitors(x, x.you));
-      parts.push('<h4>Teaming partners</h4>' + partners(x));
+      parts.push('<h4>Teaming partners</h4>' + partners(x) + '<p class="hint">Each firm has a <b>Find contact</b> link: a web search for its Texas office. No partner contact is stored here.</p>');
     } else if (x.local && x.local.n) {
       // the client's own records are shown above; they name winners only, and nothing else is filled in
       parts.push('<p class="ibasis">' + (x.note ? esc(x.note) + ' ' : '') + (x.local.fieldN ? 'These records do not list subconsultants, so no teaming partners are suggested.' : 'These records do not list the other firms that submitted or the subconsultants, so no teaming partners are suggested. After the award, ask the client for the list of firms that responded.') + '</p>');
@@ -163,7 +214,6 @@
     if (!(x.local && x.local.n) && x.awards && x.awards.firms.length) {
       parts.push('<h4>Past awardees at ' + esc(x.awards.scope) + '</h4><ul class="plist">' + x.awards.firms.map(function (f) { return '<li><div class="cname"><b>' + esc(short(f.firm)) + '</b></div><p>' + plural(f.wins, 'award') + ' in the federal records here. ' + lookup(f.firm) + '</p></li>'; }).join('') + '</ul>');
     }
-    parts.push('<h4>Who to reach</h4>' + contacts(x, o.noticeUrl));
     if (x.kind === 'txdot') parts.push('<details class="imore"><summary>The ' + plural(x.n, 'document') + ' behind these numbers</summary><ul class="docs">' + x.field.slice().reverse().map(function (f) {
       return '<li><a href="' + esc(f.url || '#') + '" target="_blank" rel="noopener">' + esc(f.id) + '</a> <span class="hint">' + esc(fmtDate(f.when)) + ' · ' + f.n + ' firms · ' + f.won + ' selected</span></li>';
     }).join('') + '</ul><p class="hint">Source: TxDOT "Consultants selected for negotiations", read weekly. Names are as printed; HUB/DBE marks are as printed on each result.</p></details>');

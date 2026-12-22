@@ -103,7 +103,7 @@ assert.ok(/mailto:pat\.lee@example\.gov/.test(h) && !/The notice names who to co
 
 // ---- markup: every firm named in the room is a firm from the data
 const page = UI.html(r, { agency: 'TxDOT', noticeUrl: 'https://n' });
-assert.ok(/Intel room/.test(page) && /Start here/.test(page) && /Likely competitors/.test(page) && /Teaming partners/.test(page) && /Who to reach/.test(page));
+assert.ok(/Intel room/.test(page) && /Start here/.test(page) && /Likely competitors/.test(page) && /Teaming partners/.test(page) && /Client key contacts/.test(page));
 assert.ok(/Your firm here:<\/b> tried 2, won 0/.test(page));
 const shown = (page.match(/<b>([^<]+)<\/b>/g) || []).map((x) => x.replace(/<\/?b>/g, ''));
 const known = firms.map(UI.short);
