@@ -1,11 +1,12 @@
 /* Intel room: for one opportunity, who is likely to bid, who to team with, and who to reach (browser global RadarIntel; Node module).
    Evidence only. Every firm shown comes from a published TxDOT PEPS selection result (radar/data/peps.json) or, for
    federal work, from award records already in the snapshot. Counts are counts of those documents; nothing is predicted.
-   When the data has little or nothing for a client or a kind of work, the room says so instead of filling in.          */
+   When the data has little or nothing for a client or a kind of work, the room says so instead of filling in.
+   The people to know at the client come from radar/contacts.js (radar/data/contacts.json), each with its source.       */
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory();
-  else root.RadarIntel = factory();
-})(typeof window !== 'undefined' ? window : this, function () {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./contacts.js'));
+  else root.RadarIntel = factory(root.RadarContacts);
+})(typeof window !== 'undefined' ? window : this, function (CONTACTS) {
   'use strict';
 
   // TxDOT work-type codes (from TxDOT's own acronym sheet), grouped into families of similar work
@@ -178,8 +179,9 @@
     };
   }
 
-  /** data: radar/data/peps.json. local: radar/data/local-awards.json, or a list of award files (optional). */
-  function build(data, local) {
+  /** data: radar/data/peps.json. local: radar/data/local-awards.json, or a list of award files (optional).
+      contacts: radar/data/contacts.json (optional): the people to know at each client. */
+  function build(data, local, contacts) {
     var firms = (data && data.firms) || [], recs = ((data && data.recs) || []).filter(function (r) { return !r.cancelled && r.teams && r.teams.length; });
     var byKey = {}; firms.forEach(function (n, i) { byKey[key(n)] = i; });
 
@@ -263,10 +265,11 @@
       var i = byKey[key(name)]; return i === undefined ? 0 : winsBy[i] || 0;
     }
     var localFor = buildLocal(local, pepsWins);
+    var clientFor = contacts && CONTACTS ? CONTACTS.build(contacts) : null;
 
     return {
       size: recs.length,
-      /** it: a board item from RadarPursue. opts: { firmName, comp (RadarCompete index or null) } */
+      /** it: a board item from RadarPursue. opts: { firmName, comp (RadarCompete index or null), today } */
       forItem: function (it, opts) {
         opts = opts || {};
         var out;
@@ -284,12 +287,13 @@
           if (lo) { out.local = lo; var mk = key(opts.firmName); if (mk && lo.winners) lo.you = lo.winners.filter(function (w) { return key(w.firm) === mk; })[0] || null; }
         }
         out.contacts = contactsOf(it);
+        out.client = clientFor ? clientFor.forItem(it, { today: opts.today }) : null;   // null: the contacts file is not here
         return out;
       }
     };
   }
 
-  /** Who to reach at the client: only what the notice itself lists. */
+  /** The contact on the notice: only what the notice itself lists. The people to know at the client come from RadarContacts. */
   function contactsOf(it) {
     var r = it.rec || {}, raw = r.raw || {}, out = [];
     (raw.contacts || r.contacts || []).forEach(function (c) { out.push({ role: c.role, name: c.name, title: c.title, email: c.email, phone: c.phone }); });

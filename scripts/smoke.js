@@ -98,6 +98,8 @@ function serve() {
       // the detail screen is short: the checklist and the Intel room are folded under a one-line summary each
       must(await p.locator('#sheetDeep details[data-fold][data-ready]').count() === 2 && await p.locator('#sheetDeep details[open]').count() === 0, 'checklist and Intel room are not folded');
       must(/\d+ for · \d+ against/.test(await p.textContent('#sheetDeep [data-fold="gng"] summary')), 'checklist summary line');
+      // the Intel room opens with the client: the people to know there and the contact on the notice
+      must(/Client key contacts/.test(await p.textContent('#sheetDeep [data-fold="intel"] .kclient h3')) && /On the notice/.test(await p.textContent('#sheetDeep [data-fold="intel"] .kclient')), 'the Intel room has no client key contacts');
       if (w < 900) must(await p.evaluate(() => document.getElementById('sheetBody').scrollHeight) < 1500, 'detail screen is long again');
       // the browser's Back closes the detail screen and stays in the app
       await p.goBack(); await p.waitForTimeout(250);

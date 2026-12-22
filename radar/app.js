@@ -362,7 +362,7 @@
     return '<details class="fold ' + cls + '" data-fold="' + key + '"' + (body ? ' data-ready' : '') + (on ? ' open' : '') + '><summary><span class="fk">' + label + '</span><span class="fv">' + value + '</span></summary>' + (body || wait || '<p class="hint">Still loading. It fills in by itself.</p>') + '</details>';
   }
   var RETRY_BTN = '<button type="button" class="linkbtn" data-retry>Try again</button>';
-  var INTEL_FILES = { 'data/peps.json': 'TxDOT selection results', 'data/local-awards.json': 'city, county and board awards', 'data/federal-awards.json': 'federal awards', 'data/state-awards.json': 'state agency awards' };
+  var INTEL_FILES = { 'data/peps.json': 'TxDOT selection results', 'data/local-awards.json': 'city, county and board awards', 'data/federal-awards.json': 'federal awards', 'data/state-awards.json': 'state agency awards', 'data/contacts.json': 'client contacts' };
   function deepHtml(it, open) {
     var L = S.load, gone = '<span class="hint">Not downloaded</span>';
     if (!S.full || it.rec.slim) {   // the lists can show before the full records are in; these two need them
@@ -406,11 +406,12 @@
   function intelFor(it) {
     if (!S.intel) return null;
     var firm = window.RadarFirm ? window.RadarFirm.load(store).firm : '';
-    return S.intel.forItem(it, { firmName: firm, comp: S.comp && S.comp.size ? S.comp : null });
+    return S.intel.forItem(it, { firmName: firm, comp: S.comp && S.comp.size ? S.comp : null, today: S.today });
   }
   function intelHtml(it, x) {
     if (!INTEL_UI || !x) return '';
-    return INTEL_UI.html(x, { noticeUrl: (it.links[0] || {}).url, agency: it.clientUnknown ? '' : it.agency, clientUnknown: !!it.clientUnknown });
+    var open = !!(S.board && S.board.now.indexOf(it) >= 0);   // taking responses now: the contact rules of an open solicitation apply
+    return INTEL_UI.html(x, { noticeUrl: (it.links[0] || {}).url, agency: it.clientUnknown ? '' : it.agency, clientUnknown: !!it.clientUnknown, open: open });
   }
 
   // ---------- Back button ----------
@@ -578,7 +579,7 @@
   //    is back online or the app comes back to the front.
   var MAIN = ['../national/data/national.json', '../national/data/roadway.json', '../national/data/pse.json', '../texas/data/opportunities.json', '../national/data/source-status.json', '../texas/data/source-status.json', '../national/data/portals.json', '../national/data/portals-status.json'];
   var NEED = [0, 3];   // the two files the lists cannot be built without
-  var DEEP = ['data/peps.json', 'data/local-awards.json', 'data/federal-awards.json', 'data/state-awards.json'];
+  var DEEP = ['data/peps.json', 'data/local-awards.json', 'data/federal-awards.json', 'data/state-awards.json', 'data/contacts.json'];
   var STALL_MS = 20000, RETRY_MS = 2500, GRACE_MS = 1500, AGAIN_MS = 5000, AUTO_TRIES = 6;
   function later(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }
   /** One try at one file from the network. A slow download that keeps moving is left alone; one that goes silent ends as a failure. */
@@ -670,12 +671,13 @@
     }
     if (!synced && window.RadarSync) { synced = true; window.RadarSync.init({ app: 'radar', getText: function () { return JSON.stringify(W.backup()); }, applyText: function (t) { W.restore(t, 'replace'); render(); }, onStatus: function (st) { if (window.RadarSyncUI) window.RadarSyncUI.render(st); } }); }
   }
-  /** The Intel room's evidence: TxDOT selection results, then each client's own award records (councils and boards, federal offices, state agencies). */
+  /** The Intel room's evidence: TxDOT selection results, then each client's own award records (councils and boards, federal offices, state agencies),
+      then the people to know at each client. */
   function useDeep(y, how, info) {
     var L = S.load;
     if (how === 'saved' && S.deep) return;
     var any = y.some(Boolean);
-    try { S.intel = INTEL && any ? INTEL.build(y[0], [y[1], y[2], y[3]].filter(Boolean)) : null; } catch (e) { S.intel = null; }
+    try { S.intel = INTEL && any ? INTEL.build(y[0], [y[1], y[2], y[3]].filter(Boolean), y[4]) : null; } catch (e) { S.intel = null; }
     L.deep = how; L.deepMissed = how === 'done' ? info.missed : [];
     S.deep = true; fillDeep();
   }

@@ -33,7 +33,8 @@ Small files, one job each, no build step:
 | `radar/model.js` | Turns National and Texas records into one record shape (`n:`/`t:` ids, stage, due, stated fee vs. other value, why, fit facts), drops a National copy of a Texas notice, filters and sorts. |
 | `radar/watch.js` | Stars and notes (`radar.watch`, `radar.capture`). Copies the old `national.watch` / `texas.watch` lists in once; reads backups from either old app. |
 | `radar/pursue.js` | Decides what is worth showing: open consultant solicitations due today or later (Open now), forecasts dated this month or later (Coming up), duplicates across portals merged, work type, money label, and a count of everything left out and why. |
-| `radar/intel.js`, `intel-ui.js` | Intel room on each opportunity: likely competitors, teaming partners (subs on winning teams, primes that win), who to reach, and the documents behind every number. Evidence is TxDOT PEPS selection results (`radar/data/peps.json`) and each client's own award records: engineering approvals by councils and boards (`radar/data/local-awards.json`: Harris County, Houston and 18 Legistar clients in and outside Texas), architect-engineer awards by the federal offices with a notice on the board (`radar/data/federal-awards.json`, USAspending.gov, matched by the office code at the start of the solicitation number) and state lists (`radar/data/state-awards.json`: DC contract awards, TxDOT Aviation, Colorado DOT, Louisiana DOTD). Each file names its sources and which board items they answer (`sources[c].srcs`, `agency`, `fed`), so adding a client is a data change, not an app change. Most records name the winner only; where a record lists the firms that competed or the number of responses, that is shown too. Other Texas clients get TxDOT evidence for the same kind of work, labeled as not that client's; a client with no data is shown as such. Contacts come only from the notice (SAM.gov points of contact, TxDOT district and meetings). |
+| `radar/intel.js`, `intel-ui.js` | Intel room on each opportunity: the client's key contacts (below), likely competitors, teaming partners (subs on winning teams, primes that win), and the documents behind every number. Evidence is TxDOT PEPS selection results (`radar/data/peps.json`) and each client's own award records: engineering approvals by councils and boards (`radar/data/local-awards.json`: Harris County, Houston and 18 Legistar clients in and outside Texas), architect-engineer awards by the federal offices with a notice on the board (`radar/data/federal-awards.json`, USAspending.gov, matched by the office code at the start of the solicitation number) and state lists (`radar/data/state-awards.json`: DC contract awards, TxDOT Aviation, Colorado DOT, Louisiana DOTD). Each file names its sources and which board items they answer (`sources[c].srcs`, `agency`, `fed`), so adding a client is a data change, not an app change. Most records name the winner only; where a record lists the firms that competed or the number of responses, that is shown too. Other Texas clients get TxDOT evidence for the same kind of work, labeled as not that client's; a client with no data is shown as such. Contacts come only from the notice (SAM.gov points of contact, TxDOT district and meetings). |
+| `radar/contacts.js` | Client key contacts, the first part of the Intel room: the people to know at the client (director, county or city engineer, the district engineer of a TxDOT job, the procurement head), the contact on the notice, and recent news and appointments there. Read from `radar/data/contacts.json`. A job is matched to a client by its feed or by the client's name, and to a part of the client (a district, a department) by its title. An open solicitation carries a caution about contact rules, with the client's own rule where one was read. |
 | `radar/app.js` | The screen only: three views, the deadline strip and month bars, detail sheet (decision, notes, calendar file, go / no-go checklist, letter starter), settings. |
 
 Stages: Open now, Forecast, Pipeline (Texas projects in planning or design), Awarded, Closed. "Consultant work only"
@@ -109,6 +110,24 @@ City websites built on CivicPlus list their bids on one page, `/Bids.aspx` (`CIV
 fetched where the reader was written, so it finds a bid by its link (`Bids.aspx?bidID=`) and its number, status and closing
 date by their labels, not by class names; the tests use a stand-in page (`texas/test-fixtures/civic/`). One request a site a
 week. Celina's site turned a scripted request away on 2026-12-08, so it may show as blocked by site.
+
+## Client key contacts (`radar/data/contacts.json`)
+
+This file is researched, not scraped: no site lists "who decides" in a form a script can read, and most bid sites show the buyer on
+the page only (SAM.gov is the exception, and its contact is shown as "On the notice"). Each client entry was read from public pages
+(the client's own leadership page or organization chart, a government press release, a news story) by a person or by Claude.
+
+Rules the file keeps, checked by `radar/test-contacts.js` (`RadarContacts.problems`):
+
+- Every person and every news line carries the https link it was read from. No link, no line.
+- Every client carries the day it was last checked. The app shows that day, and warns when it is more than 120 days old.
+- Only people in a public role, with the office phone or email their agency publishes. Nothing private, nothing guessed, and
+  no name taken from memory: a line is written from the page in front of the reader.
+- A client nobody has looked up says so in the app and offers two web searches instead.
+
+To see what needs work, run `node scripts/contacts-todo.js`: it lists the clients on today's lists with no entry, the entries
+older than 30 days, and notes about jobs that have left the lists. Then edit the file by hand and run `node radar/test-contacts.js`.
+The weekly refresh does not touch this file.
 
 ## Tests
 

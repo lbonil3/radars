@@ -1,0 +1,1317 @@
+{
+  "checked": "2026-12-22",
+  "about": "People to know at each client, and what changed there lately. Researched from public pages; every person and news line carries the link it was read from, and every client the day it was last checked. How it is kept: README, Client key contacts.",
+  "clients": [
+    {
+      "id": "hcfcd",
+      "name": "Harris County Flood Control District",
+      "match": {
+        "srcs": [
+          "bonfire-harriscountytx",
+          "hcfcd-bids"
+        ],
+        "agency": "harris county|flood control|\\bhcfcd\\b",
+        "text": "flood control|\\bhcfcd\\b|flood risk|section 203"
+      },
+      "checked": "2026-12-22",
+      "people": [
+        {
+          "name": "Marcus Stuckett, P.E., CFM",
+          "title": "Executive Director",
+          "since": "2026-06",
+          "note": "Appointed by Commissioners Court on June 25, 2026. Was the district's Engineering Division Director, then led public-sector hydrology and hydraulics at Pape-Dawson Engineers.",
+          "url": "https://oca.harriscountytx.gov/Media/OCA-Press-Releases/harris-county-commissioners-appoint-new-executive-director-of-the-flood-control-district",
+          "src": "Harris County press release"
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-06-25",
+          "kind": "appointment",
+          "text": "Commissioners Court appointed Marcus Stuckett executive director. He started on June 29.",
+          "url": "https://oca.harriscountytx.gov/Media/OCA-Press-Releases/harris-county-commissioners-appoint-new-executive-director-of-the-flood-control-district",
+          "src": "Harris County"
+        },
+        {
+          "date": "2026-06-11",
+          "kind": "departure",
+          "text": "Executive Director Tina Petersen resigned. The county gave no reason.",
+          "url": "https://click2houston.com/news/local/2026/06/11/executive-director-of-harris-county-flood-control-district-resigns-officials-confirm/",
+          "src": "KPRC Click2Houston"
+        }
+      ]
+    },
+    {
+      "id": "hou-hpw",
+      "name": "Houston Public Works",
+      "match": {
+        "agency": "city of houston|houston public works",
+        "srcs": [
+          "houston-beacon"
+        ]
+      },
+      "checked": "2026-12-22",
+      "people": [
+        {
+          "name": "Randy Macchi",
+          "title": "Director, Houston Public Works",
+          "since": "2024-11",
+          "note": "Named by Mayor Whitmire in November 2024; the first director who is not an engineer.",
+          "url": "https://houstonpublicworks.org/houston-mayor-whitmire-names-new-houston-public-work-director",
+          "src": "Houston Public Works"
+        },
+        {
+          "name": "Oluwole \"O.J.\" McFoy, P.E.",
+          "title": "City Engineer",
+          "since": "2025-01",
+          "note": "Oversees the city's engineering decisions and advises the director. Came from the Buffalo Sewer Authority, where he was general manager.",
+          "url": "https://houstonpublicworks.org/city-of-houston-welcomes-new-city-engineer",
+          "src": "Houston Public Works"
+        }
+      ],
+      "news": []
+    },
+    {
+      "id": "harris-county",
+      "name": "Harris County",
+      "match": {
+        "srcs": [
+          "bonfire-harriscountytx"
+        ],
+        "agency": "harris county",
+        "not": "flood control|\\bhcfcd\\b|flood risk|section 203"
+      },
+      "checked": "2026-12-22",
+      "people": [
+        {
+          "name": "Dr. Milton Rahman, P.E., PMP, CFM",
+          "title": "County Engineer, Executive Director of the Office of the County Engineer",
+          "since": "2022-01",
+          "note": "Appointed by Commissioners Court on January 25, 2022. With the county since 2019; before that at Stuart Consulting Group and Director of Public Works for the City of Stafford.",
+          "url": "https://oce.harriscountytx.gov/About/County-Engineer",
+          "src": "Office of the County Engineer"
+        },
+        {
+          "name": "Erwin Burden",
+          "title": "Chief of Engineering and Architectural Services, Office of the County Engineer",
+          "url": "https://oce.harriscountytx.gov/About/Leadership",
+          "src": "Office of the County Engineer"
+        },
+        {
+          "name": "Dr. Mike Etienne",
+          "title": "Chief of Planning and Development Services, Office of the County Engineer",
+          "url": "https://oce.harriscountytx.gov/About/Leadership",
+          "src": "Office of the County Engineer"
+        }
+      ],
+      "news": [],
+      "pages": [
+        {
+          "label": "County Engineer leadership",
+          "url": "https://oce.harriscountytx.gov/About/Leadership"
+        },
+        {
+          "label": "Purchasing office (713-274-4400)",
+          "url": "https://purchasing.harriscountytx.gov"
+        }
+      ]
+    },
+    {
+      "id": "txdot",
+      "name": "TxDOT",
+      "match": {
+        "srcs": [
+          "bonfire-txdot",
+          "txdot-pcl"
+        ],
+        "agency": "\\btxdot\\b|texas department of transportation",
+        "not": "aviation"
+      },
+      "checked": "2026-12-22",
+      "people": [
+        {
+          "name": "Martin Rodin, P.E.",
+          "title": "Director, Professional Engineering Procurement Services (PEPS) Division",
+          "phone": "512-416-2037",
+          "note": "PEPS runs every engineering consultant selection. Started at TxDOT in 1985 in the Amarillo District, later a transportation director at Texas engineering firms.",
+          "url": "https://www.txdot.gov/about/divisions/professional-engineering-procurement-services-division.html",
+          "src": "TxDOT PEPS Division"
+        },
+        {
+          "name": "Glenn Allbritton, P.E.",
+          "title": "Houston District Engineer",
+          "since": "2024-12",
+          "phone": "713-802-5000",
+          "when": "\\b(houston|hou)\\s+district\\b",
+          "note": "Came from the Abilene District, where he was district engineer.",
+          "url": "https://www.txdot.gov/about/districts/houston-district/houston-district-engineer.html",
+          "src": "TxDOT Houston District"
+        },
+        {
+          "name": "Jeremy Dearing",
+          "title": "Abilene District Engineer",
+          "when": "\\b(abilene|abl)\\s+district\\b",
+          "url": "https://www.txdot.gov/about/districts/district-engineers.html",
+          "src": "TxDOT district engineers"
+        },
+        {
+          "name": "Blair Johnson",
+          "title": "Amarillo District Engineer",
+          "when": "\\b(amarillo|ama)\\s+district\\b",
+          "url": "https://www.txdot.gov/about/districts/district-engineers.html",
+          "src": "TxDOT district engineers"
+        },
+        {
+          "name": "Katie Martin",
+          "title": "Atlanta District Engineer",
+          "when": "\\b(atlanta|atl)\\s+district\\b",
+          "url": "https://www.txdot.gov/about/districts/district-engineers.html",
+          "src": "TxDOT district engineers"
+        },
+        {
+          "name": "Tucker Ferguson",
+          "title": "Austin District Engineer",
+          "when": "\\b(austin|aus)\\s+district\\b",
+          "url": "https://www.txdot.gov/about/districts/district-engineers.html",
+          "src": "TxDOT district engineers"
+        },
+        {
+          "name": "Ana Mijares",
+          "title": "Beaumont District Engineer",
+          "when": "\\b(beaumont|bmt)\\s+district\\b",
+          "url": "https://www.txdot.gov/about/districts/district-engineers.html",
+          "src": "TxDOT district engineers"
+        },
+        {
+          "name": "Stephen Kasberg",
+          "title": "Brownwood District Engineer",
+          "when": "\\b(brownwood|bwd)\\s+district\\b",
+          "url": "https://www.txdot.gov/about/districts/district-engineers.html",
+          "src": "TxDOT district engineers"
+        },
+        {
+          "name": "Ryan Jackson",
+          "title": "Bryan District Engineer",
+          "when": "\\b(bryan|bry)\\s+district\\b",
+          "url": "https://www.txdot.gov/about/districts/district-engineers.html",
+          "src": "TxDOT district engineers"
+        },
+        {
+          "name": "Darwin Lankford",
+          "title": "Childress District Engineer",
+          "when": "\\b(childress|chs)\\s+district\\b",
+          "url": "https://www.txdot.gov/about/districts/district-engineers.html",
+          "src": "TxDOT district engineers"
+        },
+        {
+          "name": "Mike Walsh",
+          "title": "Corpus Christi District Engineer",
+          "when": "\\b(corpus\\s+christi|crp)\\s+district\\b",
+          "url": "https://www.txdot.gov/about/districts/district-engineers.html",
+          "src": "TxDOT district engineers"
+        },
+        {
+          "name": "Ceason Clemens",
+          "title": "Dallas District Engineer",
+          "when": "\\b(dallas|dal)\\s+district\\b",
+          "url": "https://www.txdot.gov/about/districts/district-engineers.html",
+          "src": "TxDOT district engineers"
+        },
+        {
+          "name": "Jeff Bush",
+          "title": "Dallas District deputy district engineer",
+          "since": "2025-09",
+          "when": "\\b(dallas|dal)\\s+district\\b",
+          "url": "https://www.txdot.gov/about/newsroom/local/dallas/dallas-district-leaders-assume-new-roles.html",
+          "src": "TxDOT Dallas District"
+        },
+        {
+          "name": "Tomas Trevino",
+          "title": "El Paso District Engineer",
+          "when": "\\b(el\\s+paso|elp)\\s+district\\b",
+          "url": "https://www.txdot.gov/about/districts/district-engineers.html",
+          "src": "TxDOT district engineers"
+        },
+        {
+          "name": "David Salazar Jr.",
+          "title": "Fort Worth District Engineer",
+          "when": "\\b(fort\\s+worth|ftw)\\s+district\\b",
+          "url": "https://www.txdot.gov/about/districts/district-engineers.html",
+          "src": "TxDOT district engineers"
+        },
+        {
+          "name": "Epigmenio \"Epi\" Gonzalez",
+          "title": "Laredo District Engineer",
+          "when": "\\b(laredo|lrd)\\s+district\\b",
+          "url": "https://www.txdot.gov/about/districts/district-engineers.html",
+          "src": "TxDOT district engineers"
+        },
+        {
+          "name": "Kylan Francis",
+          "title": "Lubbock District Engineer",
+          "when": "\\b(lubbock|lbb)\\s+district\\b",
+          "url": "https://www.txdot.gov/about/districts/district-engineers.html",
+          "src": "TxDOT district engineers"
+        },
+        {
+          "name": "Kelly Morris",
+          "title": "Lufkin District Engineer",
+          "when": "\\b(lufkin|lfk)\\s+district\\b",
+          "url": "https://www.txdot.gov/about/districts/district-engineers.html",
+          "src": "TxDOT district engineers"
+        },
+        {
+          "name": "Saul Romero",
+          "title": "Odessa District Engineer",
+          "when": "\\b(odessa|oda)\\s+district\\b",
+          "url": "https://www.txdot.gov/about/districts/district-engineers.html",
+          "src": "TxDOT district engineers"
+        },
+        {
+          "name": "Noel Paramanantham",
+          "title": "Paris District Engineer",
+          "when": "\\b(paris|par)\\s+district\\b",
+          "url": "https://www.txdot.gov/about/districts/district-engineers.html",
+          "src": "TxDOT district engineers"
+        },
+        {
+          "name": "Pedro Alvarez",
+          "title": "Pharr District Engineer",
+          "when": "\\b(pharr|phr)\\s+district\\b",
+          "url": "https://www.txdot.gov/about/districts/district-engineers.html",
+          "src": "TxDOT district engineers"
+        },
+        {
+          "name": "Cathy Kratz",
+          "title": "San Angelo District Engineer",
+          "when": "\\b(san\\s+angelo|sjt)\\s+district\\b",
+          "url": "https://www.txdot.gov/about/districts/district-engineers.html",
+          "src": "TxDOT district engineers"
+        },
+        {
+          "name": "Charles Benavidez",
+          "title": "San Antonio District Engineer",
+          "when": "\\b(san\\s+antonio|sat)\\s+district\\b",
+          "url": "https://www.txdot.gov/about/districts/district-engineers.html",
+          "src": "TxDOT district engineers"
+        },
+        {
+          "name": "Vernon Webb",
+          "title": "Tyler District Engineer",
+          "when": "\\b(tyler|tyl)\\s+district\\b",
+          "url": "https://www.txdot.gov/about/districts/district-engineers.html",
+          "src": "TxDOT district engineers"
+        },
+        {
+          "name": "Stanley Swiatek",
+          "title": "Waco District Engineer",
+          "when": "\\b(waco|wac)\\s+district\\b",
+          "url": "https://www.txdot.gov/about/districts/district-engineers.html",
+          "src": "TxDOT district engineers"
+        },
+        {
+          "name": "David Rohmer",
+          "title": "Wichita Falls District Engineer",
+          "when": "\\b(wichita\\s+falls|wfs)\\s+district\\b",
+          "url": "https://www.txdot.gov/about/districts/district-engineers.html",
+          "src": "TxDOT district engineers"
+        },
+        {
+          "name": "Jeffery Vinklarek",
+          "title": "Yoakum District Engineer",
+          "when": "\\b(yoakum|ykm)\\s+district\\b",
+          "url": "https://www.txdot.gov/about/districts/district-engineers.html",
+          "src": "TxDOT district engineers"
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-02-12",
+          "kind": "appointment",
+          "text": "Governor Abbott appointed Pat Gordon, an El Paso attorney and CPA, to the Texas Transportation Commission for a term ending February 1, 2027.",
+          "url": "https://gov.texas.gov/news/post/governor-abbott-appoints-gordon-to-texas-transportation-commission",
+          "src": "Office of the Governor"
+        },
+        {
+          "date": "2025-09-02",
+          "kind": "org",
+          "when": "\\b(dallas|dal)\\s+district\\b",
+          "text": "The Dallas District named new leaders: Jeff Bush deputy district engineer, Amanda Miller director of transportation operations, Lane Selman director of maintenance.",
+          "url": "https://www.txdot.gov/about/newsroom/local/dallas/dallas-district-leaders-assume-new-roles.html",
+          "src": "TxDOT"
+        }
+      ],
+      "pages": [
+        {
+          "label": "All district engineers",
+          "url": "https://www.txdot.gov/about/districts/district-engineers.html"
+        },
+        {
+          "label": "PEPS service centers",
+          "url": "https://www.txdot.gov/business/peps/service-centers.html"
+        }
+      ],
+      "rule": {
+        "text": "TxDOT's own words: \"Consultants are not allowed to engage with the CST member about the procurement.\" CST is the consultant selection team; the PEPS service center manager is the main point of contact.",
+        "url": "https://www.txdot.gov/content/dam/docs/division/ppd/peps-conference/2024/sessions/a1d-ethics-during-procurement.pdf",
+        "src": "TxDOT PEPS, Ethics during procurement"
+      }
+    },
+    {
+      "id": "txdot-aviation",
+      "name": "TxDOT Aviation Division",
+      "match": {
+        "srcs": [
+          "esbd"
+        ],
+        "agency": "\\btxdot\\b|texas department of transportation",
+        "text": "aviation"
+      },
+      "checked": "2026-12-22",
+      "people": [
+        {
+          "name": "Dan Harmon",
+          "title": "Director, Aviation Division",
+          "phone": "512-416-4500",
+          "note": "The Aviation Division hires airport consultants itself, outside the PEPS process. A Navy veteran who led TxDOT's Maritime Division before.",
+          "url": "https://www.txdot.gov/about/divisions/aviation-division/aviation-division-director.html",
+          "src": "TxDOT Aviation Division"
+        }
+      ],
+      "news": []
+    },
+    {
+      "id": "dallas",
+      "name": "City of Dallas",
+      "match": {
+        "srcs": [
+          "bonfire-dallascityhall"
+        ],
+        "agency": "city of dallas|dallas water utilities"
+      },
+      "checked": "2026-12-22",
+      "people": [
+        {
+          "name": "Dev Rastogi",
+          "title": "Assistant City Manager over Dallas Water Utilities, Transportation & Public Works and Bond & Construction Management",
+          "url": "https://www.dallascityhall.com/government/citymanager/DCH%20Documents/Org-Chart.pdf",
+          "src": "City of Dallas organization chart, October 2026"
+        },
+        {
+          "name": "Jennifer Nicewander",
+          "title": "Director, Office of Bond & Construction Management",
+          "note": "The office that delivers the bond program's capital projects.",
+          "url": "https://www.dallascityhall.com/government/citymanager/DCH%20Documents/Org-Chart.pdf",
+          "src": "City of Dallas organization chart, October 2026"
+        },
+        {
+          "name": "Sarah Standifer",
+          "title": "Director, Dallas Water Utilities",
+          "note": "Dallas Water Utilities also runs the city's stormwater and flood protection.",
+          "types": [
+            "drain",
+            "water",
+            "env"
+          ],
+          "url": "https://www.dallascityhall.com/government/citymanager/DCH%20Documents/Org-Chart.pdf",
+          "src": "City of Dallas organization chart, October 2026"
+        },
+        {
+          "name": "Ghassan \"Gus\" Khankarli",
+          "title": "Director, Transportation & Public Works",
+          "types": [
+            "road",
+            "geo",
+            "survey"
+          ],
+          "url": "https://www.dallascityhall.com/government/citymanager/DCH%20Documents/Org-Chart.pdf",
+          "src": "City of Dallas organization chart, October 2026"
+        },
+        {
+          "name": "Rosa Fleming",
+          "title": "Director, Convention & Event Services",
+          "when": "kbhccd|convention",
+          "note": "Owner of the Kay Bailey Hutchison Convention Center Dallas master plan.",
+          "url": "https://www.dallascityhall.com/government/citymanager/DCH%20Documents/Org-Chart.pdf",
+          "src": "City of Dallas organization chart, October 2026"
+        },
+        {
+          "name": "Zeronda Smith",
+          "title": "Director, Office of Procurement Services",
+          "url": "https://www.dallascityhall.com/government/citymanager/DCH%20Documents/Org-Chart.pdf",
+          "src": "City of Dallas organization chart, October 2026"
+        }
+      ],
+      "news": [],
+      "pages": [
+        {
+          "label": "Organization chart",
+          "url": "https://www.dallascityhall.com/government/citymanager/DCH%20Documents/Org-Chart.pdf"
+        }
+      ]
+    },
+    {
+      "id": "arlington",
+      "name": "City of Arlington",
+      "match": {
+        "srcs": [
+          "bonfire-arlingtontx"
+        ],
+        "agency": "city of arlington"
+      },
+      "checked": "2026-12-22",
+      "people": [
+        {
+          "name": "Keith Brooks",
+          "title": "Public Works Director",
+          "since": "2020-02",
+          "phone": "817-459-6550",
+          "note": "Was assistant director and city engineer before; earlier a TxDOT transportation engineer.",
+          "types": [
+            "road",
+            "drain",
+            "civil",
+            "cei",
+            "geo",
+            "survey",
+            "pm"
+          ],
+          "url": "https://arlingtontx.gov/city_hall/departments/city_manager/department_directors",
+          "src": "City of Arlington department directors"
+        },
+        {
+          "name": "Nora Coronado",
+          "title": "Asset Management Director",
+          "phone": "817-459-6564",
+          "note": "Asset Management runs the city's building construction contracts.",
+          "types": [
+            "bldg",
+            "civil",
+            "pm",
+            "cei"
+          ],
+          "url": "https://arlingtontx.gov/city_hall/departments/city_manager/department_directors",
+          "src": "City of Arlington department directors"
+        },
+        {
+          "name": "Alicia Winkelblech",
+          "title": "Director of Transportation",
+          "phone": "817-459-6686",
+          "types": [
+            "road"
+          ],
+          "url": "https://arlingtontx.gov/city_hall/departments/city_manager/department_directors",
+          "src": "City of Arlington department directors"
+        },
+        {
+          "name": "Alex Whiteway",
+          "title": "Water Utilities Director",
+          "since": "2024-06",
+          "phone": "817-459-6600",
+          "types": [
+            "water",
+            "drain"
+          ],
+          "url": "https://arlingtontx.gov/city_hall/departments/city_manager/department_directors",
+          "src": "City of Arlington department directors"
+        }
+      ],
+      "news": [],
+      "pages": [
+        {
+          "label": "Department directors",
+          "url": "https://arlingtontx.gov/city_hall/departments/city_manager/department_directors"
+        }
+      ]
+    },
+    {
+      "id": "mckinney",
+      "name": "City of McKinney",
+      "match": {
+        "srcs": [
+          "bonfire-mckinneytexas"
+        ],
+        "agency": "city of mckinney"
+      },
+      "checked": "2026-12-22",
+      "people": [
+        {
+          "name": "Gary Graham",
+          "title": "Engineering department director",
+          "url": "https://www.mckinneytexas.org/207/Department-Directors",
+          "src": "City of McKinney department directors"
+        },
+        {
+          "name": "Ryan Gillingham",
+          "title": "Director of Public Works",
+          "url": "https://www.mckinneytexas.org/207/Department-Directors",
+          "src": "City of McKinney department directors"
+        }
+      ],
+      "news": [],
+      "pages": [
+        {
+          "label": "Department directors",
+          "url": "https://www.mckinneytexas.org/207/Department-Directors"
+        }
+      ]
+    },
+    {
+      "id": "austin",
+      "name": "City of Austin",
+      "match": {
+        "srcs": [
+          "austin-active"
+        ],
+        "agency": "city of austin|austin water"
+      },
+      "checked": "2026-12-22",
+      "people": [
+        {
+          "name": "Adriana Castañeda",
+          "title": "Director, Capital Delivery Services",
+          "note": "The department that delivers the city's capital projects and manages their design contracts.",
+          "url": "https://www.austintexas.gov/capital-delivery/about",
+          "src": "Austin Capital Delivery Services"
+        },
+        {
+          "name": "Thuan Nguyen",
+          "title": "Assistant Director of Project Delivery, Capital Delivery Services",
+          "url": "https://www.austintexas.gov/capital-delivery/about",
+          "src": "Austin Capital Delivery Services"
+        },
+        {
+          "name": "Shay Ralls Roalson, P.E.",
+          "title": "Director, Austin Water",
+          "types": [
+            "water",
+            "drain",
+            "civil",
+            "env"
+          ],
+          "url": "https://www.austintexas.gov/water/about-austin-water",
+          "src": "Austin Water"
+        },
+        {
+          "name": "Randi Jenkins",
+          "title": "Deputy Director of Technical Services, Austin Water",
+          "types": [
+            "water",
+            "civil"
+          ],
+          "url": "https://www.austintexas.gov/water/about-austin-water",
+          "src": "Austin Water"
+        }
+      ],
+      "news": [],
+      "pages": [
+        {
+          "label": "Austin Water leadership",
+          "url": "https://www.austintexas.gov/water/about-austin-water"
+        },
+        {
+          "label": "Capital Delivery Services",
+          "url": "https://www.austintexas.gov/capital-delivery/about"
+        }
+      ]
+    },
+    {
+      "id": "galveston-county",
+      "name": "Galveston County",
+      "match": {
+        "srcs": [
+          "bonfire-galvestoncountytx"
+        ],
+        "agency": "galveston county"
+      },
+      "checked": "2026-12-22",
+      "people": [
+        {
+          "name": "Michael C. Shannon, P.E., CFM",
+          "title": "County Engineer",
+          "phone": "(409) 770-5453",
+          "url": "https://www.galvestoncountytx.gov/county-offices/engineering",
+          "src": "Galveston County Engineering"
+        },
+        {
+          "name": "Nancy Baher, P.E.",
+          "title": "Assistant County Engineer",
+          "phone": "(409) 770-5556",
+          "url": "https://www.galvestoncountytx.gov/county-offices/engineering",
+          "src": "Galveston County Engineering"
+        }
+      ],
+      "news": [],
+      "pages": [
+        {
+          "label": "Engineering staff",
+          "url": "https://www.galvestoncountytx.gov/county-offices/engineering"
+        }
+      ]
+    },
+    {
+      "id": "collin-county",
+      "name": "Collin County",
+      "match": {
+        "srcs": [
+          "opengov-collin"
+        ],
+        "agency": "collin county"
+      },
+      "checked": "2026-12-22",
+      "people": [
+        {
+          "name": "Clarence Daugherty",
+          "title": "Director of Engineering",
+          "email": "cdaugherty@collincountytx.gov",
+          "phone": "(972) 548-3727",
+          "url": "https://www.collincountytx.gov/services/engineering",
+          "src": "Collin County Engineering"
+        },
+        {
+          "name": "Tracy Homfeld",
+          "title": "Assistant Director of Engineering",
+          "email": "thomfeld@collincountytx.gov",
+          "url": "https://www.collincountytx.gov/services/engineering",
+          "src": "Collin County Engineering"
+        },
+        {
+          "name": "Bridell Miers",
+          "title": "Capital Projects Manager",
+          "email": "bmiers@collincountytx.gov",
+          "url": "https://www.collincountytx.gov/services/engineering",
+          "src": "Collin County Engineering"
+        }
+      ],
+      "news": [],
+      "pages": [
+        {
+          "label": "Engineering staff",
+          "url": "https://www.collincountytx.gov/services/engineering"
+        }
+      ]
+    },
+    {
+      "id": "trwd",
+      "name": "Tarrant Regional Water District",
+      "match": {
+        "srcs": [
+          "opengov-trwd"
+        ],
+        "agency": "tarrant regional water|\\btrwd\\b"
+      },
+      "checked": "2026-12-22",
+      "people": [
+        {
+          "name": "Dan Buhman",
+          "title": "General Manager",
+          "since": "2021-07",
+          "note": "Was deputy general manager for about eight years; before that a consultant to water suppliers.",
+          "url": "https://www.trwd.com/dan-buhman-named-new-trwd-general-manager/",
+          "src": "TRWD"
+        }
+      ],
+      "news": []
+    },
+    {
+      "id": "nctcog",
+      "name": "NCTCOG",
+      "match": {
+        "srcs": [
+          "bidnet-nctcog"
+        ],
+        "agency": "\\bnctcog\\b|north central texas council"
+      },
+      "checked": "2026-12-22",
+      "people": [
+        {
+          "name": "Michael Morris, P.E.",
+          "title": "Director of Transportation",
+          "since": "1990",
+          "note": "Fired by the executive director in April 2026 and reinstated by a judge days later. Since the August settlement the Regional Transportation Council, not the NCTCOG board, oversees the transportation staff.",
+          "url": "https://www.nctcog.org/trans/about/executive",
+          "src": "NCTCOG Transportation"
+        },
+        {
+          "name": "Dan Kessler",
+          "title": "Assistant Director of Transportation",
+          "url": "https://www.nctcog.org/trans/about/executive",
+          "src": "NCTCOG Transportation"
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-08-27",
+          "kind": "departure",
+          "text": "Executive Director Todd Little left after the board approved a mutually agreed separation, 8 to 6. No successor was named in the report.",
+          "url": "https://www.keranews.org/texas-news/2026-08-28/council-of-governments-executive-director-leaves-job",
+          "src": "KERA News"
+        },
+        {
+          "date": "2026-08-13",
+          "kind": "org",
+          "text": "A settlement made the Regional Transportation Council the North Texas planning organization. The NCTCOG board became its fiscal agent, with no say over transportation policy, funding or staff.",
+          "url": "https://www.keranews.org/texas-news/2026-08-28/council-of-governments-executive-director-leaves-job",
+          "src": "KERA News"
+        },
+        {
+          "date": "2026-04-28",
+          "kind": "departure",
+          "text": "Executive Director Todd Little fired Transportation Director Michael Morris after about 35 years in the job. A judge reinstated Morris days later.",
+          "url": "https://www.keranews.org/texas-news/2026-04-29/north-texas-transportation-director-ousted-after-35-years-on-job",
+          "src": "KERA News"
+        }
+      ],
+      "pages": [
+        {
+          "label": "Transportation directors",
+          "url": "https://www.nctcog.org/trans/about/executive"
+        }
+      ]
+    },
+    {
+      "id": "dart",
+      "name": "DART",
+      "match": {
+        "srcs": [
+          "bonfire-dart"
+        ],
+        "agency": "\\bdart\\b|dallas area rapid transit"
+      },
+      "checked": "2026-12-22",
+      "people": [
+        {
+          "name": "Nathaniel P. Ford, Sr.",
+          "title": "President & Chief Executive Officer",
+          "note": "Selected by the board in July 2026, with a start date of October 26. Led the Jacksonville Transportation Authority since 2012; earlier chief executive at SFMTA and MARTA.",
+          "url": "https://www.dart.org/about/news-and-events/newsreleases/newsrelease-detail/nathaniel-p.-ford--sr.-named-dart-president---ceo",
+          "src": "DART news release"
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-07-21",
+          "kind": "appointment",
+          "text": "The board selected Nathaniel P. Ford, Sr. as President & CEO, to start on October 26.",
+          "url": "https://www.dart.org/about/news-and-events/newsreleases/newsrelease-detail/nathaniel-p.-ford--sr.-named-dart-president---ceo",
+          "src": "DART"
+        },
+        {
+          "date": "2026-04-04",
+          "kind": "departure",
+          "text": "The board terminated President & CEO Nadine S. Lee, effective immediately, and named General Counsel Gene Gamez acting chief executive.",
+          "url": "https://www.dart.org/about/news-and-events/newsreleases/newsrelease-detail/statement-from-dart-board-on-the-termination-of-president---ceo-nadine-s.-lee",
+          "src": "DART"
+        }
+      ]
+    },
+    {
+      "id": "tpwd",
+      "name": "Texas Parks and Wildlife Department",
+      "match": {
+        "srcs": [
+          "tpwd-forecast"
+        ],
+        "agency": "texas parks (and|&) wildlife|\\btpwd\\b"
+      },
+      "checked": "2026-12-22",
+      "people": [
+        {
+          "name": "Andrea Lofye",
+          "title": "Director, Infrastructure Division",
+          "phone": "(512) 389-4741",
+          "note": "The division plans, designs and builds TPWD facilities: its capital construction program is the source of the statewide A/E contracts.",
+          "url": "https://tpwd.texas.gov/about/administration-divisions/infrastructure/",
+          "src": "TPWD Infrastructure Division"
+        },
+        {
+          "name": "Neil Thomas",
+          "title": "Deputy Director, Infrastructure Division",
+          "phone": "(512) 389-4355",
+          "url": "https://tpwd.texas.gov/about/administration-divisions/infrastructure/",
+          "src": "TPWD Infrastructure Division"
+        },
+        {
+          "name": "Jennifer Feliciano",
+          "title": "Contracting Branch Manager, Infrastructure Division",
+          "phone": "(512) 389-4944",
+          "url": "https://tpwd.texas.gov/about/administration-divisions/infrastructure/",
+          "src": "TPWD Infrastructure Division"
+        }
+      ],
+      "news": [],
+      "pages": [
+        {
+          "label": "Infrastructure Division contacts",
+          "url": "https://tpwd.texas.gov/about/administration-divisions/infrastructure/"
+        }
+      ]
+    },
+    {
+      "id": "sara",
+      "name": "San Antonio River Authority",
+      "match": {
+        "srcs": [
+          "bonfire-sara-tx"
+        ],
+        "agency": "san antonio river authority"
+      },
+      "checked": "2026-12-22",
+      "people": [
+        {
+          "name": "Derek Boese",
+          "title": "General Manager",
+          "since": "2021-03",
+          "note": "Named by the board on March 17, 2021. An Army engineer by background, then flood risk management in New Orleans.",
+          "url": "https://www.sariverauthority.org/blog-news/river-authority-welcomes-new-general-manager-2/",
+          "src": "San Antonio River Authority"
+        }
+      ],
+      "news": []
+    },
+    {
+      "id": "ntta",
+      "name": "NTTA",
+      "match": {
+        "srcs": [
+          "ntta"
+        ],
+        "agency": "\\bntta\\b|north texas tollway"
+      },
+      "checked": "2026-12-22",
+      "people": [
+        {
+          "name": "James Hofmann",
+          "title": "CEO / Executive Director",
+          "url": "https://www.ntta.org/about-us/ntta-leadership/james-hofmann",
+          "src": "NTTA leadership"
+        },
+        {
+          "name": "Elizabeth Tovarnak-Mow, P.E.",
+          "title": "Assistant Executive Director of Infrastructure",
+          "note": "Oversees project delivery, maintenance, and system and incident management. With NTTA since 2008.",
+          "url": "https://ntta.org/elizabeth-tovarnak-mow-pe",
+          "src": "NTTA leadership"
+        }
+      ],
+      "news": []
+    },
+    {
+      "id": "glo",
+      "name": "Texas General Land Office",
+      "match": {
+        "agency": "gen(eral|\\.) land off|\\bglo\\b"
+      },
+      "checked": "2026-12-22",
+      "people": [
+        {
+          "name": "Heather Lagrone",
+          "title": "Senior Deputy Director, Community Development & Revitalization",
+          "phone": "(512) 475-5027",
+          "note": "The disaster recovery program: the source of the pre-positioned engineering contracts.",
+          "url": "https://www.txdirectory.com/online/abc/detail.php?id=207",
+          "src": "Texas State Directory"
+        },
+        {
+          "name": "David Green",
+          "title": "Senior Deputy Director, Coastal Protection",
+          "phone": "(512) 463-9971",
+          "types": [
+            "drain",
+            "env",
+            "civil"
+          ],
+          "url": "https://www.txdirectory.com/online/abc/detail.php?id=207",
+          "src": "Texas State Directory"
+        },
+        {
+          "name": "Raymundo Minjarez",
+          "title": "Deputy Director, Construction Services",
+          "phone": "(512) 936-3512",
+          "url": "https://www.txdirectory.com/online/abc/detail.php?id=207",
+          "src": "Texas State Directory"
+        },
+        {
+          "name": "Kelly McBride",
+          "title": "Director, Contract Management",
+          "phone": "(512) 305-9108",
+          "url": "https://www.txdirectory.com/online/abc/detail.php?id=207",
+          "src": "Texas State Directory"
+        }
+      ],
+      "news": []
+    },
+    {
+      "id": "bexar-county",
+      "name": "Bexar County",
+      "match": {
+        "agency": "bexar county"
+      },
+      "checked": "2026-12-22",
+      "people": [
+        {
+          "name": "David Wegmann, P.E., CFM",
+          "title": "Assistant County Engineer, Public Works",
+          "phone": "210-335-6700",
+          "note": "The county's directory names no Public Works director since Art Reinhardt left in January 2026. The phone is the department's main line.",
+          "url": "https://www.bexar.org/Directory.aspx?did=52",
+          "src": "Bexar County Public Works directory"
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-01-05",
+          "kind": "departure",
+          "text": "County Engineer and Public Works Director Art Reinhardt left to lead the City of San Antonio's Public Works Department. He had held the county job since January 2024.",
+          "url": "https://www.sa.gov/Directory/News-Releases/Art-Reinhardt-Appointed-As-Public-Works-Director",
+          "src": "City of San Antonio"
+        }
+      ],
+      "pages": [
+        {
+          "label": "Public Works directory",
+          "url": "https://www.bexar.org/Directory.aspx?did=52"
+        }
+      ]
+    },
+    {
+      "id": "plano",
+      "name": "City of Plano",
+      "match": {
+        "srcs": [
+          "ionwave-plano"
+        ],
+        "agency": "city of plano"
+      },
+      "checked": "2026-12-22",
+      "people": [
+        {
+          "name": "Abby Owens",
+          "title": "Director of Public Works",
+          "note": "Named director in May 2024. Public Works covers street projects, water and wastewater lines, and trash and recycling. The director of the Engineering Department was not found on a public page at this check.",
+          "url": "https://communityimpact.com/dallas-fort-worth/plano-north/government/2024/05/22/plano-names-abby-owens-director-of-public-works",
+          "src": "Community Impact"
+        }
+      ],
+      "news": [],
+      "pages": []
+    },
+    {
+      "id": "waco",
+      "name": "City of Waco",
+      "match": {
+        "agency": "city of waco"
+      },
+      "checked": "2026-12-22",
+      "people": [
+        {
+          "name": "David Olson, P.E.",
+          "title": "Assistant City Manager",
+          "since": "2026-08",
+          "note": "Oversees Infrastructure Services, Public Works, Customer Engagement and Development Services. Came from the City of Temple, where he was assistant city manager.",
+          "url": "https://www.waco-texas.com/News/New-ACM",
+          "src": "City of Waco"
+        },
+        {
+          "name": "Charles Leist",
+          "title": "Infrastructure Services department head",
+          "note": "The city's organization chart lists him for Infrastructure Services. The Water Division is part of that department.",
+          "url": "https://www.waco-texas.com/files/sharedassets/intranet/v/27/city-resources/organizational-chart.pdf",
+          "src": "City of Waco organization chart"
+        },
+        {
+          "name": "Kody Petillo",
+          "title": "Public Works department head",
+          "url": "https://www.waco-texas.com/files/sharedassets/intranet/v/27/city-resources/organizational-chart.pdf",
+          "src": "City of Waco organization chart"
+        },
+        {
+          "name": "Ryan Holt",
+          "title": "City Manager",
+          "since": "2026-01",
+          "phone": "(254) 750-5640",
+          "note": "The phone is the City Manager's Office.",
+          "url": "https://www.waco-texas.com/Departments/City-Managers-Office",
+          "src": "City of Waco"
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-07-29",
+          "kind": "appointment",
+          "text": "The city named David Olson, P.E., assistant city manager, effective August 31. He oversees Infrastructure Services, Public Works, Customer Engagement and Development Services.",
+          "url": "https://www.waco-texas.com/News/New-ACM",
+          "src": "City of Waco"
+        }
+      ],
+      "pages": [
+        {
+          "label": "City Manager's Office",
+          "url": "https://www.waco-texas.com/Departments/City-Managers-Office"
+        },
+        {
+          "label": "Organization chart",
+          "url": "https://www.waco-texas.com/files/sharedassets/intranet/v/27/city-resources/organizational-chart.pdf"
+        }
+      ]
+    },
+    {
+      "id": "travis-county",
+      "name": "Travis County",
+      "match": {
+        "srcs": [
+          "bidnet-travis"
+        ],
+        "agency": "travis county"
+      },
+      "checked": "2026-12-22",
+      "people": [
+        {
+          "name": "Cynthia McDonald",
+          "title": "County Executive, Transportation and Natural Resources",
+          "note": "Transportation and Natural Resources is the department for roads, drainage, parks and environmental quality.",
+          "url": "https://www.traviscountytx.gov/images/docs/Organizational-Chart-6-22-2026.pdf",
+          "src": "Travis County organization chart, June 2026"
+        },
+        {
+          "name": "C.W. Bruner",
+          "title": "Purchasing Agent",
+          "url": "https://www.traviscountytx.gov/images/docs/Organizational-Chart-6-22-2026.pdf",
+          "src": "Travis County organization chart, June 2026"
+        }
+      ],
+      "news": [],
+      "pages": [
+        {
+          "label": "County organization chart",
+          "url": "https://www.traviscountytx.gov/images/docs/Organizational-Chart-6-22-2026.pdf"
+        },
+        {
+          "label": "Transportation and Natural Resources phone list",
+          "url": "https://www.traviscountytx.gov/images/tnr/Docs/TNR_Digital_Brochure_Sept-2026.pdf"
+        }
+      ]
+    },
+    {
+      "id": "brazoria-county",
+      "name": "Brazoria County",
+      "match": {
+        "srcs": [
+          "bonfire-brazoriacounty"
+        ],
+        "agency": "brazoria county"
+      },
+      "checked": "2026-12-22",
+      "people": [
+        {
+          "name": "Daphne Lemelle",
+          "title": "Director, Community Development",
+          "phone": "(979) 864-1860",
+          "when": "home investment|community development|cdbg|housing",
+          "note": "Named as director in the county's draft annual report to HUD on its housing and community grants, dated November 6, 2025.",
+          "url": "https://brazoria-county.prod-as.govaccess.org/home/showpublisheddocument/20553/638980159316600000",
+          "src": "Brazoria County annual grants report (draft)"
+        },
+        {
+          "name": "Susan Serrano, CPPO, CPPB",
+          "title": "Purchasing Director",
+          "phone": "979-864-1825",
+          "note": "Named on the notice for solicitation 27-05 as the person who receives the responses. The phone is the Purchasing Department.",
+          "url": "https://fundinglandscape.com/opportunity/cmx4dj8hf0007l008fv6fysrl",
+          "src": "Notice text, copy at Funding Landscape"
+        }
+      ],
+      "news": [],
+      "pages": []
+    },
+    {
+      "id": "liberty-hill",
+      "name": "City of Liberty Hill",
+      "match": {
+        "agency": "liberty hill"
+      },
+      "checked": "2026-12-22",
+      "people": [
+        {
+          "name": "Brandon Pritchett",
+          "title": "Deputy City Manager",
+          "note": "Presented the plan for the city's first engineering department to City Council in March 2026.",
+          "url": "https://communityimpact.com/leander-liberty-hill/government/liberty-hill-to-establish-citys-first-engineering-department-overhaul-design-standards/",
+          "src": "Community Impact"
+        },
+        {
+          "name": "Jacob Parsons",
+          "title": "Director of Public Works",
+          "url": "https://communityimpact.com/leander-liberty-hill/government/flooding-engineering-wastewater-4-local-government-updates-impacting-leander-liberty-hill/",
+          "src": "Community Impact"
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-03-25",
+          "kind": "org",
+          "text": "City Council funded the city's first engineering department: a city engineer, two project engineers, a GIS analyst and a construction inspector, to be hired before fiscal year 2027. It also approved a $270,000 contract with Freese and Nichols for the city's first engineering design manual. The reports name no city engineer yet.",
+          "url": "https://communityimpact.com/leander-liberty-hill/government/liberty-hill-to-establish-citys-first-engineering-department-overhaul-design-standards/",
+          "src": "Community Impact"
+        }
+      ],
+      "pages": []
+    },
+    {
+      "id": "aampo",
+      "name": "Alamo Area MPO",
+      "match": {
+        "agency": "alamo area mpo|alamo area metropolitan"
+      },
+      "checked": "2026-12-22",
+      "people": [
+        {
+          "name": "Brendon M. Wheeler",
+          "title": "Executive Director",
+          "since": "2026-02",
+          "note": "Came from NCTCOG, where he was a senior program manager for metropolitan transportation planning. Before that he spent 10 years at an Arlington engineering firm.",
+          "url": "https://www.ksat.com/news/local/2026/01/07/alamo-area-mpo-names-new-executive-director-with-texas-ties",
+          "src": "KSAT"
+        },
+        {
+          "name": "Sonia Jiménez",
+          "title": "Deputy Director",
+          "url": "https://alamoareampo.org/About/docs/AAMPO-Organization-Chart-Feb2026.pdf",
+          "src": "AAMPO organization chart, February 2026"
+        },
+        {
+          "name": "Cecilio Martinez",
+          "title": "Transportation Planning Program Manager",
+          "url": "https://alamoareampo.org/About/docs/AAMPO-Organization-Chart-Feb2026.pdf",
+          "src": "AAMPO organization chart, February 2026"
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-01-07",
+          "kind": "appointment",
+          "text": "The MPO named Brendon Wheeler executive director, with a start date of February 2. The job had been filled on an interim basis since Sid Martinez left in December 2024.",
+          "url": "https://www.ksat.com/news/local/2026/01/07/alamo-area-mpo-names-new-executive-director-with-texas-ties",
+          "src": "KSAT"
+        }
+      ],
+      "pages": [
+        {
+          "label": "Organization chart",
+          "url": "https://alamoareampo.org/About/docs/AAMPO-Organization-Chart-Feb2026.pdf"
+        }
+      ]
+    },
+    {
+      "id": "texas-tech",
+      "name": "Texas Tech University",
+      "match": {
+        "agency": "texas tech",
+        "not": "health sciences"
+      },
+      "checked": "2026-12-22",
+      "people": [
+        {
+          "name": "Sean Childers",
+          "title": "Assistant Vice President of Operations",
+          "phone": "806-742-1310",
+          "email": "sean.childers@ttu.edu",
+          "url": "https://www.depts.ttu.edu/adminfinance/AFareas/ops.php",
+          "src": "Texas Tech Operations Division"
+        },
+        {
+          "name": "Brenda Bullard",
+          "title": "Managing Director of Engineering Services",
+          "phone": "806-834-1403",
+          "email": "brenda.bullard@ttu.edu",
+          "url": "https://www.depts.ttu.edu/adminfinance/AFareas/ops.php",
+          "src": "Texas Tech Operations Division"
+        },
+        {
+          "name": "Brandon Hennington",
+          "title": "Managing Director of Planning & Administration",
+          "phone": "806-834-6920",
+          "email": "brandon.hennington@ttu.edu",
+          "url": "https://www.depts.ttu.edu/adminfinance/AFareas/ops.php",
+          "src": "Texas Tech Operations Division"
+        },
+        {
+          "name": "Jennifer Adling",
+          "title": "Assistant Vice President and Chief Procurement Officer",
+          "phone": "806-742-3844",
+          "email": "jennifer.adling@ttu.edu",
+          "url": "https://www.depts.ttu.edu/procurement/about/staff.php",
+          "src": "Texas Tech Procurement Services"
+        }
+      ],
+      "news": [],
+      "pages": [
+        {
+          "label": "Operations Division leaders",
+          "url": "https://www.depts.ttu.edu/adminfinance/AFareas/ops.php"
+        },
+        {
+          "label": "Procurement Services staff",
+          "url": "https://www.depts.ttu.edu/procurement/about/staff.php"
+        }
+      ]
+    },
+    {
+      "id": "ut-austin",
+      "name": "University of Texas at Austin",
+      "match": {
+        "srcs": [
+          "bonfire-utexas"
+        ]
+      },
+      "checked": "2026-12-22",
+      "people": [
+        {
+          "name": "Brent McGlothin",
+          "title": "Associate Director, Environmental Programs",
+          "email": "brent.mcglothin@austin.utexas.edu",
+          "phone": "512-471-3511",
+          "types": [
+            "env"
+          ],
+          "note": "Environmental Health and Safety office. The phone is the office's main line.",
+          "url": "https://ehs.utexas.edu/about-us/contacts",
+          "src": "UT Austin Environmental Health and Safety"
+        }
+      ],
+      "news": [],
+      "pages": [
+        {
+          "label": "Environmental Health and Safety contacts",
+          "url": "https://ehs.utexas.edu/about-us/contacts"
+        }
+      ]
+    }
+  ],
+  "items": {
+    "t:bf:harriscountytx:262896": {
+      "checked": "2026-12-22",
+      "note": "Channel improvements and stormwater detention basins on Clear Creek, mainly between State Highway 288 and Interstate 45. The Lawson and South Belt basins are already under construction. The design uses 1998 rainfall figures and the district plans to check it against Atlas 14. The project page names no project manager: the district's line is 346-286-4000.",
+      "url": "https://www.hcfcd.org/Activity/Active-Projects/Clear-Creek/C-03-Federal-Flood-Risk-Management-Project/FAQ-for-Clear-Creek-Federal-Project",
+      "src": "HCFCD project page"
+    },
+    "t:bf:harriscountytx:264124": {
+      "checked": "2026-12-22",
+      "note": "Channel improvements and stormwater detention basins on Clear Creek, mainly between State Highway 288 and Interstate 45. The Lawson and South Belt basins are already under construction. The design uses 1998 rainfall figures and the district plans to check it against Atlas 14. The project page names no project manager: the district's line is 346-286-4000.",
+      "url": "https://www.hcfcd.org/Activity/Active-Projects/Clear-Creek/C-03-Federal-Flood-Risk-Management-Project/FAQ-for-Clear-Creek-Federal-Project",
+      "src": "HCFCD project page"
+    },
+    "t:bf:harriscountytx:264148": {
+      "checked": "2026-12-22",
+      "note": "Channel improvements and stormwater detention basins on Clear Creek, mainly between State Highway 288 and Interstate 45. The Lawson and South Belt basins are already under construction. The design uses 1998 rainfall figures and the district plans to check it against Atlas 14. The project page names no project manager: the district's line is 346-286-4000.",
+      "url": "https://www.hcfcd.org/Activity/Active-Projects/Clear-Creek/C-03-Federal-Flood-Risk-Management-Project/FAQ-for-Clear-Creek-Federal-Project",
+      "src": "HCFCD project page"
+    },
+    "t:esbd:2027-1200": {
+      "checked": "2026-12-22",
+      "note": "A pre-qualified list of architecture and engineering firms for as-needed projects worth up to $8,000,000 each. The list is expected to start in January 2027 and run three years. Texas Tech's Office of Procurement Services issues it.",
+      "url": "https://fundinglandscape.com/opportunity/cmx8azyx50003jw08abkiryex",
+      "src": "Notice summary at Funding Landscape"
+    }
+  }
+}
