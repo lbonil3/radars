@@ -1,5 +1,12 @@
-# Weekly email: what is new on BonRadar since last week and what is due this week, posted as a comment on the "BonRadar weekly digest"
-# issue (GitHub emails it to the owner). It uses the same lists as the app (scripts/digest.js builds the board with radar/pursue.js).
+# Weekly email: what is new on BonRadar since last week and what is due this week. It uses the same lists as the app
+# (scripts/digest.js builds the board with radar/pursue.js).
+#
+# How it is sent:
+#   - With the repository secret DIGEST_MAIL set: a designed email (scripts/digest-email.js), sent from that mail account to
+#     itself. The secret is one line: the Gmail address, a space, then a Google "app password" (Google Account > Security >
+#     2-Step Verification > App passwords). The optional secret DIGEST_TO lists other addresses to send to instead.
+#   - Without it, or when the mail account refuses: a comment on the "BonRadar weekly digest" issue, which GitHub emails to
+#     the owner. That email is plain: GitHub's own email shows text and links only.
 #
 # It follows the data, not a clock. The data refreshes run once a week (Sunday night, US Central), and GitHub starts scheduled
 # runs many hours late on this repository. So the email starts when a scheduled refresh finishes, and scripts/digest.js sends it
@@ -36,6 +43,8 @@ jobs:
       - name: Build and post the digest
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DIGEST_MAIL: ${{ secrets.DIGEST_MAIL }}   # "address app-password"; empty = the plain issue comment
+          DIGEST_TO: ${{ secrets.DIGEST_TO }}       # optional: other addresses, separated by commas
         # after a refresh: wait for both data sets. By hand: send even if this week's email already went out.
         run: node scripts/digest.js --post ${{ github.event_name == 'workflow_run' && '--after-refresh' || '' }} ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}
       - name: Open or update the failure alert

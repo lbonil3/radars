@@ -17,7 +17,7 @@ for (const f of Object.keys(L.BLOCKS)) {
 }
 assert.ok(rd('index.html').includes('viewBox="0 0 ' + L.LOGO_W + ' 120"'), 'index.html: the closing logo\'s box');
 // the PNG icons exist at the sizes the script draws them
-for (const [png, , px] of L.PNGS) { const b = fs.readFileSync(path.join(ROOT, png)); assert.deepStrictEqual([b.readUInt32BE(16), b.readUInt32BE(20)], [px, px], png + ' size'); }
+for (const [png, , w, h = w] of L.PNGS) { const b = fs.readFileSync(path.join(ROOT, png)); assert.deepStrictEqual([b.readUInt32BE(16), b.readUInt32BE(20)], [w, h], png + ' size'); }
 // the name: no page a person sees still says plain "Radar" where the product is meant
 for (const f of ['index.html', 'radar/index.html', 'manifest.webmanifest', 'radar/manifest.webmanifest', 'national/index.html', 'texas/index.html', 'demo/index.html']) {
   const text = rd(f).replace(/<script[\s\S]*?<\/script>/g, '').replace(/Radar(LoadError|Format|HomeStats)\(?/g, '').replace(/<symbol[\s\S]*?<\/symbol>/g, '');
