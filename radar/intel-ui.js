@@ -84,7 +84,9 @@
     var c = x.client, name = (c && c.client) || (o.clientUnknown ? '' : o.agency || ''), lead, left = [], right = [];
     if (!c) lead = 'The list of client contacts did not load, so only the contact on the notice is shown.';
     else if (c.known) {
-      lead = 'Who to know at <b>' + esc(name) + '</b>: ' + plural(c.people, 'person', 'people') + (c.news.length ? ' and ' + plural(c.news.length, 'news item') : '') + ', read from public pages' +
+      // a client on file can still have nobody for this kind of job (its people are filed by work type or district)
+      lead = (c.people ? 'Who to know at <b>' + esc(name) + '</b>: ' + plural(c.people, 'person', 'people') + (c.news.length ? ' and ' + plural(c.news.length, 'news item') : '')
+        : 'No person is on file at <b>' + esc(name) + '</b> for this kind of job' + (c.news.length ? ', only ' + plural(c.news.length, 'news item') : '')) + ', read from public pages' +
         (c.checked ? ' and last checked on <b>' + esc(fmtDay(c.checked)) + '</b>' : '') + '. Each line links to the page it was read from.' + (c.stale ? ' That check is a while ago and people move: confirm before you call.' : '');
     } else if (o.clientUnknown || !name) lead = '<b>BidNet does not name the client, so there is nobody to look up yet.</b> The notice itself names the buyer.';
     else {

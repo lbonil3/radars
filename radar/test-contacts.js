@@ -89,6 +89,10 @@ assert.ok(/2 key contacts/.test(UI.summary(x)), 'the folded line counts the cont
 // phone, email and the day a person started
 h = UI.html(room.forItem(item(), { today: '2026-12-20' }), { agency: 'Pine County' });
 assert.ok(h.includes('href="tel:5550100100"') && h.includes('href="mailto:ana.ruiz@pine.example.gov"') && h.includes('since Mar 2024') && h.includes('Check it yourself') && h.includes('Staff directory'));
+// a client on file whose people work on other kinds of jobs: says so instead of counting "0 people"
+const waterOnly = JSON.parse(JSON.stringify(data)); waterOnly.clients[0].people.shift();
+h = UI.html(I.build(peps, [], waterOnly).forItem(item(), { today: '2026-12-20' }), { agency: 'Pine County' });
+assert.ok(h.includes('No person is on file at <b>Pine County</b> for this kind of job, only 1 news item') && !/0 people/.test(h));
 // a client nobody looked up: says so and offers two searches; an unnamed client: says that; no file: says that
 h = UI.html(room.forItem(item({ agency: 'City of Elm', rec: { src: 'elm', origin: 'texas', raw: {} } }), {}), { agency: 'City of Elm' });
 assert.ok(/Nobody has looked up City of Elm yet/.test(h) && /google\.com\/search\?q=%22City%20of%20Elm%22/.test(h) && !/News and appointments/.test(h));

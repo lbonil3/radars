@@ -973,6 +973,319 @@
           "url": "https://www.bexar.org/Directory.aspx?did=52"
         }
       ]
+    },
+    {
+      "id": "plano",
+      "name": "City of Plano",
+      "match": {
+        "srcs": [
+          "ionwave-plano"
+        ],
+        "agency": "city of plano"
+      },
+      "checked": "2026-12-22",
+      "people": [
+        {
+          "name": "Abby Owens",
+          "title": "Director of Public Works",
+          "note": "Named director in May 2024. Public Works covers street projects, water and wastewater lines, and trash and recycling. The director of the Engineering Department was not found on a public page at this check.",
+          "url": "https://communityimpact.com/dallas-fort-worth/plano-north/government/2024/05/22/plano-names-abby-owens-director-of-public-works",
+          "src": "Community Impact"
+        }
+      ],
+      "news": [],
+      "pages": []
+    },
+    {
+      "id": "waco",
+      "name": "City of Waco",
+      "match": {
+        "agency": "city of waco"
+      },
+      "checked": "2026-12-22",
+      "people": [
+        {
+          "name": "David Olson, P.E.",
+          "title": "Assistant City Manager",
+          "since": "2026-08",
+          "note": "Oversees Infrastructure Services, Public Works, Customer Engagement and Development Services. Came from the City of Temple, where he was assistant city manager.",
+          "url": "https://www.waco-texas.com/News/New-ACM",
+          "src": "City of Waco"
+        },
+        {
+          "name": "Charles Leist",
+          "title": "Infrastructure Services department head",
+          "note": "The city's organization chart lists him for Infrastructure Services. The Water Division is part of that department.",
+          "url": "https://www.waco-texas.com/files/sharedassets/intranet/v/27/city-resources/organizational-chart.pdf",
+          "src": "City of Waco organization chart"
+        },
+        {
+          "name": "Kody Petillo",
+          "title": "Public Works department head",
+          "url": "https://www.waco-texas.com/files/sharedassets/intranet/v/27/city-resources/organizational-chart.pdf",
+          "src": "City of Waco organization chart"
+        },
+        {
+          "name": "Ryan Holt",
+          "title": "City Manager",
+          "since": "2026-01",
+          "phone": "(254) 750-5640",
+          "note": "The phone is the City Manager's Office.",
+          "url": "https://www.waco-texas.com/Departments/City-Managers-Office",
+          "src": "City of Waco"
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-07-29",
+          "kind": "appointment",
+          "text": "The city named David Olson, P.E., assistant city manager, effective August 31. He oversees Infrastructure Services, Public Works, Customer Engagement and Development Services.",
+          "url": "https://www.waco-texas.com/News/New-ACM",
+          "src": "City of Waco"
+        }
+      ],
+      "pages": [
+        {
+          "label": "City Manager's Office",
+          "url": "https://www.waco-texas.com/Departments/City-Managers-Office"
+        },
+        {
+          "label": "Organization chart",
+          "url": "https://www.waco-texas.com/files/sharedassets/intranet/v/27/city-resources/organizational-chart.pdf"
+        }
+      ]
+    },
+    {
+      "id": "travis-county",
+      "name": "Travis County",
+      "match": {
+        "srcs": [
+          "bidnet-travis"
+        ],
+        "agency": "travis county"
+      },
+      "checked": "2026-12-22",
+      "people": [
+        {
+          "name": "Cynthia McDonald",
+          "title": "County Executive, Transportation and Natural Resources",
+          "note": "Transportation and Natural Resources is the department for roads, drainage, parks and environmental quality.",
+          "url": "https://www.traviscountytx.gov/images/docs/Organizational-Chart-6-22-2026.pdf",
+          "src": "Travis County organization chart, June 2026"
+        },
+        {
+          "name": "C.W. Bruner",
+          "title": "Purchasing Agent",
+          "url": "https://www.traviscountytx.gov/images/docs/Organizational-Chart-6-22-2026.pdf",
+          "src": "Travis County organization chart, June 2026"
+        }
+      ],
+      "news": [],
+      "pages": [
+        {
+          "label": "County organization chart",
+          "url": "https://www.traviscountytx.gov/images/docs/Organizational-Chart-6-22-2026.pdf"
+        },
+        {
+          "label": "Transportation and Natural Resources phone list",
+          "url": "https://www.traviscountytx.gov/images/tnr/Docs/TNR_Digital_Brochure_Sept-2026.pdf"
+        }
+      ]
+    },
+    {
+      "id": "brazoria-county",
+      "name": "Brazoria County",
+      "match": {
+        "srcs": [
+          "bonfire-brazoriacounty"
+        ],
+        "agency": "brazoria county"
+      },
+      "checked": "2026-12-22",
+      "people": [
+        {
+          "name": "Daphne Lemelle",
+          "title": "Director, Community Development",
+          "phone": "(979) 864-1860",
+          "when": "home investment|community development|cdbg|housing",
+          "note": "Named as director in the county's draft annual report to HUD on its housing and community grants, dated November 6, 2025.",
+          "url": "https://brazoria-county.prod-as.govaccess.org/home/showpublisheddocument/20553/638980159316600000",
+          "src": "Brazoria County annual grants report (draft)"
+        },
+        {
+          "name": "Susan Serrano, CPPO, CPPB",
+          "title": "Purchasing Director",
+          "phone": "979-864-1825",
+          "note": "Named on the notice for solicitation 27-05 as the person who receives the responses. The phone is the Purchasing Department.",
+          "url": "https://fundinglandscape.com/opportunity/cmx4dj8hf0007l008fv6fysrl",
+          "src": "Notice text, copy at Funding Landscape"
+        }
+      ],
+      "news": [],
+      "pages": []
+    },
+    {
+      "id": "liberty-hill",
+      "name": "City of Liberty Hill",
+      "match": {
+        "agency": "liberty hill"
+      },
+      "checked": "2026-12-22",
+      "people": [
+        {
+          "name": "Brandon Pritchett",
+          "title": "Deputy City Manager",
+          "note": "Presented the plan for the city's first engineering department to City Council in March 2026.",
+          "url": "https://communityimpact.com/leander-liberty-hill/government/liberty-hill-to-establish-citys-first-engineering-department-overhaul-design-standards/",
+          "src": "Community Impact"
+        },
+        {
+          "name": "Jacob Parsons",
+          "title": "Director of Public Works",
+          "url": "https://communityimpact.com/leander-liberty-hill/government/flooding-engineering-wastewater-4-local-government-updates-impacting-leander-liberty-hill/",
+          "src": "Community Impact"
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-03-25",
+          "kind": "org",
+          "text": "City Council funded the city's first engineering department: a city engineer, two project engineers, a GIS analyst and a construction inspector, to be hired before fiscal year 2027. It also approved a $270,000 contract with Freese and Nichols for the city's first engineering design manual. The reports name no city engineer yet.",
+          "url": "https://communityimpact.com/leander-liberty-hill/government/liberty-hill-to-establish-citys-first-engineering-department-overhaul-design-standards/",
+          "src": "Community Impact"
+        }
+      ],
+      "pages": []
+    },
+    {
+      "id": "aampo",
+      "name": "Alamo Area MPO",
+      "match": {
+        "agency": "alamo area mpo|alamo area metropolitan"
+      },
+      "checked": "2026-12-22",
+      "people": [
+        {
+          "name": "Brendon M. Wheeler",
+          "title": "Executive Director",
+          "since": "2026-02",
+          "note": "Came from NCTCOG, where he was a senior program manager for metropolitan transportation planning. Before that he spent 10 years at an Arlington engineering firm.",
+          "url": "https://www.ksat.com/news/local/2026/01/07/alamo-area-mpo-names-new-executive-director-with-texas-ties",
+          "src": "KSAT"
+        },
+        {
+          "name": "Sonia Jiménez",
+          "title": "Deputy Director",
+          "url": "https://alamoareampo.org/About/docs/AAMPO-Organization-Chart-Feb2026.pdf",
+          "src": "AAMPO organization chart, February 2026"
+        },
+        {
+          "name": "Cecilio Martinez",
+          "title": "Transportation Planning Program Manager",
+          "url": "https://alamoareampo.org/About/docs/AAMPO-Organization-Chart-Feb2026.pdf",
+          "src": "AAMPO organization chart, February 2026"
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-01-07",
+          "kind": "appointment",
+          "text": "The MPO named Brendon Wheeler executive director, with a start date of February 2. The job had been filled on an interim basis since Sid Martinez left in December 2024.",
+          "url": "https://www.ksat.com/news/local/2026/01/07/alamo-area-mpo-names-new-executive-director-with-texas-ties",
+          "src": "KSAT"
+        }
+      ],
+      "pages": [
+        {
+          "label": "Organization chart",
+          "url": "https://alamoareampo.org/About/docs/AAMPO-Organization-Chart-Feb2026.pdf"
+        }
+      ]
+    },
+    {
+      "id": "texas-tech",
+      "name": "Texas Tech University",
+      "match": {
+        "agency": "texas tech",
+        "not": "health sciences"
+      },
+      "checked": "2026-12-22",
+      "people": [
+        {
+          "name": "Sean Childers",
+          "title": "Assistant Vice President of Operations",
+          "phone": "806-742-1310",
+          "email": "sean.childers@ttu.edu",
+          "url": "https://www.depts.ttu.edu/adminfinance/AFareas/ops.php",
+          "src": "Texas Tech Operations Division"
+        },
+        {
+          "name": "Brenda Bullard",
+          "title": "Managing Director of Engineering Services",
+          "phone": "806-834-1403",
+          "email": "brenda.bullard@ttu.edu",
+          "url": "https://www.depts.ttu.edu/adminfinance/AFareas/ops.php",
+          "src": "Texas Tech Operations Division"
+        },
+        {
+          "name": "Brandon Hennington",
+          "title": "Managing Director of Planning & Administration",
+          "phone": "806-834-6920",
+          "email": "brandon.hennington@ttu.edu",
+          "url": "https://www.depts.ttu.edu/adminfinance/AFareas/ops.php",
+          "src": "Texas Tech Operations Division"
+        },
+        {
+          "name": "Jennifer Adling",
+          "title": "Assistant Vice President and Chief Procurement Officer",
+          "phone": "806-742-3844",
+          "email": "jennifer.adling@ttu.edu",
+          "url": "https://www.depts.ttu.edu/procurement/about/staff.php",
+          "src": "Texas Tech Procurement Services"
+        }
+      ],
+      "news": [],
+      "pages": [
+        {
+          "label": "Operations Division leaders",
+          "url": "https://www.depts.ttu.edu/adminfinance/AFareas/ops.php"
+        },
+        {
+          "label": "Procurement Services staff",
+          "url": "https://www.depts.ttu.edu/procurement/about/staff.php"
+        }
+      ]
+    },
+    {
+      "id": "ut-austin",
+      "name": "University of Texas at Austin",
+      "match": {
+        "srcs": [
+          "bonfire-utexas"
+        ]
+      },
+      "checked": "2026-12-22",
+      "people": [
+        {
+          "name": "Brent McGlothin",
+          "title": "Associate Director, Environmental Programs",
+          "email": "brent.mcglothin@austin.utexas.edu",
+          "phone": "512-471-3511",
+          "types": [
+            "env"
+          ],
+          "note": "Environmental Health and Safety office. The phone is the office's main line.",
+          "url": "https://ehs.utexas.edu/about-us/contacts",
+          "src": "UT Austin Environmental Health and Safety"
+        }
+      ],
+      "news": [],
+      "pages": [
+        {
+          "label": "Environmental Health and Safety contacts",
+          "url": "https://ehs.utexas.edu/about-us/contacts"
+        }
+      ]
     }
   ],
   "items": {
@@ -993,6 +1306,12 @@
       "note": "Channel improvements and stormwater detention basins on Clear Creek, mainly between State Highway 288 and Interstate 45. The Lawson and South Belt basins are already under construction. The design uses 1998 rainfall figures and the district plans to check it against Atlas 14. The project page names no project manager: the district's line is 346-286-4000.",
       "url": "https://www.hcfcd.org/Activity/Active-Projects/Clear-Creek/C-03-Federal-Flood-Risk-Management-Project/FAQ-for-Clear-Creek-Federal-Project",
       "src": "HCFCD project page"
+    },
+    "t:esbd:2027-1200": {
+      "checked": "2026-12-22",
+      "note": "A pre-qualified list of architecture and engineering firms for as-needed projects worth up to $8,000,000 each. The list is expected to start in January 2027 and run three years. Texas Tech's Office of Procurement Services issues it.",
+      "url": "https://fundinglandscape.com/opportunity/cmx8azyx50003jw08abkiryex",
+      "src": "Notice summary at Funding Landscape"
     }
   }
 }
