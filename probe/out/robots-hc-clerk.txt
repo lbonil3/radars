@@ -1,0 +1,4 @@
+User-agent: *
+User-agent: AdsBot-Google
+Disallow: /Forms/
+Disallow: /Forms/*

@@ -1,0 +1,48 @@
+name	status	type	bytes	server	redirected to
+legistar-api	403	text/html	406		
+legistar-site	403	text/html	395		
+robots-austin	200	text/plain	2302		
+robots-austin-svc	200	text/plain	2302		https://www.austintexas.gov/robots.txt
+robots-fw	200	text/plain	190667		
+robots-fw-docs	200	text/html	9630		
+robots-dallasdata	200	text/plain	1753	nginx	
+robots-swagit-att	403	application/xml	111	AmazonS3	
+robots-swagit-hc	200	text/plain	202		
+robots-hc-agenda	200	text/plain	4556	cloudflare	
+robots-hc-clerk	200	text/plain	79	Microsoft-IIS/10.0	
+robots-ntmwd	200	text/plain	2643		
+robots-rr-granicus	200	text/plain	241	Apache	
+robots-rr	200	text/plain	238	cloudflare	
+robots-mck	403	text/html	4549	cloudflare	
+robots-gal	403	text/html	431	AkamaiGHost	
+austin-index	200	text/html	117340		
+austin-meeting	200	text/html	270762	nginx	
+austin-meeting-spec	200	text/html	90604	nginx	
+austin-actions	200	text/html	57178	Apache/2.4.62 (Red Hat Enterprise Linux) OpenSSL/3.5.10 mod_jk/1.2.50	
+dallas-rows	200	application/json	6873	nginx	https://www.dallasopendata.com/resource/ts5d-gdq6.json?$select=date%2Cagenda_item_number%2Citem_type%2Cfinal_action_taken%2Cagenda_item_description%2Cagenda_id&$group=date%2Cagenda_item_number%2Citem_type%2Cfinal_action_taken%2Cagenda_item_description%2Cagenda_id&$where=date%20%3E%3D%20%272026-10-01T00%3A00%3A00%27%20AND%20(agenda_item_description%20like%20%27%25ngineering%25%27%20OR%20agenda_item_description%20like%20%27%25nspection%25%27%20OR%20agenda_item_description%20like%20%27%25urvey%25%27%20OR%20agenda_item_description%20like%20%27%25rchitect%25%27%20OR%20agenda_item_description%20like%20%27%25esign%25%27%20OR%20agenda_item_description%20like%20%27%25eotechnical%25%27%20OR%20agenda_item_description%20like%20%27%25aterials%20testing%25%27)&$order=date%20DESC&$limit=5000
+dallas-meta	200	application/json	29427	nginx	
+fw-agenda-pdf	200	application/pdf	831591		
+fw-events-evening	200	text/html	152601		
+fw-events-day	200	text/html	151065		
+fw-calendar	200	text/html	140665		https://www.fortworthtexas.gov/calendar/city-council
+fw-docs-home	200	text/html	9630		
+fw-docs-document	200	text/html	9630		
+hc-agenda-home	200	text/html	80243	cloudflare	
+hc-swagit-archive	200	text/html	412191		
+hc-swagit-video	200	text/html	1447858		
+hc-swagit-agenda	200	application/pdf	389642	AmazonS3	https://swagit-attachments.granicus.com/uploads/video/agenda_file/408510/Agenda.pdf
+hc-swagit-pdf	200	application/pdf	266851	AmazonS3	
+hc-clerk-results	200	text/html	56332	Microsoft-IIS/10.0	
+hc-clerk-pdf	200	application/pdf	55553	Microsoft-IIS/10.0	
+hc-court-videos	200	text/html	62363	cloudflare	
+ntmwd-agendacenter	200	text/html	281086		
+ntmwd-minutes	200	application/pdf	682799		
+ntmwd-agenda-html	200	text/html	2076		
+ntmwd-swagit	200	text/html	87193		
+mck-swagit	200	text/html	1703411		
+mck-agendacenter	403	text/html	5663	cloudflare	
+rr-granicus	200	text/html	2529490	Apache	
+rr-granicus-doc	200	application/pdf	607115	Apache	
+rr-council-page	404	text/html	199686	cloudflare	
+gal-home	403	text/html	417	AkamaiGHost	
+gal-agendacenter	403	text/html	429	AkamaiGHost	

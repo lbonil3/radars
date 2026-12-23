@@ -1,0 +1,724 @@
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-us">
+<head id="ctl00_Head1">
+
+
+    <style type="text/css">
+        html, body {
+            background: none !important;
+        }
+
+        #overlay {
+            Position: fixed;
+            z-index: 99;
+            top: 0px;
+            left: 0px;
+            background-color: #FFFFFF;
+            width: 100%;
+            height: 100%;
+            filter: Alpha(Opacity=80);
+            opacity: 0.80;
+        }
+
+        #theprogress {
+            background-color: transparent;
+            width: 200px;
+            height: 200px;
+            text-align: center;
+            filter: Alpha(Opacity=100);
+            opacity: 1;
+        }
+
+        #modalprogress {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            margin: -11px 0 0 -55px;
+            color: white;
+        }
+
+        Body > #modalprogress {
+            Position: fixed;
+        }
+    </style>
+    <!-- jQuery (necessary for Bootstrap's JavaScript plugins) -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/js-cookie@3.0.5/dist/js.cookie.min.js"></script>
+    <title>
+	Web Inquiry
+</title>
+
+    <!--UNIFY-->
+    <!-- Meta -->
+    <meta charset="utf-8" /><meta http-equiv="X-UA-Compatible" content="IE=Edge" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="description" /><meta name="author" />
+    
+    
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LZ5RXL6TEB"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-LZ5RXL6TEB');
+    </script>
+
+
+</head>
+
+<body>
+    <!-- Web Fonts -->
+    <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Open+Sans:400,300,600&amp;subset=cyrillic,latin" />
+
+    <!-- CSS Global Compulsory -->
+    <link rel="stylesheet" href="/Applications/WebSearch/assets/css/style.css?ts=639335707820617646" />
+    <link rel="stylesheet" href="/Applications/WebSearch/assets/css/app.css?ts=639335707820617646" />
+
+    <!-- CSS Header and Footer -->
+    <link rel="stylesheet" href="/Applications/WebSearch/assets/css/headers/header-v6.css?ts=639335707820617646" />
+    <link rel="stylesheet" href="/Applications/WebSearch/assets/css/footers/footer-v7.css?ts=639335707820617646" />
+
+
+    <!-- CSS Implementing Plugins -->
+    <link rel="stylesheet" href="/Applications/WebSearch/assets/plugins/animate.css?ts=639335707820617646" />
+    <link rel="stylesheet" href="/Applications/WebSearch/assets/plugins/line-icons/line-icons.css?ts=639335707820617646" />
+    <link rel="stylesheet" href="/Applications/WebSearch/assets/plugins/font-awesome/css/font-awesome.min.css?ts=639335707820617646" />
+    <link rel="stylesheet" href="/Applications/WebSearch/assets/plugins/line-icons-pro/styles.css?ts=639335707820617646" />
+    <!--shipping-->
+    <link rel="stylesheet" href="/Applications/WebSearch/assets/plugins/owl-carousel/owl-carousel/owl.carousel.css?ts=639335707820617646" />
+
+    <!-- CSS Theme -->
+    <link rel="stylesheet" href="/Applications/WebSearch/assets/css/theme-colors/default.css?ts=639335707820617646" id="style_color" />
+    <link rel="stylesheet" href="/Applications/WebSearch/assets/css/shiping.style.css?ts=639335707820617646" />
+    <!--shipping-->
+    <link rel="stylesheet" href="/Applications/WebSearch/assets/css/agency.style.css?ts=639335707820617646" />
+    <!--Agency About-->
+    <!-- CSS Customization -->
+    <link rel="stylesheet" href="/Applications/WebSearch/bootstrap/css/bootstrap.css?ts=639335707820617646" />
+    <link rel="stylesheet" href="/Applications/WebSearch/assets/css/custom.css?ts=639335707820617646" />
+    <!--UNIFY-->
+
+
+    <link rel="shortcut icon" href="/Applications/WebSearch/images/cco_emb.ico" />
+    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+      <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
+      <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+
+
+    <form name="aspnetForm" method="post" action="#" id="aspnetForm" class="shopping-cart">
+<div>
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__LASTFOCUS" id="__LASTFOCUS" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['aspnetForm'];
+if (!theForm) {
+    theForm = document.aspnetForm;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/Applications/WebSearch/WebResource.axd?d=m_EkVyUOvGv3hT_wMkcYwAYw3NtNQOCHPfw0fyEKTMEV_7O4zFm2V29NBVscyfcIuQRsVgzQMr5hkDm_osJzLiz6jsCI_JI2RTqAJXCW-s41&amp;t=639319865835622407" type="text/javascript"></script>
+
+
+<script src="/Applications/WebSearch/ScriptResource.axd?d=SBgIqc4uts-kQC384927iO5xpFxwhRBEpI7MxSwNFNOHug5y14qbSW4fxuxmFJ11XeUQkucu5HLx8NOPS7-u5_poXWYxa_GUZmyV89mX0eln3Yhp4Mg_OTsLrBB_rFrq7WMHyisaY5k3v3E5nQyiY7ZSdyOFtaO1NfDDPTZ4zpTPw94ck0gDW4tCpeirCXwZ0&amp;t=1aa034c7" type="text/javascript"></script>
+<script type="text/javascript">
+//<![CDATA[
+if (typeof(Sys) === 'undefined') throw new Error('ASP.NET Ajax client-side framework failed to load.');
+//]]>
+</script>
+
+<script src="/Applications/WebSearch/ScriptResource.axd?d=6HxbLEIGu0CUXegmzUgSnRScmxzDjSxUcxEgLhCr9nYVcmQJY6Cf32r_Bi4u6vAearoVdOSQhuYw93aR8C5yW9zH8n6ZKvQ2yuJ5JZR2dor15Nw7czzoJWKgliGZdjn0QkLyo5dwTHpiiWwTBlfJ6nJBt9_fLPQGRHR2HquooyrbeDalRIzqM731ElglnQAI0&amp;t=1aa034c7" type="text/javascript"></script>
+<div>
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="EBC86308" />
+	<input type="hidden" name="__VIEWSTATEENCRYPTED" id="__VIEWSTATEENCRYPTED" value="" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="1g3jwwqmKCLdFQnEZ7XT+ySIN9FnBqQeoFWCyFI9cWITXuxcXxYyQ2MtBQfY5aaId6wqbLeIWeyFqgGj4TKkZkHOBaL2gmKTOIxjotwknwCPqWolZ5QemGVgOQ5SchDppIzmP3IIOREP79gA44pe9PQ/yhdYVfvGoXi3RpcALQd/LKRKwguLubSrZN3iYyzmP8vskUS6UVWTjE/b66qeIuvkTM3RVDWyXsYaUHLmc2voJN/iC+yKXpTGw5/C93DiiZk0nlAIM9oKomho8RYnWZwuOmCO2+Wvro/xZFNOC3mV59fd6/h3iA6I1ynsIo10/DJYV+RJOw7CmXhu8kUrpNTE8U/CtMGJsONlQsK/RxFKN+PT8cBpOHSezqhp7gvlRUOBfw5/MYSdOS7na82wDTa/rJILc9GufMVq2Sgkhw9y7ktKcGniqSErPboyopM7v55cqcjWpnUfmO10ibE1CsB+Vv6Lpqcr7/UqPeqxDdFo8aUQ86x+wGIXOtE19656qgv7erk4GMvsK3aH3Y59PavkGZFdL3EzdZB7hKS5TC+8goFh59cMZ2jDbPmUFTNHhleEpFgvmlco+SOmRf32EsihRuisECzKugpg+9+P8K5KGyM+24yMNW6lGN8SzBoPPKzTfeuImh80moPJo4VNCQ9UXYD3xSUhM13PotSHFR/iR0XimUyPigwi0hPWj0HaC0FMVAyRi2WzZ0zjibD+0A==" />
+</div>
+
+        <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('ctl00$ScriptManager1', 'aspnetForm', [], [], [], 90, 'ctl00');
+//]]>
+</script>
+
+        <div id="ctl00_UpdateProgressMaster" style="display:none;">
+	
+                <div id="overlay">
+                    <div id="modalprogress">
+                        <div id="theprogress">
+                            <span class="pull-center g-color-primary">
+                                <i class="fa fa-spinner fa-pulse fa-3x fa-fw"></i>Loading...                       
+                            <span class="sr-only">Loading...</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            
+</div>
+
+        <div class="cartitems hidden-sm hidden-xs">
+            <h2 aria-hidden="true">
+                <span id="ctl00_lblWelcome"></span>&nbsp;
+    
+                &nbsp;&nbsp;    
+    <a id="ctl00_LoginStatus1" class="g-color-white" href="javascript:__doPostBack(&#39;ctl00$LoginStatus1$ctl02&#39;,&#39;&#39;)">Log In</a>
+                <span id="ctl00_lblSpacer4"> |</span>
+                <a id="ctl00_HyperLinkRegister" class="g-color-white" href="Registration/Welcome.aspx" target="_self">New User</a>
+                <span id="ctl00_lblSpacer5"> |</span>
+                <a id="ctl00_HyperLinkChangePassword" class="g-color-white" href="ePasswordRecovery.aspx" target="_self">Forgot Password</a>
+
+                
+                <span id="ctl00_lblSpacer1"></span>
+                
+                <span id="ctl00_lblSpacerManageRoles"></span>
+                <a id="ctl00_HyperLinkManageRoles" class="g-color-white" target="_self"></a>
+                <span id="ctl00_lblRole"></span>
+            </h2>
+        </div>
+        
+        <!-- Topbar -->
+        <div class="container-fluid no-side-padding bg-1 bg-color-transblue transparent-infobar" id="topbar">
+            <div class="topbar">
+                <div class="container-fluid no-padding">
+                    
+                    <div class="row">
+                        <div class="col-lg-2 col-xs-4 no-side-padding hidden-sm hidden-xs">
+                            <a href="#" class="logo">
+                                <img src='https://www.cclerk.hctx.net/Applications/WebSearch/images/ClerkBannerTH.png' alt="Logo" class="img-responsive" style="margin: 0px auto -5px 0px; height: 126px;" /></a>
+                        </div>
+
+                        <div class="col-lg-8 topbar-block first col-xs-8 visible-md">
+                            <div class="topbar-block-in text-left">
+
+                                <div style="margin-left: -185px;">
+                                    <h4 class="bannerText g-color-white"><span class="stan-font">Teneshia Hudspeth</span><br />
+                                        <span class="clerk-font">HARRIS COUNTY CLERK </span></h4>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-1 hidden-xs topbar-block first">
+                        </div>
+                        <div class="col-lg-1 col-md-2 col-sm-2 hidden-xs topbar-block">
+                            <div class="topbar-social clearfix text-right">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End Topbar -->
+
+
+        <div class="header-fixed">
+
+            <div class="wrapper">
+                <!--=== Header v6 ===-->
+                <div class="header-v6 header-sticky">
+
+                    <!-- Navbar -->
+                    <div class="navbar mega-menu" role="navigation">
+                        <div class="container-fluid">
+                            <!-- Brand and toggle get grouped for better mobile display -->
+                            <div class="menu-container no-padding">
+                                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-responsive-collapse">
+                                    <span class="sr-only">Toggle navigation</span>
+                                    <span class="icon-bar"></span>
+                                    <span class="icon-bar"></span>
+                                    <span class="icon-bar"></span>
+                                </button>
+
+                                <!-- Navbar Brand -->
+                                <div class="navbar-brand hidden-md">
+                                    <img class="shrink-logo" src='https://www.cclerk.hctx.net/Applications/WebSearch/assets/img/CCOLogo50by50.png' alt="Logo" />
+                                    <p class="bannerText">
+                                        <span class="stan-font">Teneshia Hudspeth</span><br />
+                                        Harris County Clerk
+                                    </p>
+                                </div>
+                                <!-- ENd Navbar Brand -->
+
+
+
+                                <!-- ECart -->
+                                
+                            </div>
+                            <!-- ECart -->
+
+
+                            <div class="collapse navbar-collapse navbar-responsive-collapse">
+                                <div class="menu-container">
+                                    <ul class="nav navbar-nav">
+                                        <!-- Home -->
+                                        <li class="dropdown">
+                                            <a href="javascript:void(0);" class="dropdown-toggle hidden-sm hidden-xs" data-toggle="dropdown" onclick="window.open('/Applications/WebSearch/Home.aspx','_self');">Home
+                                            </a>
+                                            <a href="javascript:void(0);" class="dropdown-toggle visible-sm visible-xs" data-toggle="dropdown">Home
+                                            </a>
+                                            <ul class="dropdown-menu">
+                                                <li><a href="/Applications/WebSearch/Home.aspx">Document Search Portal Home</a></li>
+
+                                                
+                                                <li><a href="http://www.cclerk.hctx.net/" id="ctl00_aCountyClerkHome">County Clerk Home</a></li>
+                                                <li><a href="/Applications/WebSearch/FAQ.aspx">FAQ</a></li>
+                                                
+                                                <li><a href="/Applications/WebSearch/Help.aspx">Help</a></li>
+                                                
+                                            </ul>
+                                        </li>
+                                        <li class="dropdown">
+                                            <a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown">Courts
+                                            </a>
+                                            <ul class="dropdown-menu">
+                                                <li><a href="/Applications/WebSearch/CourtSearch.aspx?CaseType=Civil">County Civil</a></li>
+                                                <li><a href="/Applications/WebSearch/CourtSettingsTyler.aspx?CaseType=Civil">County Civil Court Settings</a></li>
+                                                <li><a href="#" id="ctl00_aMyCivilCS" class="hide"></a></li>
+                                                <li><a href="/Applications/WebSearch/CourtSearch.aspx?CaseType=Probate">Probate</a></li>
+                                                <li><a href="/Applications/WebSearch/CourtSettingsTyler.aspx?CaseType=Probate">Probate Court Settings</a></li>
+                                                <li><a href="#" id="ctl00_aMyProbateCS" class="hide"></a></li>
+                                                
+                                            </ul>
+                                        </li>
+
+                                <!-- Property Records -->
+                                <li class="dropdown">
+                                    <a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown">
+                                        Property Records
+                                    </a>
+                                    <ul class="dropdown-menu">                                      
+                                        <li><a href="/Applications/WebSearch/RP.aspx">Real Property</a></li>
+                                        <li><a href="/Applications/WebSearch/Codes.aspx?DTI=1">Codes</a></li>
+                                        <li><a href="/Applications/WebSearch/MC.aspx">Maps and Condos</a></li>
+                                        <li><a href="/Applications/WebSearch/FRCL_R.aspx">Foreclosures</a></li>
+                                        
+                                            <li><a href="/Applications/WebSearch/PropertyAlertSystem.aspx">Property Alert System</a></li>
+                                        
+                                    </ul>
+                                </li>
+                            
+
+                                <!-- Personal Records -->
+                                
+                                <li class="dropdown">
+                                    <a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown">
+                                        Personal Records
+                                    </a>
+                                    <ul class="dropdown-menu">                                      
+                                        <li><a href="/Applications/WebSearch/MAL.aspx">Marriages (Ceremonial & Informal)</a></li>
+                                        <li><a href="/Applications/WebSearch/AN.aspx">Assumed Names</a></li>
+                                        <li><a href="/Applications/WebSearch/UCC.aspx">Uniform Commercial Code</a></li>
+                                        <li><a href="/Applications/WebSearch/VS.aspx">Vital Statistics</a></li>
+                                        <li><a href="/Applications/WebSearch/MPR.aspx">Misc. Personal Records</a></li>
+                                        <li><a href="/Applications/WebSearch/AB.aspx">Animal Brands</a></li>
+                                        
+                                        <li><a href="/Applications/WebSearch/MPR_R.aspx?ST=COI">Conflicts of Interest</a></li>
+                                        <li><a href="/Applications/WebSearch/COR.aspx">Campaign Finance Reports</a></li>
+                                        <li><a href="/Applications/WebSearch/MPR.aspx?ST=Notice">Public Notices</a></li>
+                                        <li><a href="http://ethics.cclerk.hctx.net/" target="_blank">Personal Finance Reports</a></li>
+                                    </ul>
+                                </li>
+                                
+
+
+                                        <li class="dropdown">
+                                            <a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown">Commissioners Court 
+                                            </a>
+                                            <ul class="dropdown-menu">
+                                                <li><a href="/Applications/WebSearch/CCB.aspx">Commissioners Court Bids</a></li>
+                                                
+                                                <li><a href="/Applications/WebSearch/CCAudio.aspx">Commissioners Court Audio Recordings</a></li>
+                                                
+                                            </ul>
+                                        </li>
+
+
+                                        <!-- MyAccount -->
+                                        
+                                        <li class="dropdown visible-xs visible-sm">
+                                            <a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown" aria-label="My Account">
+                                                <span class="visible-xs visible-sm">My account</span></a>
+                                            <ul class="dropdown-menu">
+                                                <li>
+                                                    
+                                                    &nbsp;&nbsp;    
+                                         <a id="ctl00_LoginStatus2" href="javascript:__doPostBack(&#39;ctl00$LoginStatus2$ctl02&#39;,&#39;&#39;)">Log In</a>
+                                                </li>
+                                                <li><a href="/Applications/WebSearch/Registration/Welcome.aspx" id="ctl00_aRegister">New User</a></li>
+                                                <li><a href="/Applications/WebSearch/ePasswordRecovery.aspx" id="ctl00_aChangePassword" target="_self">Forgot Password</a></li>
+                                                <li><a href="/Applications/WebSearch/Help.aspx">Help</a></li>
+                                            </ul>
+                                        </li>
+                                        
+
+
+
+                                        <!-- End Pages -->
+                                    </ul>
+                                </div>
+                            </div>
+                            <!--/navbar-collapse-->
+                        </div>
+                    </div>
+                    <!-- End Navbar -->
+
+                    
+                </div>
+                <!--=== End Header v6 ===-->
+                <!-- Interactive Slider v2 -->
+
+
+                <!--/wrapper-->
+
+                <!-- Include all compiled plugins (below), or include individual files as needed -->
+                
+                <script type="text/javascript">
+                    $(document).ready(function () {
+                        $('#togglebtn').click(function () {
+                            $('#imageGallery').collapse('toggle');
+                        });
+                        $('#hidebtn').click(function () {
+                            $('#imageGallery').collapse('hide');
+                        });
+                        $('#showbtn').click(function () {
+                            $('#imageGallery').collapse('show');
+                        });
+                        $('#imageGallery').on('show.bs.collapse', function () {
+                            alert('about to expand');
+                        });
+                        $('#imageGallery').on('shown.bs.collapse', function () {
+                            alert('expanded');
+                        });
+                        $('#imageGallery').on('hide.bs.collapse', function () {
+                            alert('about to be hidden');
+                        });
+                        $('#imageGallery').on('hidden.bs.collapse', function () {
+                            alert('hidden');
+                        });
+
+
+                        if ($('[data-toggle="tooltip"]').length > 0) {
+                            $('[data-toggle="tooltip"]').tooltip({
+                                placement: 'bottom',
+                                title: "<h3>Help</h3><p>Click here</p>",
+                                animation: true,
+                                delay: { show: 300, hide: 500 },
+                                html: true,
+                                trigger: 'focus'
+                            });
+                        }
+                        if ($('[data-toggle="tooltiph"]').length > 0) {
+                            $('[data-toggle="tooltiph"]').tooltip({
+                                placement: 'bottom',
+                                title: "<h3>Help</h3><p>Click here</p>",
+                                animation: true,
+                                delay: { show: 300, hide: 500 },
+                                html: true,
+                                trigger: 'hover'
+                            });
+                        }
+
+                    });
+                    $('#btnSubmit').click(function () {
+                        $('#myAlert').show('fade');
+                        setTimeout(function () {
+                            $('#myAlert').hide('fade');
+                        }, 2000)
+                    });
+                    $('#linkClose').click(function () {
+                        $('#myAlert').hide('fade');
+                    });
+
+
+
+
+                </script>
+
+                <!-- Unify-->
+                <!-- JS Global Compulsory -->
+                <script type="text/javascript" src='/Applications/WebSearch/assets/plugins/jquery/jquery.min.js'></script>
+                <script type="text/javascript" src='/Applications/WebSearch/assets/plugins/jquery/jquery-migrate.min.js'></script>
+                <script type="text/javascript" src='/Applications/WebSearch/assets/plugins/bootstrap/js/bootstrap.min.js'></script>
+                <!-- JS Implementing Plugins -->
+                <script type="text/javascript" src='/Applications/WebSearch/assets/plugins/back-to-top.js'></script>
+                <script type="text/javascript" src='/Applications/WebSearch/assets/plugins/smoothScroll.js'></script>
+                <script type="text/javascript" src='/Applications/WebSearch/assets/plugins/jquery.parallax.js'></script>
+
+                <script type="text/javascript" src='/Applications/WebSearch/assets/plugins/wow-animations/js/wow.min.js'></script>
+                
+                <script src='/Applications/WebSearch/assets/plugins/owl-carousel/owl-carousel/owl.carousel.js'></script>
+                <script src='/Applications/WebSearch/Scripts/bootbox/bootbox.min.js' type="text/javascript"></script>
+
+                <!-- JS Customization -->
+                <script type="text/javascript" src='/Applications/WebSearch/assets/js/custom.js'></script>
+                <!-- JS Page Level -->
+                <script type="text/javascript" src='/Applications/WebSearch/assets/js/app.js'></script>
+                <script type="text/javascript" src='/Applications/WebSearch/assets/js/forms/login.js'></script>
+                <script type="text/javascript" src='/Applications/WebSearch/assets/js/forms/contact.js'></script>
+                
+                <script type="text/javascript" src='/Applications/WebSearch/assets/js/plugins/datepicker.js'></script>
+                <script type="text/javascript" src='/Applications/WebSearch/assets/js/plugins/masking.js'></script>
+                <script type="text/javascript" src='/Applications/WebSearch/assets/js/plugins/datepicker.js'></script>
+                <script type="text/javascript" src='/Applications/WebSearch/assets/js/plugins/owl-carousel.js'></script>
+                <script type="text/javascript">
+                    jQuery(document).ready(function () {
+                        App.init();
+
+                        //Masking.initMasking();
+                        //Datepicker.initDatepicker();
+                        //Validation.initValidation();
+                        $(window).scroll(function () {
+                            $('#topbar').hide();
+                            if ($(window).scrollTop() == 0) {
+                                $('#topbar').show();
+                            }
+                        });
+
+                        OwlCarousel.initOwlCarousel();
+                        //ContactForm.initContactForm();
+                        //StyleSwitcher.initStyleSwitcher();
+                        new WOW().init();//Agency
+
+                    });
+                </script>
+
+                
+   
+    
+    <div class="wrapper">
+            <div class="container">
+            <div id="logo">
+
+                                                
+
+            </div>
+        </div>
+    </div>
+                   
+               <br /><br /><span class="visible-lg visible-md g-mt-rpgs"></span>
+               <div class="container-fluid text-center g-mb-20">                                           
+                             
+                    <h3><span id="ctl00_ContentPlaceHolder1_lblTitle" style="color:#BF0A30;">Commissioners Court Agenda Items approved as presented with the following exceptions:</span></h3>                                                                               
+                    <h4 class="headingr line-height-intro"><span id="ctl00_ContentPlaceHolder1_lblMaxDate"></span></h4>                     
+               </div>       
+   
+    
+     <div class="container">           
+    <div class="row">
+        <div class="col-sm-12 col-md-3">  
+            <label for="DropDownList1">Search by Year: </label>         
+                  
+                     <select name="ctl00$ContentPlaceHolder1$DropDownList1" onchange="javascript:setTimeout(&#39;__doPostBack(\&#39;ctl00$ContentPlaceHolder1$DropDownList1\&#39;,\&#39;\&#39;)&#39;, 0)" id="ctl00_ContentPlaceHolder1_DropDownList1" class="form-control " style="width:150px;">
+	<option selected="selected" value="2026">2026</option>
+	<option value="2025">2025</option>
+	<option value="2024">2024</option>
+	<option value="2023">2023</option>
+	<option value="2022">2022</option>
+	<option value="2021">2021</option>
+	<option value="2020">2020</option>
+	<option value="2019">2019</option>
+	<option value="2018">2018</option>
+	<option value="2017">2017</option>
+	<option value="2016">2016</option>
+	<option value="2015">2015</option>
+	<option value="2014">2014</option>
+	<option value="2013">2013</option>
+	<option value="2012">2012</option>
+	<option value="2011">2011</option>
+	<option value="2010">2010</option>
+	<option value="2009">2009</option>
+	<option value="2008">2008</option>
+	<option value="2007">2007</option>
+	<option value="2006">2006</option>
+	<option value="2005">2005</option>
+	<option value="2004">2004</option>
+	<option value="2003">2003</option>
+	<option value="2002">2002</option>
+
+</select>
+            
+        </div>
+        <div class="col-sm-12 col-md-9"> 
+<div class="text-right g-color-flagred">
+        <h4 class="headingr"><a href="https://agenda.harriscountytx.gov/" target="_blank">Commissioners Court Archives of Agendas/Notices</a></h4>
+        <h4 class="headingr"><span id="ctl00_ContentPlaceHolder1_lblResult"></span></h4> 
+        <h4 class="headingr"><span id="ctl00_ContentPlaceHolder1_lblResultDate"></span></h4>
+        <h4 class="headingr"><span id="ctl00_ContentPlaceHolder1_lblCopyError"></span></h4>
+        <h4 class="headingr"><span id="ctl00_ContentPlaceHolder1_lblCount">27 Row(s) Found.</span></h4>
+    
+    </div>
+
+        </div>
+      </div>
+    </div>
+
+
+      <div class="container-fluid table-responsive">
+
+      
+        
+<div class="container-fluid no-padding">
+    <div class="divof">
+    <div>
+	<table class="table table-hover table-striped table-responsive table-condensed" cellspacing="0" cellpadding="1" align="Center" border="0" id="ctl00_ContentPlaceHolder1_GridView1" style="color:Black;background-color:White;border-style:None;width:60%;border-collapse:collapse;">
+		<tr class="bg-color-transblue" valign="top" style="color:White;">
+			<th class="Hide" scope="col">Id</th><th align="left" scope="col">Meeting Date</th><th class="Hide" scope="col">Meeting Date</th><th align="left" scope="col">Notes</th>
+		</tr><tr>
+			<td class="Hide">3067</td><td align="left" style="width:110px;">              
+               <a id="ctl00_ContentPlaceHolder1_GridView1_ctl03_HyperLinkPDF" Class="doclinks" href="http://www.cclerk.hctx.net/commctagenda/2026/12-03-2026/Exceptions/12-03-26%20exceptions.pdf" target="_blank">12/3/2026</a>    
+               </td><td class="Hide">12/3/2026</td><td align="left">Exceptions - Business Court Meeting</td>
+		</tr><tr>
+			<td class="Hide">3064</td><td align="left" style="width:110px;">              
+               <a id="ctl00_ContentPlaceHolder1_GridView1_ctl04_HyperLinkPDF" Class="doclinks" href="http://www.cclerk.hctx.net/commctagenda/2026/11-19-2026/Exceptions/11-19-26%20exceptions.pdf" target="_blank">11/19/2026</a>    
+               </td><td class="Hide">11/19/2026</td><td align="left">Exceptions - Business Court Meeting</td>
+		</tr><tr>
+			<td class="Hide">3063</td><td align="left" style="width:110px;">              
+               <a id="ctl00_ContentPlaceHolder1_GridView1_ctl05_HyperLinkPDF" Class="doclinks" href="http://www.cclerk.hctx.net/commctagenda/2026/11-12-2026/Exceptions/11-12-26%20exceptions.pdf" target="_blank">11/12/2026</a>    
+               </td><td class="Hide">11/12/2026</td><td align="left">Exceptions</td>
+		</tr><tr>
+			<td class="Hide">3052</td><td align="left" style="width:110px;">              
+               <a id="ctl00_ContentPlaceHolder1_GridView1_ctl06_HyperLinkPDF" Class="doclinks" href="http://www.cclerk.hctx.net/commctagenda/2026/10-29-2026/Exceptions/10-29-26%20exceptions.pdf" target="_blank">10/29/2026</a>    
+               </td><td class="Hide">10/29/2026</td><td align="left">Exceptions - Business Court Meeting</td>
+		</tr><tr>
+			<td class="Hide">3049</td><td align="left" style="width:110px;">              
+               <a id="ctl00_ContentPlaceHolder1_GridView1_ctl07_HyperLinkPDF" Class="doclinks" href="http://www.cclerk.hctx.net/commctagenda/2026/10-15-2026/Exceptions/10-15-26%20exceptions.pdf" target="_blank">10/15/2026</a>    
+               </td><td class="Hide">10/15/2026</td><td align="left">Exceptions</td>
+		</tr><tr>
+			<td class="Hide">3042</td><td align="left" style="width:110px;">              
+               <a id="ctl00_ContentPlaceHolder1_GridView1_ctl08_HyperLinkPDF" Class="doclinks" href="http://www.cclerk.hctx.net/commctagenda/2026/09-22-2026/Exceptions/09-22-26%20exceptions.pdf" target="_blank">9/22/2026</a>    
+               </td><td class="Hide">9/22/2026</td><td align="left">Exceptions - Business Court Meeting</td>
+		</tr><tr>
+			<td class="Hide">3041</td><td align="left" style="width:110px;">              
+               <a id="ctl00_ContentPlaceHolder1_GridView1_ctl09_HyperLinkPDF" Class="doclinks" href="http://www.cclerk.hctx.net/commctagenda/2026/09-17-2026/Exceptions/09-17-26%20exceptions.pdf" target="_blank">9/17/2026</a>    
+               </td><td class="Hide">9/17/2026</td><td align="left">Exceptions</td>
+		</tr><tr>
+			<td class="Hide">3034</td><td align="left" style="width:110px;">              
+               <a id="ctl00_ContentPlaceHolder1_GridView1_ctl10_HyperLinkPDF" Class="doclinks" href="http://www.cclerk.hctx.net/commctagenda/2026/09-08-2026/Exceptions/09-08-26%20exceptions.pdf" target="_blank">9/8/2026</a>    
+               </td><td class="Hide">9/8/2026</td><td align="left">Exceptions - Special Meeting</td>
+		</tr><tr>
+			<td class="Hide">3024</td><td align="left" style="width:110px;">              
+               <a id="ctl00_ContentPlaceHolder1_GridView1_ctl11_HyperLinkPDF" Class="doclinks" href="http://www.cclerk.hctx.net/commctagenda/2026/08-25-2026/Exceptions/08-25-26%20exceptions.pdf" target="_blank">8/25/2026</a>    
+               </td><td class="Hide">8/25/2026</td><td align="left">Exceptions - Business Court Meeting</td>
+		</tr><tr>
+			<td class="Hide">3020</td><td align="left" style="width:110px;">              
+               <a id="ctl00_ContentPlaceHolder1_GridView1_ctl12_HyperLinkPDF" Class="doclinks" href="http://www.cclerk.hctx.net/commctagenda/2026/08-17-2026/Exceptions/08-17-26%20exceptions.pdf" target="_blank">8/17/2026</a>    
+               </td><td class="Hide">8/17/2026</td><td align="left">Exceptions - Special Meeting</td>
+		</tr><tr>
+			<td class="Hide">3019</td><td align="left" style="width:110px;">              
+               <a id="ctl00_ContentPlaceHolder1_GridView1_ctl13_HyperLinkPDF" Class="doclinks" href="http://www.cclerk.hctx.net/commctagenda/2026/08-06-2026/Exceptions/08-06-26%20exceptions.pdf" target="_blank">8/6/2026</a>    
+               </td><td class="Hide">8/6/2026</td><td align="left">Exceptions</td>
+		</tr><tr>
+			<td class="Hide">3014</td><td align="left" style="width:110px;">              
+               <a id="ctl00_ContentPlaceHolder1_GridView1_ctl14_HyperLinkPDF" Class="doclinks" href="http://www.cclerk.hctx.net/commctagenda/2026/07-30-2026/Exceptions/07-30-26%20exceptions.pdf" target="_blank">7/30/2026</a>    
+               </td><td class="Hide">7/30/2026</td><td align="left">Exceptions - Business Court Meeting</td>
+		</tr><tr>
+			<td class="Hide">3005</td><td align="left" style="width:110px;">              
+               <a id="ctl00_ContentPlaceHolder1_GridView1_ctl15_HyperLinkPDF" Class="doclinks" href="http://www.cclerk.hctx.net/commctagenda/2026/07-09-2026/Exceptions/07-09-26%20exceptions.pdf" target="_blank">7/9/2026</a>    
+               </td><td class="Hide">7/9/2026</td><td align="left">Exceptions</td>
+		</tr><tr>
+			<td class="Hide">2995</td><td align="left" style="width:110px;">              
+               <a id="ctl00_ContentPlaceHolder1_GridView1_ctl16_HyperLinkPDF" Class="doclinks" href="http://www.cclerk.hctx.net/commctagenda/2026/06-25-2026/Exceptions/06-25-26%20exceptions.pdf" target="_blank">6/25/2026</a>    
+               </td><td class="Hide">6/25/2026</td><td align="left">Exceptions - Business Court Meeting</td>
+		</tr><tr>
+			<td class="Hide">2994</td><td align="left" style="width:110px;">              
+               <a id="ctl00_ContentPlaceHolder1_GridView1_ctl17_HyperLinkPDF" Class="doclinks" href="http://www.cclerk.hctx.net/commctagenda/2026/06-11-2026/Exceptions/06-11-26%20exceptions.pdf" target="_blank">6/11/2026</a>    
+               </td><td class="Hide">6/11/2026</td><td align="left">Exceptions</td>
+		</tr><tr>
+			<td class="Hide">2987</td><td align="left" style="width:110px;">              
+               <a id="ctl00_ContentPlaceHolder1_GridView1_ctl18_HyperLinkPDF" Class="doclinks" href="http://www.cclerk.hctx.net/commctagenda/2026/05-28-2026/Exceptions/05-28-26%20exceptions.pdf" target="_blank">5/28/2026</a>    
+               </td><td class="Hide">5/28/2026</td><td align="left">Exceptions - Business Court Meeting</td>
+		</tr><tr>
+			<td class="Hide">2983</td><td align="left" style="width:110px;">              
+               <a id="ctl00_ContentPlaceHolder1_GridView1_ctl19_HyperLinkPDF" Class="doclinks" href="http://www.cclerk.hctx.net/commctagenda/2026/05-14-2026/Exceptions/05-14-26%20exceptions.pdf" target="_blank">5/14/2026</a>    
+               </td><td class="Hide">5/14/2026</td><td align="left">Exceptions</td>
+		</tr><tr>
+			<td class="Hide">2972</td><td align="left" style="width:110px;">              
+               <a id="ctl00_ContentPlaceHolder1_GridView1_ctl20_HyperLinkPDF" Class="doclinks" href="http://www.cclerk.hctx.net/commctagenda/2026/04-30-2026/Exceptions/04-30-26%20exceptions.pdf" target="_blank">4/30/2026</a>    
+               </td><td class="Hide">4/30/2026</td><td align="left">Exceptions - Business Court Meeting</td>
+		</tr><tr>
+			<td class="Hide">2968</td><td align="left" style="width:110px;">              
+               <a id="ctl00_ContentPlaceHolder1_GridView1_ctl21_HyperLinkPDF" Class="doclinks" href="http://www.cclerk.hctx.net/commctagenda/2026/04-16-2026/Exceptions/04-16-26%20exceptions.pdf" target="_blank">4/16/2026</a>    
+               </td><td class="Hide">4/16/2026</td><td align="left">Exceptions</td>
+		</tr><tr>
+			<td class="Hide">2966</td><td align="left" style="width:110px;">              
+               <a id="ctl00_ContentPlaceHolder1_GridView1_ctl22_HyperLinkPDF" Class="doclinks" href="http://www.cclerk.hctx.net/commctagenda/2026/04-09-2026/Exceptions/04-09-26%20exceptions.pdf" target="_blank">4/9/2026</a>    
+               </td><td class="Hide">4/9/2026</td><td align="left">Exceptions - Business Court Meeting</td>
+		</tr><tr>
+			<td class="Hide">2958</td><td align="left" style="width:110px;">              
+               <a id="ctl00_ContentPlaceHolder1_GridView1_ctl23_HyperLinkPDF" Class="doclinks" href="http://www.cclerk.hctx.net/commctagenda/2026/03-31-2026/Exceptions/03-31-26%20exceptions.pdf" target="_blank">3/31/2026</a>    
+               </td><td class="Hide">3/31/2026</td><td align="left">Exceptions - Business Court Meeting</td>
+		</tr><tr>
+			<td class="Hide">2954</td><td align="left" style="width:110px;">              
+               <a id="ctl00_ContentPlaceHolder1_GridView1_ctl24_HyperLinkPDF" Class="doclinks" href="http://www.cclerk.hctx.net/commctagenda/2026/03-19-2026/Exceptions/03-19-26%20exceptions.pdf" target="_blank">3/19/2026</a>    
+               </td><td class="Hide">3/19/2026</td><td align="left">Exceptions</td>
+		</tr><tr>
+			<td class="Hide">2945</td><td align="left" style="width:110px;">              
+               <a id="ctl00_ContentPlaceHolder1_GridView1_ctl25_HyperLinkPDF" Class="doclinks" href="http://www.cclerk.hctx.net/commctagenda/2026/02-26-2026/Exceptions/02-26-26%20exceptions.pdf" target="_blank">2/26/2026</a>    
+               </td><td class="Hide">2/26/2026</td><td align="left">Exceptions</td>
+		</tr><tr>
+			<td class="Hide">2938</td><td align="left" style="width:110px;">              
+               <a id="ctl00_ContentPlaceHolder1_GridView1_ctl26_HyperLinkPDF" Class="doclinks" href="http://www.cclerk.hctx.net/commctagenda/2026/02-12-2026/Exceptions/02-12-26%20exceptions.pdf" target="_blank">2/12/2026</a>    
+               </td><td class="Hide">2/12/2026</td><td align="left">Exceptions</td>
+		</tr><tr>
+			<td class="Hide">2928</td><td align="left" style="width:110px;">              
+               <a id="ctl00_ContentPlaceHolder1_GridView1_ctl27_HyperLinkPDF" Class="doclinks" href="http://www.cclerk.hctx.net/commctagenda/2026/01-29-2026/Exceptions/01-29-26%20exceptions.pdf" target="_blank">1/29/2026</a>    
+               </td><td class="Hide">1/29/2026</td><td align="left">Exceptions</td>
+		</tr><tr>
+			<td class="Hide">2921</td><td align="left" style="width:110px;">              
+               <a id="ctl00_ContentPlaceHolder1_GridView1_ctl28_HyperLinkPDF" Class="doclinks" href="http://www.cclerk.hctx.net/commctagenda/2026/01-22-2026/Exceptions/01-22-26%20exceptions.pdf" target="_blank">1/22/2026</a>    
+               </td><td class="Hide">1/22/2026</td><td align="left">Exceptions - Business Court Meeting</td>
+		</tr><tr>
+			<td class="Hide">2918</td><td align="left" style="width:110px;">              
+               <a id="ctl00_ContentPlaceHolder1_GridView1_ctl29_HyperLinkPDF" Class="doclinks" href="http://www.cclerk.hctx.net/commctagenda/2026/01-08-2026/Exceptions/01-08-26%20exceptions.pdf" target="_blank">1/8/2026</a>    
+               </td><td class="Hide">1/8/2026</td><td align="left">Exceptions</td>
+		</tr>
+	</table>
+</div>
+    </div>
+    </div>
+    </div>
+  
+   
+    
+
+
+
+                <!--=== Footer v7 ===-->
+                <section id="Contact" class="contacts-section">
+                </section>
+            </div>
+        </div>
+
+
+        <!-- Unify-->
+    
+
+<script type="text/javascript">
+//<![CDATA[
+Sys.Application.add_init(function() {
+    $create(Sys.UI._UpdateProgress, {"associatedUpdatePanelId":null,"displayAfter":500,"dynamicLayout":true}, null, null, $get("ctl00_UpdateProgressMaster"));
+});
+//]]>
+</script>
+</form>
+</body>
+</html>
