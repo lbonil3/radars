@@ -1,0 +1,24 @@
+local awards: hc 1681 (kept, refused by the site) [other source: 24, 4 meetings read], hou 212, dal 259 (kept, refused by the site) [other source: 0, 0 meetings read], fw 505 (kept, refused by the site) [other source: 56, 10 meetings read], aus 129 (kept, refused by the site) [other source: 0, 2 meetings read], mck 101 (kept, refused by the site), rr 91 (kept, refused by the site), gal 66 (kept, refused by the site), ntmwd 84 (kept, refused by the site), mwrd 29 (kept, refused by the site), mmsd 112 (kept, refused by the site), clt 80 (kept, refused by the site), phx 216 (kept, refused by the site), cmh 177 (kept, refused by the site), kc 41 (kept, refused by the site), pit 35 (kept, refused by the site), bro 50 (kept, refused by the site), pin 51 (kept, refused by the site), orl 122 (kept, refused by the site), clark 202 (kept, refused by the site) 
+  Harris County: HTTP 403 https://webapi.legistar.com/v1/harriscountytx/matters?$filter=substringof(%27ngineering%27,MatterTit
+  City of Dallas: HTTP 403 https://webapi.legistar.com/v1/cityofdallas/matters?$filter=substringof(%27ngineering%27,MatterTitle
+  City of Fort Worth: HTTP 403 https://webapi.legistar.com/v1/fortworthgov/matters?$filter=substringof(%27ngineering%27,MatterTitle
+  City of Austin: HTTP 403 https://webapi.legistar.com/v1/austintexas/matters?$filter=substringof(%27ngineering%27,MatterTitle)
+  City of McKinney: HTTP 403 https://webapi.legistar.com/v1/mckinney/matters?$filter=substringof(%27ngineering%27,MatterTitle)%20
+  City of Round Rock: HTTP 403 https://webapi.legistar.com/v1/roundrock/matters?$filter=substringof(%27ngineering%27,MatterTitle)%2
+  Galveston County: HTTP 403 https://webapi.legistar.com/v1/galvestoncountytx/matters?$filter=substringof(%27ngineering%27,Matter
+  North Texas Municipal Water District: HTTP 403 https://webapi.legistar.com/v1/ntmwd/matters?$filter=substringof(%27ngineering%27,MatterTitle)%20and
+  MWRD of Greater Chicago: HTTP 403 https://webapi.legistar.com/v1/mwrd/matters?$filter=substringof(%27ngineering%27,MatterTitle)%20and%
+  Milwaukee Metropolitan Sewerage District: HTTP 403 https://webapi.legistar.com/v1/mmsd/matters?$filter=substringof(%27ngineering%27,MatterTitle)%20and%
+  City of Charlotte: HTTP 403 https://webapi.legistar.com/v1/charlottenc/matters?$filter=substringof(%27ngineering%27,MatterTitle)
+  City of Phoenix: HTTP 403 https://webapi.legistar.com/v1/phoenix/matters?$filter=substringof(%27ngineering%27,MatterTitle)%20a
+  City of Columbus: HTTP 403 https://webapi.legistar.com/v1/columbus/matters?$filter=substringof(%27ngineering%27,MatterTitle)%20
+  City of Kansas City: HTTP 403 https://webapi.legistar.com/v1/kansascity/matters?$filter=substringof(%27ngineering%27,MatterTitle)%
+  City of Pittsburgh: HTTP 403 https://webapi.legistar.com/v1/pittsburgh/matters?$filter=substringof(%27ngineering%27,MatterTitle)%
+  Broward County: HTTP 403 https://webapi.legistar.com/v1/broward/matters?$filter=substringof(%27ngineering%27,MatterTitle)%20a
+  Pinellas County: HTTP 403 https://webapi.legistar.com/v1/pinellas/matters?$filter=substringof(%27ngineering%27,MatterTitle)%20
+  Orange County, Florida: HTTP 403 https://webapi.legistar.com/v1/occompt/matters?$filter=substringof(%27ngineering%27,MatterTitle)%20a
+  Clark County, Nevada: HTTP 403 https://webapi.legistar.com/v1/clark/matters?$filter=substringof(%27ngineering%27,MatterTitle)%20and
+award record tests passed
+local award tests passed
+second-source tests passed
+intel tests passed
