@@ -52,6 +52,8 @@ function kindOf(t) {
 function harrisMatter(m) {
   var t = String(m.MatterTitle || '').replace(/\s+/g, ' ').trim();
   if (!t || !AE.test(t) || NOT_AE.test(t)) return null;
+  // a contract handed from one firm to another is not an award to the firm that leaves it
+  if (/\(assignor\)|\bassignment of (?:an? |the )?(?:contract|agreement|rights)/i.test(t)) return null;
   // an item read from the court's agenda document (other-records.js) carries no item type. The type sets a pipeline or utility owner's
   // reimbursement agreement apart from a consultant's contract; without it, the item's wording has to
   if (m.AgendaDocument ? /reimbursement agreement|damage prevention/i.test(t) : !/^(Contract - (Award|Amendment|Renewal)|Negotiation)$/.test(m.MatterTypeName || '')) return null;

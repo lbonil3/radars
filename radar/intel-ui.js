@@ -127,6 +127,8 @@
 
   function money(v) { return v >= 1e6 ? '$' + (v / 1e6).toFixed(v >= 1e7 ? 0 : 1) + 'M' : v >= 1e3 ? '$' + Math.round(v / 1e3) + 'K' : '$' + Math.round(v); }
   var KIND = { award: 'Awarded', selected: 'Selected to negotiate', amendment: 'Amendment', renewal: 'Renewal', task: 'Task order', short: 'Short list' };
+  // an item read from an agenda, its outcome not read: what was put before the board, not what was decided
+  var OPEN_KIND = { award: 'award', selected: 'selection', amendment: 'amendment', renewal: 'renewal', task: 'task order', short: 'short list' };
 
   /** A source the last refresh could not read (source.stale): say so next to its records, with the day of the last good read
       (source.readAt) and whether the site refused the reader (source.blocked) or just did not answer. Empty when it was read.
@@ -186,7 +188,7 @@
       '<details class="imore"><summary>Latest ' + plural(L.recent.length, 'record') + '</summary><ul class="docs">' + L.recent.map(function (a) {
         var who = a.firms.length ? '<b>' + esc(a.firms.map(short).join(', ')) + '</b>' : '';
         var others = a.also && a.also.length ? ' <span class="hint">' + (a.firms.length ? 'also competed: ' : 'short-listed: ') + esc(a.also.map(short).join(', ')) + '</span>' : '';
-        return '<li><a href="' + esc(a.url) + '" target="_blank" rel="noopener">' + esc(fmtDate(a.date)) + ' · ' + esc(a.open ? 'On the agenda (' + String(KIND[a.kind] || a.kind).toLowerCase() + ')' : KIND[a.kind] || a.kind) + '</a> ' + who + (a.amount ? ' <span class="hint">' + money(a.amount) + '</span>' : '') + (a.offers ? ' <span class="hint">' + plural(a.offers, 'firm') + ' submitted</span>' : '') + others + '<br><span class="hint">' + esc(String(a.title).slice(0, 180)) + '</span></li>';
+        return '<li><a href="' + esc(a.url) + '" target="_blank" rel="noopener">' + esc(fmtDate(a.date)) + ' · ' + esc(a.open ? 'On the agenda (' + (OPEN_KIND[a.kind] || a.kind) + ')' : KIND[a.kind] || a.kind) + '</a> ' + who + (a.amount ? ' <span class="hint">' + money(a.amount) + '</span>' : '') + (a.offers ? ' <span class="hint">' + plural(a.offers, 'firm') + ' submitted</span>' : '') + others + '<br><span class="hint">' + esc(String(a.title).slice(0, 180)) + '</span></li>';
       }).join('') + '</ul><p class="hint">Source: ' + esc(srcName) + ', ' + esc(readHow) + (L.court ? ' (approved items and consent-agenda items)' : '') + '. Firm names as written in each record.' +
         (anyOpen ? ' "On the agenda" marks an item read from the posted agenda of a meeting that was held; its outcome is not published yet, or not where BonRadar can read it.' : '') + '</p></details>';
   }

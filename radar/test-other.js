@@ -90,11 +90,12 @@ const AUS = { c: 'aus', client: 'City of Austin', alt: 'austin' };
     'Travel & Training\n\n' +
     '      8.   Request for approval of various Out of Texas travel and training requests.       26-7950\n           1. Sheriff - 2 attendees - Engineering conference - Denver, CO\n           2. Constable, Precinct 4 - 1 attendee - Design summit - Reno, NV\n\n' +
     'Purchasing\n\n' +
-    '      9.   Request for approval of a renewal option with Michael Baker International,       26-8145\n           Inc, at a cost of $5,000,000 for design services for various road and bridge\n           improvement projects for Harris County (240295).\n';
+    '      9.   Request for approval of a renewal option with Michael Baker International,       26-8145\n           Inc, at a cost of $5,000,000 for design services for various road and bridge\n           improvement projects for Harris County (240295).\n\n' +
+    '      10. Request for approval of the order permitting the assignment of a contract with      26-8236\n           Alliance Transportation Group, LLC (assignor) to DCCM Infrastructure Inc.\n           (assignee) for professional architectural and/or engineering services to\n           provide traffic engineering services (230447).\n';
   const hcDoc = OR.harrisItems(hcAgenda('December 3, 2026', hcBody));
   assert.strictEqual(hcDoc.date, '2026-12-03');
   assert.deepStrictEqual(hcDoc.items.map((i) => [i.n, i.file, i.dept]), [[1, '26-7881', 'Management and Budget'], [2, '26-7779', 'County Engineer'], [3, '26-7780', 'County Engineer'], [4, '26-7784', 'County Engineer'], [5, '26-7901', 'Flood Control District'],
-    [6, '26-7902', 'Flood Control District'], [7, '26-8152', 'Flood Control District'], [8, '26-7950', 'Travel & Training'], [9, '26-8145', 'Purchasing']], 'each item with its file number and the department it stands under; a list inside an item is not an item');
+    [6, '26-7902', 'Flood Control District'], [7, '26-8152', 'Flood Control District'], [8, '26-7950', 'Travel & Training'], [9, '26-8145', 'Purchasing'], [10, '26-8236', 'Purchasing']], 'each item with its file number and the department it stands under; a list inside an item is not an item');
   assert.strictEqual(hcDoc.items[2].text, 'Request for approval of an amendment to an agreement with HR Green, Inc., in the amount of $6,829.94 for Professional Engineering Services in connection with a drainage study, UPIN 21104MF1VV01, Precinct 4.', 'an item that runs over a page break is read whole, without the page\'s heading');
   const hcResults = 'Results of the Commissioners Court Meeting of 12-03-26\n All agenda items approved as presented with the following exceptions:\n      Harris County Commissioners Court\n   Exceptions to December 3, 2026 Agenda\n' +
     'Page    Item           Department                  Exception\n2       3              County Engineer             Change to “Request for approval of an amendment to an\n                                                   agreement with HR Green, Inc., in the amount of $6,000.”\n' +
@@ -113,7 +114,7 @@ const AUS = { c: 'aus', client: 'City of Austin', alt: 'austin' };
   const hcRead = await OR.read(LB.HC, '2026-11-26', '2026-12-23', hio);
   assert.deepStrictEqual(hcAsked, ['https://harriscountytx.new.swagit.com/views/54', 'https://harriscountytx.new.swagit.com/videos/411405/agenda', 'https://www.cclerk.hctx.net/commctagenda/2026/12-03-2026/Exceptions/12-03-26%20exceptions.pdf',
     'https://harriscountytx.new.swagit.com/videos/413000/agenda', 'https://www.cclerk.hctx.net/commctagenda/2026/12-17-2026/Exceptions/12-17-26%20exceptions.pdf'], 'the archive once, then each meeting\'s agenda and results; a meeting before the first day is not asked');
-  assert.deepStrictEqual(hcRead.meetings.map((m) => [m.date, m.items, m.outcome]), [['2026-12-03', 9, true], ['2026-12-17', 9, false]]);
+  assert.deepStrictEqual(hcRead.meetings.map((m) => [m.date, m.items, m.outcome]), [['2026-12-03', 10, true], ['2026-12-17', 10, false]]);
   assert.deepStrictEqual(hcRead.awards.map((r) => [r.date, r.c, r.dept, r.firms, r.kind, r.amount, r.open, r.url.split('/').slice(-2).join('/')]), [
     ['2026-12-03', 'hc', 'County Engineer', ['Zarinkelk Engineering Services, Inc'], 'award', 146492, undefined, '411405/agenda'],
     ['2026-12-03', 'hc', 'County Engineer', ['HR Green, Inc'], 'amendment', 6829.94, undefined, '411405/agenda'],
@@ -124,7 +125,7 @@ const AUS = { c: 'aus', client: 'City of Austin', alt: 'austin' };
     ['2026-12-17', 'hc', 'Flood Control', ['Geoscience Engineering & Testing, Inc'], 'award', 500000, true, '413000/agenda'],
     ['2026-12-17', 'hc', 'Flood Control', ['DCCM Infrastructure, Inc'], 'award', 500000, true, '413000/agenda'],
     ['2026-12-17', 'hc', 'Purchasing', ['Michael Baker International, Inc'], 'renewal', 5000000, true, '413000/agenda']],
-  'results posted: every engineering agreement is approved except the one the Clerk lists as "No Action" (a changed wording still stands); results not posted yet: the items as put on the agenda. A builder\'s change order and a pipeline owner\'s reimbursement agreement are not consultant awards');
+  'results posted: every engineering agreement is approved except the one the Clerk lists as "No Action" (a changed wording still stands); results not posted yet: the items as put on the agenda. A builder\'s change order, a pipeline owner\'s reimbursement agreement and a contract handed to another firm are not consultant awards');
   await assert.rejects(OR.read(LB.HC, '2026-11-26', '2026-12-23', Object.assign({}, hio, { pdf: async (u) => { if (/exceptions/.test(u)) throw new Error('HTTP 503 ' + u); return hio.pdf(u); } })), /HTTP 503/, 'the Clerk\'s site down is a failed read (the earlier records are kept), not "no results yet"');
 
   // ---- City of Fort Worth: a year's page of agenda links, and an agenda document
@@ -198,13 +199,16 @@ const AUS = { c: 'aus', client: 'City of Austin', alt: 'austin' };
 
   // ---- the Intel room says where the newer records come from
   const it = { title: 'Drainage design', agency: 'City of Austin', type: 'drain', links: [], rec: { src: 'austin-active', origin: 'texas', raw: {} } };
-  const room = (src) => UI.html(I.build({ firms: [], recs: [] }, { firms: packed.firms, awards: packed.awards, sources: { aus: Object.assign({ name: 'City of Austin City Council', client: 'City of Austin', court: 'City Council', srcs: ['austin-active'], site: 'austintexas.legistar.com', page: 'https://austintexas.legistar.com/Legislation.aspx' }, src) } }).forItem(it, {}), { agency: it.agency });
+  const room = (src, awards) => UI.html(I.build({ firms: [], recs: [] }, { firms: packed.firms, awards: awards || packed.awards, sources: { aus: Object.assign({ name: 'City of Austin City Council', client: 'City of Austin', court: 'City Council', srcs: ['austin-active'], site: 'austintexas.legistar.com', page: 'https://austintexas.legistar.com/Legislation.aspx' }, src) } }).forItem(it, {}), { agency: it.agency });
   const o = { route: 'austin', name: OR.ROUTES.austin.name, page: OR.ROUTES.austin.page, outcome: true, stale: false, readAt: '2026-12-23T08:00:00Z', through: '2026-12-21', awards: 2, from: '2026-12-03', to: '2026-12-21' };
   const closed = room({ stale: true, blocked: true, readAt: '2026-12-06T07:29:30.341Z', other: o });
   assert.ok(/<p class="note ifrozen iother"><b>Newer records come from a second source\.<\/b> The site that usually holds these records has refused automated reading since Dec 6, 2026\. The 2 records since Dec 3, 2026 are read from <a href="https:\/\/www\.austintexas\.gov\/department\/city-council\/council-meetings"[^>]*>the council&#39;s meeting pages on austintexas\.gov<\/a>\.<\/p>/.test(closed), 'closed, second source read: says which source and since when');
   assert.ok(!/Not updated since/.test(closed), 'and no longer says the records are not updated');
   assert.ok(/Source: City of Austin City Council, last read Dec 6, 2026, and the council&#39;s meeting pages on austintexas\.gov, read weekly/.test(closed), 'the source line names both');
   assert.ok(/On the agenda \(amendment\)<\/a> <b>K Friese \+ Associates<\/b>/.test(closed) && /"On the agenda" marks an item read from the posted agenda/.test(closed), 'a record read before its outcome was posted says so');
+  // an item not decided yet is named for what was put before the council ("award"), not as if it had been decided ("awarded")
+  const openAward = room({ stale: true, blocked: true, readAt: '2026-12-06T07:29:30.341Z', other: o }, packed.awards.map((a) => (a.p ? Object.assign({}, a, { k: 'award' }) : a)));
+  assert.ok(/On the agenda \(award\)<\/a> <b>K Friese \+ Associates<\/b>/.test(openAward) && !/On the agenda \(awarded\)/.test(openAward));
   assert.ok(/href="https:\/\/austintexas\.legistar\.com\/LegislationDetail\.aspx\?ID=29436&amp;GUID=G"/.test(closed) && /href="u"/.test(closed), 'each record still links to its own page');
   const none = room({ stale: true, blocked: true, readAt: '2026-12-06T07:29:30.341Z', other: Object.assign({}, o, { awards: 0, from: null, to: null, lag: 'The city adds a meeting there a few weeks after it is held.' }) });
   assert.ok(/<b>A second source was checked: nothing newer there yet\.<\/b> The site that usually holds these records has refused automated reading since Dec 6, 2026\. BonRadar also reads <a [^>]*>[^<]+<\/a>, last on Dec 23, 2026\. The city adds a meeting there a few weeks after it is held\.<\/p>/.test(none), 'second source read and empty: says it was checked');
