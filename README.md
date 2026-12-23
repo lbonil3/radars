@@ -138,6 +138,12 @@ To see what needs work, run `node scripts/contacts-todo.js`: it lists the client
 older than 30 days, and notes about jobs that have left the lists. Then edit the file by hand and run `node radar/test-contacts.js`.
 The weekly refresh does not touch this file.
 
+Since 2026-12-23 the file is checked once a month (on the 22nd, by Claude, as a scheduled task of the project): every client's
+pages are read again, people who moved are corrected, new appointments and news are added, and clients new on the lists are
+looked up. The result comes as a small pull request. The file covers clients in and outside Texas, and a federal office only
+where its leaders are published (an Army Corps district, a federal highway division); for other federal jobs the contracting
+officer on the notice is the contact.
+
 ## Tests
 
     node test.js            # radar, shared, national and texas data tests, home page numbers, digest/alerts, path / PWA / workflow checks

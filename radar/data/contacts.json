@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "about": "People to know at each client, and what changed there lately. Researched from public pages; every person and news line carries the link it was read from, and every client the day it was last checked. How it is kept: README, Client key contacts.",
   "clients": [
     {
@@ -1286,6 +1286,901 @@
           "url": "https://ehs.utexas.edu/about-us/contacts"
         }
       ]
+    },
+    {
+      "id": "la-dotd",
+      "name": "Louisiana DOTD",
+      "match": {
+        "srcs": [
+          "la-dotd"
+        ],
+        "agency": "louisiana dotd|louisiana department of transportation"
+      },
+      "checked": "2026-12-23",
+      "people": [
+        {
+          "name": "Glenn Ledet, Jr.",
+          "title": "Secretary",
+          "since": "2025-06",
+          "note": "Came from the Coastal Protection and Restoration Authority, where he was executive director.",
+          "url": "https://dotd.la.gov/about/office-of-the-secretary/biography",
+          "src": "Louisiana DOTD"
+        },
+        {
+          "name": "Eric Dauphine",
+          "title": "Assistant Secretary of Project Delivery",
+          "since": "2025-09",
+          "note": "Was deputy secretary before. Keeps a role in the Office of Transformation.",
+          "url": "https://gov.louisiana.gov/news/4925",
+          "src": "Office of the Governor"
+        },
+        {
+          "name": "Julia Fisher-Cormier",
+          "title": "Deputy Secretary, Office of Transformation",
+          "since": "2025-09",
+          "url": "https://gov.louisiana.gov/news/4925",
+          "src": "Office of the Governor"
+        }
+      ],
+      "news": [
+        {
+          "date": "2025-08-25",
+          "kind": "appointment",
+          "text": "The governor named Julia Fisher-Cormier deputy secretary, leading the Office of Transformation, and moved Eric Dauphine to assistant secretary of project delivery, both effective September 2, 2025.",
+          "url": "https://gov.louisiana.gov/news/4925",
+          "src": "Office of the Governor"
+        }
+      ],
+      "pages": [
+        {
+          "label": "Secretary",
+          "url": "https://dotd.la.gov/about/office-of-the-secretary/biography"
+        }
+      ]
+    },
+    {
+      "id": "caltrans",
+      "name": "Caltrans",
+      "match": {
+        "srcs": [
+          "caltrans-lar"
+        ],
+        "agency": "caltrans|california department of transportation"
+      },
+      "checked": "2026-12-23",
+      "people": [
+        {
+          "name": "Dina El-Tawansy",
+          "title": "Director",
+          "url": "https://dot.ca.gov/about-caltrans/departmental-organizational-chart",
+          "src": "Caltrans organization chart, September 2026"
+        },
+        {
+          "name": "Donna Berry",
+          "title": "Deputy Director of Project Delivery / Chief Engineer",
+          "url": "https://dot.ca.gov/about-caltrans/departmental-organizational-chart",
+          "src": "Caltrans organization chart, September 2026"
+        },
+        {
+          "name": "Rich Foley",
+          "title": "Division Chief of Engineering Services",
+          "when": "\\bdistrict 59\\b",
+          "note": "Caltrans files the contracts of this headquarters division under district number 59.",
+          "url": "https://dot.ca.gov/about-caltrans/departmental-organizational-chart",
+          "src": "Caltrans organization chart, September 2026"
+        },
+        {
+          "name": "Matthew Brady",
+          "title": "District 1 Director",
+          "when": "\\bdistrict 1\\b",
+          "url": "https://dot.ca.gov/about-caltrans/departmental-organizational-chart",
+          "src": "Caltrans organization chart, September 2026"
+        },
+        {
+          "name": "Dave Moore",
+          "title": "District 2 Director",
+          "when": "\\bdistrict 2\\b",
+          "url": "https://dot.ca.gov/about-caltrans/departmental-organizational-chart",
+          "src": "Caltrans organization chart, September 2026"
+        },
+        {
+          "name": "Sergio Aceves",
+          "title": "District 3 Director",
+          "when": "\\bdistrict 3\\b",
+          "url": "https://dot.ca.gov/about-caltrans/departmental-organizational-chart",
+          "src": "Caltrans organization chart, September 2026"
+        },
+        {
+          "name": "Doanh Nguyen",
+          "title": "District 4 Director (acting)",
+          "when": "\\bdistrict 4\\b",
+          "url": "https://dot.ca.gov/about-caltrans/departmental-organizational-chart",
+          "src": "Caltrans organization chart, September 2026"
+        },
+        {
+          "name": "Scott Eades",
+          "title": "District 5 Director",
+          "when": "\\bdistrict 5\\b",
+          "url": "https://dot.ca.gov/about-caltrans/departmental-organizational-chart",
+          "src": "Caltrans organization chart, September 2026"
+        },
+        {
+          "name": "Michael Navarro",
+          "title": "District 6 Director",
+          "when": "\\bdistrict 6\\b",
+          "url": "https://dot.ca.gov/about-caltrans/departmental-organizational-chart",
+          "src": "Caltrans organization chart, September 2026"
+        },
+        {
+          "name": "Gloria Roberts",
+          "title": "District 7 Director",
+          "when": "\\bdistrict 7\\b",
+          "url": "https://dot.ca.gov/about-caltrans/departmental-organizational-chart",
+          "src": "Caltrans organization chart, September 2026"
+        },
+        {
+          "name": "Catalino A. Pining III",
+          "title": "District 8 Director",
+          "when": "\\bdistrict 8\\b",
+          "url": "https://dot.ca.gov/about-caltrans/departmental-organizational-chart",
+          "src": "Caltrans organization chart, September 2026"
+        },
+        {
+          "name": "Ryan Dermody",
+          "title": "District 9 Director",
+          "when": "\\bdistrict 9\\b",
+          "url": "https://dot.ca.gov/about-caltrans/departmental-organizational-chart",
+          "src": "Caltrans organization chart, September 2026"
+        },
+        {
+          "name": "Grace Magsayo",
+          "title": "District 10 Director",
+          "when": "\\bdistrict 10\\b",
+          "url": "https://dot.ca.gov/about-caltrans/departmental-organizational-chart",
+          "src": "Caltrans organization chart, September 2026"
+        },
+        {
+          "name": "Ann Fox",
+          "title": "District 11 Director",
+          "when": "\\bdistrict 11\\b",
+          "url": "https://dot.ca.gov/about-caltrans/departmental-organizational-chart",
+          "src": "Caltrans organization chart, September 2026"
+        },
+        {
+          "name": "Lan Zhou",
+          "title": "District 12 Director",
+          "when": "\\bdistrict 12\\b",
+          "url": "https://dot.ca.gov/about-caltrans/departmental-organizational-chart",
+          "src": "Caltrans organization chart, September 2026"
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-09",
+          "kind": "org",
+          "text": "The September 2026 organization chart shows the chief of the Division of Procurement and Contracts as vacant and the District 4 director as acting.",
+          "url": "https://dot.ca.gov/about-caltrans/departmental-organizational-chart",
+          "src": "Caltrans organization chart, September 2026"
+        }
+      ],
+      "pages": [
+        {
+          "label": "Organization chart",
+          "url": "https://dot.ca.gov/about-caltrans/departmental-organizational-chart"
+        }
+      ]
+    },
+    {
+      "id": "cdot",
+      "name": "Colorado DOT",
+      "match": {
+        "srcs": [
+          "cdot-sched"
+        ],
+        "agency": "colorado dot|colorado department of transportation"
+      },
+      "checked": "2026-12-23",
+      "people": [
+        {
+          "name": "Shoshana Lew",
+          "title": "Executive Director",
+          "url": "https://www.codot.gov/about/assets/organizational-chart/@@download/file/CDOT%20Organizational%20Chart%20September%202026.pdf",
+          "src": "CDOT organization chart, September 2026"
+        },
+        {
+          "name": "Keith Stefanik",
+          "title": "Deputy Executive Director / Chief Engineer",
+          "url": "https://www.codot.gov/about/assets/organizational-chart/@@download/file/CDOT%20Organizational%20Chart%20September%202026.pdf",
+          "src": "CDOT organization chart, September 2026"
+        },
+        {
+          "name": "Bob Hays",
+          "title": "Deputy Chief Engineer",
+          "url": "https://www.codot.gov/about/assets/organizational-chart/@@download/file/CDOT%20Organizational%20Chart%20September%202026.pdf",
+          "src": "CDOT organization chart, September 2026"
+        },
+        {
+          "name": "Marci Gray",
+          "title": "Engineering Contracts Services",
+          "note": "Listed on the organization chart as the head of this unit. No title is printed.",
+          "url": "https://www.codot.gov/about/assets/organizational-chart/@@download/file/CDOT%20Organizational%20Chart%20September%202026.pdf",
+          "src": "CDOT organization chart, September 2026"
+        },
+        {
+          "name": "Jessica Myklebust",
+          "title": "Regional Transportation Director, Region 1",
+          "when": "\\bR1\\b|\\bregion 1\\b",
+          "url": "https://www.codot.gov/about/assets/organizational-chart/@@download/file/CDOT%20Organizational%20Chart%20September%202026.pdf",
+          "src": "CDOT organization chart, September 2026"
+        },
+        {
+          "name": "Shane Ferguson",
+          "title": "Regional Transportation Director, Region 2",
+          "when": "\\bR2\\b|\\bregion 2\\b",
+          "url": "https://www.codot.gov/about/assets/organizational-chart/@@download/file/CDOT%20Organizational%20Chart%20September%202026.pdf",
+          "src": "CDOT organization chart, September 2026"
+        },
+        {
+          "name": "Zane Znamenacek",
+          "title": "Regional Transportation Director, Region 3",
+          "when": "\\bR3\\b|\\bregion 3\\b",
+          "url": "https://www.codot.gov/about/assets/organizational-chart/@@download/file/CDOT%20Organizational%20Chart%20September%202026.pdf",
+          "src": "CDOT organization chart, September 2026"
+        },
+        {
+          "name": "Heather Paddock",
+          "title": "Regional Transportation Director, Region 4",
+          "when": "\\bR4\\b|\\bregion 4\\b",
+          "url": "https://www.codot.gov/about/assets/organizational-chart/@@download/file/CDOT%20Organizational%20Chart%20September%202026.pdf",
+          "src": "CDOT organization chart, September 2026"
+        },
+        {
+          "name": "Julie Constan",
+          "title": "Regional Transportation Director, Region 5",
+          "when": "\\bR5\\b|\\bregion 5\\b",
+          "url": "https://www.codot.gov/about/assets/organizational-chart/@@download/file/CDOT%20Organizational%20Chart%20September%202026.pdf",
+          "src": "CDOT organization chart, September 2026"
+        }
+      ],
+      "news": [],
+      "pages": [
+        {
+          "label": "Organization chart",
+          "url": "https://www.codot.gov/about/organizational-chart"
+        }
+      ]
+    },
+    {
+      "id": "wsdot",
+      "name": "Washington State DOT",
+      "match": {
+        "srcs": [
+          "wsdot-proj"
+        ],
+        "agency": "washington state dot|\\bwsdot\\b"
+      },
+      "checked": "2026-12-23",
+      "people": [
+        {
+          "name": "Julie Meredith",
+          "title": "Secretary of Transportation",
+          "url": "https://wsdot.wa.gov/sites/default/files/2026-09/wsdot-organization-chart-sept-1-2026.pdf",
+          "src": "WSDOT organization chart, September 1, 2026"
+        },
+        {
+          "name": "Steve Nevey",
+          "title": "Deputy Secretary, Washington State Ferries",
+          "when": "wsf|ferr|fauntleroy|dry dock",
+          "url": "https://www.bainbridgereview.com/2026/01/27/wsf-meeting-covers-budget-new-vessels-terminal-upgrades/",
+          "src": "Bainbridge Island Review"
+        },
+        {
+          "name": "John Vezina",
+          "title": "Assistant Secretary, Washington State Ferries",
+          "when": "wsf|ferr|fauntleroy|dry dock",
+          "url": "https://www.bainbridgereview.com/2026/01/27/wsf-meeting-covers-budget-new-vessels-terminal-upgrades/",
+          "src": "Bainbridge Island Review"
+        },
+        {
+          "name": "N. McIntosh",
+          "title": "Director, Terminal Engineering, Washington State Ferries",
+          "when": "wsf|ferr|fauntleroy|dry dock",
+          "note": "The organization chart prints initials only.",
+          "url": "https://wsdot.wa.gov/sites/default/files/2026-09/wsdot-organization-chart-sept-1-2026.pdf",
+          "src": "WSDOT organization chart, September 1, 2026"
+        }
+      ],
+      "news": [],
+      "pages": [
+        {
+          "label": "Organization chart",
+          "url": "https://wsdot.wa.gov/sites/default/files/2026-09/wsdot-organization-chart-sept-1-2026.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ddot",
+      "name": "District Department of Transportation (DC)",
+      "match": {
+        "agency": "district department of transportation|\\bddot\\b"
+      },
+      "checked": "2026-12-23",
+      "people": [
+        {
+          "name": "Sharon Kershbaum",
+          "title": "Director",
+          "url": "https://ddot.dc.gov/sites/default/files/dc/sites/ddot/publication/attachments/DDOT%27s%20Organizational%20Chart%20as%20of%20April%202026.pdf",
+          "src": "DDOT organization chart, April 2026"
+        },
+        {
+          "name": "Richard Kenney",
+          "title": "Infrastructure Project Management Administration",
+          "when": "\\bIPMA\\b",
+          "note": "Listed on the organization chart as the head of this administration, which the job titles shorten to IPMA. No title is printed.",
+          "url": "https://ddot.dc.gov/sites/default/files/dc/sites/ddot/publication/attachments/DDOT%27s%20Organizational%20Chart%20as%20of%20April%202026.pdf",
+          "src": "DDOT organization chart, April 2026"
+        },
+        {
+          "name": "Sandra Marks",
+          "title": "Transportation Planning Administration",
+          "when": "\\bTPA\\b",
+          "note": "Listed on the organization chart as the head of this administration, which the job titles shorten to TPA. No title is printed.",
+          "url": "https://ddot.dc.gov/sites/default/files/dc/sites/ddot/publication/attachments/DDOT%27s%20Organizational%20Chart%20as%20of%20April%202026.pdf",
+          "src": "DDOT organization chart, April 2026"
+        }
+      ],
+      "news": [],
+      "pages": [
+        {
+          "label": "Organization chart",
+          "url": "https://ddot.dc.gov/sites/default/files/dc/sites/ddot/publication/attachments/DDOT%27s%20Organizational%20Chart%20as%20of%20April%202026.pdf"
+        }
+      ]
+    },
+    {
+      "id": "doee",
+      "name": "Department of Energy and Environment (DC)",
+      "match": {
+        "agency": "department of energy and environment|\\bdoee\\b"
+      },
+      "checked": "2026-12-23",
+      "people": [
+        {
+          "name": "Richard Jackson",
+          "title": "Director",
+          "note": "Testified as director before the DC Council on February 26, 2026. The head of the Watershed Protection Division was not found on a current page.",
+          "url": "https://doee.dc.gov/sites/default/files/dc/sites/doee/release_content/attachments/DOEE%20POH%20Testimony%202026%20Final.pdf",
+          "src": "DOEE testimony to the DC Council"
+        }
+      ],
+      "news": [],
+      "pages": []
+    },
+    {
+      "id": "deldot",
+      "name": "Delaware DOT",
+      "match": {
+        "srcs": [
+          "bonfire-deldot"
+        ],
+        "agency": "delaware dot|delaware department of transportation|\\bdeldot\\b"
+      },
+      "checked": "2026-12-23",
+      "people": [
+        {
+          "name": "Shante Hastings",
+          "title": "Secretary of Transportation",
+          "url": "https://deldot.gov/About/deldot/pdfs/org_chart/OrgChart.pdf",
+          "src": "DelDOT leadership team chart, 2026"
+        },
+        {
+          "name": "Lanie Clymer",
+          "title": "Deputy Secretary",
+          "url": "https://deldot.gov/About/deldot/pdfs/org_chart/OrgChart.pdf",
+          "src": "DelDOT leadership team chart, 2026"
+        },
+        {
+          "name": "Mark Luszcz",
+          "title": "Chief Engineer, Transportation Solutions",
+          "url": "https://deldot.gov/About/deldot/pdfs/org_chart/OrgChart.pdf",
+          "src": "DelDOT leadership team chart, 2026"
+        }
+      ],
+      "news": [],
+      "pages": [
+        {
+          "label": "Leadership team chart",
+          "url": "https://deldot.gov/About/deldot/pdfs/org_chart/OrgChart.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wssc",
+      "name": "WSSC Water",
+      "match": {
+        "srcs": [
+          "wssc"
+        ],
+        "agency": "\\bwssc\\b"
+      },
+      "checked": "2026-12-23",
+      "people": [
+        {
+          "name": "Kishia L. Powell, P.E.",
+          "title": "General Manager & CEO",
+          "url": "https://www.wsscwater.com/about-us/our-leadership.html",
+          "src": "WSSC Water leadership page"
+        },
+        {
+          "name": "Alan Wong",
+          "title": "Chief Engineer",
+          "url": "https://www.wsscwater.com/about-us/our-leadership.html",
+          "src": "WSSC Water leadership page"
+        },
+        {
+          "name": "Caprecia Poole-Williams",
+          "title": "Chief Procurement Officer",
+          "url": "https://www.wsscwater.com/about-us/our-leadership.html",
+          "src": "WSSC Water leadership page"
+        }
+      ],
+      "news": [],
+      "pages": [
+        {
+          "label": "Leadership",
+          "url": "https://www.wsscwater.com/about-us/our-leadership.html"
+        }
+      ]
+    },
+    {
+      "id": "mmsd",
+      "name": "Milwaukee Metropolitan Sewerage District",
+      "match": {
+        "srcs": [
+          "bonfire-mmsd"
+        ],
+        "agency": "milwaukee metropolitan sewerage"
+      },
+      "checked": "2026-12-23",
+      "people": [
+        {
+          "name": "Kevin Shafer",
+          "title": "Executive Director",
+          "url": "https://urbanmilwaukee.com/pressrelease/statements-from-mmsd-executive-director-and-commission-chair/",
+          "src": "Urban Milwaukee"
+        },
+        {
+          "name": "Cary Solberg",
+          "title": "Engineering Section Manager",
+          "email": "csolberg@mmsd.com",
+          "note": "Named as the contact in the district's annual meeting for consultants.",
+          "url": "https://www.mmsd.com/application/files/5017/7075/6476/2026_Annual_Consultant_Meeting_Final.pdf",
+          "src": "MMSD annual consultant meeting, February 2026"
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-09-28",
+          "kind": "program",
+          "text": "The commission chose Jacobs Solutions to run the district's wastewater plants for 10 years from February 29, 2028, replacing Veolia, the operator since 2008. The district will not sign until a legal challenge from Veolia is settled.",
+          "url": "https://urbanmilwaukee.com/pressrelease/mmsd-selects-jacobs-solutions-to-operate-milwaukees-wastewater-facilities/",
+          "src": "MMSD release at Urban Milwaukee"
+        },
+        {
+          "date": "2026-02-04",
+          "kind": "program",
+          "text": "At its annual meeting for consultants the district said it expects about 25 requests for proposals in 2026, the five largest worth about $5 to 7 million together. Questions on a job go through its assigned project manager, and procurement@mmsd.com books one-on-one meetings.",
+          "url": "https://www.mmsd.com/application/files/5017/7075/6476/2026_Annual_Consultant_Meeting_Final.pdf",
+          "src": "MMSD annual consultant meeting"
+        }
+      ],
+      "pages": [
+        {
+          "label": "Annual consultant meeting slides",
+          "url": "https://www.mmsd.com/application/files/5017/7075/6476/2026_Annual_Consultant_Meeting_Final.pdf"
+        }
+      ]
+    },
+    {
+      "id": "oc-ca",
+      "name": "Orange County, California",
+      "match": {
+        "srcs": [
+          "opengov-ocgov"
+        ],
+        "agency": "orange county, california"
+      },
+      "checked": "2026-12-23",
+      "people": [
+        {
+          "name": "Kevin Onuma",
+          "title": "OC Public Works department head",
+          "note": "Listed for OC Public Works on the county organization chart effective August 17, 2026. No title is printed.",
+          "url": "https://ceo.oc.gov/sites/ceo/files/2026-08/County-of-Orange-org-chart-08.17.26.pdf",
+          "src": "County of Orange organization chart"
+        }
+      ],
+      "news": [],
+      "pages": [
+        {
+          "label": "County organization chart",
+          "url": "https://ceo.oc.gov/sites/ceo/files/2026-08/County-of-Orange-org-chart-08.17.26.pdf"
+        }
+      ]
+    },
+    {
+      "id": "seattle",
+      "name": "City of Seattle",
+      "match": {
+        "srcs": [
+          "opengov-seattle"
+        ],
+        "agency": "city of seattle"
+      },
+      "checked": "2026-12-23",
+      "people": [
+        {
+          "name": "Rob Santoff",
+          "title": "Interim General Manager & CEO, Seattle City Light",
+          "when": "city light",
+          "since": "2026-04",
+          "url": "https://powerlines.seattle.gov/2026/04/09/city-light-leadership-updates/",
+          "src": "Seattle City Light"
+        },
+        {
+          "name": "Dennis McLerran",
+          "title": "Deputy General Manager, Seattle City Light",
+          "when": "city light",
+          "note": "Background in environmental and intergovernmental work. Was acting general manager from March 2026.",
+          "url": "https://powerlines.seattle.gov/2026/04/09/city-light-leadership-updates/",
+          "src": "Seattle City Light"
+        },
+        {
+          "name": "Andrew Lee",
+          "title": "General Manager & CEO, Seattle Public Utilities",
+          "when": "public utilities",
+          "url": "https://content.govdelivery.com/accounts/WASEATTLE/bulletins/404c9b5",
+          "src": "Office of the Mayor"
+        },
+        {
+          "name": "Angela Brady",
+          "title": "Acting Director, Seattle Department of Transportation",
+          "when": "sdot|department of transportation",
+          "since": "2026-01",
+          "url": "https://content.govdelivery.com/accounts/WASEATTLE/bulletins/43527b8",
+          "src": "Office of the Mayor"
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-12-04",
+          "kind": "appointment",
+          "text": "The mayor named Nigel A. Fields acting superintendent of Seattle Parks and Recreation, starting January 27, 2027, and kept Angela Brady as acting director of the transportation department.",
+          "url": "https://content.govdelivery.com/accounts/WASEATTLE/bulletins/43527b8",
+          "src": "Office of the Mayor"
+        },
+        {
+          "date": "2026-04-09",
+          "kind": "appointment",
+          "when": "city light",
+          "text": "Rob Santoff became interim general manager and CEO of Seattle City Light. The mayor's office plans a national search and aims to send a nominee to the City Council in spring 2027.",
+          "url": "https://powerlines.seattle.gov/2026/04/09/city-light-leadership-updates/",
+          "src": "Seattle City Light"
+        }
+      ],
+      "pages": []
+    },
+    {
+      "id": "charlotte",
+      "name": "City of Charlotte",
+      "match": {
+        "srcs": [
+          "bonfire-charlottenc"
+        ],
+        "agency": "city of charlotte"
+      },
+      "checked": "2026-12-23",
+      "people": [
+        {
+          "name": "Angela Charles",
+          "title": "Director, Charlotte Water",
+          "url": "https://www.charlottenc.gov/files/sharedassets/cltwater/v/1/documents/about-us/2025-annual-report-text-only-document.pdf",
+          "src": "Charlotte Water annual report (leadership chart of November 2025)"
+        },
+        {
+          "name": "David Czerr",
+          "title": "Deputy Director, Engineering and Planning, Charlotte Water",
+          "url": "https://www.charlottenc.gov/files/sharedassets/cltwater/v/1/documents/about-us/2025-annual-report-text-only-document.pdf",
+          "src": "Charlotte Water annual report (leadership chart of November 2025)"
+        },
+        {
+          "name": "Mike Davis",
+          "title": "Deputy Director, Storm Water Services",
+          "types": [
+            "drain",
+            "water",
+            "env"
+          ],
+          "url": "https://www.charlottenc.gov/files/sharedassets/cltwater/v/1/documents/about-us/2025-annual-report-text-only-document.pdf",
+          "src": "Charlotte Water annual report (leadership chart of November 2025)"
+        },
+        {
+          "name": "Kate Labadorf",
+          "title": "Chief Engineer, Storm Water Services",
+          "types": [
+            "drain",
+            "water",
+            "env"
+          ],
+          "url": "https://www.charlottenc.gov/files/sharedassets/cltwater/v/1/documents/about-us/2025-annual-report-text-only-document.pdf",
+          "src": "Charlotte Water annual report (leadership chart of November 2025)"
+        },
+        {
+          "name": "Kruti Desai, P.E.",
+          "title": "Deputy Manager, Charlotte Storm Water Services",
+          "types": [
+            "drain",
+            "water",
+            "env"
+          ],
+          "phone": "704-353-1795",
+          "email": "kruti.desai@charlottenc.gov",
+          "url": "https://charlottenc.gov/Services/Stormwater/About-Us",
+          "src": "Charlotte Storm Water Services"
+        }
+      ],
+      "news": [],
+      "pages": [
+        {
+          "label": "Storm Water Services contacts",
+          "url": "https://charlottenc.gov/Services/Stormwater/About-Us"
+        }
+      ]
+    },
+    {
+      "id": "phoenix",
+      "name": "City of Phoenix",
+      "match": {
+        "srcs": [
+          "opengov-phoenix"
+        ],
+        "agency": "city of phoenix"
+      },
+      "checked": "2026-12-23",
+      "people": [
+        {
+          "name": "Brandy Kelso, P.E.",
+          "title": "Water Services Director",
+          "since": "2025-08",
+          "when": "\\bwater\\b|wastewater|metering",
+          "note": "Was assistant director, and interim director of the Street Transportation Department.",
+          "url": "https://www.phoenix.gov/newsroom/water-services-news/phoenix-water-services-director-troy-hayes-to-retire--brandy-kel.html",
+          "src": "City of Phoenix"
+        },
+        {
+          "name": "Chad Makovsky",
+          "title": "Aviation Director",
+          "when": "aviation|airport|sky harbor",
+          "url": "https://www.phoenix.gov/newsroom/aviation-news/daver-malik-named-assistant-aviation-director-chief-development-.html",
+          "src": "City of Phoenix"
+        },
+        {
+          "name": "Daver Malik",
+          "title": "Assistant Aviation Director (Chief Development Officer)",
+          "since": "2025-06",
+          "when": "aviation|airport|sky harbor",
+          "note": "Oversees Design & Construction Services, Planning & Environmental, and Technology.",
+          "url": "https://www.phoenix.gov/newsroom/aviation-news/daver-malik-named-assistant-aviation-director-chief-development-.html",
+          "src": "City of Phoenix"
+        }
+      ],
+      "news": [
+        {
+          "date": "2025-08-15",
+          "kind": "appointment",
+          "text": "Water Services Director Troy Hayes retired and Brandy Kelso, P.E., took over the department.",
+          "url": "https://www.phoenix.gov/newsroom/water-services-news/phoenix-water-services-director-troy-hayes-to-retire--brandy-kel.html",
+          "src": "City of Phoenix"
+        }
+      ],
+      "pages": []
+    },
+    {
+      "id": "pinellas",
+      "name": "Pinellas County",
+      "match": {
+        "srcs": [
+          "opengov-pinellasfl"
+        ],
+        "agency": "pinellas county"
+      },
+      "checked": "2026-12-23",
+      "people": [
+        {
+          "name": "Kelli Hammer Levy",
+          "title": "Public Works Director",
+          "phone": "(727) 464-8900",
+          "note": "Named on a county page dated May 22, 2024; no newer page naming the director was found. The phone is the department's main line.",
+          "url": "https://pinellas.gov/public-works-week/",
+          "src": "Pinellas County"
+        }
+      ],
+      "news": [],
+      "pages": [
+        {
+          "label": "Public Works",
+          "url": "https://pinellas.gov/department/public-works/about-us/"
+        }
+      ]
+    },
+    {
+      "id": "columbus",
+      "name": "City of Columbus",
+      "match": {
+        "srcs": [
+          "bonfire-columbus"
+        ],
+        "agency": "city of columbus"
+      },
+      "checked": "2026-12-23",
+      "people": [
+        {
+          "name": "Kristen Atha",
+          "title": "Director, Columbus Water & Power",
+          "since": "2022-05",
+          "types": [
+            "water",
+            "drain",
+            "env"
+          ],
+          "note": "Columbus Water & Power is the city's utilities department.",
+          "url": "https://www.columbus.gov/Services/Columbus-Water-Power/About-Columbus-Water-Power",
+          "src": "City of Columbus"
+        }
+      ],
+      "news": [],
+      "pages": [
+        {
+          "label": "About Columbus Water & Power",
+          "url": "https://www.columbus.gov/Services/Columbus-Water-Power/About-Columbus-Water-Power"
+        }
+      ]
+    },
+    {
+      "id": "broward-aviation",
+      "name": "Broward County Aviation Department",
+      "match": {
+        "srcs": [
+          "bonfire-broward"
+        ],
+        "agency": "broward county",
+        "text": "\\bFLL\\b|\\bHWO\\b|airport|aviation"
+      },
+      "checked": "2026-12-23",
+      "people": [
+        {
+          "name": "Mark Gale",
+          "title": "Chief Executive Officer & Director of Aviation",
+          "since": "2016-03",
+          "note": "Runs Fort Lauderdale-Hollywood International (FLL) and North Perry (HWO) airports for the county.",
+          "url": "https://aaae.org/about/leadership/bios/mark-gale?hsLang=en",
+          "src": "American Association of Airport Executives"
+        }
+      ],
+      "news": [],
+      "pages": []
+    },
+    {
+      "id": "usace-huntington",
+      "name": "U.S. Army Corps of Engineers, Huntington District",
+      "match": {
+        "agency": "endist huntington|huntington district"
+      },
+      "checked": "2026-12-23",
+      "people": [
+        {
+          "name": "Col. Phillip J. Valenti",
+          "title": "District Commander",
+          "since": "2025-07",
+          "note": "Took command on July 1, 2025, from Col. Jayson H. Putnam.",
+          "url": "https://www.dvidshub.net/news/542113/huntington-district-changes-command",
+          "src": "U.S. Army (DVIDS)"
+        }
+      ],
+      "news": [],
+      "pages": []
+    },
+    {
+      "id": "usace-mobile",
+      "name": "U.S. Army Corps of Engineers, Mobile District",
+      "match": {
+        "agency": "endist mobile|mobile district"
+      },
+      "checked": "2026-12-23",
+      "people": [
+        {
+          "name": "Col. Kelcey Shaw",
+          "title": "District Commander",
+          "since": "2025-07",
+          "note": "Took command on July 18, 2025. Came from Corps headquarters, where he was executive director for Civil Works and Emergency Operations.",
+          "url": "https://www.dvidshub.net/news/543364/shaw-assumes-command-mobile-district",
+          "src": "U.S. Army (DVIDS)"
+        },
+        {
+          "name": "Sonya Rodgers",
+          "title": "Deputy for Small Business Programs",
+          "note": "Named in an Army report of July 2025.",
+          "url": "https://www.dvidshub.net/news/542147/mobile-district-small-business-programs-recognized-sba",
+          "src": "U.S. Army (DVIDS)"
+        }
+      ],
+      "news": [],
+      "pages": []
+    },
+    {
+      "id": "fhwa-efl",
+      "name": "FHWA Eastern Federal Lands Highway Division",
+      "match": {
+        "agency": "eastern fed lands|eastern federal lands"
+      },
+      "checked": "2026-12-23",
+      "people": [
+        {
+          "name": "Timothy C. Marshall, P.E.",
+          "title": "Division Director",
+          "phone": "(703) 404-6201",
+          "note": "The phone is the division's main line.",
+          "url": "https://highways.dot.gov/federal-lands/about/contacts",
+          "src": "FHWA Federal Lands contacts (updated April 2026)"
+        },
+        {
+          "name": "Kurt Dowden",
+          "title": "Chief of Engineering",
+          "url": "https://highways.dot.gov/federal-lands/about/contacts",
+          "src": "FHWA Federal Lands contacts (updated April 2026)"
+        },
+        {
+          "name": "Holly Bell",
+          "title": "Chief of Business Operations",
+          "url": "https://highways.dot.gov/federal-lands/about/contacts",
+          "src": "FHWA Federal Lands contacts (updated April 2026)"
+        }
+      ],
+      "news": [],
+      "pages": [
+        {
+          "label": "Federal Lands contacts",
+          "url": "https://highways.dot.gov/federal-lands/about/contacts"
+        }
+      ]
+    },
+    {
+      "id": "navfac-midlant",
+      "name": "NAVFAC Mid-Atlantic",
+      "match": {
+        "agency": "navfacsyscom mid-atlantic|navfac mid-atlantic"
+      },
+      "checked": "2026-12-23",
+      "people": [
+        {
+          "name": "Capt. Dean Allen",
+          "title": "Commanding Officer",
+          "since": "2026-05",
+          "note": "Took command on May 8, 2026, from Capt. Ryan Carey. Was commanding officer of the Naval Facilities Engineering and Expeditionary Warfare Center.",
+          "url": "https://www.navfac.navy.mil/Home/News-Detail/Article/4484143/navfac-mid-atlantic-holds-change-of-command-ceremony-welcomes-capt-dean-allen-a/",
+          "src": "NAVFAC"
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-05-08",
+          "kind": "appointment",
+          "text": "Capt. Dean Allen took command of NAVFAC Mid-Atlantic from Capt. Ryan Carey, who had led it since August 2024.",
+          "url": "https://www.navfac.navy.mil/Home/News-Detail/Article/4484143/navfac-mid-atlantic-holds-change-of-command-ceremony-welcomes-capt-dean-allen-a/",
+          "src": "NAVFAC"
+        }
+      ],
+      "pages": []
     }
   ],
   "items": {
@@ -1312,6 +2207,12 @@
       "note": "A pre-qualified list of architecture and engineering firms for as-needed projects worth up to $8,000,000 each. The list is expected to start in January 2027 and run three years. Texas Tech's Office of Procurement Services issues it.",
       "url": "https://fundinglandscape.com/opportunity/cmx8azyx50003jw08abkiryex",
       "src": "Notice summary at Funding Landscape"
+    },
+    "n:wsdot-proj:row-2-Fauntleroy-Final-Design": {
+      "checked": "2026-12-23",
+      "note": "Washington State Ferries calls the Fauntleroy terminal its top renovation priority because of climate and safety risks. The plan is to move the dock offshore, and construction is likely to finish by 2031.",
+      "url": "https://www.bainbridgereview.com/2026/01/27/wsf-meeting-covers-budget-new-vessels-terminal-upgrades/",
+      "src": "Bainbridge Island Review, January 2026"
     }
   }
 }
