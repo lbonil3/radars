@@ -42,6 +42,15 @@ hides construction and supply bids (Pipeline projects pass it: no consultant is 
 consultant fee counts as a fee; project costs and design-build values are labeled as not fees. Display only: nothing
 changes a record or a stated amount.
 
+What counts as consultant work (`isConsultant` in `texas/model.js`, examples in `texas/test-rule.js`): a request for qualifications,
+or a title that names the profession (engineering, architecture, surveying, design). A word that only says what a purchase is about
+(water, roadway, transportation, structural, environmental) is not enough in a request for proposals: "Water Meter Transmission
+Units" and "Structural Firefighting Boots" carry one. There it counts only beside a word for the service (study, plan, assessment,
+inspection, consulting); in a request for qualifications, an on-call list or a pre-qualification the subject alone is believed.
+Words that look like engineering and are not are set aside first: a degree being advertised, a marching band's "visual design",
+enterprise architecture, an employee survey, the civil service. A federal notice filed under a product class (a number, such as
+4920 for aircraft maintenance equipment) is a purchase of goods, whatever industry code it carries (`isConsult` in `radar/pursue.js`).
+
 Shared pieces: Today briefing (`shared/briefing.js`), stale-data alert (data over ten days old; the refresh is weekly), countdown pills and "why it's
 here" lines (`shared/format.js`), fit score and My firm (`shared/fit.js`, `fit-ui.js`), watchlist sync through a
 private GitHub Gist (`shared/sync.js`, `sync-ui.js`, file `radar.json`), who usually wins (`shared/compete.js`).
@@ -67,7 +76,7 @@ so each refresh has a second, backup slot eight hours later that does nothing wh
 The email is built from the same board as the app (`radar/pursue.js`). `home-stats.yml` runs after each refresh and rewrites
 `home/stats.json`, so the home page's numbers follow the data without touching a refresh commit. The file carries each item's date and
 `home/stats.js` counts again in the browser for the day it is opened (US Central), so the page agrees with the app all week.
-The home page is always in the night look; its pictures of the app are captures (the app as it stood on 2026-12-06), not live screens. Optional secret `SAM_API_KEY` for a SAM.gov API path (not written; the
+The home page is always in the night look; its pictures of the app are captures, not live screens: one City of Houston notice as it stood on 2026-12-06, with the Intel room retaken on 2026-12-22 (same notice, same data, the clock set back) to show the client key contacts. Optional secret `SAM_API_KEY` for a SAM.gov API path (not written; the
 public extract is used). Paid sources are not used. A site that disallows every crawler in robots.txt, or that answers
 with a human-verification page, is marked blocked by site and is not retried. There are two exceptions, both the owner's
 decision, both without a login. Texas SmartBuy (ESBD), whose robots.txt disallows the host: the weekly refresh makes the calls

@@ -639,42 +639,79 @@
   // The rule behind the "Consultant services" focus. Stated, not a judgment of fit:
   //   (a) qualifications-type solicitation (RFQ / RFQS / RFSQ / SOQ), or
   //   (b) proposal-type (RFP) solicitation whose title contains an engineering word, or a title with no stated type that has engineering/architect/civil/survey/geotech/design words, or
+  //       a subject of engineering work (water, drainage, roadway, bridge, transportation, environmental...) beside a word for the service (study, plan,
+  //       assessment, inspection, consulting). Since 2026-12-22 a subject alone counts only under (a), an on-call list or a pre-qualification:
+  //       "Water Meter Transmission Units" and "Roadway De-icing Services" are proposal requests too. See hasAeWording.
   //   (c) the source itself categorizes it as professional services / consultant procurement (Austin contracts "Professional Services",
   //       TxDOT Projected Contracts List, TxDOT PEPS, HCFCD "Request for Qualifications" table).
   // Clear non-engineering work stays out of the A/E view even when the source called it an RFQ or RFP.
   var NON_ENG_RE = /\b(bond underwrit|underwriting|investment banking|financial advis|web\s*page design|website design|graphic design|logo design|instructional design|curriculum|software\b|janitorial|custodial|substance[- ]abuse|behavioral health|medical services|legal services|attorneys?\b|insurance brokerage|staffing services|temporary staffing|oracle\b|primavera\b|\bunifier\b|business process|fleet management|management information system|enterprise resource|vertical transportation|elevators?\b|escalators?\b|network (design|engineering)|wireless network|data ?center|audio[- ]?visual|exhibit design|naval architecture)\b/i;
-  function isClearNonEng(text) { return NON_ENG_RE.test(String(text || '')); }
+  // Added 2026-12-22, each from a row that reached the list: marketing of a university's engineering degrees (TAMU-Kingsville),
+  // sustaining engineering of a military targeting pod, a utility's data management system.
+  var NON_ENG_MORE = /\b(marketing|public relations|advertising (?:services|agency|agencies|campaign)|student recruitment|recruitment services|executive search|enrollment (?:growth|management|services)|sustaining engineering|avionics?|weapons? systems?|(?:data|asset|document|records|content|learning|case|work ?order|billing|customer information|laboratory information) management (?:system|software|platform|solution)s?)\b/i;
+  function isClearNonEng(text) { var t = String(text || ''); return NON_ENG_RE.test(t) || NON_ENG_MORE.test(t); }
   // "Office of the County Engineer" or "Engineering Department" names who is buying, not what is bought.
   function dropBuyerNames(text) {
     return String(text || '').replace(/\b(office of the )?(county|city|district|state) engineer(?:'s)?( office)?\b/ig, ' ').replace(/\b(engineering|public works) (department|division|office)\b|\bdepartment of (engineering|transportation)\b|\bcorps of engineers\b|\btransportation services is\b/ig, ' ');
   }
   var STORM_WORDS = /\bstorm\s*(?:sewers?|drains?|drainage)\b|\bMS4\b|\bwatersheds?\b|\bdetention (?:basins?|ponds?)\b|\b(?:storm\s*water|flood|regional) detention\b|\bculverts?\b|\blevees?\b|\bdams?\b|\bflood (?:control|protection|management|planning|reduction|damage reduction|stud(?:y|ies))\b/i;
-  function hasAeWording(text) {
-    var t = dropBuyerNames(String(text || '').replace(/\bhydraulic cement\b/ig, ' '));
-    if (/\b(web\s*page design|website design|graphic design|logo design|instructional design)\b/i.test(t)) return false;
-    if (/\b(engineers?|engineering|architects?|architectural|architecture|survey(?:ing|or|ors)?|\bcivil\b|drainage|hydraul(?:ic|ics)|hydrolog(?:y|ical)|wastewater|storm\s*water|stormwater|\bwater\b|transportation|roadway|\bbridges?\b|structural|geotech(?:nical)?|environmental|schematic|PS&E|flood mitigation|flood risk|floodplain)\b/i.test(t)) return true;
-    // stormwater work under its other names: storm sewer, storm drain, MS4 (the stormwater permit), watershed, detention basin, culvert, levee, dam
-    if (STORM_WORDS.test(t)) return true;
-    if (/\belevated storage\b|\bstorage tank\b|\bMG\b/i.test(t) && /tank|reservoir|water/i.test(t)) return true;
+  // Words that look like engineering and are not: a subject taught at a university ("online academic programs in Engineering"),
+  // another trade's design, architecture or survey (graphic design, enterprise architecture, an employee survey), the civil service.
+  var OTHER_DESIGN = /\b(?:web\s*page|website|web|graphics?|logo|instructional|visual|curriculum|floral|fashion|costume|scenic|publication|brochure|brand(?:ing)?|marketing|user experience|ux|ui|organi[sz]ational|uniform|apparel)\s+design\b|\b(?:health|benefits?|retirement|pension|compensation|pay)\s+(?:plan|program)\s+design\b/ig;
+  // "Transportation" is also rides for people: "Client Transportation Services", "Non-Emergency Medical Transportation".
+  var RIDES = /\b(?:clients?|medical|non[- ]?emergency|students?|pupils?|passengers?|patients?|inmates?|seniors?|ride[- ]?share|shuttle|charter|paratransit)\s+transportation\b|\btransportation services? for (?:field trips|students|clients|patients|seniors|inmates)\b/ig;
+  function dropLookalikes(text) {
+    return dropBuyerNames(String(text || ''))
+      .replace(/\bhydraulic cement\b/ig, ' ')
+      .replace(OTHER_DESIGN, ' ')
+      .replace(/\b(?:college|school|faculty) of (?:engineering|architecture)\b|\b(?:(?:academic|degree|online|graduate|undergraduate)\s+)*programs? in (?:engineering|architecture)\b|\b(?:engineering|architecture) (?:students?|building|hall|complex|annex|library|school|college)\b/ig, ' ')
+      .replace(/\b(?:enterprise|network|data|cloud|solutions?|systems?|software|security|information|application|technical|it) architect(?:ure|s)?\b/ig, ' ')
+      .replace(/\b(?:citizen|customer|employee|community|resident|satisfaction|compensation|salary|wage|opinion|engagement|climate|market)\s+(?:\w+\s+)?surveys?\b/ig, ' ')
+      .replace(/\bcivil (?:service|rights|process|litigation|defense|court|law|commitment|cases?|legal|citations?)\b|\bsocial engineering\b/ig, ' ')
+      .replace(RIDES, ' ');
+  }
+  // A word that names the profession or the service itself is enough: engineering, architecture, surveying, design.
+  var AE_DISCIPLINE = /\b(engineers?|engineering|architects?|architectural|architecture|A\/E|A&E|A-E|survey(?:ing|or|ors)?|civil|geotech(?:nical)?|hydrolog(?:y|ic|ical)|schematic|PS&E|topograph\w*|subsurface utility|SUE|materials testing|plans,? specifications)\b/i;
+  // A word that only says what a purchase is about is not: water meters, firefighting boots with "structural" in their name, rides
+  // for clients and road de-icing all carry one. (Rows that reached the list in December 2026.)
+  var AE_SUBJECT = /\b(drainage|hydraul(?:ic|ics)|wastewater|storm\s*water|stormwater|water|transportation|roadways?|bridges?|structural|environmental|flood mitigation|flood risk|floodplain)\b/i;
+  // ...so a subject counts only beside a word for the service: a study, a plan, a design review, an inspection, consulting.
+  var AE_SERVICE = /\bstud(?:y|ies)\b|\bplans?\b|\bplanning\b|\bfeasibility\b|\bassessments?\b|\bevaluations?\b|\banalys[ie]s\b|\bmodell?ing\b|\bmapping\b|\binspections?\b|\bconsult\w*|\bprofessional services\b|\b(?:program|project|construction) management\b|\bconstruction administration\b|\b(?:design|criteria) (?:standards|criteria|manual)\b|\bstandard specifications\b|\bpermit(?:ting)? (?:support|compliance|assistance|renewal)\b/i;
+  // A request for qualifications is how engineers are hired, and an on-call list or a pre-qualification is open-ended by nature:
+  // there the subject alone is believed ("RFQ - Wastewater Treatment Plants Improvements").
+  var OPEN_ENDED = /on[- ]call|as[- ]needed|rotation list|indefinite[- ]delivery|\bIDIQ\b|pre[- ]?qualif/i;
+  /** Does the text read as engineering or architecture work? type (optional) is the solicitation type: without it, or for a
+      proposal-type request, a subject word needs a service word beside it. */
+  function hasAeWording(text, type) {
+    var t = dropLookalikes(text);
+    if (AE_DISCIPLINE.test(t)) return true;
     if (/\bdesign\b/i.test(t) && !/\bdesign[- ]build\b/i.test(t)) return true;
     if (/redesign/i.test(t)) return true;
-    return false;
+    // stormwater work under its other names: storm sewer, storm drain, MS4 (the stormwater permit), watershed, detention basin, culvert, levee, dam
+    var subject = AE_SUBJECT.test(t) || STORM_WORDS.test(t) || (/\belevated storage\b|\bstorage tank\b|\bMG\b/i.test(t) && /tank|reservoir|water/i.test(t));
+    if (!subject) return false;
+    if (AE_SERVICE.test(t)) return true;
+    return (!!type && type.cls === 'qual') || OPEN_ENDED.test(t);
   }
   // Work a contractor does, whatever the solicitation is called: a construction manager at risk, a job-order or sealed-proposal
   // construction contract, or upkeep (maintenance, repair, installation...) with no design, study or inspection in the title.
+  // The same goes for a purchase: a title that ends in the goods ("... Warehouse Utility Equipment", "Water Meters") is a
+  // request for quotes even where the portal's letters are RFQ.
   var CONTRACTOR_RE = /construction manager[- ]at[- ]risk|\bCM[- ]at[- ]risk\b|job order contract|\bcontractor services\b|competitive sealed proposals? for (the )?construction/i;
   var UPKEEP_RE = /\b(maintenance|repairs?|installation|replacement|refurbishment|painting|mowing|cleaning|hauling|disposal|demolition|removal|rental|leas(e|ing)|supplies|equipment|parts|training|construction of)\b/i;
+  var GOODS_END = /\b(?:equipment|trailers?|boots|supplies|parts|vehicles?|trucks?|chemicals?|meters?|uniforms|furniture)[\s.)]*$/i;
   var DESIGN_RE = /engineer|\bdesign|architect|survey|\bstud(y|ies)\b|\bplan(s|ning)?\b|consult|inspection|assessment|evaluation|professional services|program management/i;
   function isContractorWork(title, type) {
     var t = dropBuyerNames(title);
     if (CONTRACTOR_RE.test(t) || hasCode(t, 'CMAR|CMR|JOC|CSP')) return true;
     // "Continuing Construction Services - Water Resources Repair and Rehabilitation": a contractor pool, even when it is selected by qualifications
     if (/\bconstruction services\b/i.test(t) && !/engineer|\bdesign|architect|survey|inspection|management|testing|administration|observation|consult/i.test(t)) return true;
+    if (GOODS_END.test(t) && !DESIGN_RE.test(t)) return true;
     return !(type && type.cls === 'qual') && UPKEEP_RE.test(t) && !DESIGN_RE.test(t);
   }
   // A title with no stated type still reads as consultant work when it names the service itself ("Traffic Engineering Services",
   // "... IH-35E Design"), or names a study or a management / testing service for drainage, water, road or structural work.
-  var SERVICE_STRONG = /\b(engineering|architectural|architecture|surveying|geotechnical|design|planning|consulting|consultant) services\b|\bdesign review\b|\b(design|engineering)\s*$/i;
+  var SERVICE_STRONG = /\b(engineering|architectural|architecture|surveying|geotechnical|design|planning|consulting|consultant) services\b|\bA[\/&-]E (professional |design )?services\b|\bdesign review\b|\b(design|engineering)\s*$/i;
   var SERVICE_WEAK = /\b(inspection|testing|management|oversight|review) services\b|\bstud(y|ies)\b|\bmaster plan\b|\bfeasibility\b/i;
   var CORE_SUBJECT = /drainage|flood|storm ?water|storm ?sewer|storm ?drain|\bms4\b|watershed|detention (basin|pond)|culvert|\blevees?\b|\bdams?\b|hydraul|hydrolog|wastewater|water (treatment|system|supply|lines?|mains?|plant|reclamation)|roadway|\bbridges?\b|traffic|structural|geotech|materials testing|\bcivil\b|engineer|architect|survey/i;
   // Stormwater program work is consultant work under names with no "engineering" word in them: a stormwater management plan, a
@@ -700,6 +737,8 @@
     // The portal's own type label wins over letters in the number: a "STANDARD BID" numbered "RFQ-90495" is a bid (RFQ there is a
     // request for quotation, for chemicals and the like), not a request for qualifications.
     if (/\b(bids?|quotes?|quotations?)\b/i.test(lab) && !/qualif|proposal/i.test(lab)) return { code: 'Bid', label: lab, cls: 'bid' };
+    // the flood control district's page states the type as a table heading, kept in the record's stage
+    if (r && r.src === 'hcfcd-bids' && /request for qualifications|\brfq\b/i.test(r.stage || '')) return { code: 'RFQ', label: 'Request for qualifications', cls: 'qual' };
     return solType([lab, r && r.title, r && r.solNum].filter(Boolean).join(' '));
   }
   function isAeRequest(r, text) {
@@ -729,7 +768,7 @@
     if (isContractorWork(r.title, type)) return false;
     if (!isAeRequest(r, titleBits)) return false;
     if (type.cls === 'qual' && /\b(program|construction|project) management\b/i.test(r.title || '')) return true;   // a qualifications request for management services
-    return hasAeWording(titleBits) || namesAService(r.title) === 'core';
+    return hasAeWording(titleBits, type) || namesAService(r.title) === 'core';
   }
   // Open is still accepting submittals. Forecast is a plan. Past is awarded, selected, closed, or the due date has passed.
   // Feeds that are forecast lists by nature: every row on them is work an agency expects to advertise, not an open request.
@@ -759,8 +798,7 @@
     var service = namesAService(title), named = !qual && !onCall && !!service;
     if (!qual && !onCall && !named) return { svc: false, basis: '' };
     if (type && type.cls === 'qual' && /\b(program|construction|project) management\b/i.test(title)) return { svc: true, basis: 'Qualifications-type solicitation (' + type.code + ') for management services' };
-    var strong = matchEng(dropBuyerNames(title)).filter(function (e) { return ['engineering', 'architect', 'civil', 'survey', 'geotech', 'design'].indexOf(e) >= 0; });
-    if (!hasAeWording(text) && !strong.length && service !== 'core') return { svc: false, basis: '' };
+    if (!hasAeWording(text, type) && !hasAeWording(title, type) && service !== 'core') return { svc: false, basis: '' };
     if (type && type.cls === 'qual') return { svc: true, basis: 'Qualifications-type solicitation (' + type.code + ') with engineering, architecture, surveying, or design wording' };
     if (type && type.cls === 'prop') return { svc: true, basis: 'Proposal-type solicitation (' + type.code + ') with engineering, architecture, surveying, or design wording' };
     if (named) return { svc: true, basis: 'The title names an engineering, design, study or testing service' };

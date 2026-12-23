@@ -106,4 +106,89 @@ assert.ok(M.isConsultant({ src: 'hcfcd-bids', kind: 'procurement', stage: 'Reque
   for (const t of ['Construction Engineering and Inspection Services for Roadway Projects', 'Construction Management Services for Water Treatment Plant', 'Engineering Services During Construction Services, Pump Station 4'])
     assert.strictEqual(M.isConsultant({ src: 'opengov-x', kind: 'solicitation', title: t, solType: 'Request for Qualifications', work: 'Request for Qualifications' }), true, t);
 }
+
+// ---- Not engineering, though an engineering-looking word is in the title. Every "out" title below reached the lists in
+// December 2026 or was on a portal the weekly check reads; every "in" title is a real request that must stay.
+{
+  const rec = (title, solType, extra) => Object.assign({ src: 'opengov-x', kind: 'solicitation', title: title, solType: solType || 'Type not stated', work: solType || 'Type not stated' }, extra || {});
+  const RFP = 'Request for proposals', RFQ = 'Request for qualifications';
+  const out = (title, solType, extra) => assert.strictEqual(M.isConsultant(rec(title, solType, extra)), false, 'should be left out: ' + title);
+  const kept = (title, solType, extra) => assert.strictEqual(M.isConsultant(rec(title, solType, extra)), true, 'should be shown: ' + title);
+
+  // "engineering" as a subject taught, not a service bought (TAMU-Kingsville on AggieBid)
+  out("TAMUK is soliciting proposals from qualified firms and service providers to support the marketing, recruitment, and enrollment growth of the University's online academic programs in Engineering.", RFP, { src: 'aggiebid', work: 'RFP' });
+  out('Lab Furniture for the College of Engineering', RFP);
+  // another trade's design, architecture, survey; the civil service
+  out('Fine Arts - Choreography Band/Drill/Color Guard, Music Tuning Band Visual Design', null, { src: 'bidnet-tpg' });
+  out('Enterprise Architecture Consulting', RFP);
+  out('Employee Engagement Survey', RFP);
+  out('Civil Service Entrance Exam Development', RFP);
+  out('Health Plan Design and Actuarial Services', RFP);
+  // military hardware that has "engineering" in its name
+  out('Low Altitude Navigation and Targeting Infrared for Night (LANTIRN) USAF Sustaining Engineering Services Follow On', null, { src: 'bidnet-tpg' });
+  // a subject word alone ("water", "roadway", "structural", "transportation", "environmental") does not make a proposal request engineering
+  out('Aclara RF Water Meter Transmission Units', RFP, { src: 'ionwave-plano' });
+  out('Roadway Anti-Icing and Deicing (Pretreatment) Services', RFP, { src: 'esbd', nigpAe: false });
+  out('Integrated Utility Compliance and Water Quality Data Management System', RFP, { src: 'esbd', nigpAe: false });
+  out('Turnkey Water Extraction and Related Services', 'Request for Proposals');
+  out('Tucson Water Meters', 'Request for Proposal');
+  out('Structural Firefighting Boots', 'Request for Proposal');
+  out('Environmental Services Clean City Support', 'Request for Proposal');
+  out('Operator Services for the Advance Water Purification Program', 'Request for Proposal');
+  out('Senior Non-Emergency Medical Transportation Services', 'RFP - Request for Proposal');
+  // rides for people, and goods, even where the request is called an RFQ
+  out('Request for Qualifications 9636-R1-2024/AB Client Transportation Services', 'Solicitation');
+  out('Hydraulic Lift, Transport Trailers, Facilities and Warehouse Utility Equipment', 'Request For Qualifications');
+
+  // real requests keep their place: a subject with a service word beside it...
+  kept('Transportation Project Delivery Plan Consultant Services', 'RFP - Request for Proposal');
+  kept('Stormwater Master Plan Update', RFP);
+  kept('Hydraulic Modeling of the Water Distribution System', RFP);
+  kept('Water and Wastewater Rate and Impact Fee Study', RFP);
+  kept('Bridge Inspection Services', RFP);
+  kept('Environmental Consulting Services');
+  kept('Medical Center Area Transportation Study', RFP);
+  kept('Airport Deicing Pad Design', RFP);
+  kept('Golf Course Design Services', RFP);
+  kept('Phase II Modernization of Seattle’s Standard Specifications for Road, Bridge & Municipal Construction', 'Request For Proposal');
+  // ...a word for the profession itself, under any type...
+  kept('Stormwater Annual Engineering Services', RFP);
+  kept('NTx-EVI Engineering & Design Request for Proposals', RFP);
+  kept('Mechanical Engineering and HVAC Support Services', RFQ);
+  kept('On-Call A/E Services for Park Projects');
+  kept('A/E Services for Fire Station 5');
+  kept('Architectural/Engineering Services for Planning, Design and Construction Contract Administration of Middle School Fine Arts Additions & Renovations', null, { src: 'bidnet-tpg' });
+  kept('Texas Parks & Wildlife Department Target Range Program Engineering Services');
+  kept('Engineering Building Renovation - Architectural Services', RFQ);
+  kept('Land Surveying Services', null, { src: 'bidnet-tpg' });
+  // ...and, in a request for qualifications or an on-call list, the subject alone
+  kept('Davis Water Treatment Plant Filter System Improvements (RFQS 6100 CLMP401)', RFQ, { src: 'austin-active' });
+  kept('Wastewater Treatment Plants Improvements', RFQ);
+  kept('FY2028 Various Storm Water Services', RFQ);
+  kept('Bryant Farms Phase 3 Water Transmission Main', RFQ);
+  kept('Ross Dam Low Level outlet Project', 'Request For Qualifications - Consultant');
+  kept('Water Main Replacement Program On-Call Services', 'Request For Qualifications - DCP');
+  kept('On-Call Drainage Services');
+  // the flood control district lists its requests for qualifications under that heading, with no type in the title
+  assert.ok(M.isConsultant({ src: 'hcfcd-bids', kind: 'procurement', stage: 'Request for Qualifications (professional services)', title: 'K500-23-00-E004 - West TC Jester Stormwater Detention Basin', work: 'Construction / other (inferred from title)' }));
+  assert.ok(!M.isConsultant({ src: 'hcfcd-bids', kind: 'procurement', stage: 'Invitation to Bid / construction', title: 'K500-23-00-E004 - West TC Jester Stormwater Detention Basin' }));
+
+  // the pieces
+  assert.strictEqual(M.hasAeWording('Water Meters'), false, 'a subject alone is not engineering wording');
+  assert.strictEqual(M.hasAeWording('Water Meters', { cls: 'prop' }), false);
+  assert.strictEqual(M.hasAeWording('Water Treatment Plant Improvements', { cls: 'qual' }), true, 'a request for qualifications is believed on its subject');
+  assert.strictEqual(M.hasAeWording('Water System Master Plan'), true);
+  assert.strictEqual(M.hasAeWording('Graphic Design and Engineering Support'), true, 'only the other trade\'s words are set aside');
+  assert.strictEqual(M.hasAeWording('Band Visual Design'), false);
+  assert.strictEqual(M.isClearNonEng('Marketing Services for the Engineering Program'), true);
+  assert.strictEqual(M.isClearNonEng('Stormwater Management System Design'), false, 'a stormwater management system is a drainage system, not software');
+  assert.strictEqual(M.isContractorWork('Lift Station Pumps and Parts', { cls: 'qual' }), true, 'a title that ends in goods is a purchase');
+  assert.strictEqual(M.isContractorWork('Construction Materials Testing', { cls: 'qual' }), false);
+  assert.strictEqual(M.isContractorWork('Geotechnical and Construction Materials', { cls: 'qual' }), false);
+  // the build-time flag agrees with the app's rule
+  for (const [name, ref, want] of [['Aclara RF Water Meter Transmission Units', 'RFP 2027-0126', false], ['Band Visual Design', 'x', false], ['Stormwater Master Plan Update', 'RFP 27-01', true], ['Wastewater Treatment Plants Improvements', '27-02RFQ', true], ['Marketing of Online Engineering Programs', 'RFP-3169', false]]) {
+    const r = bf('harriscountytx', name, ref);
+    assert.strictEqual(r.svc, want, 'build-time flag: ' + name); assert.strictEqual(M.isConsultant(r), want, 'app rule: ' + name);
+  }
+}
 console.log('consultant rule tests passed');
