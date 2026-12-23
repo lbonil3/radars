@@ -282,6 +282,7 @@ html[data-theme] body.radar .btn.pri{background:var(--acc);border-color:var(--ac
 .intel h5{font-size:13px;margin:10px 0 6px;color:var(--dim);font-weight:700}
 .ibasis{font-size:13.5px;line-height:1.45;margin:0 0 10px}
 .note.ifrozen{margin:0 0 10px}.ifrozen a{color:inherit;font-weight:600}
+.note.iother{background:color-mix(in srgb,var(--acc) 9%,var(--panel))}
 .istats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
 .istats.two{grid-template-columns:repeat(2,1fr)}
 .istats.four{grid-template-columns:repeat(2,1fr)}
