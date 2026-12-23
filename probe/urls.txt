@@ -1,23 +1,7 @@
-# name  url   (round 2: the documents themselves, and the archive pages that lead to them)
-hc-agenda-1217      https://harriscountytx.new.swagit.com/videos/413000/agenda
-hc-agenda-1203      https://harriscountytx.new.swagit.com/videos/411405/agenda
-hc-agenda-1119      https://harriscountytx.new.swagit.com/videos/410376/agenda
-hc-exc-1119         https://www.cclerk.hctx.net/commctagenda/2026/11-19-2026/Exceptions/11-19-26%20exceptions.pdf
-hc-exc-1112         https://www.cclerk.hctx.net/commctagenda/2026/11-12-2026/Exceptions/11-12-26%20exceptions.pdf
-hc-exc-1029         https://www.cclerk.hctx.net/commctagenda/2026/10-29-2026/Exceptions/10-29-26%20exceptions.pdf
-hc-exc-1015         https://www.cclerk.hctx.net/commctagenda/2026/10-15-2026/Exceptions/10-15-26%20exceptions.pdf
-fw-day-1117         https://www.fortworthtexas.gov/files/assets/public/v/2/city-secretary/documents/calendar/2026-agendas/city-council/day-meeting/11-17-2026-city-council-day-agenda.pdf
-fw-evening-1110     https://www.fortworthtexas.gov/files/assets/public/v/2/city-secretary/documents/calendar/2026-agendas/city-council/evening-zoning/11-10-2026-council-meeting.pdf
-fw-evening-0811     https://www.fortworthtexas.gov/files/assets/public/v/2/city-secretary/documents/calendar/2026-agendas/city-council/evening-zoning/08-11-2026-city-council-agenda.pdf
-fw-events-2027      https://www.fortworthtexas.gov/departments/citysecretary/events/2027-City-Council-Evening-Meetings
-fw-minutes-page     https://www.fortworthtexas.gov/departments/citysecretary/minutes
-mck-root            https://mckinneytx.new.swagit.com/
-mck-agenda          https://mckinneytx.new.swagit.com/videos/401111/agenda
-mck-robots          https://mckinneytx.new.swagit.com/robots.txt
-ntmwd-root          https://ntmwd.new.swagit.com/
-ntmwd-robots        https://ntmwd.new.swagit.com/robots.txt
-dallas-root         https://dallastx.new.swagit.com/
-dallas-robots       https://dallastx.new.swagit.com/robots.txt
-gal-swagit-root     https://galvestoncountytx.new.swagit.com/
-gal-court-page      https://www.galvestoncountytx.gov/our-county/commissioners-court
-rr-agenda-viewer    https://roundrock.granicus.com/AgendaViewer.php?view_id=2&clip_id=3526
+# Round 3: do the video archives of Dallas and NTMWD give an agenda document of their own, and is Harris County's newest result posted?
+dallas-agenda-list   https://dallastx.new.swagit.com/council-agenda follow=2
+dallas-council-list  https://dallastx.new.swagit.com/city-council follow=2
+ntmwd-board-list     https://ntmwd.new.swagit.com/board-of-directors follow=1
+hc-exc-1203          https://www.cclerk.hctx.net/commctagenda/2026/12-03-2026/Exceptions/12-03-26%20exceptions.pdf
+hc-exc-1217          https://www.cclerk.hctx.net/commctagenda/2026/12-17-2026/Exceptions/12-17-26%20exceptions.pdf
+fw-day-2027          https://www.fortworthtexas.gov/departments/citysecretary/events/2027-City-Council-Day-meetings

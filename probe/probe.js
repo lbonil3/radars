@@ -10,8 +10,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true });
   const lines = fs.readFileSync(path.join(__dirname, 'urls.txt'), 'utf8').split('\n').map((l) => l.trim()).filter((l) => l && l[0] !== '#');
   const rows = [], lastHit = {};
-  for (const l of lines) {
-    const [name, url] = l.split(/\s+/);
+  for (let li = 0; li < lines.length; li++) {
+    const l = lines[li];
+    const [name, url, follow] = l.split(/\s+/);
     const host = new URL(url).host, wait = 1500 - (Date.now() - (lastHit[host] || 0));
     if (wait > 0) await sleep(wait);
     let row = name + '\t';
@@ -29,6 +30,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
           try { cp.execFileSync('pdftotext', ['-layout', tmp, path.join(OUT, name + '.layout.txt')]); cp.execFileSync('pdftotext', [tmp, path.join(OUT, name + '.plain.txt')]); } catch (e) { row += '\tpdftotext failed'; }
           fs.unlinkSync(tmp);
         } else fs.writeFileSync(f, buf);
+      }
+      // "follow=N": also ask the agenda of the first N meetings the page lists (/videos/<id>/agenda)
+      if (follow && /^follow=\d+$/.test(follow)) {
+        const seen = {}, re = /href="(\/videos\/\d+\/agenda)"/g; let m, n = 0;
+        while ((m = re.exec(buf.toString('utf8'))) && n < +follow.slice(7)) { if (seen[m[1]]) continue; seen[m[1]] = 1; n++; lines.splice(li + n, 0, name + '-a' + n + ' ' + new URL(m[1], url).href); }
       }
     } catch (e) { row += 'ERR\t' + String(e && (e.cause && e.cause.code || e.message)).slice(0, 120); }
     lastHit[host] = Date.now();
