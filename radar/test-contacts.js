@@ -117,6 +117,16 @@ assert.deepStrictEqual(R.forItem(item({ agency: 'Texas Department of Transportat
 assert.deepStrictEqual(R.forItem(item({ agency: 'Harris County', title: 'RFSQ - Engineering Services for the Harris County Flood Control District', rec: { src: 'bonfire-harriscountytx', origin: 'texas', raw: {} } }), {}).groups.map((g) => g.id), ['hcfcd']);
 assert.deepStrictEqual(R.forItem(item({ agency: 'Harris County', title: 'RFSQ - Traffic Engineering Services for Harris County Office of the County Engineer', rec: { src: 'bonfire-harriscountytx', origin: 'texas', raw: {} } }), {}).groups.map((g) => g.id), ['harris-county']);
 assert.ok(!R.forItem(item({ agency: 'Galveston County', title: 'Texas Parks & Wildlife Department Target Range Program Engineering Services', rec: { src: 'bonfire-galvestoncountytx', origin: 'texas', raw: {} } }), {}).groups.some((g) => g.id === 'tpwd'), 'a client named in a title only is not the client');
+// outside Texas: a Caltrans district job gets that district's director (12 is not 1), two counties of one name stay apart,
+// a county's airport contacts show on airport jobs only, and a federal job is matched by its office, not its department
+const ca = names(item({ agency: 'Caltrans', title: 'A&E On-Call Land Surveys', type: 'road', rec: { src: 'caltrans-lar', origin: 'national', raw: { office: 'District 12' } } }));
+assert.ok(ca.includes('District 12 Director') && !ca.includes('District 1 Director') && ca.includes('Director'), 'Caltrans: ' + ca.join(', '));
+assert.ok(!R.forItem(item({ agency: 'Orange County, Florida', title: 'CEI services', rec: { src: 'opengov-orangecountyfl', origin: 'state', raw: {} } }), {}).groups.some((g) => g.id === 'oc-ca'), 'Orange County, Florida is not Orange County, California');
+assert.deepStrictEqual(R.forItem(item({ agency: 'Broward County', title: 'Environmental Planning and Consulting Services at FLL and HWO', rec: { src: 'bonfire-broward', origin: 'state', raw: {} } }), {}).groups.map((g) => g.id), ['broward-aviation']);
+assert.ok(!R.forItem(item({ agency: 'Broward County', title: 'Roadway design services', rec: { src: 'bonfire-broward', origin: 'state', raw: {} } }), {}).known, 'the airport director is not shown on a county road job');
+const fed = (office) => R.forItem(item({ agency: 'Dept of Defense', title: 'A-E services', rec: { src: 'sam', origin: 'national', raw: { subagency: 'DEPT OF THE ARMY', office: office } } }), {});
+assert.deepStrictEqual(fed('W072 ENDIST HUNTINGTON').groups.map((g) => g.id), ['usace-huntington']);
+assert.ok(!fed('W6QK ACC-RI').known, 'another Army office gets no borrowed contacts');
 
 // ---- the app loads the file with the Intel room's other records, and keeps it for offline use
 const page = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8'), app = fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8');
