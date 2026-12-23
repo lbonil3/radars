@@ -5,12 +5,15 @@
    A firm is recorded only when the item's own wording names it. Most records name the winner only; a few clients also publish the
    firms that competed (Phoenix lists every proposer by rank, Orange County FL the short list its board picks from, Charlotte and
    Dallas the number of responses). Nothing is inferred.
+   Legistar has refused every outside reader since December 2026. A client that also posts its meetings somewhere else (CLIENTS: alt)
+   is read there for the meetings its Legistar records do not cover: see other-records.js. Those records are marked (v), and the
+   file says per client which source they came from (sources.<client>.other).
    Run in GitHub Actions (the build container cannot reach these sites). A client that fails keeps its previous records.
    Offline: `node scripts/build-local-awards.js --from <dir>` reads <dir>/hc/*.json, <dir>/hou3/*.html, <dir>/legistar/<api>.json and
    <dir>/legistar-texts.json instead of the web. A live run with `--save-texts <file>` writes the item texts it read in that format. */
 'use strict';
 const fs = require('fs'), path = require('path');
-const LP = require('./local-awards-parse.js'), BP = require('./build-peps.js');
+const LP = require('./local-awards-parse.js'), BP = require('./build-peps.js'), OR = require('./other-records.js');
 
 const OUT = path.join(__dirname, '..', 'radar', 'data', 'local-awards.json');
 const UA = { 'user-agent': 'Mozilla/5.0 (compatible; radars-opportunity/1.1; daily public-data refresh; +https://lbonil3.github.io/radars/)' };
@@ -22,11 +25,12 @@ const WORDS = ['ngineering', 'nspection', 'urvey', 'rchitect', 'esign', 'eotechn
 /* Councils and boards on Legistar. c: id in the data; api: the Legistar client; srcs: the Radar feeds whose items belong to this client;
    agency: the client's name as a pattern, for items that reach the board through another feed. text: the item title names no firm, so
    the item's own text is read (one more request per item, only for new or changed items). accept: this client's label for board items
-   that are never marked approved. */
+   that are never marked approved. alt: the client's other public source (a route of other-records.js), read for the meetings held
+   after its newest Legistar record while Legistar refuses the reader or has gone quiet. */
 const CLIENTS = [
-  { c: 'dal', api: 'cityofdallas', client: 'City of Dallas', court: 'City Council', srcs: ['bonfire-dallascityhall'], agency: '^city of dallas\\b' },
+  { c: 'dal', api: 'cityofdallas', client: 'City of Dallas', court: 'City Council', srcs: ['bonfire-dallascityhall'], agency: '^city of dallas\\b', alt: 'dallas' },
   { c: 'fw', api: 'fortworthgov', client: 'City of Fort Worth', court: 'City Council', srcs: ['bonfire-fortworthtexas'], agency: '^city of fort worth\\b' },
-  { c: 'aus', api: 'austintexas', client: 'City of Austin', court: 'City Council', srcs: ['austin-active'], agency: '^city of austin\\b' },
+  { c: 'aus', api: 'austintexas', client: 'City of Austin', court: 'City Council', srcs: ['austin-active'], agency: '^city of austin\\b', alt: 'austin' },
   { c: 'mck', api: 'mckinney', client: 'City of McKinney', court: 'City Council', srcs: ['bonfire-mckinneytexas'], agency: '^city of mckinney\\b' },
   { c: 'rr', api: 'roundrock', client: 'City of Round Rock', court: 'City Council', srcs: ['bonfire-roundrocktexas'], agency: '^city of round rock\\b' },
   { c: 'gal', api: 'galvestoncountytx', client: 'Galveston County', court: 'Commissioners Court', srcs: ['bonfire-galvestoncountytx'], agency: '^galveston county\\b' },
@@ -45,7 +49,28 @@ const CLIENTS = [
 ];
 const MODIFIED_DAYS = 45;      // after the first full read, only items changed in this window are read again
 const READER = 2;              // raise this when the reading rules change: the next run then reads every client's items again in full
+const QUIET_DAYS = 60;         // a usual source whose newest record is older than this has gone quiet: the client's other source is read as well
+const OTHER_BACK_DAYS = 7;     // the other source is read from a week before the usual source's newest record (the same award is kept once)
+const OTHER_AGAIN_DAYS = 28;   // and its last four weeks are read again each run: an outcome is posted days after the meeting, a voting record weeks after
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const dayOf = (t) => new Date(t).toISOString().slice(0, 10);
+/** The newest date among records. */
+function newestDate(recs) { return recs.map((r) => r.date).filter(Boolean).sort().pop() || null; }
+/** Is the usual source up to date: read by this run, and holding a record from the last QUIET_DAYS? */
+function current(ok, recs, now) { const d = newestDate(recs); return !!ok && !!d && now - Date.parse(d) <= QUIET_DAYS * 864e5; }
+/** The day from which a client's other source is read. newest: the newest record of its usual source. through: the newest meeting
+    the other source gave on an earlier run (null on the first). Pure, for tests. */
+function otherSince(newest, through, now) {
+  const start = newest ? Date.parse(newest) - OTHER_BACK_DAYS * 864e5 : now - 400 * 864e5;
+  return dayOf(through ? Math.max(start, Date.parse(through) - OTHER_AGAIN_DAYS * 864e5) : start);
+}
+/** A client's records from both sources. main: its usual source. other: its other source (kept from earlier runs and read now).
+    A record of the other source is dropped when the usual source holds the same award, and, once the usual source is up to date
+    again, when it is no newer than that source's newest record: the usual source is the fuller one. Pure, for tests. */
+function withOther(main, other, mainCurrent) {
+  const newest = newestDate(main);
+  return main.concat(other.filter((r) => !(mainCurrent && newest && (r.date || '') <= newest) && !main.some((m) => OR.sameAward(m, r))));
+}
 /** The day from which a client's changed items are read again. Usually MODIFIED_DAYS back. When the earlier runs could not read
     the client (its site was down, or closed to outside readers for weeks), it reaches back to two days before the last good read,
     so nothing that changed in between is lost. Null means "read every item again": runs were missed and the last good read is unknown.
@@ -99,7 +124,7 @@ async function harris(from) {
     merged over the previous records by item id (an item that no longer qualifies is dropped). */
 async function legistar(cl, from, prev, keep) {
   const base = 'https://webapi.legistar.com/v1/' + cl.api, cfg = { c: cl.c, client: cl.client, site: cl.api + '.legistar.com', dept: false, accept: cl.accept, today: new Date().toISOString().slice(0, 10) };
-  const old = !from && prev && prev.reader === READER && prev.sources && prev.sources[cl.c] && prev.sources[cl.c].full ? unpack(prev, cl.c) : null;
+  const old = !from && prev && prev.reader === READER && prev.sources && prev.sources[cl.c] && prev.sources[cl.c].full ? unpack(prev, cl.c).filter((r) => !r.via) : null;
   const byId = {};
   let texts = {}, since = null;
   if (from) {
@@ -180,12 +205,12 @@ const ACRONYM = /\b(?:gei|hntb|wsp|stv|aecom|hdr|cdm|gft|kci|trc|swca|erm|hga|dl
 function unpack(prev, c) {
   if (!prev) return [];
   const client = NAMES[c] || (prev.sources && prev.sources[c] && prev.sources[c].client) || c;
-  return prev.awards.filter((a) => a.c === c).map((a) => ({ c, client, dept: a.d, date: a.t, firms: a.f.map((i) => prev.firms[i]), also: a.b ? a.b.map((i) => prev.firms[i]) : undefined, kind: a.k, amount: a.a, fam: a.w, offers: a.o, sol: a.s, title: a.x, url: a.u, id: a.id, guid: a.g }));
+  return prev.awards.filter((a) => a.c === c).map((a) => ({ c, client, dept: a.d, date: a.t, firms: a.f.map((i) => prev.firms[i]), also: a.b ? a.b.map((i) => prev.firms[i]) : undefined, kind: a.k, amount: a.a, fam: a.w, offers: a.o, sol: a.s, title: a.x, url: a.u, id: a.id, guid: a.g, via: a.v ? true : undefined, open: a.p ? true : undefined }));
 }
 
 /** Pack: one firm table (grouped by legal name, like the TxDOT data) and compact awards.
     Award: c client, d department or office, t date, f winners, b other firms that competed, k kind, a amount, w kind of work, o firms that answered,
-    s solicitation, x title, u link, id. */
+    s solicitation, x title, u link, id. v: read from the client's other source. p: read from an agenda, the outcome was not published yet. */
 function pack(list) {
   const byKey = {}, firms = [];
   function idx(n) {
@@ -203,6 +228,8 @@ function pack(list) {
     if (r.offers > 0) a.o = r.offers;
     if (r.sol) a.s = r.sol;
     if (r.asked) a.q = 1;
+    if (r.via) a.v = 1;
+    if (r.open) a.p = 1;
     if (a.c !== 'hc' && r.id) a.id = r.id;
     return a;
   }).filter((a) => a.f.length || (a.b && a.b.length));
@@ -226,10 +253,24 @@ async function main() {
   if (want('hou')) { try { hou = await houston(from && fs.existsSync(path.join(from, 'hou3')) ? from : null, prev); hou.awards.forEach((a) => { a.c = 'hou'; }); } catch (e) { why.hou = e.message; problems.push('Houston: ' + e.message); } }
   // a source that fails keeps its previous records
   list = (hc ? hc.awards : unpack(prev, 'hc')).concat(hou ? hou.awards : unpack(prev, 'hou'));
-  const got = {};
+  // the other sources are asked slowly: a page every second at most
+  const slow = (f) => async (url) => { await sleep(1000); return f(url); };
+  const got = {}, other = {}, io = { text: slow(text), json: slow(json) }, now = Date.now(), today = dayOf(now);
   for (const cl of CLIENTS) {
     if (want(cl.c)) { try { got[cl.c] = await legistar(cl, from, prev, keep); } catch (e) { why[cl.c] = e.message; problems.push(cl.client + ': ' + e.message); } }
-    list = list.concat(got[cl.c] ? got[cl.c].awards : unpack(prev, cl.c));
+    const before = unpack(prev, cl.c), main = got[cl.c] ? got[cl.c].awards : before.filter((r) => !r.via);
+    let alt = before.filter((r) => r.via);
+    const isCurrent = current(!!got[cl.c], main, now), was = (prev && prev.sources && prev.sources[cl.c] && prev.sources[cl.c].other) || null;
+    // the client's other source: read when its usual one was not read, or has gone quiet. Earlier meetings keep what was read before.
+    if (cl.alt && !from && want(cl.c) && !isCurrent) {
+      const since = otherSince(newestDate(main), was && was.through, now);
+      try {
+        const o = other[cl.c] = await OR.read(cl, since, today, io);
+        alt = alt.filter((r) => (r.date || '') < since).concat(o.awards);
+        o.through = o.meetings.map((m) => m.date).concat(was && was.through ? [was.through] : []).sort().pop() || null;
+      } catch (e) { why[cl.c + ':other'] = e.message; problems.push(cl.client + ' (other source): ' + e.message); }
+    }
+    list = list.concat(withOther(main, alt, isCurrent));
   }
   if (!list.length) throw new Error('No local awards read: ' + problems.join('; '));
   const packed = pack(list);
@@ -242,8 +283,14 @@ async function main() {
   };
   CLIENTS.forEach((cl) => {
     const g = got[cl.c], was = prev && prev.sources && prev.sources[cl.c];
+    // the records that came from the client's other source, and how that source did on this run
+    const viaOther = packed.awards.filter((a) => a.c === cl.c && a.v), route = cl.alt && OR.ROUTES[cl.alt], wasO = (was && was.other) || null, o = other[cl.c];
+    const tried = !!o || !!why[cl.c + ':other'], days = viaOther.map((a) => a.t).filter(Boolean).sort();
+    const otherState = route && (tried || viaOther.length) ? { route: cl.alt, name: route.name, page: route.page, outcome: route.outcome, lag: route.lag || undefined,
+      stale: tried ? !o : !!(wasO && wasO.stale), blocked: tried && !o && refused(why[cl.c + ':other']) ? true : undefined, readAt: o ? nowIso : (wasO && wasO.readAt) || null,
+      through: o ? o.through : (wasO && wasO.through) || null, meetings: o ? o.meetings.length : undefined, awards: viaOther.length, from: days[0] || null, to: days[days.length - 1] || null } : undefined;
     sources[cl.c] = Object.assign({ name: cl.client + ' ' + cl.court, client: cl.client, court: cl.court, srcs: cl.srcs, agency: cl.agency || undefined,
-      site: cl.api + '.legistar.com', page: 'https://' + cl.api + '.legistar.com/Legislation.aspx', api: 'https://webapi.legistar.com/v1/' + cl.api, read: g ? g.matters : null, full: g ? g.full : !!(was && was.full && prev.reader === READER) }, state(cl.c, !!g), span(packed.awards, cl.c));
+      site: cl.api + '.legistar.com', page: 'https://' + cl.api + '.legistar.com/Legislation.aspx', api: 'https://webapi.legistar.com/v1/' + cl.api, read: g ? g.matters : null, full: g ? g.full : !!(was && was.full && prev.reader === READER), other: otherState }, state(cl.c, !!g), span(packed.awards, cl.c));
   });
   const out = {
     generatedAt: nowIso, reader: READER,
@@ -254,8 +301,8 @@ async function main() {
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, JSON.stringify(out));
   if (saveTexts) fs.writeFileSync(saveTexts, JSON.stringify(keep));
-  console.log('local awards:', Object.keys(sources).map((c) => c + ' ' + sources[c].awards + (sources[c].stale ? (sources[c].blocked ? ' (kept, refused by the site)' : ' (kept)') : got[c] && got[c].changedOnly ? ' (' + got[c].matters + ' changed items read)' : '')).join(', '), problems.length ? '\n  ' + problems.join('\n  ') : '');
+  console.log('local awards:', Object.keys(sources).map((c) => c + ' ' + sources[c].awards + (sources[c].stale ? (sources[c].blocked ? ' (kept, refused by the site)' : ' (kept)') : got[c] && got[c].changedOnly ? ' (' + got[c].matters + ' changed items read)' : '') + (sources[c].other ? ' [other source: ' + sources[c].other.awards + (sources[c].other.stale ? ', not read' : other[c] ? ', ' + other[c].meetings.length + ' meetings read' : '') + ']' : '')).join(', '), problems.length ? '\n  ' + problems.join('\n  ') : '');
 }
 
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
-module.exports = { pack, unpack, span, sinceFor, lastRead, refused, MODIFIED_DAYS, CLIENTS, ACRONYM };
+module.exports = { pack, unpack, span, sinceFor, lastRead, refused, otherSince, withOther, current, newestDate, MODIFIED_DAYS, QUIET_DAYS, CLIENTS, ACRONYM };

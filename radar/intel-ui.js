@@ -129,19 +129,34 @@
   var KIND = { award: 'Awarded', selected: 'Selected to negotiate', amendment: 'Amendment', renewal: 'Renewal', task: 'Task order', short: 'Short list' };
 
   /** A source the last refresh could not read (source.stale): say so next to its records, with the day of the last good read
-      (source.readAt) and whether the site refused the reader (source.blocked) or just did not answer. Empty when it was read. */
+      (source.readAt) and whether the site refused the reader (source.blocked) or just did not answer. Empty when it was read.
+      A client that posts its meetings in a second place (source.other, read while the usual site is closed or has gone quiet):
+      say that the newer records come from there, since when, and how many. */
   function frozenNote(src) {
-    if (!src || !src.stale) return '';
-    var day = fmtDay(src.readAt);
+    if (!src) return '';
+    var day = fmtDay(src.readAt), o = src.other;
+    if (o && !o.stale && (src.stale || o.awards)) {
+      var why = src.stale ? (src.blocked ? 'The site that usually holds these records has refused automated reading' : 'The site that usually holds these records has not answered') + (day ? ' since ' + esc(day) : '') + '.'
+        : 'The site that usually holds these records has nothing newer.';
+      var link = '<a href="' + esc(o.page || '#') + '" target="_blank" rel="noopener">' + esc(o.name) + '</a>';
+      return '<p class="note ifrozen iother"><b>' + (o.awards ? 'Newer records come from a second source.' : 'A second source was checked: nothing newer there yet.') + '</b> ' + why + ' ' +
+        (o.awards ? 'The ' + plural(o.awards, 'record') + ' since ' + esc(fmtDay(o.from)) + ' ' + (o.awards === 1 ? 'is' : 'are') + ' read from ' + link + '.'
+          : 'BonRadar also reads ' + link + (fmtDay(o.readAt) ? ', last on ' + esc(fmtDay(o.readAt)) : '') + '.') + (o.lag ? ' ' + esc(o.lag) : '') + '</p>';
+    }
+    if (!src.stale) return '';
     return '<p class="note ifrozen"><b>Not updated' + (day ? ' since ' + esc(day) : ' at the last refresh') + '.</b> ' +
       (src.blocked ? 'The site that holds these records is refusing automated reading for now' : 'The site that holds these records did not answer at the last refresh') +
-      ', so newer records are missing here.' + (src.page ? ' <a href="' + esc(src.page) + '" target="_blank" rel="noopener">See the newest at the source</a>.' : '') + '</p>';
+      ', so newer records are missing here.' + (o && o.stale ? ' The client\'s other public source (' + esc(o.name) + ') did not answer either.' : '') +
+      (src.page ? ' <a href="' + esc(src.page) + '" target="_blank" rel="noopener">See the newest at the source</a>.' : '') + '</p>';
   }
   // the client's own award records: who wins there, and the latest items with links
   function localBlock(L) {
     var span = L.from && L.to ? fmtDate(L.from) + ' to ' + fmtDate(L.to) : '', unit = L.unit || ((L.court ? L.court + ' ' : '') + 'approval');
     var srcName = (L.source && L.source.name) || L.court || L.client;
-    var frozen = frozenNote(L.source), readHow = frozen ? (fmtDay(L.source.readAt) ? 'last read ' + fmtDay(L.source.readAt) : 'not read at the last refresh') : 'read weekly';
+    var frozen = frozenNote(L.source), usualOff = !!(L.source && L.source.stale), second = L.source && L.source.other && !L.source.other.stale ? L.source.other : null;
+    var readHow = usualOff ? (fmtDay(L.source.readAt) ? 'last read ' + fmtDay(L.source.readAt) : 'not read at the last refresh') : 'read weekly';
+    if (second && (usualOff || second.awards)) readHow += ', and ' + second.name + ', read weekly';
+    var anyOpen = L.recent && L.recent.some(function (a) { return a.open; });
     if (!L.n) return '<h4>Who wins at ' + esc(L.client) + '</h4><p class="ibasis">' + esc(srcName) + (frozen ? ' (' + esc(readHow) + ')' : ' is read every week, and it') + ' holds no engineering-type ' + esc(unit) + ' for ' + esc(L.client) + ' yet.</p>' + frozen;
     var top = L.winners.slice(0, 8), max = Math.max.apply(null, top.map(function (w) { return w.awards + w.amend; }).concat([1]));
     var lists = L.fieldN || 0, amend = L.n - L.newAwards - (L.shortLists || 0);
@@ -170,8 +185,9 @@
       '<details class="imore"><summary>Latest ' + plural(L.recent.length, 'record') + '</summary><ul class="docs">' + L.recent.map(function (a) {
         var who = a.firms.length ? '<b>' + esc(a.firms.map(short).join(', ')) + '</b>' : '';
         var others = a.also && a.also.length ? ' <span class="hint">' + (a.firms.length ? 'also competed: ' : 'short-listed: ') + esc(a.also.map(short).join(', ')) + '</span>' : '';
-        return '<li><a href="' + esc(a.url) + '" target="_blank" rel="noopener">' + esc(fmtDate(a.date)) + ' · ' + esc(KIND[a.kind] || a.kind) + '</a> ' + who + (a.amount ? ' <span class="hint">' + money(a.amount) + '</span>' : '') + (a.offers ? ' <span class="hint">' + plural(a.offers, 'firm') + ' submitted</span>' : '') + others + '<br><span class="hint">' + esc(String(a.title).slice(0, 180)) + '</span></li>';
-      }).join('') + '</ul><p class="hint">Source: ' + esc(srcName) + ', ' + esc(readHow) + (L.court ? ' (approved items and consent-agenda items)' : '') + '. Firm names as written in each record.</p></details>';
+        return '<li><a href="' + esc(a.url) + '" target="_blank" rel="noopener">' + esc(fmtDate(a.date)) + ' · ' + esc(a.open ? 'On the agenda (' + String(KIND[a.kind] || a.kind).toLowerCase() + ')' : KIND[a.kind] || a.kind) + '</a> ' + who + (a.amount ? ' <span class="hint">' + money(a.amount) + '</span>' : '') + (a.offers ? ' <span class="hint">' + plural(a.offers, 'firm') + ' submitted</span>' : '') + others + '<br><span class="hint">' + esc(String(a.title).slice(0, 180)) + '</span></li>';
+      }).join('') + '</ul><p class="hint">Source: ' + esc(srcName) + ', ' + esc(readHow) + (L.court ? ' (approved items and consent-agenda items)' : '') + '. Firm names as written in each record.' +
+        (anyOpen ? ' "On the agenda" marks an item read from the posted agenda of a meeting that was held, before its outcome was published.' : '') + '</p></details>';
   }
 
   /** One line for the folded Intel room: what the evidence is, before you open it. */

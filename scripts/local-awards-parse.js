@@ -249,6 +249,9 @@ function approved(m, cfg) {
   if (m.MatterPassedDate || /^(?:passed|adopted|approved)/i.test(st) || /;\s*approved/i.test(st)) return true;
   var day = String(m.MatterAgendaDate || '').slice(0, 10), today = (cfg && cfg.today) || new Date().toISOString().slice(0, 10);
   if (!day || day >= today) return false;
+  // an item read from a posted agenda whose outcome is not published yet (other-records.js): it counts once its meeting has been held,
+  // and the record says it was read from the agenda
+  if (m.FromAgenda) return true;
   return /^consent/i.test(st) || (/^agenda ready/i.test(st) && (/consent/i.test(ty) || !!(cfg && cfg.accept && cfg.accept.test(ty))));
 }
 

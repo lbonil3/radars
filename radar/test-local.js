@@ -96,4 +96,5 @@ snap.awards.forEach((a) => {
   assert.ok(/^https:\/\//.test(a.u || '') || (a.g && src.site && a.id), 'a link to the record: ' + a.c);
 });
 require('./test-awards.js');
+require('./test-other.js');
 console.log('local award tests passed');

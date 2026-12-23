@@ -167,7 +167,7 @@
         .sort(function (x, y) { return y.awards - x.awards || (y.awards + y.amend) - (x.awards + x.amend) || y.total - x.total || (x.last < y.last ? 1 : -1); });
       var dates = list.map(function (a) { return a.t; }).filter(Boolean).sort();
       var recent = list.slice().sort(function (x, y) { return (x.t || '') < (y.t || '') ? 1 : -1; }).slice(0, 6)
-        .map(function (a) { return { date: a.t, firms: a.f.map(function (i) { return firms[i]; }), also: (a.b || []).map(function (i) { return firms[i]; }), kind: a.k, amount: a.a, title: a.x, url: linkOf(src, a), offers: a.o || null }; });
+        .map(function (a) { return { date: a.t, firms: a.f.map(function (i) { return firms[i]; }), also: (a.b || []).map(function (i) { return firms[i]; }), kind: a.k, amount: a.a, title: a.x, url: linkOf(src, a), offers: a.o || null, open: !!a.p }; });
       // how many firms answered, where the record says so (federal "offers received", a council item's "proposer of nine"): one count per solicitation
       var seenSol = {}, counts = [];
       list.forEach(function (a) { if (!(a.o > 0)) return; var k = a.s || (a.t + '|' + a.x); if (seenSol[k]) return; seenSol[k] = 1; counts.push(a.o); });
