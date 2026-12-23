@@ -1,0 +1,30 @@
+# TEMPORARY, removed before the pull request. One read of each address in probe/urls.txt from a GitHub runner, to learn which
+# public record sites answer the weekly refresh. Runs only when the probe files change on this branch. Reads only; writes probe/out/.
+name: Probe record sources (temporary)
+on:
+  push:
+    branches: [claude/project-thread-liwnel]
+    paths: ['probe/urls.txt', 'probe/probe.js', '.github/workflows/probe.yml']
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install pdftotext
+        run: sudo apt-get install -y -q poppler-utils
+      - name: Ask each address once
+        run: node probe/probe.js
+      - name: Save the answers on this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A probe/out
+          git commit -m "probe: answers from a GitHub runner" || exit 0
+          git pull --rebase origin "${{ github.ref_name }}"
+          git push origin "HEAD:${{ github.ref_name }}"
