@@ -142,11 +142,12 @@ const AUS = { c: 'aus', client: 'City of Austin', alt: 'austin' };
     '7.1.12 (M&C 26-1188) BGE Engineering Agreement Amendment No. 2 for Sanitary Sewer Main\n       Extension on Misty\'s Run\n\n      (CD 10) Authorize Execution of Amendment No. 2 in the Amount of $146,968.00 to an\n      Engineering Agreement with BGE, Inc., for the Sanitary Sewer Main Extension on Misty’s\n      Run\n\n' +
     '7.1.31 (M&C 26-0601) Water and Sanitary Sewer Replacement Contract 2020 WSM-J Construction\n       Contract and Engineering Amendment\n\n      (CD 8) Authorize Execution of a Contract with Jackson Construction, Ltd., in the Amount of\n      $12,592,547.50 and Authorize Execution of Amendment No. 3 in the Amount of $100,000.00\n      to an Engineering Agreement with Neel-Schaffer, Inc., for Water and Sanitary Sewer\n      Replacement Contract 2020, WSM-J Project\n\n' +
     '7.1.32 (M&C 26-0602) Environmental Engineering and Consulting Services\n\n      (ALL) Authorize Execution of Non-Exclusive Agreements with Environmental Engineering and\n      Consulting Firms in a Combined Amount Up to $500,000.00 for Environmental Engineering\n      and Consulting Services on an As-Needed Basis\n\n' +
+    '7.1.40 (M&C 26-0880) Mini Pitch Agreement\n\n      (CD 11) Authorize Execution of an Agreement with North Texas FIFA World Cup Organizing\n      Committee for the Design and Construction of a Mini Pitch in Sycamore Park\n\n' +
     '7.2     PURCHASE OF EQUIPMENT, MATERIALS, AND SERVICES - CONSENT ITEMS\n\n7.4.3 (M&C 26-1175) Eurovia Atlantic Coast LLC dba Sunmount Paving Company Construction\n      Contract\n\n      (CD 2) Authorize Execution of a Contract with Eurovia Atlantic Coast LLC dba Sunmount\n      Paving Company in the Amount of $2,100,000.00 for Street Rehabilitation, with Design\n      by City Staff\n\n' +
     '12     ZONING HEARING\n12.1   (ZC-26-017) ZC-26-017 (CD 6) (Address: 5332 Sycamore School Road)\n       Engineering Firm Applicant, From: "A-5" To: "E"\n';
   const fwDoc = OR.fortWorthItems(fwAgenda('November 10, 2026'));
   assert.strictEqual(fwDoc.date, '2026-11-10');
-  assert.deepStrictEqual(fwDoc.items.map((i) => [i.n, i.mc]), [['7.1.1', '26-0901'], ['7.1.3', '26-1169'], ['7.1.12', '26-1188'], ['7.1.31', '26-0601'], ['7.1.32', '26-0602'], ['7.4.3', '26-1175']]);
+  assert.deepStrictEqual(fwDoc.items.map((i) => [i.n, i.mc]), [['7.1.1', '26-0901'], ['7.1.3', '26-1169'], ['7.1.12', '26-1188'], ['7.1.31', '26-0601'], ['7.1.32', '26-0602'], ['7.1.40', '26-0880'], ['7.4.3', '26-1175']]);
   assert.strictEqual(fwDoc.items[1].name, 'Stream Water Group Engineering Agreement for WSM-C Water and Sewer Replacement Contract 2024');
   assert.strictEqual(fwDoc.items[1].text, "(CD 9) Authorize Execution of an Engineering Agreement with Stream Water Group, Inc., in the Amount of $753,560.00 for the WSM-C Water and Sewer Replacement Contract 2024 Project and Adopt Appropriation Ordinance to Effect a Portion of Water's Contribution to Fiscal Years 2027-2031 Capital Improvement Program", 'the wording, whole across a page break, as the city\'s Legistar items were written');
   const fwAsked = [];
@@ -161,8 +162,13 @@ const AUS = { c: 'aus', client: 'City of Austin', alt: 'austin' };
     ['fw:o:20261110-26-1169', ['Stream Water Group, Inc.'], 'award', 753560, true, '11-10-2026-council-meeting.pdf'],
     ['fw:o:20261110-26-1188', ['BGE, Inc.'], 'amendment', 146968, true, '11-10-2026-council-meeting.pdf'],
     ['fw:o:20261110-26-0601', ['Neel-Schaffer, Inc.'], 'amendment', 100000, true, '11-10-2026-council-meeting.pdf']],
-  'engineering agreements only, each "on the agenda" (an agenda gives no outcome); the engineer of a combined item keeps its own amount, not the builder\'s; "Consulting Firms" is not a firm');
+  'engineering agreements only, each "on the agenda" (an agenda gives no outcome); the engineer of a combined item keeps its own amount, not the builder\'s; "Consulting Firms" and an organizing committee are not firms');
   assert.strictEqual(fwRead.awards.length, 6);
+  assert.deepStrictEqual(fwRead.skipped, []);
+  // an agenda in another layout is left out and named; when none of them can be read, the read fails
+  const odd = await OR.read(fwCl, '2026-09-20', '2026-12-23', Object.assign({}, fio, { pdf: async (u) => (/12-08-2026/.test(u) ? 'CITY COUNCIL AGENDA\nA. Call to order\nB. Consent\n' : fwAgenda('November 10, 2026')) }));
+  assert.deepStrictEqual([odd.meetings.map((m) => m.date), odd.skipped.map((k) => k.date + ' ' + k.why)], [['2026-11-10'], ['2026-12-08 no items found']]);
+  await assert.rejects(OR.read(fwCl, '2026-09-20', '2026-12-23', Object.assign({}, fio, { pdf: async () => 'CITY COUNCIL AGENDA\nA. Call to order\n' })), /no agenda could be read \(2026-11-10: no items found; 2026-12-08: no items found\)/, 'a new layout is a failed read, not a quiet one');
   // the first week of a year: the new year's pages are not there yet, the old year's still answer
   const fwJan = await OR.read(fwCl, '2026-12-01', '2027-01-05', fio);
   assert.deepStrictEqual(fwJan.meetings.map((m) => m.date), ['2026-12-08']);

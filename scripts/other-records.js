@@ -132,6 +132,13 @@ async function dallas(since, today, io) {
   return { items: items.filter((i) => worth(i.MatterTitle)), meetings: Object.keys(days).sort().map((d) => ({ key: d.replace(/-/g, ''), date: d, items: days[d], outcome: true })) };
 }
 
+/** An agenda document in which no item is found is left out and named (skipped). When that is every document of the read, the
+    client has most likely changed its layout: the read fails, so the Intel room says the source was not read instead of going quiet. */
+function unread(got) {
+  if (got.skipped.length && !got.meetings.length) throw new Error('no agenda could be read (' + got.skipped.map((k) => k.date + ': ' + k.why).slice(0, 3).join('; ') + ')');
+  return got;
+}
+
 // ---- Harris County: the Commissioners Court agenda (a PDF linked from the county's video archive) and the County Clerk's results
 const HC_VIDEO = 'https://harriscountytx.new.swagit.com', HC_ARCHIVE = HC_VIDEO + '/views/54', HC_CLERK = 'https://www.cclerk.hctx.net';
 const MON = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
@@ -188,11 +195,11 @@ function harrisResultsUrl(date) { const p = date.split('-'); return HC_CLERK + '
 /** The department names of the court's Legistar records, so that records of both sources group together. */
 function harrisDept(d) { return /^Flood Control/i.test(d || '') ? 'Flood Control' : d || null; }
 async function harris(since, today, io) {
-  const items = [], read = [];
+  const items = [], read = [], skipped = [];
   const list = harrisMeetings(await io.text(HC_ARCHIVE)).filter((mt) => mt.date >= since && mt.date < today);
   for (const mt of list) {
     const page = harrisItems(await io.pdf(mt.url));
-    if (!page.items.length || (page.date && page.date !== mt.date)) continue;   // not this meeting's agenda
+    if (!page.items.length || (page.date && page.date !== mt.date)) { skipped.push({ key: mt.key, date: mt.date, why: page.items.length ? 'the document is dated ' + page.date : 'no items found' }); continue; }
     // the Clerk posts the results some days after the meeting; until then the address answers "not found"
     let res = null;
     try { res = harrisResults(await io.pdf(harrisResultsUrl(mt.date))); } catch (e) { if (!/^HTTP 404\b|not a PDF/.test(e.message)) throw e; }
@@ -203,7 +210,7 @@ async function harris(since, today, io) {
         MatterRequester: harrisDept(it.dept), MatterFile: it.file, AgendaDocument: true, FromAgenda: !res, url: mt.url, meeting: mt.key });
     });
   }
-  return { items, meetings: read };
+  return unread({ items, meetings: read, skipped });
 }
 
 // ---- City of Fort Worth: the council's agenda documents on fortworthtexas.gov (one page of links per year and kind of meeting)
@@ -250,7 +257,7 @@ function fortWorthItems(txt) {
   return { date, items: items.filter((it) => it.text) };
 }
 async function fortWorth(since, today, io) {
-  const items = [], read = [];
+  const items = [], read = [], skipped = [];
   let pages = 0, lastError = null;
   for (let y = +since.slice(0, 4); y <= +today.slice(0, 4); y++) {
     for (const p of FW_PAGES) {
@@ -259,7 +266,7 @@ async function fortWorth(since, today, io) {
       try { html = await io.text(FW_EVENTS + y + '-' + p); pages++; } catch (e) { lastError = e; if (!/^HTTP 404\b/.test(e.message)) throw e; }
       for (const ag of html ? fortWorthAgendas(html).filter((a) => a.date >= since && a.date < today) : []) {
         const page = fortWorthItems(await io.pdf(ag.url));
-        if (!page.items.length || (page.date && page.date !== ag.date)) continue;
+        if (!page.items.length || (page.date && page.date !== ag.date)) { skipped.push({ key: ag.key, date: ag.date, why: page.items.length ? 'the document is dated ' + page.date : 'no items found' }); continue; }
         read.push({ key: ag.key, date: ag.date, items: page.items.length, outcome: false });
         page.items.forEach((it) => {
           if (!worth(it.text)) return;
@@ -269,7 +276,7 @@ async function fortWorth(since, today, io) {
     }
   }
   if (!pages) throw lastError || new Error('no Fort Worth meetings page answered');
-  return { items, meetings: read.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0)) };
+  return unread({ items, meetings: read.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0)), skipped });
 }
 
 /** Could this wording be an engineering-type contract at all? A first sieve, so that the long rules run on few items. */
@@ -300,7 +307,7 @@ async function read(cl, since, today, io) {
     rec.via = cl.alt; if (m.FromAgenda) rec.open = true;
     recs.push(rec);
   });
-  return { awards: recs, meetings: got.meetings, items: got.items.length };
+  return { awards: recs, meetings: got.meetings, items: got.items.length, skipped: got.skipped || [] };
 }
 
 /** Two records of one award: a firm in common, days apart at most, and the same amount or the same opening words.

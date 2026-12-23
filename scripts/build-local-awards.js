@@ -278,6 +278,7 @@ async function main() {
         const o = other[cl.c] = await OR.read(cl, since, today, io);
         alt = alt.filter((r) => (r.date || '') < since).concat(o.awards);
         o.through = o.meetings.map((m) => m.date).concat(was && was.through ? [was.through] : []).sort().pop() || null;
+        if (o.skipped.length) problems.push(cl.client + ' (other source): ' + o.skipped.length + ' agenda' + (o.skipped.length === 1 ? '' : 's') + ' not read: ' + o.skipped.map((k) => k.date + ' (' + k.why + ')').join(', '));
       } catch (e) { why[cl.c + ':other'] = e.message; problems.push(cl.client + ' (other source): ' + e.message); }
     }
     return withOther(main, alt, isCurrent);

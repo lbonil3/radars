@@ -1,5 +1,6 @@
 # TEMPORARY, removed before the pull request. The test of the new record sources from a GitHub runner, on this branch only.
-# Last round: the real reader (scripts/build-local-awards.js) reads the council records once, as the weekly refresh will.
+# Last round: the real reader (scripts/build-local-awards.js) reads the council records once, as the weekly refresh will,
+# starting from the records as they are on main.
 name: Probe record sources (temporary)
 on:
   push:

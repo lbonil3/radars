@@ -1,6 +1,8 @@
 # Weekly refresh of the Intel room data (Sunday night, US Central, after the two data refreshes):
 #   radar/data/peps.json            TxDOT PEPS selection results: who submitted, who won, their subs
-#   radar/data/local-awards.json    engineering approvals by councils and boards (Harris County, Houston and 18 Legistar clients)
+#   radar/data/local-awards.json    engineering approvals by councils and boards (Harris County, Houston and 18 Legistar clients;
+#                                   Harris County, Fort Worth, Austin and Dallas also from their own agendas and open data while
+#                                   Legistar refuses outside readers: scripts/other-records.js)
 #   radar/data/federal-awards.json  architect-engineer awards by the federal offices with a notice on the board (USAspending.gov)
 #   radar/data/state-awards.json    DC contract awards, TxDOT Aviation, Colorado DOT and Louisiana DOTD consultant selections
 # Each reader keeps what it had when a source does not answer, so one quiet or broken site never fails the refresh.
