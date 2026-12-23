@@ -1,7 +1,0 @@
-# Round 3: do the video archives of Dallas and NTMWD give an agenda document of their own, and is Harris County's newest result posted?
-dallas-agenda-list   https://dallastx.new.swagit.com/council-agenda follow=2
-dallas-council-list  https://dallastx.new.swagit.com/city-council follow=2
-ntmwd-board-list     https://ntmwd.new.swagit.com/board-of-directors follow=1
-hc-exc-1203          https://www.cclerk.hctx.net/commctagenda/2026/12-03-2026/Exceptions/12-03-26%20exceptions.pdf
-hc-exc-1217          https://www.cclerk.hctx.net/commctagenda/2026/12-17-2026/Exceptions/12-17-26%20exceptions.pdf
-fw-day-2027          https://www.fortworthtexas.gov/departments/citysecretary/events/2027-City-Council-Day-meetings

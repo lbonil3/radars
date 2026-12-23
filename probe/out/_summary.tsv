@@ -1,7 +1,0 @@
-name	status	type	bytes	server	redirected to
-dallas-agenda-list	200	text/html	14981		
-dallas-council-list	200	text/html	15086		
-ntmwd-board-list	200	text/html	6100		
-hc-exc-1203	200	application/pdf	55553	Microsoft-IIS/10.0	
-hc-exc-1217	404	text/html	1245	Microsoft-IIS/10.0	
-fw-day-2027	200	text/html	151013		
