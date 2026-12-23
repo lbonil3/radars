@@ -1,6 +1,6 @@
 // Tests for a client's second public source (scripts/other-records.js): read while its usual records site (Legistar) refuses the
-// reader or has gone quiet. Austin's council pages, Dallas's open voting record, how the two sources are joined, and what the
-// Intel room says about it.
+// reader or has gone quiet. Austin's council pages, Dallas's open voting record, Harris County's court agendas with the County
+// Clerk's results, Fort Worth's council agendas, how the two sources are joined, and what the Intel room says about it.
 const assert = require('assert');
 const OR = require('../scripts/other-records.js'), LB = require('../scripts/build-local-awards.js');
 const I = require('./intel.js'), UI = require('./intel-ui.js');
@@ -66,6 +66,109 @@ const AUS = { c: 'aus', client: 'City of Austin', alt: 'austin' };
   assert.deepStrictEqual(dal.meetings.map((m) => m.date), ['2026-12-09'], 'a meeting dated after today is not read');
   await assert.rejects(OR.read({ c: 'x', client: 'X', alt: 'nowhere' }, '2026-01-01', '2026-12-23', dio), /no other source/);
 
+  // ---- Harris County: the video archive's rows, an agenda document and the Clerk's results (text as pdftotext -layout gives it)
+  const hcRow = (id, name, day) => '<tr>\n<td>\n<a target="_blank" href="/videos/' + id + '">' + name + '</a>\n</td>\n<td nowrap>\n  ' + day + '\n</td>\n<td>\n01h 48m\n</td>\n<td>\n<a target="_blank" href="/videos/' + id + '">Video</a>&nbsp;\n<a target="_blank" href="/videos/' + id + '/agenda">Agenda</a>&nbsp;\n</td>\n</tr>';
+  const hcArchive = '<table id="video-table"><thead><tr><th>Video</th><th>Date</th></tr></thead><tbody>' + hcRow(413000, 'Commissioners Court', 'Dec 17, 2026') + hcRow(411405, 'Commissioners Court', 'Dec 03, 2026') +
+    hcRow(411000, 'Flood Control Task Force', 'Dec 01, 2026') + hcRow(410376, 'Special Commissioners Court', 'Nov 19, 2026') + '<tr><td><a href="/videos/400000">Commissioners Court</a></td><td nowrap> Sep 22, 2026 </td><td></td></tr></tbody></table>';
+  const hcMeetings = OR.harrisMeetings(hcArchive);
+  assert.deepStrictEqual(hcMeetings.map((m) => [m.key, m.date, m.url]), [['410376', '2026-11-19', 'https://harriscountytx.new.swagit.com/videos/410376/agenda'], ['411405', '2026-12-03', 'https://harriscountytx.new.swagit.com/videos/411405/agenda'],
+    ['413000', '2026-12-17', 'https://harriscountytx.new.swagit.com/videos/413000/agenda']], 'the court\'s meetings that have an agenda, oldest first; other bodies are left out');
+  const hcAgenda = (day, body) => 'Harris County, Texas                                    1001 Preston St., 1st Floor\n\n                                  Commissioners Court\n                                        Agenda\n' +
+    'Thursday, ' + day + '                    9:00 AM                    1001 Preston, 1st Floor\n\n' + day + ' - NOTICE OF A PUBLIC MEETING                                              26-7859\n\n                                                          Page 1 of 15\n' +
+    '\fCommissioners Court                            Agenda                               ' + day + '\n\n' + body;
+  const hcBody = 'Management and Budget\n\n' +
+    '      1.   Request for approval to decrease commercial paper funding for Probate Court      26-7881\n           4 for the close out of the Office Buildout project in the amount of $5,000 for\n           a total net CP funding of $30,000.\n\n' +
+    'County Engineer\n\n' +
+    '      2.   Request for approval to execute an agreement with Zarinkelk Engineering          26-7779\n           Services, Inc. in the amount of $146,492.00 for Professional Engineering\n           Services in connection with Roadway Maintenance - Residential Asphalt\n           Package Crosby - 2027, UPIN 26103YI64C01, Precinct 3, MWBE\n           Contracted Goal: 20%.\n\n' +
+    '      3.   Request for approval of an amendment to an agreement with HR Green, Inc.,        26-7780\n           in the amount of $6,829.94 for Professional Engineering Services in\n' +
+    '\n                                                          Page 2 of 15\n\fCommissioners Court                            Agenda                               December 3, 2026\n\n           connection with a drainage study, UPIN 21104MF1VV01, Precinct\n           4.\n\n' +
+    '      4.   Request for approval of a change in contract with Spawglass Construction         26-7784\n           Corp. in connection with Connectivity Project, adding 5 calendar days.\n\n' +
+    'Flood Control District\n\n' +
+    '      5.   Request for approval of an agreement with Halff Associates, Inc., in the         26-7901\n           amount of $500,000, to provide on call engineering services for maintenance\n           purposes in support of the Flood Control District, Countywide.\n\n' +
+    '      6.   Request for approval of an agreement with DCCM Infrastructure, Inc., in the      26-7902\n           amount of $500,000, to provide on-call engineering services for maintenance\n           purposes in support of the Flood Control District, Countywide.\n\n' +
+    '      7.   Request for approval of a Damage Prevention Reimbursement Agreement with         26-8152\n           Kinder Morgan Texas Pipeline LLC, in the amount of $3,625, to perform 3rd\n           party inspection services as the Flood Control District constructs a basin.\n\n' +
+    'Travel & Training\n\n' +
+    '      8.   Request for approval of various Out of Texas travel and training requests.       26-7950\n           1. Sheriff - 2 attendees - Engineering conference - Denver, CO\n           2. Constable, Precinct 4 - 1 attendee - Design summit - Reno, NV\n\n' +
+    'Purchasing\n\n' +
+    '      9.   Request for approval of a renewal option with Michael Baker International,       26-8145\n           Inc, at a cost of $5,000,000 for design services for various road and bridge\n           improvement projects for Harris County (240295).\n';
+  const hcDoc = OR.harrisItems(hcAgenda('December 3, 2026', hcBody));
+  assert.strictEqual(hcDoc.date, '2026-12-03');
+  assert.deepStrictEqual(hcDoc.items.map((i) => [i.n, i.file, i.dept]), [[1, '26-7881', 'Management and Budget'], [2, '26-7779', 'County Engineer'], [3, '26-7780', 'County Engineer'], [4, '26-7784', 'County Engineer'], [5, '26-7901', 'Flood Control District'],
+    [6, '26-7902', 'Flood Control District'], [7, '26-8152', 'Flood Control District'], [8, '26-7950', 'Travel & Training'], [9, '26-8145', 'Purchasing']], 'each item with its file number and the department it stands under; a list inside an item is not an item');
+  assert.strictEqual(hcDoc.items[2].text, 'Request for approval of an amendment to an agreement with HR Green, Inc., in the amount of $6,829.94 for Professional Engineering Services in connection with a drainage study, UPIN 21104MF1VV01, Precinct 4.', 'an item that runs over a page break is read whole, without the page\'s heading');
+  const hcResults = 'Results of the Commissioners Court Meeting of 12-03-26\n All agenda items approved as presented with the following exceptions:\n      Harris County Commissioners Court\n   Exceptions to December 3, 2026 Agenda\n' +
+    'Page    Item           Department                  Exception\n2       3              County Engineer             Change to “Request for approval of an amendment to an\n                                                   agreement with HR Green, Inc., in the amount of $6,000.”\n' +
+    '3       6              Flood Control District      No Action\n8       59             Grants                      No Action\n18-19   132-134        Transmittals                Accepted\n';
+  assert.deepStrictEqual(OR.harrisResults(hcResults), { 3: 'Change to "Request for approval of an amendment to an', 6: 'No Action', 59: 'No Action', 132: 'Accepted', 133: 'Accepted', 134: 'Accepted' });
+  assert.strictEqual(OR.harrisResults('<html>404 - File or directory not found.</html>'), null, 'some other page is not a results document');
+  assert.deepStrictEqual(['No Action', 'Deferred', 'Withdrawn', 'Accepted', 'Change to "Request ..."', 'To approve all items except for Item 1.'].map(OR.harrisStands), [false, false, false, true, true, true]);
+  assert.strictEqual(OR.harrisResultsUrl('2026-12-03'), 'https://www.cclerk.hctx.net/commctagenda/2026/12-03-2026/Exceptions/12-03-26%20exceptions.pdf');
+  const hcAsked = [];
+  const hio = { text: async (u) => { hcAsked.push(u); return hcArchive; }, json: async () => { throw new Error('not asked'); },
+    pdf: async (u) => { hcAsked.push(u);
+      if (/411405\/agenda$/.test(u)) return hcAgenda('December 3, 2026', hcBody);
+      if (/413000\/agenda$/.test(u)) return hcAgenda('December 17, 2026', hcBody.replace('Halff Associates, Inc.', 'Geoscience Engineering & Testing, Inc.'));
+      if (/12-03-26%20exceptions\.pdf$/.test(u)) return hcResults;
+      throw new Error('HTTP 404 ' + u); } };
+  const hcRead = await OR.read(LB.HC, '2026-11-26', '2026-12-23', hio);
+  assert.deepStrictEqual(hcAsked, ['https://harriscountytx.new.swagit.com/views/54', 'https://harriscountytx.new.swagit.com/videos/411405/agenda', 'https://www.cclerk.hctx.net/commctagenda/2026/12-03-2026/Exceptions/12-03-26%20exceptions.pdf',
+    'https://harriscountytx.new.swagit.com/videos/413000/agenda', 'https://www.cclerk.hctx.net/commctagenda/2026/12-17-2026/Exceptions/12-17-26%20exceptions.pdf'], 'the archive once, then each meeting\'s agenda and results; a meeting before the first day is not asked');
+  assert.deepStrictEqual(hcRead.meetings.map((m) => [m.date, m.items, m.outcome]), [['2026-12-03', 9, true], ['2026-12-17', 9, false]]);
+  assert.deepStrictEqual(hcRead.awards.map((r) => [r.date, r.c, r.dept, r.firms, r.kind, r.amount, r.open, r.url.split('/').slice(-2).join('/')]), [
+    ['2026-12-03', 'hc', 'County Engineer', ['Zarinkelk Engineering Services, Inc'], 'award', 146492, undefined, '411405/agenda'],
+    ['2026-12-03', 'hc', 'County Engineer', ['HR Green, Inc'], 'amendment', 6829.94, undefined, '411405/agenda'],
+    ['2026-12-03', 'hc', 'Flood Control', ['Halff Associates, Inc'], 'award', 500000, undefined, '411405/agenda'],
+    ['2026-12-03', 'hc', 'Purchasing', ['Michael Baker International, Inc'], 'renewal', 5000000, undefined, '411405/agenda'],
+    ['2026-12-17', 'hc', 'County Engineer', ['Zarinkelk Engineering Services, Inc'], 'award', 146492, true, '413000/agenda'],
+    ['2026-12-17', 'hc', 'County Engineer', ['HR Green, Inc'], 'amendment', 6829.94, true, '413000/agenda'],
+    ['2026-12-17', 'hc', 'Flood Control', ['Geoscience Engineering & Testing, Inc'], 'award', 500000, true, '413000/agenda'],
+    ['2026-12-17', 'hc', 'Flood Control', ['DCCM Infrastructure, Inc'], 'award', 500000, true, '413000/agenda'],
+    ['2026-12-17', 'hc', 'Purchasing', ['Michael Baker International, Inc'], 'renewal', 5000000, true, '413000/agenda']],
+  'results posted: every engineering agreement is approved except the one the Clerk lists as "No Action" (a changed wording still stands); results not posted yet: the items as put on the agenda. A builder\'s change order and a pipeline owner\'s reimbursement agreement are not consultant awards');
+  await assert.rejects(OR.read(LB.HC, '2026-11-26', '2026-12-23', Object.assign({}, hio, { pdf: async (u) => { if (/exceptions/.test(u)) throw new Error('HTTP 503 ' + u); return hio.pdf(u); } })), /HTTP 503/, 'the Clerk\'s site down is a failed read (the earlier records are kept), not "no results yet"');
+
+  // ---- City of Fort Worth: a year's page of agenda links, and an agenda document
+  const fwBase = '/files/assets/public/v/2/city-secretary/documents/calendar/2026-agendas/city-council/';
+  const fwPage = '<a href="/files/assets/public/v/1/city-secretary/documents/council-rules-amp-speaker-instructions/guide-for-registering-to-speak-june-2026.pdf">Guide</a>' +
+    '<a href="' + fwBase + 'evening-zoning/12-08-2026-council-meeting.pdf"><span>Agenda</span></a><a href="' + fwBase + 'evening-zoning/agenda-w-links/city_council_meeting-november-10-2026-with-links.pdf">Agenda with links</a>' +
+    '<a href="' + fwBase + 'evening-zoning/11-10-2026-council-meeting.pdf">Agenda</a><a href="' + fwBase + 'evening-zoning/06-09-26-city-council-agenda.pdf">Agenda</a><a href="' + fwBase + 'evening-zoning/9-15-2026-city-council-meeting.pdf">Agenda</a>' +
+    '<a href="' + fwBase + 'evening-zoning/agenda-w-links/9-15-2026-council-meeting-agenda-with-links.pdf">Agenda with links</a><a href="' + fwBase + 'evening-zoning/01-12-2027-council-meeting.pdf">Agenda</a>';
+  assert.deepStrictEqual(OR.fortWorthAgendas(fwPage).map((a) => [a.date, a.url.split('/').pop()]), [['2026-06-09', '06-09-26-city-council-agenda.pdf'], ['2026-09-15', '9-15-2026-city-council-meeting.pdf'], ['2026-11-10', '11-10-2026-council-meeting.pdf'],
+    ['2026-12-08', '12-08-2026-council-meeting.pdf'], ['2027-01-12', '01-12-2027-council-meeting.pdf']], 'one agenda per meeting day, dated by its file name; the copy "with links" and other documents are left out');
+  const fwAgenda = (day) => '      City Council Meeting\n                 AGENDA\nTO BE HELD AT 6:00 pm, Tuesday ' + day + '\n             City Council Chamber\n1       CALL TO ORDER\n\n7       CONSENT AGENDA\n\n7.1     GENERAL - CONSENT ITEMS\n\n' +
+    '7.1.1   (M&C 26-0901) Hearing Officer Reappointment\n\n        (ALL) Adopt Resolution Reappointing Mark Weibel as Hearing Officer in and for the Fort\n        Worth Parking Violations Bureau\n\n\n' +
+    '7.1.3   (M&C 26-1169) Stream Water Group Engineering Agreement for WSM-C Water and\n        Sewer Replacement Contract 2024\n\n        (CD 9) Authorize Execution of an Engineering Agreement with Stream Water Group, Inc.,\n        in the Amount of $753,560.00 for the WSM-C Water and Sewer Replacement Contract\n' +
+    '                                             2 of 15\n        2024 Project and Adopt Appropriation Ordinance to Effect a Portion of Water’s\n        Contribution to Fiscal Years 2027-2031 Capital Improvement Program\n\n\n' +
+    '7.1.12 (M&C 26-1188) BGE Engineering Agreement Amendment No. 2 for Sanitary Sewer Main\n       Extension on Misty\'s Run\n\n      (CD 10) Authorize Execution of Amendment No. 2 in the Amount of $146,968.00 to an\n      Engineering Agreement with BGE, Inc., for the Sanitary Sewer Main Extension on Misty’s\n      Run\n\n' +
+    '7.1.31 (M&C 26-0601) Water and Sanitary Sewer Replacement Contract 2020 WSM-J Construction\n       Contract and Engineering Amendment\n\n      (CD 8) Authorize Execution of a Contract with Jackson Construction, Ltd., in the Amount of\n      $12,592,547.50 and Authorize Execution of Amendment No. 3 in the Amount of $100,000.00\n      to an Engineering Agreement with Neel-Schaffer, Inc., for Water and Sanitary Sewer\n      Replacement Contract 2020, WSM-J Project\n\n' +
+    '7.1.32 (M&C 26-0602) Environmental Engineering and Consulting Services\n\n      (ALL) Authorize Execution of Non-Exclusive Agreements with Environmental Engineering and\n      Consulting Firms in a Combined Amount Up to $500,000.00 for Environmental Engineering\n      and Consulting Services on an As-Needed Basis\n\n' +
+    '7.2     PURCHASE OF EQUIPMENT, MATERIALS, AND SERVICES - CONSENT ITEMS\n\n7.4.3 (M&C 26-1175) Eurovia Atlantic Coast LLC dba Sunmount Paving Company Construction\n      Contract\n\n      (CD 2) Authorize Execution of a Contract with Eurovia Atlantic Coast LLC dba Sunmount\n      Paving Company in the Amount of $2,100,000.00 for Street Rehabilitation, with Design\n      by City Staff\n\n' +
+    '12     ZONING HEARING\n12.1   (ZC-26-017) ZC-26-017 (CD 6) (Address: 5332 Sycamore School Road)\n       Engineering Firm Applicant, From: "A-5" To: "E"\n';
+  const fwDoc = OR.fortWorthItems(fwAgenda('November 10, 2026'));
+  assert.strictEqual(fwDoc.date, '2026-11-10');
+  assert.deepStrictEqual(fwDoc.items.map((i) => [i.n, i.mc]), [['7.1.1', '26-0901'], ['7.1.3', '26-1169'], ['7.1.12', '26-1188'], ['7.1.31', '26-0601'], ['7.1.32', '26-0602'], ['7.4.3', '26-1175']]);
+  assert.strictEqual(fwDoc.items[1].name, 'Stream Water Group Engineering Agreement for WSM-C Water and Sewer Replacement Contract 2024');
+  assert.strictEqual(fwDoc.items[1].text, "(CD 9) Authorize Execution of an Engineering Agreement with Stream Water Group, Inc., in the Amount of $753,560.00 for the WSM-C Water and Sewer Replacement Contract 2024 Project and Adopt Appropriation Ordinance to Effect a Portion of Water's Contribution to Fiscal Years 2027-2031 Capital Improvement Program", 'the wording, whole across a page break, as the city\'s Legistar items were written');
+  const fwAsked = [];
+  const fio = { json: async () => { throw new Error('not asked'); },
+    text: async (u) => { fwAsked.push(u); if (/2026-City-Council-Evening-Meetings$/.test(u)) return fwPage; if (/2026-City-Council-Day-meetings$/.test(u)) return '<p>No agendas</p>'; throw new Error('HTTP 404 ' + u); },
+    pdf: async (u) => { fwAsked.push(u); return /12-08-2026/.test(u) ? fwAgenda('December 8, 2026') : /11-10-2026/.test(u) ? fwAgenda('November 10, 2026') : fwAgenda('January 1, 2026'); } };
+  const fwCl = LB.CLIENTS.filter((cl) => cl.c === 'fw')[0];
+  const fwRead = await OR.read(fwCl, '2026-09-20', '2026-12-23', fio);
+  assert.deepStrictEqual(fwAsked.map((u) => u.split('/').pop()), ['2026-City-Council-Evening-Meetings', '11-10-2026-council-meeting.pdf', '12-08-2026-council-meeting.pdf', '2026-City-Council-Day-meetings'], 'only the agendas of meetings held since the first day');
+  assert.deepStrictEqual(fwRead.meetings.map((m) => [m.date, m.outcome]), [['2026-11-10', false], ['2026-12-08', false]]);
+  assert.deepStrictEqual(fwRead.awards.filter((r) => r.date === '2026-11-10').map((r) => [r.id, r.firms, r.kind, r.amount, r.open, r.url.split('/').pop()]), [
+    ['fw:o:20261110-26-1169', ['Stream Water Group, Inc.'], 'award', 753560, true, '11-10-2026-council-meeting.pdf'],
+    ['fw:o:20261110-26-1188', ['BGE, Inc.'], 'amendment', 146968, true, '11-10-2026-council-meeting.pdf'],
+    ['fw:o:20261110-26-0601', ['Neel-Schaffer, Inc.'], 'amendment', 100000, true, '11-10-2026-council-meeting.pdf']],
+  'engineering agreements only, each "on the agenda" (an agenda gives no outcome); the engineer of a combined item keeps its own amount, not the builder\'s; "Consulting Firms" is not a firm');
+  assert.strictEqual(fwRead.awards.length, 6);
+  // the first week of a year: the new year's pages are not there yet, the old year's still answer
+  const fwJan = await OR.read(fwCl, '2026-12-01', '2027-01-05', fio);
+  assert.deepStrictEqual(fwJan.meetings.map((m) => m.date), ['2026-12-08']);
+  await assert.rejects(OR.read(fwCl, '2026-12-01', '2026-12-23', Object.assign({}, fio, { text: async (u) => { throw new Error('HTTP 404 ' + u); } })), /HTTP 404/, 'no page of meetings at all is a failed read');
+  await assert.rejects(OR.read(fwCl, '2026-12-01', '2026-12-23', Object.assign({}, fio, { text: async (u) => { throw new Error('HTTP 403 ' + u); } })), /HTTP 403/, 'a refusal is a failed read, and nothing is tried around it');
+
   // ---- joining the two sources
   const now = Date.parse('2026-12-23T12:00:00Z');
   assert.strictEqual(LB.otherSince('2026-12-03', null, now), '2026-11-26', 'first read: from a week before the usual source\'s newest record');
@@ -104,5 +207,7 @@ const AUS = { c: 'aus', client: 'City of Austin', alt: 'austin' };
   const quiet = room({ stale: false, readAt: '2026-12-23T08:00:00Z', other: o });
   assert.ok(/The site that usually holds these records has nothing newer\./.test(quiet) && /Source: City of Austin City Council, read weekly, and the council/.test(quiet), 'usual source read but quiet: the newer records are still attributed');
   assert.ok(!/ifrozen/.test(room({ stale: false, readAt: '2026-12-23T08:00:00Z' })), 'no second source in play: no note');
+  const moved = room({ stale: true, blocked: true, readAt: '2026-12-06T07:29:30.341Z', other: Object.assign({}, o, { why: OR.ROUTES.fortworth.why, lag: OR.ROUTES.fortworth.lag, outcome: false }) });
+  assert.ok(/<b>Newer records come from a second source\.<\/b> The city stopped posting its council items to that site in June 2026\. The 2 records since Dec 3, 2026 are read from /.test(moved) && !/refused automated reading/.test(moved) && /these records say &quot;on the agenda&quot;\./.test(moved), 'a client that left the records site: the note gives that reason, and says its records are agenda items');
   console.log('second-source tests passed');
 })().catch((e) => { console.error(e); process.exit(1); });

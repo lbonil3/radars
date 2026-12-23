@@ -5,14 +5,15 @@
    A firm is recorded only when the item's own wording names it. Most records name the winner only; a few clients also publish the
    firms that competed (Phoenix lists every proposer by rank, Orange County FL the short list its board picks from, Charlotte and
    Dallas the number of responses). Nothing is inferred.
-   Legistar has refused every outside reader since December 2026. A client that also posts its meetings somewhere else (CLIENTS: alt)
-   is read there for the meetings its Legistar records do not cover: see other-records.js. Those records are marked (v), and the
-   file says per client which source they came from (sources.<client>.other).
-   Run in GitHub Actions (the build container cannot reach these sites). A client that fails keeps its previous records.
+   Legistar has refused every outside reader since December 2026. A client that also posts its meetings somewhere else (CLIENTS: alt,
+   and Harris County) is read there for the meetings its Legistar records do not cover: see other-records.js. Those records are
+   marked (v), and the file says per client which source they came from (sources.<client>.other).
+   Run in GitHub Actions (the build container cannot reach these sites; agenda documents need pdftotext). A client that fails keeps
+   its previous records.
    Offline: `node scripts/build-local-awards.js --from <dir>` reads <dir>/hc/*.json, <dir>/hou3/*.html, <dir>/legistar/<api>.json and
    <dir>/legistar-texts.json instead of the web. A live run with `--save-texts <file>` writes the item texts it read in that format. */
 'use strict';
-const fs = require('fs'), path = require('path');
+const fs = require('fs'), path = require('path'), os = require('os'), cp = require('child_process');
 const LP = require('./local-awards-parse.js'), BP = require('./build-peps.js'), OR = require('./other-records.js');
 
 const OUT = path.join(__dirname, '..', 'radar', 'data', 'local-awards.json');
@@ -29,7 +30,7 @@ const WORDS = ['ngineering', 'nspection', 'urvey', 'rchitect', 'esign', 'eotechn
    after its newest Legistar record while Legistar refuses the reader or has gone quiet. */
 const CLIENTS = [
   { c: 'dal', api: 'cityofdallas', client: 'City of Dallas', court: 'City Council', srcs: ['bonfire-dallascityhall'], agency: '^city of dallas\\b', alt: 'dallas' },
-  { c: 'fw', api: 'fortworthgov', client: 'City of Fort Worth', court: 'City Council', srcs: ['bonfire-fortworthtexas'], agency: '^city of fort worth\\b' },
+  { c: 'fw', api: 'fortworthgov', client: 'City of Fort Worth', court: 'City Council', srcs: ['bonfire-fortworthtexas'], agency: '^city of fort worth\\b', alt: 'fortworth' },
   { c: 'aus', api: 'austintexas', client: 'City of Austin', court: 'City Council', srcs: ['austin-active'], agency: '^city of austin\\b', alt: 'austin' },
   { c: 'mck', api: 'mckinney', client: 'City of McKinney', court: 'City Council', srcs: ['bonfire-mckinneytexas'], agency: '^city of mckinney\\b' },
   { c: 'rr', api: 'roundrock', client: 'City of Round Rock', court: 'City Council', srcs: ['bonfire-roundrocktexas'], agency: '^city of round rock\\b' },
@@ -47,6 +48,8 @@ const CLIENTS = [
   { c: 'orl', api: 'occompt', client: 'Orange County, Florida', court: 'County Commission', srcs: ['opengov-orangecountyfl'] },
   { c: 'clark', api: 'clark', client: 'Clark County, Nevada', court: 'County Commission', srcs: ['bonfire-clarkcountynv'] }
 ];
+// Harris County is read by its own rules (harris() below); its other source is the court's agenda documents
+const HC = { c: 'hc', client: 'Harris County', alt: 'harris' };
 const MODIFIED_DAYS = 45;      // after the first full read, only items changed in this window are read again
 const READER = 2;              // raise this when the reading rules change: the next run then reads every client's items again in full
 const QUIET_DAYS = 60;         // a usual source whose newest record is older than this has gone quiet: the client's other source is read as well
@@ -92,7 +95,7 @@ async function ask(url, as) {
     if (i) await sleep(2500 * i);
     try {
       const r = await fetch(url, { headers: UA });
-      if (r.ok) return as === 'text' ? await r.text() : await r.json();
+      if (r.ok) return as === 'text' ? await r.text() : as === 'bytes' ? Buffer.from(await r.arrayBuffer()) : await r.json();
       last = new Error('HTTP ' + r.status + ' ' + url.slice(0, 100));
       if (r.status < 500) break;
     } catch (e) { last = e; }
@@ -100,6 +103,14 @@ async function ask(url, as) {
   throw last;
 }
 const json = (url) => ask(url, 'json'), text = (url) => ask(url, 'text');
+/** A PDF document's text, laid out as on the page (pdftotext -layout). An address that answers with something else is "not a PDF". */
+async function pdf(url) {
+  const buf = await ask(url, 'bytes');
+  if (buf.slice(0, 5).toString() !== '%PDF-') throw new Error('not a PDF ' + url.slice(0, 100));
+  const tmp = path.join(os.tmpdir(), 'local-awards-' + process.pid + '.pdf');
+  fs.writeFileSync(tmp, buf);
+  try { return cp.execFileSync('pdftotext', ['-layout', tmp, '-'], { maxBuffer: 64 * 1024 * 1024 }).toString(); } finally { try { fs.unlinkSync(tmp); } catch (e) { /* nothing to remove */ } }
+}
 
 async function harris(from) {
   const byId = {};
@@ -251,17 +262,16 @@ async function main() {
   let hc = null, hou = null, list = [];
   if (want('hc')) { try { hc = await harris(from && fs.existsSync(path.join(from, 'hc')) ? from : null); hc.awards.forEach((a) => { a.c = 'hc'; }); } catch (e) { why.hc = e.message; problems.push('Harris County: ' + e.message); } }
   if (want('hou')) { try { hou = await houston(from && fs.existsSync(path.join(from, 'hou3')) ? from : null, prev); hou.awards.forEach((a) => { a.c = 'hou'; }); } catch (e) { why.hou = e.message; problems.push('Houston: ' + e.message); } }
-  // a source that fails keeps its previous records
-  list = (hc ? hc.awards : unpack(prev, 'hc')).concat(hou ? hou.awards : unpack(prev, 'hou'));
   // the other sources are asked slowly: a page every second at most
   const slow = (f) => async (url) => { await sleep(1000); return f(url); };
-  const got = {}, other = {}, io = { text: slow(text), json: slow(json) }, now = Date.now(), today = dayOf(now);
-  for (const cl of CLIENTS) {
-    if (want(cl.c)) { try { got[cl.c] = await legistar(cl, from, prev, keep); } catch (e) { why[cl.c] = e.message; problems.push(cl.client + ': ' + e.message); } }
-    const before = unpack(prev, cl.c), main = got[cl.c] ? got[cl.c].awards : before.filter((r) => !r.via);
+  const got = {}, other = {}, io = { text: slow(text), json: slow(json), pdf: slow(pdf) }, now = Date.now(), today = dayOf(now);
+  /** A client's records: from its usual source (read by this run, else as kept), and from its other source for the meetings the
+      usual one does not cover. The other source is read when the usual one was not read, or has gone quiet; earlier meetings keep
+      what was read before. */
+  async function both(cl, mainRead, mainRecs) {
+    const before = unpack(prev, cl.c), main = mainRead ? mainRecs : before.filter((r) => !r.via);
     let alt = before.filter((r) => r.via);
-    const isCurrent = current(!!got[cl.c], main, now), was = (prev && prev.sources && prev.sources[cl.c] && prev.sources[cl.c].other) || null;
-    // the client's other source: read when its usual one was not read, or has gone quiet. Earlier meetings keep what was read before.
+    const isCurrent = current(mainRead, main, now), was = (prev && prev.sources && prev.sources[cl.c] && prev.sources[cl.c].other) || null;
     if (cl.alt && !from && want(cl.c) && !isCurrent) {
       const since = otherSince(newestDate(main), was && was.through, now);
       try {
@@ -270,27 +280,36 @@ async function main() {
         o.through = o.meetings.map((m) => m.date).concat(was && was.through ? [was.through] : []).sort().pop() || null;
       } catch (e) { why[cl.c + ':other'] = e.message; problems.push(cl.client + ' (other source): ' + e.message); }
     }
-    list = list.concat(withOther(main, alt, isCurrent));
+    return withOther(main, alt, isCurrent);
+  }
+  // a source that fails keeps its previous records
+  list = (await both(HC, !!hc, hc ? hc.awards : [])).concat(hou ? hou.awards : unpack(prev, 'hou'));
+  for (const cl of CLIENTS) {
+    if (want(cl.c)) { try { got[cl.c] = await legistar(cl, from, prev, keep); } catch (e) { why[cl.c] = e.message; problems.push(cl.client + ': ' + e.message); } }
+    list = list.concat(await both(cl, !!got[cl.c], got[cl.c] ? got[cl.c].awards : []));
   }
   if (!list.length) throw new Error('No local awards read: ' + problems.join('; '));
   const packed = pack(list);
   // readAt: when the source was last read in full. blocked: this run was refused by the site (the app says so next to the records).
   const nowIso = new Date().toISOString(), wasSrc = (c) => (prev && prev.sources && prev.sources[c]) || null;
   const state = (c, ok) => ({ stale: !ok, readAt: lastRead(ok, wasSrc(c), prev && prev.generatedAt, nowIso), blocked: !ok && refused(why[c]) ? true : undefined });
+  /** The records that came from a client's other source, and how that source did on this run. */
+  function otherState(cl) {
+    const was = wasSrc(cl.c), viaOther = packed.awards.filter((a) => a.c === cl.c && a.v), route = cl.alt && OR.ROUTES[cl.alt], wasO = (was && was.other) || null, o = other[cl.c];
+    const tried = !!o || !!why[cl.c + ':other'], days = viaOther.map((a) => a.t).filter(Boolean).sort();
+    if (!route || !(tried || viaOther.length)) return undefined;
+    return { route: cl.alt, name: route.name, page: route.page, outcome: route.outcome, lag: route.lag || undefined, why: route.why || undefined,
+      stale: tried ? !o : !!(wasO && wasO.stale), blocked: tried && !o && refused(why[cl.c + ':other']) ? true : undefined, readAt: o ? nowIso : (wasO && wasO.readAt) || null,
+      through: o ? o.through : (wasO && wasO.through) || null, meetings: o ? o.meetings.length : undefined, awards: viaOther.length, from: days[0] || null, to: days[days.length - 1] || null };
+  }
   const sources = {
-    hc: Object.assign({ name: 'Harris County Commissioners Court', page: 'https://harriscountytx.legistar.com/Legislation.aspx', api: LEGISTAR, read: hc ? hc.matters : null }, state('hc', !!hc), span(packed.awards, 'hc')),
+    hc: Object.assign({ name: 'Harris County Commissioners Court', page: 'https://harriscountytx.legistar.com/Legislation.aspx', api: LEGISTAR, read: hc ? hc.matters : null, other: otherState(HC) }, state('hc', !!hc), span(packed.awards, 'hc')),
     hou: Object.assign({ name: 'Houston City Council agendas', page: PRIMEGOV + '/public/portal', read: hou ? hou.meetings : null }, state('hou', !!hou), span(packed.awards, 'hou'))
   };
   CLIENTS.forEach((cl) => {
-    const g = got[cl.c], was = prev && prev.sources && prev.sources[cl.c];
-    // the records that came from the client's other source, and how that source did on this run
-    const viaOther = packed.awards.filter((a) => a.c === cl.c && a.v), route = cl.alt && OR.ROUTES[cl.alt], wasO = (was && was.other) || null, o = other[cl.c];
-    const tried = !!o || !!why[cl.c + ':other'], days = viaOther.map((a) => a.t).filter(Boolean).sort();
-    const otherState = route && (tried || viaOther.length) ? { route: cl.alt, name: route.name, page: route.page, outcome: route.outcome, lag: route.lag || undefined,
-      stale: tried ? !o : !!(wasO && wasO.stale), blocked: tried && !o && refused(why[cl.c + ':other']) ? true : undefined, readAt: o ? nowIso : (wasO && wasO.readAt) || null,
-      through: o ? o.through : (wasO && wasO.through) || null, meetings: o ? o.meetings.length : undefined, awards: viaOther.length, from: days[0] || null, to: days[days.length - 1] || null } : undefined;
+    const g = got[cl.c], was = wasSrc(cl.c);
     sources[cl.c] = Object.assign({ name: cl.client + ' ' + cl.court, client: cl.client, court: cl.court, srcs: cl.srcs, agency: cl.agency || undefined,
-      site: cl.api + '.legistar.com', page: 'https://' + cl.api + '.legistar.com/Legislation.aspx', api: 'https://webapi.legistar.com/v1/' + cl.api, read: g ? g.matters : null, full: g ? g.full : !!(was && was.full && prev.reader === READER), other: otherState }, state(cl.c, !!g), span(packed.awards, cl.c));
+      site: cl.api + '.legistar.com', page: 'https://' + cl.api + '.legistar.com/Legislation.aspx', api: 'https://webapi.legistar.com/v1/' + cl.api, read: g ? g.matters : null, full: g ? g.full : !!(was && was.full && prev.reader === READER), other: otherState(cl) }, state(cl.c, !!g), span(packed.awards, cl.c));
   });
   const out = {
     generatedAt: nowIso, reader: READER,
@@ -305,4 +324,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
-module.exports = { pack, unpack, span, sinceFor, lastRead, refused, otherSince, withOther, current, newestDate, MODIFIED_DAYS, QUIET_DAYS, CLIENTS, ACRONYM };
+module.exports = { pack, unpack, span, sinceFor, lastRead, refused, otherSince, withOther, current, newestDate, MODIFIED_DAYS, QUIET_DAYS, CLIENTS, HC, ACRONYM };

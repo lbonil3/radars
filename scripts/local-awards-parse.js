@@ -48,13 +48,15 @@ function kindOf(t) {
   return 'award';
 }
 
-/** One Harris County Legistar matter -> award record, or null. */
+/** One Harris County Legistar matter -> award record, or null. Also takes an item of the court's agenda document (AgendaDocument). */
 function harrisMatter(m) {
   var t = String(m.MatterTitle || '').replace(/\s+/g, ' ').trim();
   if (!t || !AE.test(t) || NOT_AE.test(t)) return null;
-  if (!/^(Contract - (Award|Amendment|Renewal)|Negotiation)$/.test(m.MatterTypeName || '')) return null;
+  // an item read from the court's agenda document (other-records.js) carries no item type. The type sets a pipeline or utility owner's
+  // reimbursement agreement apart from a consultant's contract; without it, the item's wording has to
+  if (m.AgendaDocument ? /reimbursement agreement|damage prevention/i.test(t) : !/^(Contract - (Award|Amendment|Renewal)|Negotiation)$/.test(m.MatterTypeName || '')) return null;
   if (m.MatterStatusName && !/passed|accepted|adopted|approved/i.test(m.MatterStatusName)) return null;
-  var firms = [], re = /(?:negotiat(?:e|ions)|agreement|contract|amendment|award|task order|renewal option)s?\s+(?:to an? (?:agreement|contract)\s+)?with\s+(.+?)(?=\s+(?:for|to|with|formally|formerly|previously|in the amount|in an amount|in connection|on the basis|related to|regarding|that|which|under|as)\b|\s*\(|,\s*(?:in|for|to)\b|;|\.?$)/gi, mm;
+  var firms = [], re = /(?:negotiat(?:e|ions)|agreement|contract|amendment|award|task order|renewal option)s?\s+(?:to an? (?:agreement|contract)\s+)?with\s+(.+?)(?=\s+(?:for|to|with|formally|formerly|previously|in the amount|in an amount|in connection|on the basis|related to|regarding|that|which|under|as|at a cost)\b|\s*\(|,\s*(?:in|for|to|at a cost)\b|;|\.?$)/gi, mm;
   while ((mm = re.exec(t))) {
     splitFirms(mm[1]).forEach(function (p) { var f = cleanFirm(p); if (f && firms.indexOf(f) < 0) firms.push(f); });
   }
@@ -72,7 +74,7 @@ function harrisMatter(m) {
 var AE2 = /engineering|architect|surveying|geotechnical|materials testing|inspection services|construction (?:management|administration|phase services)|program management|project management services|hydraulic|hydrolog|drainage (?:study|design|master)|design (?:services|phase|contract|of\b|and)|\bdesign,|master plan|feasibility study|environmental (?:consulting|services|assessment|engineering)|traffic (?:study|signal design)|\ba\/e\b|\ba&e\b/i;
 var NOT_AE2 = /janitor|uniform|vehicle|software|legal services|\baudit|insurance|medical|food|security guard|elevator|police|promotional|staffing services|landscap(?:e|ing) maintenance|mowing|operating engineer|stationary engineer|television engineering|clinical engineering|sound engineering|grant agreement|subrecipient|sponsorship|micromobility|design procurement agreement|community facilities agreement|city participation|developer|graphic design|web ?site design|furniture|printing|training materials|leadership architect|rescind|artwork|public art\b|\bartist|mural|sculpture|database|web-based|public (?:engagement|relations)|electrical repairs|repair services|digital logging|nonprofit|non-profit|not-for-profit/i;
 var ORG_WORDS = /\b(?:engineering|design|architecture|architectural|inspections?|construction management|project management)\s+(?:department|division|committee|office|staff|standards|manual|section|bureau)\b|(?:department|office|division|bureau) of [\w &,]*(?:engineering|construction management|design|architecture)|\b(?:county|city|district|chief|town|state)\s+(?:engineer|architect)\b|director of [\w ]*engineering|engineering and (?:construction|capital projects) (?:department|division)|professional engineer\b|engineering firm of record/gi;
-var NOT_FIRM = /^(?:the\s+)?(?:city|county|state|town|village|district|united states|u\.?s\.?|federal|texas|florida|ohio|nevada|arizona|missouri|pennsylvania|illinois|michigan|wisconsin|north carolina|kentucky)\b|\b(?:city of|county of|state of|town of|department of|university|college|school district|independent school|authority|commission|council of governments|association of|railroad|railway|csx|csxt|bnsf|union pacific|norfolk southern|amtrak|foundation|chamber of commerce|conservancy|housing|hospital|project no|program|plan|fund|txdot|\bisd\b|township|\bzone\b|league\b|\bcenter$|soccer|interfaith|staff recommendation|\bcounty\b(?!.*\b(?:inc|llc|llp|ltd|corp)\b)|\bdistrict$)/i;
+var NOT_FIRM = /^(?:the\s+)?(?:city|county|state|town|village|district|united states|u\.?s\.?|federal|texas|florida|ohio|nevada|arizona|missouri|pennsylvania|illinois|michigan|wisconsin|north carolina|kentucky)\b|\b(?:city of|county of|state of|town of|department of|university|college|school district|independent school|authority|commission|council of governments|association of|railroad|railway|csx|csxt|bnsf|union pacific|norfolk southern|amtrak|foundation|chamber of commerce|conservancy|housing|hospital|project no|program|plan|fund|txdot|\bisd\b|township|\bzone\b|league\b|\bcenter$|soccer|interfaith|staff recommendation|\bcounty\b(?!.*\b(?:inc|llc|llp|ltd|corp)\b)|\bdistrict$|\bfirms$)/i;
 var CONNECT = /^(?:and|of|the|de|del|la|van|von|dba|d\/b\/a|&|\+|for|in|at)$/i;
 var STOP = '(?=\\s+(?:for|to|formally|formerly|previously|in the|in an|in a|in connection|on the basis|related to|relating|regarding|that|which|under|as|pursuant|by|providing|increasing|extending|through|not to exceed|at a|on behalf|most advantageous|most qualified)\\b|\\s+of\\s+[A-Z][A-Za-z .]+,\\s+(?!Inc|LLC|LLP|Ltd|PLLC|Corp|L\\.)[A-Z][a-z]+\\b|\\s*[;:(]|,\\s*(?:in|for|to|as|a|an|the|by|through|increasing|extending|with|and to|and authoriz|related|relating|regarding|which|on behalf|pursuant|most)\\b|\\s+[-–]\\s+|\\.?$)';
 var NOT_BEFORE_WITH = /(?:associated|accordance|connection|conjunction|compliance|along|together|coordination|consistent|partnership|cooperation|alignment|conformance|keeping|comply|assist|working|filed|line|deal|combined|compatible|familiar|experience|consultation|collaboration|concurrent|coincide|begin(?:ning)?|start(?:ing)?|end(?:ing)?|period)\s*$/i;
@@ -188,7 +190,8 @@ function legistarMatter(m, cfg) {
   if (!AE2.test(bare)) return null;
   // an item that approves several things: each firm is judged by its own part
   // ("Contract with <builder> for the water main, Authorize Amendment No. 1 to an Engineering Agreement with <engineer>")
-  var cuts = [0], cut = /[,;]\s+(?:and\s+)?(?:\(\d\)\s+)?(?=(?:authoriz|adopt|approv|execut|ratif|award)\w*\b)/gi, c;
+  // (Fort Worth also joins the two with a bare "and": "... in the Amount of $12,592,547.50 and Authorize Execution of Amendment No. 3 ...")
+  var cuts = [0], cut = /(?:[,;]\s+(?:and\s+)?(?:\(\d\)\s+)?(?=(?:authoriz|adopt|approv|execut|ratif|award)\w*\b)|\s+and\s+(?=authorize\s+execution\b))/gi, c;
   while ((c = cut.exec(read))) cuts.push(c.index + 1);
   if (cuts.length > 1 && firms.length > 1) {
     var segOf = function (at) { var i = 0; while (i + 1 < cuts.length && cuts[i + 1] <= at) i++; return i; };

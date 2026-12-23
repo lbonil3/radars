@@ -1,5 +1,5 @@
-# TEMPORARY, removed before the pull request. One read of each address in probe/urls.txt from a GitHub runner, to learn which
-# public record sites answer the weekly refresh. Runs only when the probe files change on this branch. Reads only; writes probe/out/.
+# TEMPORARY, removed before the pull request. The test of the new record sources from a GitHub runner, on this branch only.
+# Last round: the real reader (scripts/build-local-awards.js) reads the council records once, as the weekly refresh will.
 name: Probe record sources (temporary)
 on:
   push:
@@ -18,13 +18,17 @@ jobs:
           node-version: '20'
       - name: Install pdftotext
         run: sudo apt-get install -y -q poppler-utils
-      - name: Ask each address once
-        run: node probe/probe.js
+      - name: Read the council records once with the real reader (last round of the test)
+        run: |
+          mkdir -p probe/out
+          node scripts/build-local-awards.js 2>&1 | tee probe/out/build.log
+          node radar/test-local.js 2>&1 | tee -a probe/out/build.log
+          node radar/test-intel.js 2>&1 | tee -a probe/out/build.log
       - name: Save the answers on this branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A probe/out
-          git commit -m "probe: answers from a GitHub runner" || exit 0
+          git add -A probe/out radar/data/local-awards.json
+          git commit -m "probe: the council records as the real reader reads them from a GitHub runner" || exit 0
           git pull --rebase origin "${{ github.ref_name }}"
           git push origin "HEAD:${{ github.ref_name }}"

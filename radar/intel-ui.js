@@ -136,7 +136,8 @@
     if (!src) return '';
     var day = fmtDay(src.readAt), o = src.other;
     if (o && !o.stale && (src.stale || o.awards)) {
-      var why = src.stale ? (src.blocked ? 'The site that usually holds these records has refused automated reading' : 'The site that usually holds these records has not answered') + (day ? ' since ' + esc(day) : '') + '.'
+      // o.why: the client's own reason (Fort Worth left the records site), which holds whether or not that site answers
+      var why = o.why ? esc(o.why) : src.stale ? (src.blocked ? 'The site that usually holds these records has refused automated reading' : 'The site that usually holds these records has not answered') + (day ? ' since ' + esc(day) : '') + '.'
         : 'The site that usually holds these records has nothing newer.';
       var link = '<a href="' + esc(o.page || '#') + '" target="_blank" rel="noopener">' + esc(o.name) + '</a>';
       return '<p class="note ifrozen iother"><b>' + (o.awards ? 'Newer records come from a second source.' : 'A second source was checked: nothing newer there yet.') + '</b> ' + why + ' ' +
@@ -187,7 +188,7 @@
         var others = a.also && a.also.length ? ' <span class="hint">' + (a.firms.length ? 'also competed: ' : 'short-listed: ') + esc(a.also.map(short).join(', ')) + '</span>' : '';
         return '<li><a href="' + esc(a.url) + '" target="_blank" rel="noopener">' + esc(fmtDate(a.date)) + ' · ' + esc(a.open ? 'On the agenda (' + String(KIND[a.kind] || a.kind).toLowerCase() + ')' : KIND[a.kind] || a.kind) + '</a> ' + who + (a.amount ? ' <span class="hint">' + money(a.amount) + '</span>' : '') + (a.offers ? ' <span class="hint">' + plural(a.offers, 'firm') + ' submitted</span>' : '') + others + '<br><span class="hint">' + esc(String(a.title).slice(0, 180)) + '</span></li>';
       }).join('') + '</ul><p class="hint">Source: ' + esc(srcName) + ', ' + esc(readHow) + (L.court ? ' (approved items and consent-agenda items)' : '') + '. Firm names as written in each record.' +
-        (anyOpen ? ' "On the agenda" marks an item read from the posted agenda of a meeting that was held, before its outcome was published.' : '') + '</p></details>';
+        (anyOpen ? ' "On the agenda" marks an item read from the posted agenda of a meeting that was held; its outcome is not published yet, or not where BonRadar can read it.' : '') + '</p></details>';
   }
 
   /** One line for the folded Intel room: what the evidence is, before you open it. */
