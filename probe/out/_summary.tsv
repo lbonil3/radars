@@ -1,23 +1,7 @@
 name	status	type	bytes	server	redirected to
-hc-agenda-1217	200	application/pdf	474333	AmazonS3	https://swagit-attachments.granicus.com/uploads/video/agenda_file/413000/Agenda.pdf
-hc-agenda-1203	200	application/pdf	361183	AmazonS3	https://swagit-attachments.granicus.com/uploads/video/agenda_file/411405/12-3_HarrisCountyCC.pdf
-hc-agenda-1119	200	application/pdf	231885	AmazonS3	https://swagit-attachments.granicus.com/uploads/video/agenda_file/410376/Agenda__7_.pdf
-hc-exc-1119	200	application/pdf	63069	Microsoft-IIS/10.0	
-hc-exc-1112	200	application/pdf	112839	Microsoft-IIS/10.0	
-hc-exc-1029	200	application/pdf	54102	Microsoft-IIS/10.0	
-hc-exc-1015	200	application/pdf	102309	Microsoft-IIS/10.0	
-fw-day-1117	200	application/pdf	526445		
-fw-evening-1110	200	application/pdf	536578		
-fw-evening-0811	200	application/pdf	465624		
-fw-events-2027	200	text/html	151246		
-fw-minutes-page	404	text/html	131833		
-mck-root	200	text/html	15589		https://mckinneytx.new.swagit.com/animal-service-facility-advisory-committee/
-mck-agenda	403	text/html	519		https://legistar1.granicus.com/McKinney/meetings/2026/9/5995_A_City_Council_Regular_Meeting_26-09-15_Agenda-hc.pdf
-mck-robots	200	text/plain	202		
-ntmwd-root	200	text/html	6100		https://ntmwd.new.swagit.com/board-of-directors/
-ntmwd-robots	200	text/plain	202		
-dallas-root	200	text/html	15086		https://dallastx.new.swagit.com/city-council/
-dallas-robots	200	text/plain	202		
-gal-swagit-root	404	text/html	1564		
-gal-court-page	403	text/html	459	AkamaiGHost	
-rr-agenda-viewer	200	text/html	7987	ESF	https://docs.google.com/gview?url=https%3A%2F%2Flegistar.granicus.com%2FRoundRock%2Fmeetings%2F2026%2F12%2F3431_A_City_Council_26-12-03_Meeting_Agenda.pdf&embedded=true
+dallas-agenda-list	200	text/html	14981		
+dallas-council-list	200	text/html	15086		
+ntmwd-board-list	200	text/html	6100		
+hc-exc-1203	200	application/pdf	55553	Microsoft-IIS/10.0	
+hc-exc-1217	404	text/html	1245	Microsoft-IIS/10.0	
+fw-day-2027	200	text/html	151013		
