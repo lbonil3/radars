@@ -23,7 +23,7 @@ assert.ok(og, 'OpenGov JSON parses');
 assert.strictEqual(og.listed, 8);
 assert.strictEqual(og.total, 8);
 const keptNums = og.map((r) => r.solNum).sort();
-assert.deepStrictEqual(keptNums, ['26-0307-06-03-09', '26-0569-11-04-03', 'RFQ-TRN26-07', 'RFQ-ZONE-1']);
+assert.deepStrictEqual(keptNums, ['26-0307-06-03-09', 'RFQ-TRN26-07', 'RFQ-ZONE-1']);
 const delivery = og.find((r) => r.solNum === 'RFQ-TRN26-07');
 assert.strictEqual(delivery.agency, 'H-GAC');
 assert.strictEqual(delivery.src, 'opengov-hgac');
@@ -38,8 +38,9 @@ const pool = og.find((r) => r.solNum === '26-0307-06-03-09');
 assert.strictEqual(pool.date, '2026-06-10');
 assert.strictEqual(pool.status, 'Evaluation');
 assert.ok(M.aeStatus(pool, TODAY) === 'past');
-const water = og.find((r) => r.solNum === '26-0569-11-04-03');
-assert.ok(water && M.aeStatus(water, TODAY) === 'past', 'an RFP whose title says water stays under the existing rule');
+// "Turnkey Water Extraction and Related Services" is a request for proposals whose only engineering-looking word is "water":
+// it was kept until 2026-12-22, when a subject word alone stopped counting for a proposal-type request
+assert.ok(!og.some((r) => r.solNum === '26-0569-11-04-03'), 'an RFP whose title only says water is left out');
 const zone = og.find((r) => r.solNum === 'RFQ-ZONE-1');
 assert.strictEqual(zone.date, '2026-11-18');
 assert.strictEqual(zone.status, 'Forthcoming');

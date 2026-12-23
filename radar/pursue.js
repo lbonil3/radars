@@ -17,14 +17,14 @@
   // ---- work type. Checked in order; the first match wins. core = civil work the firm chases first.
   var TYPES = [
     { id: 'cei', label: 'Inspection (CEI)', core: false, re: /\bcei\b|inspection|verification testing|\bovti\b|construction management/ },
-    { id: 'geo', label: 'Geotech & materials', core: false, re: /geotech|materials (engineering|testing)|\(mat\)|\(geo\)/ },
+    { id: 'geo', label: 'Geotech & materials', core: false, re: /geotech|materials (engineering|testing)|\(mat\)|\(geo\)|materials? (and|&) tests? division/ },
     { id: 'pm', label: 'Program management', core: false, re: /program management|pm support|procurement engineer|staff augmentation|\bgec\b|general engineering consultant/ },
     { id: 'lab', label: 'Testing & sampling', core: false, re: /\blab\b|laborator|sampling|testing services/ },
     { id: 'drain', label: 'Drainage & flood', core: true, re: /drain|flood|storm ?water|storm ?sewer|\bms4\b|\bswppp\b|hydraul|hydrolog|\bh&h\b|detention(?! (center|facilit|officer|services))|channel|culvert|levee|\bdams?\b|watershed|erosion|coastal|resilien|outfall|\blid\b|green infrastructure|\bgi\b|natural and hybrid|nature.based|natural infrastructure/ },
     { id: 'water', label: 'Water & wastewater', core: true, re: /water|sewer|wastewater|utilit|\bwtp\b|\bwwtp\b|lift station|pipeline/ },
     { id: 'road', label: 'Roads & bridges', core: true, re: /\broads?\b|roadway|street|highway|bridge|paving|ps&e|plans, specifications|interchange|\b(ih|us|sh|fm|sl|rm|i)[ -]?\d|traffic|transportation|sidewalk|\btrails?\b|quiet zone|\brail|airport|aviation|tunnel|mobility|ped\/bike/ },
     { id: 'env', label: 'Environmental', core: false, re: /environmental|remediation|ecolog/ },
-    { id: 'bldg', label: 'Buildings & architecture', core: false, re: /roof|hvac|\bmep\b|building|facilit|landscape|interior|campus|school|housing|museum|library|\bjail\b|courthouse|fire station|^(?!.*engineer).*architectur/ },
+    { id: 'bldg', label: 'Buildings & architecture', core: false, re: /roof|hvac|\bmep\b|loanstar|energy (assessment|audit|efficiency|conservation)|building|facilit|landscape|interior|campus|school|housing|museum|library|\bjail\b|courthouse|fire station|^(?!.*engineer).*architectur/ },
     { id: 'survey', label: 'Surveying', core: false, re: /^(?!.*engineer).*survey/ },
     { id: 'civil', label: 'General engineering', core: true, re: /civil|engineering|architect.?engineer|\ba\/?e\b|idiq|indefinite delivery|professional services/ }
   ];
@@ -58,7 +58,12 @@
     var raw = r.raw || {};
     if (NOT_CONSULT.test(String(r.title || '').toLowerCase())) return false;
     if (r.origin === 'texas' || r.origin === 'state') return !!r.consult;   // agency portals, in Texas or not, carry the feed's own test
-    if (r.src === 'sam') return /^5413/.test(raw.naics || '') || /^C/.test(raw.psc || '') || /architect|engineer/i.test(r.title);
+    if (r.src === 'sam') {
+      // A federal notice filed under a product class buys goods, whatever industry code it carries: product classes are numbers
+      // (4920 is aircraft maintenance equipment), service classes start with a letter (C is architect-engineer services).
+      if (/^\d/.test(raw.psc || '') && !/architect|engineer/i.test(r.title)) return false;
+      return /^5413/.test(raw.naics || '') || /^C/.test(raw.psc || '') || /architect|engineer/i.test(r.title);
+    }
     return true;
   }
   function isDesignBuild(r) { return /design.?build|\bdb\b|p3\b|public.private/i.test(text(r)) || (r.value && /design-build/i.test(r.value.label)); }
@@ -321,7 +326,7 @@
     if (h.loan) parts.push(h.loan + ' EPA loan-list entries (funding, not solicitations)');
     if (h.oldForecast) parts.push(h.oldForecast + ' forecasts dated in past months');
     if (h.dupes) parts.push(h.dupes + ' repeat postings of the same bid');
-    if (h.notConsult) parts.push(h.notConsult + ' bids that are not consultant work: construction (bids, sealed proposals, construction manager at risk), maintenance, supplies, software');
+    if (h.notConsult) parts.push(h.notConsult + ' bids that are not consultant work: construction (bids, sealed proposals, construction manager at risk), maintenance, supplies, software, and other purchases that only share a word with engineering');
     if (h.letting) parts.push(h.letting + ' TxDOT construction lettings (design is usually already under contract)');
     if (h.closed) parts.push(h.closed + ' with a deadline already passed');
     if (h.planning) parts.push(h.planning + ' local projects still in planning');

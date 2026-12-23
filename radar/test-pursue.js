@@ -335,6 +335,28 @@ assert.ok(/DTSTART;VALUE=DATE:20261204/.test(cal) && /TRIGGER:-P3D/.test(cal) &&
 
 const comb = NRC.merge(JSON.parse(fs.readFileSync(path.join(ROOT, 'national/data/pse.json'))), JSON.parse(fs.readFileSync(path.join(ROOT, 'national/data/national.json'))), JSON.parse(fs.readFileSync(path.join(ROOT, 'national/data/roadway.json'))));
 const txd = JSON.parse(fs.readFileSync(path.join(ROOT, 'texas/data/opportunities.json')));
+// ---- a federal notice filed under a product class is a purchase of goods, whatever its industry code says (2026-12-22:
+// "F-16 Support Equipment", NAICS 541330 Engineering Services, product class 4920, stood on Open now as drainage work)
+{
+  const sam = (o) => Object.assign({ src: 'sam', _ln: 'water', status: 'upcoming', noticeType: 'Sources Sought', naics: '541330', agency: 'DEPT OF DEFENSE', dates: { responseDue: '2026-12-18' } }, o);
+  const bb = P.board(M.build([
+    sam({ id: 'sam:f16', psc: '4920', title: 'F-16 Support Equipment', desc: 'avionic, electrical, pneumatic, hydraulic and mechanical support equipment' }),
+    sam({ id: 'sam:ae', psc: 'C219', title: 'A-E IDIQ 2027 RFI' }),
+    sam({ id: 'sam:r', psc: 'R425', title: 'Colorado River Storage Project Water Resources Support' }),
+    sam({ id: 'sam:nopsc', title: 'Stormwater Program Support' }),
+    sam({ id: 'sam:odd', psc: '4920', title: 'Architect-Engineer Services for Hangar Repairs' })
+  ], [], TODAY, []), TODAY);
+  assert.deepStrictEqual(ids(bb.now), ['n:sam:ae', 'n:sam:nopsc', 'n:sam:odd', 'n:sam:r'], 'the product-class notice is left out, service classes stay');
+  assert.strictEqual(bb.hidden.notConsult, 1);
+}
+// ---- work types read from the title: a TxDOT materials division contract is materials work, an energy assessment is building work
+{
+  const ty = (title) => P.typeOf({ title: title, raw: {} }).id;
+  assert.strictEqual(ty('Contractor option for Item 6, Material and Test Division, Statewide'), 'geo');
+  assert.strictEqual(ty('Materials Engineering, Materials and Tests Division, Statewide'), 'geo');
+  assert.strictEqual(ty('Professional Engineering Services for Texas LoanSTAR Energy Assessment and Application Preparation'), 'bldg');
+  assert.strictEqual(ty('Professional Engineering Services'), 'civil');
+}
 const real = P.board(M.build(comb.records, txd.records, TODAY, txd.sources), TODAY);
 real.now.forEach((it) => { assert.ok(it.due >= TODAY, 'open now is not past due ' + it.id); assert.ok(it.links.length, 'has a link ' + it.id); });
 real.soon.forEach((it) => assert.ok(!/^srf-|txdot-pi/.test(it.rec.src), 'no loan lists or lettings ' + it.id));
