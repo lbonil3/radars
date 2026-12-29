@@ -1,12 +1,18 @@
 /* Radar: the screen. Four views, one job each:
      Open now      solicitations you can respond to today, soonest first
      Coming up     forecasts and announcements for the months ahead
-     Early signs   what comes before any request for qualifications: bond programs and capital plans, early signs on council
-                   agendas, capital projects in design (programs.js, programs-ui.js)
+     Early signs   what comes before any request for qualifications: bond programs, capital plans and funding rounds, the single
+                   projects inside them (each with a page of its own), early signs on council agendas, capital projects in
+                   design (programs.js, programs-ui.js)
      My pursuits   what you saved or are pursuing, with your next step
    The lists come from pursue.js (what counts, duplicates merged, what is left out and why). */
 (function () {
   'use strict';
+  // Which release this file belongs to. The page carries the same number (data-build on <html>). When the two differ, the browser
+  // has paired a page and a script from two releases: the page's RadarRenew fetches its files again and loads once more.
+  var BUILD = 58;
+  window.RadarBuild = BUILD;
+  if (document.documentElement.getAttribute('data-build') !== String(BUILD) && window.RadarRenew && window.RadarRenew()) return;
   var M = window.RadarModelAll, P = window.RadarPursue, F = window.RadarFormat, NRC = window.NRC, CP = window.RadarCapture;
   var TOOLS = window.RadarTools, COMP = window.RadarCompete, INTEL = window.RadarIntel, INTEL_UI = window.RadarIntelUI;
   var RP = window.RadarPrograms, RPU = window.RadarProgramsUI;
@@ -24,11 +30,11 @@
     full: false,    // the full records are in (until then the lists may be the short copy saved on the last visit)
     deep: false,    // the Intel room's records are in
     early: null,    // the Early signs model (programs, their projects, council agenda items), once its files are in
-    eview: pref('radar.early', 'programs'), sigKind: '', eall: false,
+    eview: pref('radar.early', 'programs'), sigKind: '', eall: false, estate: '',   // estate: the state chip chosen in Early signs
     load: { busy: true, main: '', deep: '', deepMissed: [], early: '' } };   // how the downloads are going: see "load" at the end of this file
   var TABS = ['now', 'soon', 'early', 'mine'];
   if (TABS.indexOf(S.tab) < 0) S.tab = 'now';
-  if (['programs', 'council', 'projects'].indexOf(S.eview) < 0) S.eview = 'programs';
+  if (['programs', 'opps', 'council', 'projects'].indexOf(S.eview) < 0) S.eview = 'programs';
 
   var TYPE_COLOR = { drain: '#1f6fd1', water: '#0f9aa8', road: '#d9822b', civil: '#6b5bd6', cei: '#8a8f99', geo: '#8d6e4f', pm: '#8a8f99', lab: '#8a8f99', env: '#3f9a4d', bldg: '#b0558f', survey: '#8a8f99' };
   var DEC = { 'Go': 'Pursuing', 'Undecided': 'Considering', 'No-go': 'Passed' };
@@ -73,6 +79,7 @@
   // ---------- one card ----------
   function whenBlock(it, mode) {
     if (it.program && RPU) return RPU.when(it.program);
+    if (it.opp && RPU) return RPU.oppWhen(it.opp);
     if (mode === 'soon') {
       if (it.announced) return '<div class="when w-ann"><b>New</b><span>no date</span></div>';
       if (it.undated || !it.date) return '<div class="when w-soon"><b class="nd">–</b><span class="nd">no date</span></div>';
@@ -104,12 +111,12 @@
     var d = decOf(it), saved = d && d.dec !== 'No-go';
     var link = it.links[0];
     return '<article class="opp" style="--tc:' + (TYPE_COLOR[it.type] || '#888') + '" data-open="' + esc(it.id) + '">' + whenBlock(it, mode) +
-      '<div class="obody"><h3>' + (mode !== 'mine' && !it.program ? newTag(it) : '') + esc(it.title) + '</h3>' + whoLine(it, true) + (it.program && RPU ? RPU.cardLine(it.program) : '') +
+      '<div class="obody"><h3>' + (mode !== 'mine' && !it.program && !it.opp ? newTag(it) : '') + esc(it.title) + '</h3>' + whoLine(it, true) + (it.program && RPU ? RPU.cardLine(it.program) : it.opp && RPU ? RPU.oppLine(it.opp) : '') +
       '</div><div class="ofoot"><p class="tags"><span class="tag type"><i></i>' + esc(it.typeLabel) + '</span>' + moneyTag(it.money) +
       (it.early ? '<span class="tag warn" title="Market research: answering it gets you on the list before the real solicitation">Sources sought</span>' : '') +
       (it.designBuild ? '<span class="tag warn" title="Design and construction in one contract: you would team with a contractor">Design-build</span>' : '') +
       (d && d.dec === 'Go' ? '<span class="tag go">Pursuing</span>' : '') + '</p>' +
-      '<div class="acts">' + (link ? '<a class="act" href="' + esc(link.url) + '" target="_blank" rel="noopener" aria-label="' + (it.program ? 'Open the program page' : 'Open the notice') + '">' + ICON.ext + '</a>' : '') +
+      '<div class="acts">' + (link ? '<a class="act" href="' + esc(link.url) + '" target="_blank" rel="noopener" aria-label="' + (it.program ? 'Open the program page' : it.opp ? 'Open the project sheet' : 'Open the notice') + '">' + ICON.ext + '</a>' : '') +
       '<button type="button" class="act' + (saved ? ' on' : '') + '" data-save="' + esc(it.id) + '" aria-pressed="' + !!saved + '" aria-label="' + (saved ? 'Saved' : 'Save') + '">' + (saved ? ICON.starOn : ICON.star) + '</button>' +
       (mode !== 'mine' ? '<button type="button" class="act" data-pass="' + esc(it.id) + '" aria-label="Pass: hide it">' + ICON.x + '</button>' : '') + '</div></div></article>';
   }
@@ -201,7 +208,7 @@
         '<td class="num">' + (it.money.kind === 'stated' ? '<span class="money">' + esc(it.money.short) + '</span>' : it.money.kind === 'estimate' ? '<span class="hint" title="' + esc(it.money.long) + '">' + esc(it.money.short) + ' est.</span>' : '') + '</td>' +
         '<td class="hint">' + esc(link ? link.label : '') + (it.copies > 1 ? ' +' + (it.copies - 1) : '') + '</td>' +
         (extra ? '<td>' + esc(DEC[x.cap.decision] || '') + '</td>' : '') +
-        '<td class="tacts">' + (link ? '<a class="act" href="' + esc(link.url) + '" target="_blank" rel="noopener" aria-label="' + (it.program ? 'Open the program page' : 'Open the notice') + '">' + ICON.ext + '</a>' : '') +
+        '<td class="tacts">' + (link ? '<a class="act" href="' + esc(link.url) + '" target="_blank" rel="noopener" aria-label="' + (it.program ? 'Open the program page' : it.opp ? 'Open the project sheet' : 'Open the notice') + '">' + ICON.ext + '</a>' : '') +
         '<button type="button" class="act' + (saved ? ' on' : '') + '" data-save="' + esc(it.id) + '" aria-label="' + (saved ? 'Saved' : 'Save') + '">' + (saved ? ICON.starOn : ICON.star) + '</button>' +
         (mode !== 'mine' ? '<button type="button" class="act" data-pass="' + esc(it.id) + '" aria-label="Pass: hide it">' + ICON.x + '</button>' : '') + '</td></tr>';
     };
@@ -282,8 +289,9 @@
       if (!it) {
         var r = S.recs[id], s = c.snap || {};
         it = r ? Object.assign(P.board([r], S.today).now[0] || P.board([r], S.today).soon[0] || itemFromRec(r), {}) : null;
-        if (!it) it = { id: id, ids: [id], title: s.title || id, agency: s.agency || '', place: s.state || '', type: 'civil', typeLabel: 'Saved earlier', core: true, money: { kind: 'none' }, links: s.url ? [{ label: s.src, url: s.url }] : [], due: c.due || null, date: c.due || null, days: c.due ? P.daysBetween(S.today, c.due) : null, gone: !/^p:/.test(id), rec: { state: s.state } };
+        if (!it) it = { id: id, ids: [id], title: s.title || id, agency: s.agency || '', place: s.state || '', type: 'civil', typeLabel: 'Saved earlier', core: true, money: { kind: 'none' }, links: s.url ? [{ label: s.src, url: s.url }] : [], due: c.due || null, date: c.due || null, days: c.due ? P.daysBetween(S.today, c.due) : null, gone: !/^[po]:/.test(id), rec: { state: s.state } };
         if (/^p:/.test(id)) it.typeLabel = 'Program';   // a saved program whose file is not in yet: not "no longer listed"
+        if (/^o:/.test(id)) it.typeLabel = 'Opportunity';
       }
       return { it: it, cap: c, id: id };
     });
@@ -333,10 +341,13 @@
   }
 
   // ---------- Early signs ----------
-  // What is known before a request for qualifications exists. Three views: the programs, the council agendas, the projects in design.
+  // What is known before a request for qualifications exists. Four views: the programs, the opportunities inside them, the council
+  // agendas, the projects in design.
   function programItem(v) { if (!v.item) v.item = RP.item(v); return v.item; }
-  function indexPrograms() { if (S.early) S.early.list.forEach(function (v) { S.items[v.id] = programItem(v); }); }
-  function earlyFilter(type) { return { where: S.where, q: S.q, type: type, hide: function (v) { return passed(programItem(v)); } }; }
+  function oppItem(o) { if (!o.item) o.item = RP.oppItem(o); return o.item; }
+  function indexPrograms() { if (!S.early) return; S.early.list.forEach(function (v) { S.items[v.id] = programItem(v); }); S.early.opps.forEach(function (o) { S.items[o.id] = oppItem(o); }); }
+  function earlyFilter(type, state) { return { where: S.where, q: S.q, type: type, state: state === undefined ? S.estate : state, hide: function (v) { return passed(programItem(v)); } }; }
+  function oppFilter(type, state) { return { where: S.where, q: S.q, type: type, state: state === undefined ? S.estate : state, hide: function (o) { return passed(oppItem(o)); } }; }
   function projectHost() { return S.early ? S.early.list.filter(function (v) { return v.projects.length && (S.where === 'all' || (S.where === 'texas') === v.texas); })[0] || null : null; }
   function renderEarly() {
     var E = S.early, L = S.load;
@@ -347,12 +358,19 @@
       put($('earlyList'), L.early === 'none' ? '<p class="empty">The programs list did not download. ' + RETRY_BTN + '</p>' : empty('Loading the programs…'));
       return;
     }
-    var all = E.filter(earlyFilter('')), host = projectHost();
+    if (S.estate && !E.filter(earlyFilter('', '')).some(function (v) { return v.state === S.estate; })) S.estate = '';   // the chosen state is not on this list any more
+    var all = E.filter(earlyFilter('')), host = projectHost(), oppAll = E.oppsFor(oppFilter(''));
     var sigAll = E.signalsFor({ where: S.where, q: S.q }), sigs = S.sigKind ? sigAll.filter(function (s) { return s.k === S.sigKind; }) : sigAll;
     var projAll = host ? RPU.projectsOf(host, { q: S.q }) : [];
     $('cEarly').textContent = all.length || '';
-    var sw = RPU.switcher(S.eview, { programs: all.length, council: sigAll.length, projects: projAll.length });
-    if (S.eview === 'council') {
+    var sw = RPU.switcher(S.eview, { programs: all.length, opps: oppAll.length, council: sigAll.length, projects: projAll.length });
+    if (S.eview === 'opps') {
+      var os = S.type ? E.oppsFor(oppFilter(S.type)) : oppAll;
+      put($('earlyHead'), sw + RPU.oppsHead(E, os, oppAll, { type: S.type, state: S.estate, states: E.states(E.oppsFor(oppFilter('', ''))) }));
+      put($('earlyList'), E.oppGroups(os).map(function (g) {
+        return '<section class="grp egrp"><div class="ghead">' + RPU.groupHead(g) + '</div>' + g.items.map(function (o) { return card(oppItem(o), 'early'); }).join('') + '</section>';
+      }).join('') || empty(E.opps.length ? 'No opportunity matches.' : 'The opportunities did not download.'));
+    } else if (S.eview === 'council') {
       put($('earlyHead'), sw + RPU.councilHead(E, sigs, sigAll, { kind: S.sigKind }));
       put($('earlyList'), RPU.councilList(E, sigs, { all: S.eall }));
     } else if (S.eview === 'projects') {
@@ -362,7 +380,7 @@
       put($('earlyList'), RPU.projectsList(host, pl, { all: S.eall }));
     } else {
       var vs = S.type ? E.filter(earlyFilter(S.type)) : all;
-      put($('earlyHead'), sw + RPU.programsHead(E, vs, all, { where: S.where, type: S.type }));
+      put($('earlyHead'), sw + RPU.programsHead(E, vs, all, { where: S.where, type: S.type, state: S.estate, states: E.states(E.filter(earlyFilter('', ''))) }));
       var html = E.groups(vs).map(function (g) {
         return '<section class="grp egrp"><div class="ghead">' + RPU.groupHead(g) + '</div>' + g.items.map(function (v) {
           var hit = S.q && v.projects.length ? E.projectsMatching(v, S.q).length : 0;
@@ -390,6 +408,36 @@
     if (!same) $('sheetBody').scrollTop = 0;
     if (!fromHistory) histOpen(it.id);
   }
+  /** An opportunity's page: one project inside a program. Where its design stands, your decision and notes, the facts as the client
+      states them, BonRadar's reading, whether a firm has been hired for it, every source, the client. Its address is #o:<id>. */
+  function openOpp(it, fromHistory) {
+    var o = it.opp, d = decOf(it), cap = d ? W.cap(d.id) : CP.blank(), cur = d ? d.dec : '';
+    var stat = [['Undecided', 'Save'], ['Go', 'Pursue'], ['No-go', 'Pass']].map(function (x) { return '<button type="button" class="seg1' + (cur === x[0] ? ' on' : '') + '" data-dec="' + x[0] + '" aria-pressed="' + (cur === x[0]) + '">' + x[1] + '</button>'; }).join('');
+    var same = !$('sheet').hidden && $('sheet').getAttribute('data-id') === it.id, open = same ? foldsOpen() : null;
+    $('sheetBody').innerHTML =
+      '<div class="shead"><span class="tag type" style="--tc:' + (RPU.COLOR[it.type] || '#888') + '"><i></i>Opportunity · ' + esc(RP.TYPES[it.type] || '') + '</span><button type="button" class="btn small" data-close>Close</button></div>' +
+      '<h2 id="sheetTitle">' + esc(it.title) + '</h2>' + whoLine(it, false) + RPU.oppStatus(o) +
+      '<div class="sacts">' + it.links.slice(0, 1).map(function (l) { return '<a class="btn pri" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(/sheet/i.test(l.label) ? 'Open the project sheet' : 'Open the source') + ' ' + ICON.ext + '</a>'; }).join('') +
+      '<button type="button" class="btn" data-copylink="' + esc(it.id) + '">Copy the link to this page</button></div>' +
+      '<div class="decide" role="group" aria-label="Your decision">' + stat + '</div>' +
+      '<section class="notes" aria-label="Your notes"><label>Next step<input id="capNext" maxlength="500" value="' + esc(cap.next) + '" placeholder="Call the project manager, ask where design stands…"></label>' +
+      '<label>Notes<textarea id="capNotes" rows="2" maxlength="5000" placeholder="Who you know there, who has the neighboring stretch, who to team with…">' + esc(cap.notes) + '</textarea></label>' +
+      '<div class="nrow"><span class="hint" id="capMsg">' + (window.RadarSync && window.RadarSync.status().on ? 'Synced to your other devices.' : 'Saved on this device.') + '</span><button type="button" class="btn small" data-savenotes="' + esc(it.id) + '">Save notes</button></div></section>' +
+      RPU.oppFacts(o) + RPU.oppReading(o) + '<div id="sheetDeep">' + deepSafe(it, open) + '</div>';
+    $('settings').hidden = true; $('sheet').hidden = false; $('sheet').setAttribute('data-id', it.id); document.body.classList.add('sheet-open');
+    if (!same) $('sheetBody').scrollTop = 0;
+    if (!fromHistory) histOpen(it.id);
+  }
+  /** Under an opportunity's facts: the council records that name it (looked up now, from the records in the Intel room), its sources, the client. */
+  function oppDeep(it, open) {
+    var o = it.opp, c = o.v && o.v.p.council, L = S.load, rec = '';
+    if (c) {
+      var named = S.deep && S.intel && S.intel.named ? S.intel.named(c, o.x.match) : null;
+      var ps = (o.x.match || []), sigs = S.early ? S.early.signals.filter(function (g) { var x = String(g.x || '').toLowerCase(); return g.c === c && ps.some(function (p) { return x.indexOf(p) >= 0; }); }) : [];
+      rec = RPU.oppRecords(o, named, sigs, !S.deep ? (L.busy ? 'loading' : 'none') : !S.intel ? 'none' : 'in', S.early);
+    } else rec = RPU.oppRecords(o, null, [], 'in', S.early);
+    return rec + RPU.oppSources(o) + programDeep(it, open);
+  }
   /** The client behind a program: the people to know there and the firms its council or board has hired. */
   function programDeep(it, open) {
     if (!INTEL_UI) return '';
@@ -406,6 +454,7 @@
   function openSheet(id, fromHistory) {
     var it = itemById(id); if (!it) return;
     if (it.program && RPU) { openProgram(it, fromHistory); return; }
+    if (it.opp && RPU) { openOpp(it, fromHistory); return; }
     var d = decOf(it), cap = d ? W.cap(d.id) : CP.blank(), cur = d ? d.dec : '';
     var cd = it.days;
     var due = it.due ? '<div class="bigdue ' + (cd <= 2 ? 'hot' : cd <= 7 ? 'warm' : '') + '"><b>' + (cd === 0 ? 'Due today' : cd === 1 ? 'Due tomorrow' : cd > 365 ? 'Open all year' : cd !== null && cd >= 0 ? cd + ' days left' : 'Deadline passed') + '</b><span>' + esc(fmtDate(it.due)) + (it.dateLabel ? ' · ' + esc(it.dateLabel) : '') + '</span></div>'
@@ -447,6 +496,7 @@
   var INTEL_FILES = { 'data/peps.json': 'TxDOT selection results', 'data/local-awards.json': 'city, county and board awards', 'data/federal-awards.json': 'federal awards', 'data/state-awards.json': 'state agency awards', 'data/contacts.json': 'client contacts' };
   function deepHtml(it, open) {
     if (it.program) return programDeep(it, open);
+    if (it.opp) return oppDeep(it, open);
     var L = S.load, gone = '<span class="hint">Not downloaded</span>';
     if (!S.full || it.rec.slim) {   // the lists can show before the full records are in; these two need them
       // Either the download is still running, or every try is over and it failed. The second is said plainly, with a way to try again.
@@ -502,13 +552,17 @@
   function histState() { try { return history.state && history.state.sheet ? String(history.state.sheet) : ''; } catch (e) { return ''; } }
   function histOpen(key) {
     var url = key === 'settings' ? location.pathname + location.search : '#' + encodeURIComponent(key);
-    try { if (histState()) history.replaceState({ sheet: key }, '', url); else history.pushState({ sheet: key }, '', url); } catch (e) { /* file:// */ }
+    try { if (histState()) history.replaceState({ sheet: key, depth: histDepth() }, '', url); else history.pushState({ sheet: key, depth: 1 }, '', url); } catch (e) { /* file:// */ }
   }
+  // A screen opened from another screen (an opportunity's program, a program's opportunity) is one more step, so Back returns to the
+  // screen it came from. depth counts the steps since the list, so Close can go back over all of them at once.
+  function histDepth() { try { return (history.state && history.state.depth) || (histState() ? 1 : 0); } catch (e) { return 0; } }
+  function histPush(key) { try { history.pushState({ sheet: key, depth: histDepth() + 1 }, '', '#' + encodeURIComponent(key)); } catch (e) { /* file:// */ } }
   function hideSheets() { ['sheet', 'settings'].forEach(function (k) { $(k).hidden = true; }); document.body.classList.remove('sheet-open'); }
   function closeSheets() {
     var was = !$('sheet').hidden || !$('settings').hidden;
     hideSheets();
-    if (histState()) { try { history.back(); return; } catch (e) { /* file:// */ } }
+    if (histState()) { try { var n = histDepth(); if (n > 1) history.go(-n); else history.back(); return; } catch (e) { /* file:// */ } }
     if (was || location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* file:// */ } }
   }
   window.addEventListener('popstate', function (e) {
@@ -559,7 +613,18 @@
     }
     if ((b = t.closest('[data-sigkind]'))) { S.sigKind = b.getAttribute('data-sigkind'); S.eall = false; render(); return; }
     if ((b = t.closest('[data-earlyall]'))) { S.eall = true; render(); return; }
-    if ((b = t.closest('[data-where]'))) { S.where = b.getAttribute('data-where'); S.type = ''; setPref('radar.where', S.where); render(); return; }
+    if ((b = t.closest('[data-where]'))) { S.where = b.getAttribute('data-where'); S.type = ''; S.estate = ''; setPref('radar.where', S.where); render(); return; }
+    if ((b = t.closest('[data-goto]'))) {   // a button that leads to another screen: a program, an opportunity
+      var to = b.getAttribute('data-goto'); if (!itemById(to)) return;
+      if ($('sheet').hidden) openSheet(to); else { openSheet(to, true); $('sheetBody').scrollTop = 0; histPush(to); }
+      return;
+    }
+    if ((b = t.closest('[data-estate]'))) { S.estate = b.getAttribute('data-estate'); S.type = ''; S.eall = false; render(); return; }
+    if ((b = t.closest('[data-copylink]'))) {
+      var url = location.origin + location.pathname + '#' + b.getAttribute('data-copylink'), said = function (t2) { b.textContent = t2; };
+      try { navigator.clipboard.writeText(url).then(function () { said('Link copied'); }, function () { said(url); }); } catch (err) { said(url); }
+      return;
+    }
     if ((b = t.closest('[data-type]'))) { S.type = b.getAttribute('data-type'); render(); return; }
     if ((b = t.closest('[data-layout]'))) { S.layout = b.getAttribute('data-layout'); setPref('radar.layout', S.layout); render(); return; }
     if ((b = t.closest('[data-sort]'))) { var sk = b.getAttribute('data-sort'); S.sortBy = { k: sk, dir: S.sortBy.k === sk ? -S.sortBy.dir : (sk === 'money' ? -1 : 1) }; render(); return; }
@@ -669,7 +734,7 @@
   var MAIN = ['../national/data/national.json', '../national/data/roadway.json', '../national/data/pse.json', '../texas/data/opportunities.json', '../national/data/source-status.json', '../texas/data/source-status.json', '../national/data/portals.json', '../national/data/portals-status.json'];
   var NEED = [0, 3];   // the two files the lists cannot be built without
   var DEEP = ['data/peps.json', 'data/local-awards.json', 'data/federal-awards.json', 'data/state-awards.json', 'data/contacts.json'];
-  var EARLY = ['data/programs.json', 'data/program-projects.json', 'data/council-signals.json'];   // Early signs: the first is needed, the other two add to it
+  var EARLY = ['data/programs.json', 'data/program-projects.json', 'data/council-signals.json', 'data/program-opps.json'];   // Early signs: the first is needed, the others add to it
   var STALL_MS = 20000, RETRY_MS = 2500, GRACE_MS = 1500, AGAIN_MS = 5000, AUTO_TRIES = 6;
   function later(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }
   /** One try at one file from the network. A slow download that keeps moving is left alone; one that goes silent ends as a failure. */
@@ -776,9 +841,9 @@
     var L = S.load;
     if (how === 'saved' && S.early) return;
     if (!z[0] || !RP) { if (how === 'done' && !S.early) { L.early = 'none'; render(); } return; }
-    try { S.early = RP.build(z[0], z[1], z[2], S.today); L.early = how; } catch (e) { if (how === 'done' && !S.early) L.early = 'none'; render(); return; }
+    try { S.early = RP.build(z[0], z[1], z[2], S.today, z[3]); L.early = how; } catch (e) { if (how === 'done' && !S.early) L.early = 'none'; render(); return; }
     indexPrograms(); render(); openFromLink();
-    if (!$('sheet').hidden) { var cur = itemById($('sheet').getAttribute('data-id')); if (cur && cur.program) openSheet(cur.id, true); }   // an open program screen takes today's facts
+    if (!$('sheet').hidden) { var cur = itemById($('sheet').getAttribute('data-id')); if (cur && (cur.program || cur.opp)) openSheet(cur.id, true); }   // an open program or opportunity screen takes today's facts
   }
   function hasEarly(z) { return !!z[0]; }
   function hasMain(x) { return !!(x[NEED[0]] && x[NEED[1]]); }
@@ -812,7 +877,8 @@
   var workers = 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost');
   // The home page's own worker saves that page on this device, so the Home button (and the installed app, which starts on the home
   // page) works with no connection. It is asked for after today's downloads, so it never competes with them on a slow connection.
-  var homeWorker = function () { if (workers) navigator.serviceWorker.register('../sw.js').catch(function () {}); };
+  var homeWorker = function () { if (workers) navigator.serviceWorker.register('../sw.js', { updateViaCache: 'none' }).catch(function () {}); };
   loadToday().then(homeWorker, homeWorker);
-  if (workers) navigator.serviceWorker.register('sw.js').catch(function () {});
+  // updateViaCache none: the check for a newer worker also asks the server for ../shared/cache.js, where the version number lives.
+  if (workers) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(function () {});
 })();

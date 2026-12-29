@@ -1,0 +1,1009 @@
+{
+ "about": "Opportunities: single projects inside a capital program (radar/data/programs.json), each with a page of its own in the app. Read by hand from the client's own pages: its bond book, its project sheets, a public meeting notice. Every fact carries the https link it was read from. \"reading\" is BonRadar's own analysis and is shown under that name, apart from the facts. Rules: radar/programs.js (oppProblems). Do not write a figure from memory.",
+ "checked": "2026-12-29",
+ "opps": [
+  {
+   "id": "fw-altamesa-east",
+   "program": "fw-2026-bond",
+   "name": "East Altamesa Boulevard",
+   "limits": "Anglin Drive to Dick Price Road",
+   "district": "8",
+   "step": "design",
+   "stepWhy": "The bond book lists it as \"Design and Land Acquisition Only\".",
+   "short": "A new road with a bridge over a FEMA floodplain, about 1.2 miles",
+   "types": [
+    "road",
+    "drain"
+   ],
+   "cost": 137000000,
+   "costNote": "in fiscal 2034 dollars",
+   "bond": {
+    "amount": 7600000,
+    "note": "the draft project list of March 2025, \"Altamesa Blvd (Design Only)\""
+   },
+   "partners": [
+    "North Central Texas Council of Governments",
+    "Tarrant County",
+    "City of Fort Worth (2026 Bond)"
+   ],
+   "watch": [
+    "The city rates it \"Project Complexity: Very High\".",
+    "Right of way has to be secured.",
+    "Environmental permitting for the floodplain impacts at Village Creek.",
+    "A bridge that must take large earth-hauling equipment near the city landfill.",
+    "A landfill and oil and gas wells lie along the route."
+   ],
+   "facts": [
+    {
+     "text": "The project \"will construct a two-lane undivided roadway with a shared-use path on one side and a bridge crossing over a FEMA floodplain\", about 1.2 miles. Later it becomes a four-lane divided road with a twin bridge. The city puts it at $137 million in fiscal 2034 dollars.",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/1/tpw/documents/tip/updated-onepagers-12-20-26/altamesa-blvd-anglin-drive-to-dick-price-road-onepager.pdf",
+     "src": "City of Fort Worth, project sheet"
+    },
+    {
+     "text": "The bond book lists \"E. Altamesa Blvd (Design and Land Acquisition Only)\", Anglin Drive to Dick Price Road, Council District 8.",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/5/the-fwlab/documents/bond-program/2026-bond-program/2026-bond-program-booklet_final_260325_digital-1.pdf",
+     "src": "City of Fort Worth, 2026 bond book"
+    },
+    {
+     "text": "The draft project list shown to the council on March 4, 2025 carried \"Altamesa Blvd (Design Only) - $7.6M\". A draft figure, from before the final list.",
+     "url": "https://fortworthtexas.gov/files/assets/public/v/1/7.-2026-bond-draft-project-list-and-engagement-plan.pdf",
+     "src": "City of Fort Worth, draft project list",
+     "date": "2025-03-04"
+    }
+   ],
+   "reading": [
+    "Voters approved the bond on May 2, 2026, and for this road it pays for design and land only. A design contract is the next thing the city has to buy here.",
+    "It is as much a water job as a road job: a bridge over the Village Creek floodplain, with floodplain permitting named as a main risk. A team strong in hydraulics and bridges fits it.",
+    "Construction is priced in 2034 dollars, so expect a long design and land-buying job with regional money in it."
+   ],
+   "pages": [
+    {
+     "label": "The city's project sheet (PDF)",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/1/tpw/documents/tip/updated-onepagers-12-20-26/altamesa-blvd-anglin-drive-to-dick-price-road-onepager.pdf"
+    },
+    {
+     "label": "2026 bond book (PDF)",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/5/the-fwlab/documents/bond-program/2026-bond-program/2026-bond-program-booklet_final_260325_digital-1.pdf"
+    },
+    {
+     "label": "All project sheets (Transportation Investment Program)",
+     "url": "https://www.fortworthtexas.gov/departments/tpw/tip"
+    }
+   ],
+   "match": [
+    "altamesa"
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "fw-chapin-school",
+   "program": "fw-2026-bond",
+   "name": "Chapin School Road (RM 2871)",
+   "limits": "Interstate 20 to Rolling Hills Drive",
+   "district": "3",
+   "step": "design",
+   "stepWhy": "The bond book lists it as \"Design and Land Acquisition Only\".",
+   "short": "Widening to four lanes with a bridge over the Union Pacific Railroad and Aledo Road, about 1.2 miles",
+   "types": [
+    "road",
+    "drain"
+   ],
+   "cost": 115000000,
+   "costNote": "in fiscal 2029 dollars",
+   "bond": {
+    "amount": 16000000,
+    "note": "the draft project list of March 2025"
+   },
+   "partners": [
+    "North Central Texas Council of Governments",
+    "Texas Department of Transportation (builds it)",
+    "Tarrant County",
+    "City of Fort Worth (2026 Bond)",
+    "City of Benbrook"
+   ],
+   "watch": [
+    "The city rates its complexity \"High\".",
+    "Coordination with the Union Pacific Railroad.",
+    "Several governments share it: the state builds it, and Benbrook is a partner.",
+    "It lies in the 100-year floodplain of Walnut Creek.",
+    "Utilities and right of way."
+   ],
+   "facts": [
+    {
+     "text": "The project widens about 1.2 miles from two lanes to a four-lane divided road and builds a bridge over the Union Pacific Railroad and the Aledo Road intersection. The city puts it at $115 million in fiscal 2029 dollars and names TxDOT as the agency that builds it.",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/1/tpw/documents/tip/updated-onepagers-12-20-26/chapinn-school-road-rm-2871-ih-20-to-rolling-hills-drive.pdf",
+     "src": "City of Fort Worth, project sheet"
+    },
+    {
+     "text": "The bond book lists \"Chapin School Rd (RM 2871) (Design and Land Acquisition Only)\", from the city limit at Aledo Road to Interstate 20, Council District 3.",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/5/the-fwlab/documents/bond-program/2026-bond-program/2026-bond-program-booklet_final_260325_digital-1.pdf",
+     "src": "City of Fort Worth, 2026 bond book"
+    },
+    {
+     "text": "The draft project list shown to the council on March 4, 2025 carried Chapin School Road (RM 2871) at $16 million. A draft figure, from before the final list.",
+     "url": "https://fortworthtexas.gov/files/assets/public/v/1/7.-2026-bond-draft-project-list-and-engagement-plan.pdf",
+     "src": "City of Fort Worth, draft project list",
+     "date": "2025-03-04"
+    }
+   ],
+   "reading": [
+    "The bond pays for design and land, and TxDOT builds it. So the plans have to meet TxDOT standards: a firm already precertified with TxDOT has the edge.",
+    "Ask the city early who buys the design: the city with bond money, or TxDOT.",
+    "A railroad overpass inside the Walnut Creek floodplain means bridge, railroad and drainage work in one contract."
+   ],
+   "pages": [
+    {
+     "label": "The city's project sheet (PDF)",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/1/tpw/documents/tip/updated-onepagers-12-20-26/chapinn-school-road-rm-2871-ih-20-to-rolling-hills-drive.pdf"
+    },
+    {
+     "label": "2026 bond book (PDF)",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/5/the-fwlab/documents/bond-program/2026-bond-program/2026-bond-program-booklet_final_260325_digital-1.pdf"
+    },
+    {
+     "label": "All project sheets (Transportation Investment Program)",
+     "url": "https://www.fortworthtexas.gov/departments/tpw/tip"
+    }
+   ],
+   "match": [
+    "chapin school",
+    "rm 2871"
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "fw-westport",
+   "program": "fw-2026-bond",
+   "name": "Westport Parkway",
+   "limits": "High Mesa Road to Park Vista Boulevard",
+   "district": "10",
+   "step": "design",
+   "stepWhy": "The bond book lists it as \"Design and Land Acquisition Only\".",
+   "short": "A continuous four-lane divided road with a new bridge and new drainage, about 1 mile",
+   "types": [
+    "road",
+    "drain"
+   ],
+   "cost": 109000000,
+   "costNote": "in fiscal 2032 dollars",
+   "bond": null,
+   "partners": [
+    "North Central Texas Council of Governments",
+    "Tarrant County",
+    "Hillwood",
+    "City of Fort Worth (2026 Bond and 2030 Bond)"
+   ],
+   "watch": [
+    "A creek that flows to Henrietta Creek crosses it, in a Zone A FEMA 100-year floodplain.",
+    "A federal environmental review (NEPA) and business displacements.",
+    "Annexation, right of way and utilities come before construction.",
+    "The sheet puts construction \"beyond 2032\"."
+   ],
+   "facts": [
+    {
+     "text": "The project builds a continuous four-lane divided road of about 1 mile with a new bridge, new drainage, lighting and signals. The city puts it at $109 million in fiscal 2032 dollars. Its timeline runs through final design (30% to 100%), annexation, the environmental review, right of way and utilities, with construction \"beyond 2032\". The city's share is named as the \"2026 Bond and 2030 Bond\".",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/1/tpw/documents/tip/updated-onepagers-12-20-26/westport-parkway-high-mesa-road-to-park-vista-boulevard-onepager.pdf",
+     "src": "City of Fort Worth, project sheet"
+    },
+    {
+     "text": "The bond book lists \"Westport Pkwy (Design and Land Acquisition Only)\", Highway 170 to Park Vista Boulevard, Council District 10.",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/5/the-fwlab/documents/bond-program/2026-bond-program/2026-bond-program-booklet_final_260325_digital-1.pdf",
+     "src": "City of Fort Worth, 2026 bond book"
+    }
+   ],
+   "reading": [
+    "The sheet's timeline starts at final design, from 30% to 100%. That suggests a first design already exists. Find out who drew it before you plan a pursuit.",
+    "Construction money waits for a 2030 bond, so this is a design and environmental job for years, not a quick one.",
+    "Hillwood, a private company, is a funding partner. Expect its engineers to have a say in the alignment."
+   ],
+   "pages": [
+    {
+     "label": "The city's project sheet (PDF)",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/1/tpw/documents/tip/updated-onepagers-12-20-26/westport-parkway-high-mesa-road-to-park-vista-boulevard-onepager.pdf"
+    },
+    {
+     "label": "2026 bond book (PDF)",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/5/the-fwlab/documents/bond-program/2026-bond-program/2026-bond-program-booklet_final_260325_digital-1.pdf"
+    },
+    {
+     "label": "All project sheets (Transportation Investment Program)",
+     "url": "https://www.fortworthtexas.gov/departments/tpw/tip"
+    }
+   ],
+   "match": [
+    "westport"
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "fw-wagley-robertson",
+   "program": "fw-2026-bond",
+   "name": "Wagley Robertson Road",
+   "limits": "Quicksilver Trail to West Bonds Ranch Road",
+   "district": "7, 10",
+   "step": "design",
+   "stepWhy": "The bond book lists it as \"Design and Land Acquisition Only\".",
+   "short": "Widening from two lanes to a four-lane divided road, about 0.86 miles",
+   "types": [
+    "road"
+   ],
+   "cost": 61000000,
+   "costNote": "the city's \"estimated project delivery cost\"",
+   "bond": null,
+   "partners": [
+    "City of Fort Worth (2026 Bond)"
+   ],
+   "watch": [
+    "The stretch next to it is already in late design as a design-build job from the 2022 bond."
+   ],
+   "facts": [
+    {
+     "text": "The project widens about 0.86 miles from a two-lane undivided road to a four-lane divided road, from Quicksilver Trail to West Bonds Ranch Road. The city estimates a project delivery cost of $61 million.",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/1/tpw/documents/tip/updated-onepagers-12-20-26/wagley-robertson-road-quicksilver-trail-to-w-bonds-ranch-road-onepager.pdf",
+     "src": "City of Fort Worth, project sheet"
+    },
+    {
+     "text": "The bond book lists \"Wagley Robertson Rd (Design and Land Acquisition Only)\", Bonds Ranch to US 287, Council District 10.",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/5/the-fwlab/documents/bond-program/2026-bond-program/2026-bond-program-booklet_final_260325_digital-1.pdf",
+     "src": "City of Fort Worth, 2026 bond book"
+    },
+    {
+     "text": "The stretch from Quicksilver Trail to Coneflower Trail is a separate project (No. 104154): design-build, $35,000,000 from the 2022 bond, impact fees and a developer. It is in late design, with construction in 2027. The page names Mitch Aiton as the contact.",
+     "url": "https://www.fortworthtexas.gov/projects/cfw-wagley-robertson-road",
+     "src": "City of Fort Worth, project page"
+    }
+   ],
+   "reading": [
+    "The bond book and the project sheet describe the limits differently (Bonds Ranch to US 287, and Quicksilver Trail to Bonds Ranch Road). Ask the city which stretch the 2026 design money covers.",
+    "A design-build team is already working on the neighboring stretch. It knows the corridor and is the team to beat, or to join."
+   ],
+   "pages": [
+    {
+     "label": "The city's project sheet (PDF)",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/1/tpw/documents/tip/updated-onepagers-12-20-26/wagley-robertson-road-quicksilver-trail-to-w-bonds-ranch-road-onepager.pdf"
+    },
+    {
+     "label": "The neighboring stretch (city project page)",
+     "url": "https://www.fortworthtexas.gov/projects/cfw-wagley-robertson-road"
+    },
+    {
+     "label": "2026 bond book (PDF)",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/5/the-fwlab/documents/bond-program/2026-bond-program/2026-bond-program-booklet_final_260325_digital-1.pdf"
+    },
+    {
+     "label": "All project sheets (Transportation Investment Program)",
+     "url": "https://www.fortworthtexas.gov/departments/tpw/tip"
+    }
+   ],
+   "match": [
+    "wagley"
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "fw-bonds-ranch-287",
+   "program": "fw-2026-bond",
+   "name": "West Bonds Ranch Road at Business 287",
+   "limits": "west of Business 287 to east of Aviator Drive (Segment 2)",
+   "district": "7",
+   "step": "design",
+   "stepWhy": "The bond book lists it as \"Design and Land Acquisition Only\".",
+   "short": "An overpass over Business 287 and two railroads, with about 0.6 miles of widening",
+   "types": [
+    "road",
+    "drain"
+   ],
+   "cost": null,
+   "bond": {
+    "amount": 66200000,
+    "note": "the draft project list of March 2025 for Bonds Ranch Road at three locations together ($43.7M + $20M + $2.5M)"
+   },
+   "partners": [
+    "Texas Department of Transportation",
+    "City of Fort Worth (2026 Bond)",
+    "Tarrant County",
+    "Regional Transportation Council"
+   ],
+   "watch": [
+    "An overpass over Business 287 and the BNSF and Union Pacific railroad crossings.",
+    "TxDOT held the public meeting on September 10, 2026 and took comments to September 25, 2026.",
+    "The notice names no cost and no engineer."
+   ],
+   "facts": [
+    {
+     "text": "TxDOT's Fort Worth District, the city, Tarrant County and the Regional Transportation Council propose to widen about 0.6 miles of Bonds Ranch Road to two lanes each way with a median, to carry it over Business 287 and the BNSF and Union Pacific railroad crossings on an overpass, and to widen about 0.6 miles of Business 287. A public meeting was held on September 10, 2026.",
+     "url": "https://www.txdot.gov/projects/hearings-meetings/fort-worth/2026/091026.html",
+     "src": "Texas Department of Transportation",
+     "date": "2026-07-29"
+    },
+    {
+     "text": "The bond book lists \"W Bonds Ranch Rd (Design and Land Acquisition Only)\" at Business 287, Council District 7.",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/5/the-fwlab/documents/bond-program/2026-bond-program/2026-bond-program-booklet_final_260325_digital-1.pdf",
+     "src": "City of Fort Worth, 2026 bond book"
+    },
+    {
+     "text": "The draft project list shown to the council on March 4, 2025 carried \"Bonds Ranch Rd at 3 locations - $66.2M ($43.7M + $20M + $2.5M)\". A draft figure, from before the final list.",
+     "url": "https://fortworthtexas.gov/files/assets/public/v/1/7.-2026-bond-draft-project-list-and-engagement-plan.pdf",
+     "src": "City of Fort Worth, draft project list",
+     "date": "2025-03-04"
+    },
+    {
+     "text": "The city's map of the corridor shows Bonds Ranch Road in segments 1, 1B and 2 to 6, each with its partners.",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/1/tpw/documents/new-folder/bonds-rr-corridor-exhibit-_partners.pdf",
+     "src": "City of Fort Worth, corridor map",
+     "date": "2026-07-29"
+    }
+   ],
+   "reading": [
+    "TxDOT ran the public meeting, so a schematic is already being drawn by or for TxDOT. Find out who holds that work before you count on the city's design money.",
+    "Two railroads and a state highway in one overpass: railroad agreements will set the schedule.",
+    "It sits between segments 1 and 3 of the same road. One team that wins a segment is well placed for the next."
+   ],
+   "pages": [
+    {
+     "label": "TxDOT's public meeting notice",
+     "url": "https://www.txdot.gov/projects/hearings-meetings/fort-worth/2026/091026.html"
+    },
+    {
+     "label": "The city's corridor map (PDF)",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/1/tpw/documents/new-folder/bonds-rr-corridor-exhibit-_partners.pdf"
+    },
+    {
+     "label": "2026 bond book (PDF)",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/5/the-fwlab/documents/bond-program/2026-bond-program/2026-bond-program-booklet_final_260325_digital-1.pdf"
+    }
+   ],
+   "match": [
+    "bonds ranch road",
+    "bonds ranch rd"
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "fw-bonds-ranch-1",
+   "program": "fw-2026-bond",
+   "name": "West Bonds Ranch Road, Segment 1",
+   "limits": "Boat Club Road (FM 1220) to North Saginaw Boulevard (Business 287)",
+   "district": "7",
+   "step": "open",
+   "stepWhy": "The bond book lists it without the \"design only\" mark, and no source read names a designer.",
+   "short": "Widening 3.5 miles from two lanes to a four-lane divided road",
+   "types": [
+    "road",
+    "drain"
+   ],
+   "cost": 67000000,
+   "costNote": "in fiscal 2026 dollars",
+   "bond": {
+    "amount": 66200000,
+    "note": "the draft project list of March 2025 for Bonds Ranch Road at three locations together ($43.7M + $20M + $2.5M)"
+   },
+   "partners": [
+    "City of Fort Worth (2026 Bond)",
+    "Tarrant County",
+    "North Central Texas Council of Governments",
+    "a developer"
+   ],
+   "watch": [
+    "The city rates its complexity \"Medium\".",
+    "FEMA Zone A and AE floodplains.",
+    "It crosses at least five streams.",
+    "Utility relocations."
+   ],
+   "facts": [
+    {
+     "text": "The project will \"widen 3.5 miles of Bonds Ranch Road from a two-lane roadway to a four-lane divided roadway\". The city puts it at $67 million in fiscal 2026 dollars. It lies in FEMA Zone A and AE floodplains and crosses at least five streams.",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/1/tpw/documents/tip/updated-onepagers-12-20-26/bonds-ranch-road-segment-1-boat-club-rd-fm-1220-to-n-saginaw-blvd-bussiness-287.pdf",
+     "src": "City of Fort Worth, project sheet"
+    },
+    {
+     "text": "The bond book lists \"W. Bonds Ranch Rd\", FM 1220 to North Saginaw Boulevard, Council District 7.",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/5/the-fwlab/documents/bond-program/2026-bond-program/2026-bond-program-booklet_final_260325_digital-1.pdf",
+     "src": "City of Fort Worth, 2026 bond book"
+    },
+    {
+     "text": "The draft project list shown to the council on March 4, 2025 carried \"Bonds Ranch Rd at 3 locations - $66.2M ($43.7M + $20M + $2.5M)\". A draft figure, from before the final list.",
+     "url": "https://fortworthtexas.gov/files/assets/public/v/1/7.-2026-bond-draft-project-list-and-engagement-plan.pdf",
+     "src": "City of Fort Worth, draft project list",
+     "date": "2025-03-04"
+    }
+   ],
+   "reading": [
+    "The cost is in 2026 dollars, which points to construction soon. If that is right, the design is far along and a designer is already on board. Ask the city.",
+    "Five stream crossings in mapped floodplains: there is drainage and hydraulic work here whoever designs the road, and inspection and testing when it is built."
+   ],
+   "pages": [
+    {
+     "label": "The city's project sheet (PDF)",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/1/tpw/documents/tip/updated-onepagers-12-20-26/bonds-ranch-road-segment-1-boat-club-rd-fm-1220-to-n-saginaw-blvd-bussiness-287.pdf"
+    },
+    {
+     "label": "The city's corridor map (PDF)",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/1/tpw/documents/new-folder/bonds-rr-corridor-exhibit-_partners.pdf"
+    },
+    {
+     "label": "2026 bond book (PDF)",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/5/the-fwlab/documents/bond-program/2026-bond-program/2026-bond-program-booklet_final_260325_digital-1.pdf"
+    },
+    {
+     "label": "All project sheets (Transportation Investment Program)",
+     "url": "https://www.fortworthtexas.gov/departments/tpw/tip"
+    }
+   ],
+   "match": [
+    "bonds ranch road",
+    "bonds ranch rd"
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "fw-bonds-ranch-3",
+   "program": "fw-2026-bond",
+   "name": "West Bonds Ranch Road, Segment 3",
+   "limits": "BNSF and Union Pacific railroad to Wagley Robertson Road",
+   "district": "7, 10",
+   "step": "open",
+   "stepWhy": "The bond book lists it without the \"design only\" mark, and no source read names a designer.",
+   "short": "A four-lane divided concrete road with a new bridge culvert at Big Fossil Creek, about 1.9 miles",
+   "types": [
+    "road",
+    "drain"
+   ],
+   "cost": 37000000,
+   "costNote": "in fiscal 2029 dollars",
+   "bond": {
+    "amount": 66200000,
+    "note": "the draft project list of March 2025 for Bonds Ranch Road at three locations together ($43.7M + $20M + $2.5M)"
+   },
+   "partners": [
+    "Tarrant County",
+    "City of Fort Worth (2026 Bond)"
+   ],
+   "watch": [
+    "The city rates its complexity \"Very Low\".",
+    "A new bridge culvert at Big Fossil Creek, in FEMA floodplains.",
+    "A new signal at Willow Springs Road."
+   ],
+   "facts": [
+    {
+     "text": "The project rebuilds about 1.9 miles of two-lane road as a four-lane divided concrete road with a new bridge culvert at Big Fossil Creek and a signal at Willow Springs Road. The city puts it at $37 million in fiscal 2029 dollars.",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/1/tpw/documents/tip/updated-onepagers-12-20-26/bonds-ranch-road-segment-3-bnsf-up-railroad-to-wagley-robertson-road-onepager.pdf",
+     "src": "City of Fort Worth, project sheet"
+    },
+    {
+     "text": "The bond book lists \"W Bonds Ranch Rd\", east of the BNSF and Union Pacific railroad to Wagley Robertson Road, Council District 7.",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/5/the-fwlab/documents/bond-program/2026-bond-program/2026-bond-program-booklet_final_260325_digital-1.pdf",
+     "src": "City of Fort Worth, 2026 bond book"
+    },
+    {
+     "text": "The draft project list shown to the council on March 4, 2025 carried \"Bonds Ranch Rd at 3 locations - $66.2M ($43.7M + $20M + $2.5M)\". A draft figure, from before the final list.",
+     "url": "https://fortworthtexas.gov/files/assets/public/v/1/7.-2026-bond-draft-project-list-and-engagement-plan.pdf",
+     "src": "City of Fort Worth, draft project list",
+     "date": "2025-03-04"
+    }
+   ],
+   "reading": [
+    "The cost is in 2029 dollars, so construction is about three years out. That leaves room for a design contract that has not been awarded yet.",
+    "The city calls it very low in complexity: a clean road-and-culvert job, a good first contract with this client."
+   ],
+   "pages": [
+    {
+     "label": "The city's project sheet (PDF)",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/1/tpw/documents/tip/updated-onepagers-12-20-26/bonds-ranch-road-segment-3-bnsf-up-railroad-to-wagley-robertson-road-onepager.pdf"
+    },
+    {
+     "label": "The city's corridor map (PDF)",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/1/tpw/documents/new-folder/bonds-rr-corridor-exhibit-_partners.pdf"
+    },
+    {
+     "label": "2026 bond book (PDF)",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/5/the-fwlab/documents/bond-program/2026-bond-program/2026-bond-program-booklet_final_260325_digital-1.pdf"
+    },
+    {
+     "label": "All project sheets (Transportation Investment Program)",
+     "url": "https://www.fortworthtexas.gov/departments/tpw/tip"
+    }
+   ],
+   "match": [
+    "bonds ranch road",
+    "bonds ranch rd"
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "fw-risinger",
+   "program": "fw-2026-bond",
+   "name": "West Risinger Road",
+   "limits": "Hemphill Street to Crowley Road",
+   "district": "6, 8",
+   "step": "open",
+   "stepWhy": "The bond book lists it without the \"design only\" mark. The draft list of March 2025 called it \"Risinger Rd (Design)\".",
+   "short": "Widening to a four-lane divided road with a 1,050-foot culvert across the floodplain, about 0.68 miles",
+   "types": [
+    "road",
+    "drain"
+   ],
+   "cost": 24000000,
+   "costNote": "the city's \"estimated project delivery cost\"",
+   "bond": {
+    "amount": 25300000,
+    "note": "the draft project list of March 2025, \"Hemphill St (Construction) / Risinger Rd (Design)\" together"
+   },
+   "partners": [
+    "City of Fort Worth (2026 Bond)"
+   ],
+   "watch": [
+    "\"A 1,050-foot culvert spanning the FEMA floodplain\".",
+    "The road closes when it floods today. The project is meant to end that."
+   ],
+   "facts": [
+    {
+     "text": "The project widens and rebuilds about 0.68 miles, from 300 feet west of Hemphill Street to Crowley Road, from a two-lane undivided road to a four-lane divided road with \"a 1,050-foot culvert spanning the FEMA floodplain\". It ends the closures the road has when it floods. The city estimates a project delivery cost of $24 million.",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/1/tpw/documents/tip/updated-onepagers-12-20-26/w-risinger-road-hemphill-street-to-crowley-road.pdf",
+     "src": "City of Fort Worth, project sheet"
+    },
+    {
+     "text": "The bond book lists \"W. Risinger Road\", Crowley Road to Hemphill Street, Council Districts 6 and 8.",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/5/the-fwlab/documents/bond-program/2026-bond-program/2026-bond-program-booklet_final_260325_digital-1.pdf",
+     "src": "City of Fort Worth, 2026 bond book"
+    },
+    {
+     "text": "The draft project list shown to the council on March 4, 2025 carried \"Hemphill St (Construction) / Risinger Rd (Design) - $25.3M\". A draft figure, from before the final list.",
+     "url": "https://fortworthtexas.gov/files/assets/public/v/1/7.-2026-bond-draft-project-list-and-engagement-plan.pdf",
+     "src": "City of Fort Worth, draft project list",
+     "date": "2025-03-04"
+    }
+   ],
+   "reading": [
+    "The draft list of 2025 called this one \"Design\", so design may still be ahead. The final bond book does not say. Worth one call to the city.",
+    "The heart of the job is the culvert: 1,050 feet across a FEMA floodplain. That is a drainage design with a road on top, a strong fit for a flood and drainage team."
+   ],
+   "pages": [
+    {
+     "label": "The city's project sheet (PDF)",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/1/tpw/documents/tip/updated-onepagers-12-20-26/w-risinger-road-hemphill-street-to-crowley-road.pdf"
+    },
+    {
+     "label": "2026 bond book (PDF)",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/5/the-fwlab/documents/bond-program/2026-bond-program/2026-bond-program-booklet_final_260325_digital-1.pdf"
+    },
+    {
+     "label": "All project sheets (Transportation Investment Program)",
+     "url": "https://www.fortworthtexas.gov/departments/tpw/tip"
+    }
+   ],
+   "match": [
+    "risinger"
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "fw-23rd-decatur",
+   "program": "fw-2026-bond",
+   "name": "23rd Street and Decatur Avenue overpass",
+   "limits": "Niles City Boulevard to Brennan Avenue",
+   "district": "2",
+   "step": "open",
+   "stepWhy": "The sheet names the 2026 bond and shows design phases ahead, without saying who designs it.",
+   "short": "An overpass that lifts three streets over four railroads and closes five street-level crossings, about 0.5 miles",
+   "types": [
+    "road"
+   ],
+   "cost": 80000000,
+   "costNote": "in fiscal 2024 dollars",
+   "bond": null,
+   "partners": [
+    "City of Fort Worth (2026 Bond)",
+    "BNSF Railway (prospective)",
+    "Texas Department of Transportation (prospective)",
+    "Union Pacific Railroad (prospective)"
+   ],
+   "watch": [
+    "The city rates its complexity \"High\".",
+    "The top challenges are \"railroad coordination, ROW and utility relocation risks\".",
+    "Four railroads: Union Pacific, BNSF, TEXRail and the Fort Worth and Western."
+   ],
+   "facts": [
+    {
+     "text": "The project \"will construct an overpass\" that lifts 23rd Street, Decatur Avenue and Samuels Avenue over the Union Pacific, BNSF, TEXRail and Fort Worth and Western tracks. It \"eliminates five dangerous at-grade crossings\". The city puts it at $80 million in fiscal 2024 dollars. Its timeline shows design to 30%, design from 30% to 100%, the environmental review with right of way and utilities, then construction.",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/1/tpw/documents/tip/updated-onepagers-12-20-26/23rd-street-decatur-avenue-onepager-12-14-26.pdf",
+     "src": "City of Fort Worth, project sheet"
+    }
+   ],
+   "reading": [
+    "The timeline starts at the first 30% of design, so the design contract may still be ahead. The sheet does not name a designer.",
+    "A bridge and railroad job more than a drainage job. Railroad agreements with four carriers will drive it.",
+    "The railroads and TxDOT are listed as prospective partners, so the money is not all in place."
+   ],
+   "pages": [
+    {
+     "label": "The city's project sheet (PDF)",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/1/tpw/documents/tip/updated-onepagers-12-20-26/23rd-street-decatur-avenue-onepager-12-14-26.pdf"
+    },
+    {
+     "label": "All project sheets (Transportation Investment Program)",
+     "url": "https://www.fortworthtexas.gov/departments/tpw/tip"
+    },
+    {
+     "label": "2026 bond book (PDF)",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/5/the-fwlab/documents/bond-program/2026-bond-program/2026-bond-program-booklet_final_260325_digital-1.pdf"
+    }
+   ],
+   "match": [
+    "23rd street",
+    "decatur avenue",
+    "decatur ave"
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "fw-altamesa-campus",
+   "program": "fw-tip",
+   "name": "East Altamesa Boulevard",
+   "limits": "Campus Drive to Wichita Street",
+   "district": "8",
+   "step": "open",
+   "stepWhy": "The sheet names the 2026 bond among its partners. The bond book's list of arterial projects, as read, does not name this stretch.",
+   "short": "A first 0.3-mile phase, then 1.2 miles with a bridge over the railroad and one over the creek",
+   "types": [
+    "road",
+    "drain"
+   ],
+   "cost": 166000000,
+   "costNote": "Phase I and the ultimate project together, in fiscal 2030 dollars",
+   "bond": null,
+   "partners": [
+    "North Central Texas Council of Governments",
+    "Tarrant County",
+    "City of Fort Worth (2026 Bond)"
+   ],
+   "watch": [
+    "The city rates it \"Very High\" in complexity.",
+    "A railroad crossing, to be bridged later.",
+    "A creek crossing in the floodplain.",
+    "A federal environmental review, right of way, two bridges and a retaining wall."
+   ],
+   "facts": [
+    {
+     "text": "Phase I is 0.3 miles, from the Fort Worth and Western railroad to the creek crossing. The ultimate project is 1.2 miles with a future bridge over the rail crossing and a bridge over the creek. The city puts both together at $166 million in fiscal 2030 dollars.",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/1/tpw/documents/tip/updated-onepagers-12-20-26/altamesa-blvd-campus-drive-to-wichita-street.pdf",
+     "src": "City of Fort Worth, project sheet"
+    }
+   ],
+   "reading": [
+    "Two phases, two bridges and a railroad: this will be bought in pieces over years. The first piece is the 0.3-mile Phase I.",
+    "Floodplain and stream crossings are named in the city's own sheet, so hydraulics and floodplain permitting are part of the design scope."
+   ],
+   "pages": [
+    {
+     "label": "The city's project sheet (PDF)",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/1/tpw/documents/tip/updated-onepagers-12-20-26/altamesa-blvd-campus-drive-to-wichita-street.pdf"
+    },
+    {
+     "label": "All project sheets (Transportation Investment Program)",
+     "url": "https://www.fortworthtexas.gov/departments/tpw/tip"
+    }
+   ],
+   "match": [
+    "altamesa"
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "fw-east-berry",
+   "program": "fw-2026-bond",
+   "name": "East Berry Street",
+   "limits": "Cobb Park Drive to US 287",
+   "district": "8",
+   "step": "partly",
+   "stepWhy": "The draft list of March 2025 calls it \"Partially designed in 2022 Bond\".",
+   "short": "An arterial street project, partly designed with 2022 bond money",
+   "types": [
+    "road"
+   ],
+   "cost": null,
+   "bond": {
+    "amount": 35800000,
+    "note": "the draft project list of March 2025"
+   },
+   "partners": [
+    "City of Fort Worth (2026 Bond)"
+   ],
+   "watch": [
+    "The city has no project sheet for it on its program page."
+   ],
+   "facts": [
+    {
+     "text": "The bond book lists \"E. Berry St\", Cobb Park Drive to US 287, Council District 8.",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/5/the-fwlab/documents/bond-program/2026-bond-program/2026-bond-program-booklet_final_260325_digital-1.pdf",
+     "src": "City of Fort Worth, 2026 bond book"
+    },
+    {
+     "text": "The draft project list shown to the council on March 4, 2025 carried \"East Berry St (Partially designed in 2022 Bond) - $35.8M\". A draft figure, from before the final list.",
+     "url": "https://fortworthtexas.gov/files/assets/public/v/1/7.-2026-bond-draft-project-list-and-engagement-plan.pdf",
+     "src": "City of Fort Worth, draft project list",
+     "date": "2025-03-04"
+    }
+   ],
+   "reading": [
+    "Part of the design is done, so a designer has been on this street. The council records below show who. The rest of the design may go to the same firm as an amendment.",
+    "What is surely still ahead: services during construction, inspection and materials testing."
+   ],
+   "pages": [
+    {
+     "label": "2026 bond book (PDF)",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/5/the-fwlab/documents/bond-program/2026-bond-program/2026-bond-program-booklet_final_260325_digital-1.pdf"
+    },
+    {
+     "label": "Draft project list, March 2025 (PDF)",
+     "url": "https://fortworthtexas.gov/files/assets/public/v/1/7.-2026-bond-draft-project-list-and-engagement-plan.pdf"
+    },
+    {
+     "label": "All project sheets (Transportation Investment Program)",
+     "url": "https://www.fortworthtexas.gov/departments/tpw/tip"
+    }
+   ],
+   "match": [
+    "east berry",
+    "e. berry",
+    "berry street"
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "fw-amon-carter",
+   "program": "fw-tip",
+   "name": "Amon Carter Boulevard extension",
+   "limits": "North Great Southwest Parkway to Trinity Boulevard",
+   "district": "5",
+   "step": "idea",
+   "stepWhy": "The sheet names no funding.",
+   "short": "A new four-lane divided road with an elevated section, about 1.29 miles at ground level",
+   "types": [
+    "road"
+   ],
+   "cost": 265000000,
+   "costNote": "the city's \"estimated project delivery cost\"",
+   "bond": null,
+   "partners": [],
+   "watch": [
+    "The largest project on the city's list, with no funding named.",
+    "An elevated section near the CentrePort and DFW Airport rail station."
+   ],
+   "facts": [
+    {
+     "text": "The project is a new four-lane divided road with an elevated section, about 1.29 miles at ground level, from North Great Southwest Parkway to Trinity Boulevard. The city estimates a project delivery cost of $265 million. The sheet names no funding.",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/1/tpw/documents/tip/updated-onepagers-12-20-26/amon-carter-blvd-extension-n-great-soutwest-parkway-to-trinity-blvd-onepager.pdf",
+     "src": "City of Fort Worth, project sheet"
+    }
+   ],
+   "reading": [
+    "No money is named, so no contract is near. It is here because a project of this size usually starts with a feasibility or route study, and that study is the first thing to watch for."
+   ],
+   "pages": [
+    {
+     "label": "The city's project sheet (PDF)",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/1/tpw/documents/tip/updated-onepagers-12-20-26/amon-carter-blvd-extension-n-great-soutwest-parkway-to-trinity-blvd-onepager.pdf"
+    },
+    {
+     "label": "All project sheets (Transportation Investment Program)",
+     "url": "https://www.fortworthtexas.gov/departments/tpw/tip"
+    }
+   ],
+   "match": [
+    "amon carter",
+    "amon-carter"
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "fw-heritage-trace",
+   "program": "fw-2026-bond",
+   "name": "Heritage Trace Parkway",
+   "limits": "Old Decatur Road (Business 287) to Wagley Robertson Road",
+   "district": "7",
+   "step": "designed",
+   "stepWhy": "The bond book marks it \"2022 Designed\".",
+   "short": "A four-lane divided road with a new bridge over the railroad and Business 287, about 1.4 miles",
+   "types": [
+    "road",
+    "drain"
+   ],
+   "cost": 87200000,
+   "costNote": "the West Segment at $53.6 million (fiscal 2029) and the East Segment at $33.6 million (fiscal 2028), added up",
+   "bond": {
+    "amount": 25000000,
+    "note": "the draft project list of March 2025"
+   },
+   "partners": [
+    "Tarrant County",
+    "City of Fort Worth (2022 and 2026 Bonds)",
+    "North Central Texas Council of Governments"
+   ],
+   "watch": [
+    "The city rates its complexity \"High\": \"railroad coordination, complex bridge design, floodplain impacts, coordination with developers and stakeholders\".",
+    "Two tributaries of Big Fossil Creek cross the route.",
+    "Construction of the West Segment is \"beyond 2032\"."
+   ],
+   "facts": [
+    {
+     "text": "The project builds about 1.4 miles of four-lane divided road with a new bridge over the railroad tracks and Business 287. The West Segment is put at $53.6 million (fiscal 2029) and the East Segment at $33.6 million (fiscal 2028). The sheet lists design for both segments, construction for the East Segment, and construction of the West Segment \"beyond 2032\".",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/1/tpw/documents/tip/updated-onepagers-12-20-26/heritage-trace-parkway-old-decatur-road-bus-287-to-wagley-robertson-road-onepager.pdf",
+     "src": "City of Fort Worth, project sheet"
+    },
+    {
+     "text": "The bond book lists \"Heritage Trace Parkway (2022 Designed)\".",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/5/the-fwlab/documents/bond-program/2026-bond-program/2026-bond-program-booklet_final_260325_digital-1.pdf",
+     "src": "City of Fort Worth, 2026 bond book"
+    },
+    {
+     "text": "The draft project list shown to the council on March 4, 2025 carried Heritage Trace Parkway, designed in the 2022 bond, at $25 million. A draft figure, from before the final list.",
+     "url": "https://fortworthtexas.gov/files/assets/public/v/1/7.-2026-bond-draft-project-list-and-engagement-plan.pdf",
+     "src": "City of Fort Worth, draft project list",
+     "date": "2025-03-04"
+    }
+   ],
+   "reading": [
+    "The bond book says designed, yet the sheet still lists design for both segments. The West Segment, with the railroad bridge, may still have design ahead. Ask which.",
+    "The East Segment is the near one: its construction is funded, so inspection and testing come first."
+   ],
+   "pages": [
+    {
+     "label": "The city's project sheet (PDF)",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/1/tpw/documents/tip/updated-onepagers-12-20-26/heritage-trace-parkway-old-decatur-road-bus-287-to-wagley-robertson-road-onepager.pdf"
+    },
+    {
+     "label": "2026 bond book (PDF)",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/5/the-fwlab/documents/bond-program/2026-bond-program/2026-bond-program-booklet_final_260325_digital-1.pdf"
+    },
+    {
+     "label": "All project sheets (Transportation Investment Program)",
+     "url": "https://www.fortworthtexas.gov/departments/tpw/tip"
+    }
+   ],
+   "match": [
+    "heritage trace"
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "fw-bailey-boswell-east",
+   "program": "fw-2026-bond",
+   "name": "East Bailey Boswell Road",
+   "limits": "Blue Mound Road (FM 156) to Horseman Road",
+   "district": "7",
+   "step": "designed",
+   "stepWhy": "The bond book marks it \"2022 Designed\".",
+   "short": "A new four-lane divided road with a new bridge over Big Fossil Creek, about 0.7 miles",
+   "types": [
+    "road",
+    "drain"
+   ],
+   "cost": 44000000,
+   "costNote": "in fiscal 2029 dollars",
+   "bond": {
+    "amount": 40000000,
+    "note": "the draft project list of March 2025"
+   },
+   "partners": [
+    "City of Fort Worth (2026 Bond)"
+   ],
+   "watch": [
+    "The city rates its complexity \"Medium\".",
+    "\"The presence of active water channels and flood-prone areas\", and possibly saturated subsoils.",
+    "A right-of-way concern at a tree nursery on Blue Mound Road.",
+    "Several oil and gas wells along the route."
+   ],
+   "facts": [
+    {
+     "text": "The project is \"constructing a new four-lane divided roadway and a new bridge over Big Fossil Creek\", about 0.7 miles. It also \"extends recently built culverts and constructs other essential drainage improvements\". The city puts it at $44 million in fiscal 2029 dollars.",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/1/tpw/documents/tip/updated-onepagers-12-20-26/bailey-boswell-road-blue-mound-road-fm-156-to-horseman-road.pdf",
+     "src": "City of Fort Worth, project sheet"
+    },
+    {
+     "text": "The bond book lists \"E. Bailey Boswell Rd (2022 Designed)\".",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/5/the-fwlab/documents/bond-program/2026-bond-program/2026-bond-program-booklet_final_260325_digital-1.pdf",
+     "src": "City of Fort Worth, 2026 bond book"
+    },
+    {
+     "text": "The draft project list shown to the council on March 4, 2025 carried East Bailey Boswell Road, designed in the 2022 bond, at $40 million. A draft figure, from before the final list.",
+     "url": "https://fortworthtexas.gov/files/assets/public/v/1/7.-2026-bond-draft-project-list-and-engagement-plan.pdf",
+     "src": "City of Fort Worth, draft project list",
+     "date": "2025-03-04"
+    }
+   ],
+   "reading": [
+    "Designed with 2022 bond money, so the design contract is gone. What is left is construction: inspection, materials testing and the designer's services during construction.",
+    "The council records below name the firm on the west part of the same road."
+   ],
+   "pages": [
+    {
+     "label": "The city's project sheet (PDF)",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/1/tpw/documents/tip/updated-onepagers-12-20-26/bailey-boswell-road-blue-mound-road-fm-156-to-horseman-road.pdf"
+    },
+    {
+     "label": "2026 bond book (PDF)",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/5/the-fwlab/documents/bond-program/2026-bond-program/2026-bond-program-booklet_final_260325_digital-1.pdf"
+    },
+    {
+     "label": "All project sheets (Transportation Investment Program)",
+     "url": "https://www.fortworthtexas.gov/departments/tpw/tip"
+    }
+   ],
+   "match": [
+    "bailey boswell"
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "fw-meacham",
+   "program": "fw-2026-bond",
+   "name": "Meacham Boulevard, Phase II West",
+   "limits": "Blue Mound Road (FM 156) to Interstate 35W",
+   "district": "2",
+   "step": "designed",
+   "stepWhy": "The bond book marks it \"2022 Designed\".",
+   "short": "Rebuilding a three-lane road as a four-lane divided road with new drainage, about 1.7 miles",
+   "types": [
+    "road",
+    "drain"
+   ],
+   "cost": 44300000,
+   "costNote": "with \"anticipated letting in 3 years\"",
+   "bond": {
+    "amount": 11400000,
+    "note": "the draft project list of March 2025"
+   },
+   "partners": [
+    "Texas Department of Transportation",
+    "North Central Texas Council of Governments",
+    "City of Fort Worth (2022 and 2026 Bonds)"
+   ],
+   "watch": [
+    "The top challenges are \"UPRR involvement and utility relocations\".",
+    "A channelized stream, a wetland by the railroad tracks and a minor stream cross the route.",
+    "Several possible contaminated sites, among them leaking petroleum storage tanks."
+   ],
+   "facts": [
+    {
+     "text": "The project will \"reconstruct and widen the existing roadway from a three-lane undivided to a four-lane divided facility\" over about 1.7 miles, with new drainage systems, lighting and signals. The city puts it at $44.3 million, with \"anticipated letting in 3 years\".",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/1/tpw/documents/tip/updated-onepagers-12-20-26/meacham-boulevard-phase-ii-west-blue-mound-road-fm-156-to-ih-35-w.pdf",
+     "src": "City of Fort Worth, project sheet"
+    },
+    {
+     "text": "The bond book lists \"Meacham Blvd Phase II (West) (2022 Designed)\", Interstate 35W to Blue Mound Road, Council District 2.",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/5/the-fwlab/documents/bond-program/2026-bond-program/2026-bond-program-booklet_final_260325_digital-1.pdf",
+     "src": "City of Fort Worth, 2026 bond book"
+    },
+    {
+     "text": "The draft project list shown to the council on March 4, 2025 carried Meacham Boulevard West, designed in the 2022 bond, at $11.4 million. A draft figure, from before the final list.",
+     "url": "https://fortworthtexas.gov/files/assets/public/v/1/7.-2026-bond-draft-project-list-and-engagement-plan.pdf",
+     "src": "City of Fort Worth, draft project list",
+     "date": "2025-03-04"
+    }
+   ],
+   "reading": [
+    "The design was bought in 2022: the council records below name the firm. The design contract is gone.",
+    "Bids are about three years out. What is left to win: inspection, materials testing, and environmental work if the possible contaminated sites prove real."
+   ],
+   "pages": [
+    {
+     "label": "The city's project sheet (PDF)",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/1/tpw/documents/tip/updated-onepagers-12-20-26/meacham-boulevard-phase-ii-west-blue-mound-road-fm-156-to-ih-35-w.pdf"
+    },
+    {
+     "label": "2026 bond book (PDF)",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/5/the-fwlab/documents/bond-program/2026-bond-program/2026-bond-program-booklet_final_260325_digital-1.pdf"
+    },
+    {
+     "label": "All project sheets (Transportation Investment Program)",
+     "url": "https://www.fortworthtexas.gov/departments/tpw/tip"
+    }
+   ],
+   "match": [
+    "meacham"
+   ],
+   "checked": "2026-12-29"
+  }
+ ]
+}

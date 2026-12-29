@@ -130,7 +130,7 @@
     var sets = (Array.isArray(local) ? local : [local]).filter(function (d) { return d && d.awards; });
     if (!sets.length) return null;
     var reg = registry(sets);
-    return function (it) {
+    var forItem = function (it) {
       var hit = entryFor(reg, it); if (!hit) return null;
       var e = hit.e, c = e.c, firms = e.ds.firms || [], src = e.src || {}, base = CLIENTS[c] || {};
       var client = src.client || base.name || src.name || c, court = src.court || base.court || '';
@@ -177,6 +177,18 @@
         offers: counts.length ? { typical: median(counts), n: counts.length } : null, field: field, fieldN: fieldN, shortLists: list.filter(function (a) { return a.k === 'short'; }).length
       };
     };
+    /** The records of one client (its id: fw, hou, hc) whose wording holds any of the phrases, newest first. For a single project inside a
+        capital program: has this road been on the council's agenda with a firm's name on it? null when the client has no records here. */
+    forItem.named = function (c, phrases) {
+      var e = reg.byId[c]; if (!e) return null;
+      var firms = e.ds.firms || [], src = e.src || {}, base = CLIENTS[c] || {}, all = e.ds.awards.filter(function (a) { return a.c === c; });
+      var ps = (phrases || []).map(function (p) { return String(p).toLowerCase(); }).filter(Boolean), dates = all.map(function (a) { return a.t; }).filter(Boolean).sort();
+      var rows = !ps.length ? [] : all.filter(function (a) { var x = String(a.x || '').toLowerCase(); return ps.some(function (p) { return x.indexOf(p) >= 0; }); })
+        .sort(function (x, y) { return (x.t || '') < (y.t || '') ? 1 : -1; })
+        .map(function (a) { return { date: a.t, firms: a.f.map(function (i) { return firms[i]; }), kind: a.k, amount: a.a, title: a.x, url: linkOf(src, a), open: !!a.p, work: a.w || '' }; });
+      return { id: c, client: src.client || base.name || src.name || c, court: src.court || base.court || '', n: all.length, from: dates[0] || '', to: dates[dates.length - 1] || '', rows: rows };
+    };
+    return forItem;
   }
 
   /** data: radar/data/peps.json. local: radar/data/local-awards.json, or a list of award files (optional).
@@ -301,7 +313,9 @@
         }
         out.client = clientFor ? clientFor.forItem(it, { today: opts.today }) : null;
         return out;
-      }
+      },
+      /** The council or board records of one client that name a project: see buildLocal's named. null: no records for that client here. */
+      named: function (c, phrases) { return localFor && localFor.named ? localFor.named(c, phrases) : null; }
     };
   }
 

@@ -39,7 +39,8 @@ assert.deepStrictEqual([P.money(650e6), P.money(2.7e9), P.money(138e9), P.money(
 assert.deepStrictEqual([P.fmtWhen('2027-05-01'), P.fmtWhen('2027-05'), P.fmtWhen('2027'), P.shortWhen('2026-11-03')], ['May 1, 2027', 'May 2027', '2027', 'Nov 3, 2026']);
 assert.deepStrictEqual([P.isPast('2027-05-01', '2027-05-01'), P.isPast('2027-05-01', '2027-05-02'), P.isPast('2027-05', '2027-05-31'), P.isPast('2027-05', '2027-06-01')], [false, true, false, true], 'a month has passed when it is over');
 
-const M = P.build(data, feeds, signals, '2026-12-29');
+const opps = read('program-opps.json');
+const M = P.build(data, feeds, signals, '2026-12-29', opps);
 assert.strictEqual(M.size, data.programs.length);
 const groups = M.groups(M.list);
 assert.deepStrictEqual(groups.map((g) => g.id), ['vote', 'new', 'plan', 'run'], 'the four groups, the earliest first');
@@ -65,6 +66,101 @@ assert.ok(M.filter({ q: word }).some((v) => v.id === hou.id) && M.projectsMatchi
 const it = P.item(sa);
 assert.deepStrictEqual([it.id, it.ids, it.agency, it.core, it.due, it.rec.stage, it.rec.state, it.type], ['p:sa-2027-bond', ['p:sa-2027-bond'], 'City of San Antonio', true, null, 'program', 'TX', 'road']);
 assert.ok(/^https:\/\//.test(it.rec.url) && it.links.length >= 1 && /Not a fee/.test(it.money.long));
+
+// ---- Texas and Arkansas: the states Luis works in are both on the list, and a state can be picked
+assert.ok(data.programs.filter((p) => p.state === 'AR').length >= 8 && data.programs.filter((p) => p.state === 'TX').length >= 20, 'Arkansas and Texas programs');
+const st = M.states(M.list);
+assert.deepStrictEqual(st.slice(0, 2).map((x) => x.label), ['Texas', 'Arkansas'], 'the states, the largest first, by their names');
+assert.ok(M.filter({ state: 'AR' }).length === st[1].n && M.filter({ state: 'AR' }).every((v) => v.state === 'AR'));
+assert.ok(M.filter({ q: 'arkansas' }).length >= st[1].n, 'search reads the state\'s name');
+
+// ---- a funding round is a kind of its own, and any program can carry a dated step that is still ahead
+const fif = M.byId['p:twdb-fif-2026'];
+assert.deepStrictEqual([fif.kindLabel, fif.group, fif.when.top, fif.when.bottom, fif.next.days, fif.next.past], ['Funding round', 'plan', 'Mar', '5', 66, false]);
+assert.ok(/^Funding round, 2026–27\. Short applications are due: March 5, 2027 \(in 66 days\)\.$/.test(fif.status), fif.status);
+const fifLater = P.build(data, feeds, signals, '2027-03-06', opps).byId['p:twdb-fif-2026'];
+assert.ok(fifLater.next.past && fifLater.when.top === 'Fund' && !/are due/.test(fifLater.status), 'a deadline that has passed is no longer announced');
+const ahead = M.ahead(M.list);
+assert.ok(ahead.length >= 5 && ahead[0].v.id === 'p:twdb-fif-2026' && ahead.every((a, i) => i === 0 || a.date >= ahead[i - 1].date.slice(0, 7)), 'the dates ahead, the soonest first');
+assert.ok(P.build(data, feeds, signals, '2027-05-02', opps).ahead(M.list.map((v) => v)).length >= 0);
+assert.ok(/next step needs/.test(P.problems(file({ stage: 'approved', decided: '2026-05-02', next: { date: 'soon', label: 'x' } })).join()), 'a next step needs a real date');
+assert.deepStrictEqual(P.problems(file({ kind: 'fund', stage: 'plan', next: { date: '2027-03-05', label: 'Applications are due' } })), []);
+// a plan is called adopted only with its approval date, and a draft is called a draft
+assert.deepStrictEqual([P.planWord({ kind: 'cip' }), P.planWord({ kind: 'cip', decided: '2026-08' }), P.planWord({ kind: 'cip', draft: true }), P.planWord({ kind: 'fund' })], ['Capital plan', 'Adopted plan', 'Draft plan', 'Funding round']);
+assert.ok(/^Draft plan/.test(M.byId['p:ardot-stip-2027'].status));
+
+// ---- opportunities: single projects inside a program, each with a page of its own
+assert.deepStrictEqual(P.oppProblems(opps, data), [], 'the opportunities file breaks none of its rules');
+assert.ok(opps.opps.length >= 12, 'a real list of opportunities');
+opps.opps.forEach((x) => {
+  x.facts.forEach((f) => assert.ok(!/\b(?:probably|likely|we think|should be|may be|suggests?)\b/i.test(f.text), x.id + ': a fact is what the source says, not a guess'));
+  assert.ok((x.reading || []).length >= 1, x.id + ': carries BonRadar\'s reading, apart from its facts');
+});
+const og = { id: 'x-main-street', program: 'x-2027-bond', name: 'Main Street', limits: 'First to Second', step: 'design', stepWhy: 'The bond book says design only.', short: 'A new road', types: ['road'], cost: 10e6, bond: { amount: 1e6, note: 'the bond book' },
+  facts: [{ text: 'The bond book lists it.', url: 'https://x.gov/book', src: 'City of X' }], pages: [{ label: 'Bond book', url: 'https://x.gov/book' }], reading: ['Design is the next thing bought.'], match: ['main street'], checked: '2026-12-29' };
+const ofile = (o) => ({ checked: '2026-12-29', opps: [Object.assign({}, og, o)] }), host = file({});
+assert.deepStrictEqual(P.oppProblems(ofile({}), host), []);
+assert.ok(/program must be/.test(P.oppProblems(ofile({ program: 'nowhere' }), host).join()), 'an opportunity belongs to a program that exists');
+assert.ok(/step must be/.test(P.oppProblems(ofile({ step: 'soon' }), host).join()) && /stepWhy/.test(P.oppProblems(ofile({ stepWhy: '' }), host).join()));
+assert.ok(/https link/.test(P.oppProblems(ofile({ facts: [{ text: 'A fact.', url: 'http://x.gov', src: 'X' }] }), host).join()) && /at least one fact/.test(P.oppProblems(ofile({ facts: [] }), host).join()));
+assert.ok(/cost is dollars/.test(P.oppProblems(ofile({ cost: '10 million' }), host).join()) && P.oppProblems(ofile({ cost: null }), host).length === 0, 'no cost stated is allowed');
+assert.ok(/match needs/.test(P.oppProblems(ofile({ match: ['st'] }), host).join()) && /match needs/.test(P.oppProblems(ofile({ match: ['Main Street'] }), host).join()), 'the words that find it in council records are real phrases, in small letters');
+assert.ok(/bond needs/.test(P.oppProblems(ofile({ bond: { amount: 1e6 } }), host).join()) && /used twice/.test(P.oppProblems({ checked: '2026-12-29', opps: [og, og] }, host).join()));
+assert.ok(/reading is a list/.test(P.oppProblems(ofile({ reading: 'Design is next.' }), host).join()));
+
+assert.strictEqual(M.opps.length, opps.opps.length);
+const fwb = M.byId['p:fw-2026-bond'];
+assert.ok(fwb.opps.length >= 10 && fwb.opps[0].step === 'design', 'the Fort Worth bond carries its opportunities, the earliest chance first');
+const og2 = M.oppGroups(M.opps);
+assert.deepStrictEqual(og2.map((g) => g.id), ['design', 'open', 'partly', 'idea', 'designed'], 'by where design stands: design ahead first, already designed last');
+assert.ok(og2[0].items.every((o, i, a) => i === 0 || a[i - 1].cost >= o.cost), 'inside a step, the largest project first');
+const alt = M.oppById['o:fw-altamesa-east'];
+assert.deepStrictEqual([alt.step, alt.stepLabel, alt.costShort, alt.client, alt.state, alt.texas, alt.main, alt.v.id], ['design', 'Design is ahead', '$137M', 'City of Fort Worth', 'TX', true, 'road', 'p:fw-2026-bond']);
+assert.ok(M.oppsFor({ q: 'culvert floodplain' }).some((o) => o.id === 'o:fw-risinger') && M.oppsFor({ where: 'national' }).length === 0 && M.oppsFor({ state: 'AR' }).length === 0);
+assert.ok(M.oppsFor({ type: 'drain' }).every((o) => o.types.indexOf('drain') >= 0) && M.oppsFor({ program: 'p:fw-tip' }).length >= 1);
+assert.ok(M.filter({ q: 'risinger' }).some((v) => v.id === 'p:fw-2026-bond'), 'a search for a road finds the program it is in');
+// an opportunity as a saved item: an address of its own, the client's sheet as its link, a project cost that is not a fee
+const oi = P.oppItem(alt);
+assert.deepStrictEqual([oi.id, oi.ids, oi.agency, oi.core, oi.due, oi.rec.stage, oi.rec.state, oi.type, oi.typeLabel, oi.dateText], ['o:fw-altamesa-east', ['o:fw-altamesa-east'], 'City of Fort Worth', true, null, 'program', 'TX', 'road', 'Roads & bridges', 'Design is ahead']);
+assert.ok(/^https:\/\//.test(oi.rec.url) && /whole project/.test(oi.money.long) && /Not a fee/.test(oi.money.long) && oi.opp === alt);
+assert.strictEqual(P.build(data, feeds, signals, '2027-03-20', opps).oppById['o:fw-altamesa-east'].stale, true, 'an opportunity checked long ago is shown with a caution');
+assert.deepStrictEqual(P.build(data, feeds, signals, '2026-12-29').opps, [], 'without the opportunities file the programs still show');
+// every step has its place on the road from money to construction
+P.STEPS.forEach((x) => assert.ok(P.TRACK_AT[x.id] && P.TRACK_AT[x.id].length === P.TRACK.length, x.id));
+
+// ---- the drawings of an opportunity: the facts as stated, BonRadar's reading under its own name, the council records looked up
+const UI = require('./programs-ui.js');
+assert.ok(UI.VIEWS.map((x) => x[0]).join() === 'programs,opps,council,projects');
+const facts = UI.oppFacts(alt), readingHtml = UI.oppReading(alt);
+assert.ok(/data-goto="p:fw-2026-bond"/.test(facts) && /\$137M<\/b> in fiscal 2034 dollars\. The client's estimate for the whole project, not a fee\./.test(facts) && /Council District 8/.test(facts), facts.slice(0, 400));
+assert.ok(/BonRadar's reading/.test(readingHtml) && /not a statement by the client/.test(readingHtml), 'the reading is named as BonRadar\'s own');
+alt.x.reading.forEach((t) => assert.ok(facts.indexOf(t.slice(0, 30)) < 0, 'the reading is kept out of the facts'));
+assert.ok(/ot-done[\s\S]*ot-now[\s\S]*ot-todo/.test(UI.oppStatus(alt)), 'design ahead: money done, the designer next');
+const held = { id: 'fw', client: 'City of Fort Worth', court: 'City Council', n: 504, from: '2022-01-11', to: '2026-12-08', rows: [] };
+assert.ok(/No record found\./.test(UI.oppRecords(alt, held, [], 'in', M)) && /not proof/.test(UI.oppRecords(alt, held, [], 'in', M)) && /January 2022 to December 2026/.test(UI.oppRecords(alt, held, [], 'in', M)));
+const one = Object.assign({}, held, { rows: [{ date: '2022-06-14', firms: ['AECOM Technical Services, Inc.'], kind: 'award', amount: 1520753, title: 'Authorize Execution of an Engineering Services Agreement', url: 'https://x.gov/item', open: false }] });
+assert.ok(/AECOM Technical Services, Inc\.<\/b> · \$1\.5M · June 14, 2022 · approved/.test(UI.oppRecords(alt, one, [], 'in', M)) && /another stretch/.test(UI.oppRecords(alt, one, [], 'in', M)));
+assert.ok(/fills in by itself/.test(UI.oppRecords(alt, null, [], 'loading', M)) && /did not download/.test(UI.oppRecords(alt, null, [], 'none', M)) && /does not read this client/.test(UI.oppRecords(alt, null, [], 'in', M)));
+assert.ok(alt.x.facts.every((f) => UI.oppSources(alt).indexOf(f.url.replace(/&/g, '&amp;')) >= 0), 'every fact keeps its link on the page');
+assert.ok(/data-estate="AR"/.test(UI.stateChips(st, '')) && /Show all states/.test(UI.stateChips(st, 'AR')) && UI.stateChips([st[0]], '') === '');
+assert.ok(/data-goto="p:twdb-fif-2026"/.test(UI.ahead(M, M.list)) && /in 66 days/.test(UI.ahead(M, M.list)));
+assert.ok(/opportunities inside/.test(UI.cardLine(fwb)) && /Opportunities inside <span>\d+<\/span>/.test(UI.sheetFacts(fwb, M)) && /data-goto="o:fw-altamesa-east"/.test(UI.sheetFacts(fwb, M)));
+// the council view, before its first reading, says that nothing is wrong
+const unread = P.build(data, feeds, { sources: { fw: { client: 'City of Fort Worth', ok: false } }, signals: [] }, '2026-12-29', opps);
+assert.ok(/Nothing is wrong/.test(UI.councilHead(unread, [], [], {})) && !/\b0 early signs/.test(UI.councilHead(unread, [], [], {})) && /Programs and Opportunities are filled now/.test(UI.councilList(unread, [], {})));
+
+// ---- "Has a firm been hired for it?": the council's records that name a project, looked up in the Intel room's award records
+const I = require('./intel.js');
+const im = I.build({ firms: [], recs: [] }, [{ sources: { fw: { client: 'City of Fort Worth', court: 'City Council', site: 'x.legistar.com' }, hc: { client: 'Harris County' } }, firms: ['AECOM', 'TNP'], awards: [
+  { c: 'fw', t: '2022-06-14', f: [0], k: 'award', a: 1520753, x: 'Engineering Services Agreement for Meacham Boulevard', id: 'fw:1', g: 'abc' },
+  { c: 'fw', t: '2023-02-14', f: [1], k: 'amendment', a: 10, x: 'Engineering Agreement for Bonds Ranch Lift Station', id: 'fw:2' },
+  { c: 'hc', t: '2024-02-14', f: [1], k: 'award', a: 10, x: 'Meacham study' }] }], null);
+const nm = im.named('fw', ['meacham']);
+assert.deepStrictEqual([nm.n, nm.from, nm.to, nm.rows.length, nm.rows[0].firms, nm.rows[0].amount, nm.client, nm.court], [2, '2022-06-14', '2023-02-14', 1, ['AECOM'], 1520753, 'City of Fort Worth', 'City Council']);
+assert.ok(/x\.legistar\.com\/LegislationDetail\.aspx\?ID=1&GUID=abc/.test(nm.rows[0].url), 'a record links to its own page');
+assert.deepStrictEqual(im.named('fw', ['bonds ranch road', 'bonds ranch rd']).rows, [], 'a lift station is not the road');
+assert.strictEqual(im.named('zz', ['meacham']), null, 'a client whose records BonRadar does not hold: no answer, not "none"');
+assert.ok(/1 record of the City Council that hires a firm and names this road/.test(UI.oppRecords(alt, nm, [], 'in', M)));
 
 // ---- Houston's capital projects: rows of the city's map service -> one line per project that is in design
 const row = (o) => (Object.assign({ CIP_NO: 'M-410041-0002', PROJ_NO: 'M-410041-0002-3', PRO_TYPE: 'Stormwater', PRO_DESC: 'Kuhlman Gully Detention Basin', STAGE: 'E', CONST_STAR: Date.UTC(2029, 5, 24), CONST_END: Date.UTC(2030, 6, 24), MOD_DATE: Date.UTC(2026, 11, 28), COUN_DIST: 'I', tableName: 'Stormwater' }, o));

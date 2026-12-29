@@ -1,5 +1,5 @@
 {
- "about": "Capital programs of large cities, counties and agencies: bond programs and capital improvement plans. Researched from public pages (the client's own program page, its budget documents, a news story). Every fact carries the https link it was read from, and every program the day it was last checked. Rules: radar/programs.js (problems). Do not write a figure from memory.",
+ "about": "Capital programs of cities, counties and agencies: bond programs, capital improvement plans and state funding rounds. Researched from public pages (the client's own program page, its budget documents, a news story). Every fact carries the https link it was read from, and every program the day it was last checked. Rules: radar/programs.js (problems). Do not write a figure from memory.",
  "checked": "2026-12-29",
  "programs": [
   {
@@ -292,6 +292,11 @@
      "text": "Proposition A, streets and mobility infrastructure, is $511,480,700: about 61 percent of the program.",
      "url": "https://www.fortworthtexas.gov/departments/the-fwlab/2026-bond",
      "src": "City of Fort Worth"
+    },
+    {
+     "text": "Inside Proposition A: $328,246,000 for street construction, reconstruction and rehabilitation, $90,646,000 for traffic operations, $40,915,000 for traffic safety, $39,273,000 for bridges and $7,502,000 for railroad crossings. The bond book names 12 arterial projects; five of them are marked \"Design and Land Acquisition Only\".",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/5/the-fwlab/documents/bond-program/2026-bond-program/2026-bond-program-booklet_final_260325_digital-1.pdf",
+     "src": "City of Fort Worth"
     }
    ],
    "pages": [
@@ -306,6 +311,10 @@
     {
      "label": "City capital projects",
      "url": "https://www.fortworthtexas.gov/projects"
+    },
+    {
+     "label": "Project sheets (Transportation Investment Program)",
+     "url": "https://www.fortworthtexas.gov/departments/tpw/tip"
     }
    ],
    "checked": "2026-12-29",
@@ -1040,6 +1049,1163 @@
     {
      "label": "October 2026 status report (PDF)",
      "url": "https://www.phoenix.gov/content/dam/phoenix/bondsite/documents/October-2026-GO-Bond-Status-Update-2.pdf"
+    }
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "dallas-2027-safety-bond",
+   "client": "City of Dallas",
+   "state": "TX",
+   "place": "Dallas",
+   "name": "Public safety bond, expected back on the ballot",
+   "kind": "bond",
+   "stage": "vote",
+   "next": {
+    "date": "2027-05",
+    "label": "A new bond vote is expected (not called yet)"
+   },
+   "amount": null,
+   "amountNote": "the proposition voters rejected was $443 million",
+   "types": [
+    "bldg"
+   ],
+   "facts": [
+    {
+     "text": "On November 3, 2026 Dallas voters rejected Proposition A, a $443 million public safety bond, with 56 percent against. It was the first city bond request rejected in 48 years. City staff and the council are expected to draft a new bond for the May ballot.",
+     "url": "https://fox4news.com/news/dallas-prop-a-public-safety-bond-election-results",
+     "src": "FOX 4 Dallas-Fort Worth",
+     "date": "2026-11-04"
+    },
+    {
+     "text": "Proposition A was for five facilities: the police Law Enforcement Training Center ($82 million), a Public Safety Training Complex ($149 million), an Emergency Operations Center and 911 facility ($40 million), a property room, evidence vehicle storage and crime lab ($150 million), and the replacement of Fire Station No. 4 ($22 million).",
+     "url": "https://dallascityhall.com/departments/bond-construction-management/2026-bond-election",
+     "src": "City of Dallas"
+    }
+   ],
+   "note": "Buildings, not civil works. It is here because the project list is being rewritten now.",
+   "pages": [
+    {
+     "label": "The city's 2026 bond election page",
+     "url": "https://dallascityhall.com/departments/bond-construction-management/2026-bond-election"
+    },
+    {
+     "label": "Election result (FOX 4)",
+     "url": "https://fox4news.com/news/dallas-prop-a-public-safety-bond-election-results"
+    }
+   ],
+   "council": "dal",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "grand-prairie-2026-bond",
+   "client": "City of Grand Prairie",
+   "state": "TX",
+   "place": "Grand Prairie",
+   "name": "2026 Bond Program",
+   "kind": "bond",
+   "stage": "approved",
+   "decided": "2026-05-02",
+   "amount": 327000000,
+   "amountNote": "three propositions, all approved in the unofficial count",
+   "types": [
+    "road",
+    "park",
+    "bldg"
+   ],
+   "parts": [
+    {
+     "label": "Streets (Proposition A)",
+     "amount": 209500000,
+     "type": "road"
+    },
+    {
+     "label": "Public safety (B)",
+     "amount": 78500000,
+     "type": "bldg"
+    },
+    {
+     "label": "Parks and recreation (C)",
+     "amount": 39000000,
+     "type": "park"
+    }
+   ],
+   "facts": [
+    {
+     "text": "The election was May 2, 2026: a $327 million general obligation bond program in three propositions. Proposition A, $209.5 million, pays for nonresidential street improvements. None of the three propositions is for storm drainage.",
+     "url": "https://www.gptx.org/Government/Bond-Election-2026",
+     "src": "City of Grand Prairie"
+    },
+    {
+     "text": "Unofficial results show all three approved. Proposition A passed with 60 percent; it covers upgrading roads and a bike and pedestrian bridge over part of Joe Pool Lake.",
+     "url": "https://www.keranews.org/news/2026-05-03/grand-prairie-voters-approve-funding-for-local-projects-per-unofficial-results",
+     "src": "KERA News",
+     "date": "2026-05-03"
+    }
+   ],
+   "pages": [
+    {
+     "label": "Program page",
+     "url": "https://www.gptx.org/Government/2026-Bond-Program"
+    },
+    {
+     "label": "Bond election page",
+     "url": "https://www.gptx.org/Government/Bond-Election-2026"
+    }
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "richardson-2026-bond",
+   "client": "City of Richardson",
+   "state": "TX",
+   "place": "Richardson",
+   "name": "2026 Bond Program",
+   "kind": "bond",
+   "stage": "approved",
+   "decided": "2026-05-02",
+   "amount": 223400000,
+   "amountNote": "five propositions, all approved",
+   "types": [
+    "road",
+    "drain",
+    "park",
+    "bldg"
+   ],
+   "parts": [
+    {
+     "label": "Streets (Proposition A)",
+     "amount": 132200000,
+     "type": "road"
+    },
+    {
+     "label": "Fire facilities (B)",
+     "amount": 36000000,
+     "type": "bldg"
+    },
+    {
+     "label": "Parks and recreation (C)",
+     "amount": 22200000,
+     "type": "park"
+    },
+    {
+     "label": "Sidewalks (D)",
+     "amount": 16500000,
+     "type": "road"
+    },
+    {
+     "label": "Drainage (E)",
+     "amount": 16500000,
+     "type": "drain"
+    }
+   ],
+   "facts": [
+    {
+     "text": "The council called the election on February 9, 2026 for May 2, 2026: $223.4 million in five propositions. Proposition E, $16.5 million, is for flood prevention and erosion control, including the Lois Branch Phase I and II channel improvements in the Highland Terrace area.",
+     "url": "https://www.cor.net/our-city/bond-projects/2026-bond",
+     "src": "City of Richardson"
+    },
+    {
+     "text": "All five propositions passed, each with between 67 and 73 percent. Proposition A includes 15 street reconstructions, 13 alley repairs and traffic signal rebuilds. It is the largest bond in the city's history.",
+     "url": "https://communityimpact.com/richardson/election/final-all-5-propositions-pass-in-2234m-richardson-bond-program/",
+     "src": "Community Impact",
+     "date": "2026-05-03"
+    }
+   ],
+   "pages": [
+    {
+     "label": "Program page",
+     "url": "https://www.cor.net/our-city/bond-projects/2026-bond"
+    },
+    {
+     "label": "Election result (Community Impact)",
+     "url": "https://communityimpact.com/richardson/election/final-all-5-propositions-pass-in-2234m-richardson-bond-program/"
+    }
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "plano-2025-bond",
+   "client": "City of Plano",
+   "state": "TX",
+   "place": "Plano",
+   "name": "2025 Bond Program",
+   "kind": "bond",
+   "stage": "approved",
+   "decided": "2025-05-03",
+   "amount": 647000000,
+   "amountNote": "seven propositions, all passing in the unofficial count",
+   "types": [
+    "road",
+    "park",
+    "bldg"
+   ],
+   "parts": [
+    {
+     "label": "Streets (Proposition A)",
+     "amount": 316470000,
+     "type": "road"
+    },
+    {
+     "label": "Police headquarters (B)",
+     "amount": 155160000,
+     "type": "bldg"
+    },
+    {
+     "label": "Police training center (C)",
+     "amount": 51000000,
+     "type": "bldg"
+    },
+    {
+     "label": "Fleet operations center (E)",
+     "amount": 45140000,
+     "type": "bldg"
+    },
+    {
+     "label": "Parks (G)",
+     "amount": 40000000,
+     "type": "park"
+    },
+    {
+     "label": "Fire stations (D)",
+     "amount": 37490000,
+     "type": "bldg"
+    },
+    {
+     "label": "Schimelpfenig Library (F)",
+     "amount": 1870000,
+     "type": "bldg"
+    }
+   ],
+   "facts": [
+    {
+     "text": "On May 3, 2025 all seven propositions of a $647 million bond referendum were passing in the unofficial count. Proposition A, $316.47 million for streets, includes $130 million for arterial concrete repairs and $92.75 million for residential streets and alleys.",
+     "url": "https://communityimpact.com/plano-north/election/plano-voters-pass-all-7-bond-propositions/",
+     "src": "Community Impact",
+     "date": "2025-05-03"
+    }
+   ],
+   "pages": [
+    {
+     "label": "Election result (Community Impact)",
+     "url": "https://communityimpact.com/plano-north/election/plano-voters-pass-all-7-bond-propositions/"
+    }
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "arlington-2025-bond",
+   "client": "City of Arlington",
+   "state": "TX",
+   "place": "Arlington",
+   "name": "2025 Bond Program",
+   "kind": "bond",
+   "stage": "approved",
+   "decided": "2025-05-03",
+   "amount": 200800000,
+   "amountNote": "five propositions, all approved",
+   "types": [
+    "road",
+    "park",
+    "bldg"
+   ],
+   "parts": [
+    {
+     "label": "Street improvements (Proposition A)",
+     "amount": 136995000,
+     "type": "road"
+    },
+    {
+     "label": "Public safety facilities and equipment (B)",
+     "amount": 48930000,
+     "type": "bldg"
+    },
+    {
+     "label": "Parks and recreation (C)",
+     "amount": 9345000,
+     "type": "park"
+    },
+    {
+     "label": "Downtown administrative buildings (D)",
+     "amount": 3105000,
+     "type": "bldg"
+    },
+    {
+     "label": "Library facilities (E)",
+     "amount": 2425000,
+     "type": "bldg"
+    }
+   ],
+   "facts": [
+    {
+     "text": "Voters approved all five propositions on May 3, 2025. Proposition A is $136,995,000 for street improvements; public safety facilities and equipment get $48,930,000.",
+     "url": "https://www.arlingtontx.gov/News-Articles/2025/May/Voters-Approve-City’s-200-Million-Bond-Package-Charter-Amendments",
+     "src": "City of Arlington",
+     "date": "2025-05-05"
+    }
+   ],
+   "pages": [
+    {
+     "label": "The city's announcement of the result",
+     "url": "https://www.arlingtontx.gov/News-Articles/2025/May/Voters-Approve-City’s-200-Million-Bond-Package-Charter-Amendments"
+    }
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "garland-2025-bond",
+   "client": "City of Garland",
+   "state": "TX",
+   "place": "Garland",
+   "name": "2025 Bond Program",
+   "kind": "bond",
+   "stage": "approved",
+   "decided": "2025-05",
+   "amount": 360000000,
+   "amountNote": "four propositions, all approved in the unofficial count",
+   "types": [
+    "road",
+    "park",
+    "bldg"
+   ],
+   "parts": [
+    {
+     "label": "Street and alley improvements (Proposition A)",
+     "amount": 230000000,
+     "type": "road"
+    },
+    {
+     "label": "Economic development and revitalization (B)",
+     "amount": 75000000,
+     "type": "other"
+    },
+    {
+     "label": "Parks and recreation (D)",
+     "amount": 30000000,
+     "type": "park"
+    },
+    {
+     "label": "Granville Arts Center (C)",
+     "amount": 25000000,
+     "type": "bldg"
+    }
+   ],
+   "facts": [
+    {
+     "text": "Voters approved a $360 million bond package in May 2025. The largest part, Proposition A, puts $230 million into street and alley improvements. Proposition B, $75 million, is for economic development in the medical district, Harbor Point and South Garland.",
+     "url": "https://www.keranews.org/government/2025-05-03/garland-mayoral-election-bond-package",
+     "src": "KERA News",
+     "date": "2025-05-03"
+    }
+   ],
+   "pages": [
+    {
+     "label": "Election result (KERA News)",
+     "url": "https://www.keranews.org/government/2025-05-03/garland-mayoral-election-bond-package"
+    }
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "montgomery-2025-road-bond",
+   "client": "Montgomery County",
+   "state": "TX",
+   "place": "Conroe",
+   "name": "2025 Road Bond",
+   "kind": "bond",
+   "stage": "approved",
+   "decided": "2025-05",
+   "amount": 480000000,
+   "types": [
+    "road"
+   ],
+   "facts": [
+    {
+     "text": "Voters approved a $480 million road bond in May 2025. It has 76 projects across the four precincts. By February 2026 the county held $130.6 million of bond funds, $106 million of it allocated to projects, and was working on the next issuance.",
+     "url": "https://communityimpact.com/houston/the-woodlands/government/2026/02/26/montgomery-county-makes-progress-on-2025-road-bond-program",
+     "src": "Community Impact",
+     "date": "2026-02-26"
+    }
+   ],
+   "pages": [
+    {
+     "label": "Progress report (Community Impact)",
+     "url": "https://communityimpact.com/houston/the-woodlands/government/2026/02/26/montgomery-county-makes-progress-on-2025-road-bond-program"
+    }
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "hays-2024-road-bond",
+   "client": "Hays County",
+   "state": "TX",
+   "place": "San Marcos",
+   "name": "2024 Road Bond",
+   "kind": "bond",
+   "stage": "approved",
+   "decided": "2024-11",
+   "amount": 439000000,
+   "amountNote": "in court",
+   "types": [
+    "road"
+   ],
+   "facts": [
+    {
+     "text": "Voters approved the $439 million road bond in November 2024, 64,599 to 51,258. A district court set the election aside in 2026; on June 9 the Fifteenth Court of Appeals reinstated it. The people who sued plan to ask for a rehearing and, if needed, to go to the Texas Supreme Court.",
+     "url": "https://www.wimberleyview.com/article/4662,appeals-court-reinstates-hays-county-road-bond-election",
+     "src": "Wimberley View",
+     "date": "2026-06"
+    }
+   ],
+   "note": "Check where the court case stands before counting on this program.",
+   "pages": [
+    {
+     "label": "Court ruling (Wimberley View)",
+     "url": "https://www.wimberleyview.com/article/4662,appeals-court-reinstates-hays-county-road-bond-election"
+    }
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "twdb-fif-2026",
+   "client": "Texas Water Development Board",
+   "state": "TX",
+   "place": "Statewide",
+   "name": "Flood Infrastructure Fund, 2026–27 round",
+   "kind": "fund",
+   "stage": "plan",
+   "amount": 312000000,
+   "amountNote": "about, for this round",
+   "horizon": "2026–27",
+   "next": {
+    "date": "2027-03-05",
+    "label": "Short applications are due"
+   },
+   "types": [
+    "drain"
+   ],
+   "facts": [
+    {
+     "text": "The board expects to make about $312 million available in this round. Short (\"abridged\") applications are due by 11:59 p.m. Central on Friday, March 5, 2027, and the link to send them must be asked for by February 19, 2027.",
+     "url": "https://www.twdb.texas.gov/financial/programs/fif/index.asp",
+     "src": "Texas Water Development Board"
+    },
+    {
+     "text": "Only flood studies, flood mitigation projects and flood management strategies that are in the adopted State Flood Plan can be paid for. Cities, counties and districts may apply. Applicants whose projects rank within the money available are then invited to send a full application.",
+     "url": "https://www.twdb.texas.gov/financial/programs/fif/index.asp",
+     "src": "Texas Water Development Board"
+    }
+   ],
+   "note": "A city or district that wins money here hires an engineer next. The time to help a client is before March 5.",
+   "pages": [
+    {
+     "label": "Flood Infrastructure Fund",
+     "url": "https://www.twdb.texas.gov/financial/programs/fif/index.asp"
+    }
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "texas-water-fund",
+   "client": "State of Texas",
+   "state": "TX",
+   "place": "Statewide",
+   "name": "Texas Water Fund (Proposition 4)",
+   "kind": "fund",
+   "stage": "approved",
+   "decided": "2025-11-04",
+   "amount": 20000000000,
+   "amountNote": "up to $1 billion a year for 20 years",
+   "horizon": "2027 to 2047",
+   "types": [
+    "water",
+    "drain"
+   ],
+   "facts": [
+    {
+     "text": "Voters approved Proposition 4 by a wide margin. Beginning in 2027, $1 billion a year of sales tax revenue goes to the Texas Water Fund: $20 billion over two decades for new water sources, repairs to existing infrastructure and flood control.",
+     "url": "https://www.cbsnews.com/texas/news/texas-election-results-proposition-4-texas-water-fund",
+     "src": "CBS News Texas",
+     "date": "2025-11-05"
+    },
+    {
+     "text": "The deposits run from September 1, 2027 to August 31, 2047. At least half must go to new water supply. The fund can also pass money to the Flood Infrastructure Fund. The first transfer is expected in summer 2028, and the money becomes available to borrowers in state fiscal year 2029.",
+     "url": "https://www.twdb.texas.gov/home/doc/Proposition_4_FAQ.pdf",
+     "src": "Texas Water Development Board"
+    }
+   ],
+   "pages": [
+    {
+     "label": "Proposition 4 questions and answers (PDF)",
+     "url": "https://www.twdb.texas.gov/home/doc/Proposition_4_FAQ.pdf"
+    },
+    {
+     "label": "The vote (CBS News Texas)",
+     "url": "https://www.cbsnews.com/texas/news/texas-election-results-proposition-4-texas-water-fund"
+    }
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "ntmwd-capital-2027",
+   "client": "North Texas Municipal Water District",
+   "state": "TX",
+   "place": "Wylie",
+   "name": "Capital program, 2027–2031",
+   "kind": "cip",
+   "stage": "plan",
+   "amount": 5000000000,
+   "amountNote": "more than, over five years",
+   "horizon": "2027–2031",
+   "types": [
+    "water"
+   ],
+   "parts": [
+    {
+     "label": "Regional water system",
+     "amount": 3400000000,
+     "type": "water"
+    },
+    {
+     "label": "Wastewater",
+     "amount": 1200000000,
+     "type": "water"
+    },
+    {
+     "label": "Solid waste",
+     "amount": 50000000,
+     "type": "other"
+    }
+   ],
+   "facts": [
+    {
+     "text": "The district plans to spend more than $5 billion over the next five years, and more than $1 billion on capital improvements in fiscal 2026–27 alone. The Wylie Water Treatment Plant is being expanded. It is also weighing new water from Millwood Lake in Arkansas and Lake O' the Pines.",
+     "url": "https://communityimpact.com/frisco/development/north-texas-municipal-water-district-plans-5b-in-capital-investments-to-meet-demand/",
+     "src": "Community Impact",
+     "date": "2026-12-19"
+    },
+    {
+     "text": "The fiscal 2026–27 budget is $978.4 million, nearly $555.4 million of it capital. Over five years it plans $3.4 billion for the regional water system, $1.2 billion for wastewater and $50 million for solid waste.",
+     "url": "https://communityimpact.com/allen/government/ntmwd-approves-978m-fiscal-year-budget-for-2027/",
+     "src": "Community Impact",
+     "date": "2026-09-30"
+    }
+   ],
+   "pages": [
+    {
+     "label": "This year's budget (Community Impact)",
+     "url": "https://communityimpact.com/allen/government/ntmwd-approves-978m-fiscal-year-budget-for-2027/"
+    },
+    {
+     "label": "Five-year plan (Community Impact)",
+     "url": "https://communityimpact.com/frisco/development/north-texas-municipal-water-district-plans-5b-in-capital-investments-to-meet-demand/"
+    }
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "dallas-capital-2027",
+   "client": "City of Dallas",
+   "state": "TX",
+   "place": "Dallas",
+   "name": "Capital budget, fiscal year 2026–27",
+   "kind": "cip",
+   "stage": "plan",
+   "amount": 1303383186,
+   "amountNote": "one year",
+   "horizon": "FY 2026–27",
+   "types": [
+    "water",
+    "road",
+    "drain"
+   ],
+   "parts": [
+    {
+     "label": "Water Utilities facilities",
+     "amount": 427264310,
+     "type": "water"
+    },
+    {
+     "label": "Street and transportation",
+     "amount": 108101536,
+     "type": "road"
+    },
+    {
+     "label": "Flood protection and storm drainage",
+     "amount": 78261736,
+     "type": "drain"
+    }
+   ],
+   "facts": [
+    {
+     "text": "The fiscal 2026–27 capital budget is $1,303,383,186: $523,264,131 of general purpose projects and $780,119,055 in the enterprise funds. Water Utilities facilities take $427,264,310.",
+     "url": "https://dallascityhall.com/departments/budget/financialtransparency/AnnualBudget/13.%20Capital%20Improvement%20Plan%20(FY%202026-27).pdf",
+     "src": "City of Dallas"
+    },
+    {
+     "text": "Flood protection and storm drainage management has $78,261,736 this year and $87,861,729 planned for 2027–28. Street and transportation has $108,101,536 this year and $144,509,663 planned for 2027–28.",
+     "url": "https://dallascityhall.com/departments/budget/financialtransparency/AnnualBudget/13.%20Capital%20Improvement%20Plan%20(FY%202026-27).pdf",
+     "src": "City of Dallas"
+    }
+   ],
+   "pages": [
+    {
+     "label": "Capital improvement plan, fiscal 2026–27 (PDF)",
+     "url": "https://dallascityhall.com/departments/budget/financialtransparency/AnnualBudget/13.%20Capital%20Improvement%20Plan%20(FY%202026-27).pdf"
+    }
+   ],
+   "council": "dal",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "fw-tip",
+   "client": "City of Fort Worth",
+   "state": "TX",
+   "place": "Fort Worth",
+   "name": "Transportation Investment Program",
+   "kind": "cip",
+   "stage": "plan",
+   "amount": null,
+   "horizon": "1 to 10 years",
+   "types": [
+    "road"
+   ],
+   "facts": [
+    {
+     "text": "The city calls it \"a financially constrained, program level framework for prioritizing and sequencing projects over the next one to ten years\". The page carries a one-page sheet for each of about 15 road projects, with its scope, cost and risks.",
+     "url": "https://www.fortworthtexas.gov/departments/tpw/tip",
+     "src": "City of Fort Worth"
+    }
+   ],
+   "note": "Most of its projects are also in the 2026 bond. Each has a page of its own under Opportunities.",
+   "pages": [
+    {
+     "label": "Transportation Investment Program",
+     "url": "https://www.fortworthtexas.gov/departments/tpw/tip"
+    },
+    {
+     "label": "Projects dashboard",
+     "url": "https://experience.arcgis.com/experience/f3cbef6e262c428fb715efc88cd6c9b0"
+    }
+   ],
+   "council": "fw",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "rogers-2026-bond",
+   "client": "City of Rogers",
+   "state": "AR",
+   "place": "Rogers",
+   "name": "2026 Bond Issue",
+   "kind": "bond",
+   "stage": "approved",
+   "decided": "2026-11-03",
+   "amount": 457250000,
+   "amountNote": "six questions; $118 million of it refinances earlier bonds",
+   "types": [
+    "road",
+    "drain",
+    "park",
+    "bldg"
+   ],
+   "parts": [
+    {
+     "label": "Streets, drainage and flood control",
+     "amount": 195500000,
+     "type": "road"
+    },
+    {
+     "label": "Parks and recreation",
+     "amount": 81500000,
+     "type": "park"
+    },
+    {
+     "label": "Fire department",
+     "amount": 32750000,
+     "type": "bldg"
+    },
+    {
+     "label": "Police department",
+     "amount": 20750000,
+     "type": "bldg"
+    },
+    {
+     "label": "Animal services",
+     "amount": 8750000,
+     "type": "bldg"
+    }
+   ],
+   "facts": [
+    {
+     "text": "Voters approved all six questions of a $457.25 million bond issue on November 3, 2026 and extended a 1-cent sales tax to pay for it. Streets take $195.5 million and passed with 74.5 percent; the city says the bond will improve more than 200 miles of streets.",
+     "url": "https://talkbusiness.net/2026/11/rogers-voters-approve-457-million-bond-issue-extend-1-cent-sales-tax/",
+     "src": "Talk Business & Politics",
+     "date": "2026-11-04"
+    },
+    {
+     "text": "The $195.5 million question is for streets, roads, trails, bridges, drainage, flood control, sidewalks and traffic signals.",
+     "url": "https://www.uaex.uada.edu/business-communities/ced-blog/posts/2026/august/arkansas-voters-have-local-ballot-issues-to-decide-in-november-2026-election.aspx",
+     "src": "University of Arkansas Extension",
+     "date": "2026-08-28"
+    }
+   ],
+   "pages": [
+    {
+     "label": "Election result (Talk Business & Politics)",
+     "url": "https://talkbusiness.net/2026/11/rogers-voters-approve-457-million-bond-issue-extend-1-cent-sales-tax/"
+    },
+    {
+     "label": "The ballot questions (University of Arkansas Extension)",
+     "url": "https://www.uaex.uada.edu/business-communities/ced-blog/posts/2026/august/arkansas-voters-have-local-ballot-issues-to-decide-in-november-2026-election.aspx"
+    }
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "fayetteville-2026-bond",
+   "client": "City of Fayetteville",
+   "state": "AR",
+   "place": "Fayetteville",
+   "name": "2026 Bond Issue",
+   "kind": "bond",
+   "stage": "approved",
+   "decided": "2026-03-03",
+   "amount": 375500000,
+   "amountNote": "nine questions; about $335 million is new work, the rest pays off 2019 bonds",
+   "types": [
+    "water",
+    "road",
+    "park",
+    "bldg"
+   ],
+   "parts": [
+    {
+     "label": "Water and sewer",
+     "amount": 150000000,
+     "type": "water"
+    },
+    {
+     "label": "Aquatic and recreation center",
+     "amount": 61900000,
+     "type": "park"
+    },
+    {
+     "label": "Road improvements",
+     "amount": 56000000,
+     "type": "road"
+    },
+    {
+     "label": "Parks and recreation",
+     "amount": 25500000,
+     "type": "park"
+    },
+    {
+     "label": "Fire",
+     "amount": 18650000,
+     "type": "bldg"
+    },
+    {
+     "label": "Animal services",
+     "amount": 18100000,
+     "type": "bldg"
+    },
+    {
+     "label": "Trails and pedestrian infrastructure",
+     "amount": 3800000,
+     "type": "park"
+    },
+    {
+     "label": "Recycling and sustainability",
+     "amount": 1050000,
+     "type": "other"
+    }
+   ],
+   "facts": [
+    {
+     "text": "Voters approved all nine questions of a $375.5 million bond issue on March 3, 2026. Water and sewer is the largest at $150 million (85.27 percent for); road improvements are $56 million. The city's existing 1-cent sales tax pays for it.",
+     "url": "https://talkbusiness.net/2026/03/fayetteville-voters-approve-375-million-bond-issue/",
+     "src": "Talk Business & Politics",
+     "date": "2026-03-03"
+    },
+    {
+     "text": "The ballot allowed up to $150.5 million for water and wastewater improvements, up to $56 million for the transportation system and up to $3.8 million for the trail system.",
+     "url": "https://www.uaex.uada.edu/business-communities/ced-blog/posts/2026/january/arkansas-voters-have-local-ballot-issues-to-decide-march-2026-election.aspx",
+     "src": "University of Arkansas Extension",
+     "date": "2026-01-12"
+    }
+   ],
+   "pages": [
+    {
+     "label": "Election result (Talk Business & Politics)",
+     "url": "https://talkbusiness.net/2026/03/fayetteville-voters-approve-375-million-bond-issue/"
+    },
+    {
+     "label": "The ballot questions (University of Arkansas Extension)",
+     "url": "https://www.uaex.uada.edu/business-communities/ced-blog/posts/2026/january/arkansas-voters-have-local-ballot-issues-to-decide-march-2026-election.aspx"
+    }
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "arkansas-water-bonds-2026",
+   "client": "Arkansas Natural Resources Commission",
+   "state": "AR",
+   "place": "Statewide",
+   "name": "Water, waste disposal and flood control bonds (Issue 4)",
+   "kind": "fund",
+   "stage": "approved",
+   "decided": "2026-11-03",
+   "amount": 500000000,
+   "amountNote": "up to",
+   "types": [
+    "water",
+    "drain"
+   ],
+   "facts": [
+    {
+     "text": "Issue 4 passed with 56 percent. It lets the Arkansas Natural Resources Commission issue up to $500 million in bonds for water, waste disposal, pollution control, flood control, irrigation and other projects.",
+     "url": "https://www.axios.com/local/nw-arkansas/2026/11/05/voters-pass-3-of-4-arkansas-ballot-issues",
+     "src": "Axios Northwest Arkansas",
+     "date": "2026-11-05"
+    },
+    {
+     "text": "How the commission's money reaches cities: on November 19, 2025 it approved $153,974,230 for water and wastewater projects of 52 utilities. The largest were Clarksville (about $36.3 million, pollution control facility), Mayflower ($11.5 million, joining Conway Corporation's system) and Bentonville (about $9.6 million, a water transmission loop).",
+     "url": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-153-million-in-arkansas-water-projects/",
+     "src": "Governor of Arkansas",
+     "date": "2025-11-19"
+    }
+   ],
+   "note": "Each utility the commission funds hires its own engineer. Its approval lists name the projects months before they are bid.",
+   "pages": [
+    {
+     "label": "Vote result (Axios)",
+     "url": "https://www.axios.com/local/nw-arkansas/2026/11/05/voters-pass-3-of-4-arkansas-ballot-issues"
+    },
+    {
+     "label": "A funding round, with every project (Governor of Arkansas)",
+     "url": "https://governor.arkansas.gov/news_post/sanders-announces-more-than-153-million-in-arkansas-water-projects/"
+    }
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "siloam-springs-2026-wastewater",
+   "client": "City of Siloam Springs",
+   "state": "AR",
+   "place": "Siloam Springs",
+   "name": "Wastewater bonds",
+   "kind": "bond",
+   "stage": "approved",
+   "decided": "2026-11-03",
+   "amount": 55000000,
+   "amountNote": "up to",
+   "types": [
+    "water"
+   ],
+   "facts": [
+    {
+     "text": "Voters approved a 0.625 percent sales tax to pay for $55 million of wastewater improvements, with 61 percent in favor.",
+     "url": "https://www.axios.com/local/nw-arkansas/2026/11/05/small-town-mayor-elections-local-issues-mccollum",
+     "src": "Axios Northwest Arkansas",
+     "date": "2026-11-05"
+    },
+    {
+     "text": "The tax repays up to $55 million in bonds for improvements to the wastewater treatment plant and the sewer collection system.",
+     "url": "https://www.uaex.uada.edu/business-communities/ced-blog/posts/2026/august/arkansas-voters-have-local-ballot-issues-to-decide-in-november-2026-election.aspx",
+     "src": "University of Arkansas Extension",
+     "date": "2026-08-28"
+    }
+   ],
+   "pages": [
+    {
+     "label": "Election result (Axios)",
+     "url": "https://www.axios.com/local/nw-arkansas/2026/11/05/small-town-mayor-elections-local-issues-mccollum"
+    },
+    {
+     "label": "Before the vote (Axios)",
+     "url": "https://www.axios.com/local/nw-arkansas/2026/10/07/siloam-springs-bond-issue-election-wastewater"
+    }
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "texarkana-ar-2025-bond",
+   "client": "City of Texarkana, Arkansas",
+   "state": "AR",
+   "place": "Texarkana",
+   "name": "Street and drainage bonds",
+   "kind": "bond",
+   "stage": "approved",
+   "decided": "2025-11-18",
+   "amount": 25000000,
+   "amountNote": "about",
+   "types": [
+    "road",
+    "drain"
+   ],
+   "parts": [
+    {
+     "label": "Streets",
+     "amount": 21000000,
+     "type": "road"
+    },
+    {
+     "label": "Drainage on Nix Creek and Jones Creek",
+     "amount": 4000000,
+     "type": "drain"
+    }
+   ],
+   "facts": [
+    {
+     "text": "The election was November 18, 2025: about $21 million for streets and $4 million for drainage work on Nix Creek and Jones Creek. At least 58 streets are on a priority list from a street study.",
+     "url": "https://www.yahoo.com/news/articles/texarkana-voters-decide-25-million-004642645.html",
+     "src": "KTAL / KMSS",
+     "date": "2025-10-17"
+    },
+    {
+     "text": "Unofficial results show all three questions passed by wide margins.",
+     "url": "https://www.hits105fm.com/news/local-news/texarkana-arkansas-voters-approve-bond-package-for-major-street-and-drainage-upgrades/",
+     "src": "KTTY",
+     "date": "2025-11-20"
+    }
+   ],
+   "pages": [
+    {
+     "label": "The city's street projects",
+     "url": "https://texarkanaar.gov/departments/public_works/street_projects.php"
+    },
+    {
+     "label": "Election result (KTTY)",
+     "url": "https://www.hits105fm.com/news/local-news/texarkana-arkansas-voters-approve-bond-package-for-major-street-and-drainage-upgrades/"
+    }
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "fort-smith-2025-sewer",
+   "client": "City of Fort Smith",
+   "state": "AR",
+   "place": "Fort Smith",
+   "name": "Sewer bonds (federal consent decree)",
+   "kind": "bond",
+   "stage": "approved",
+   "decided": "2025-05",
+   "amount": 385000000,
+   "types": [
+    "water"
+   ],
+   "facts": [
+    {
+     "text": "In a May 2025 special election 66 percent voted for a $385 million bond issue for sewer repairs and upgrades. The work is required by a 2015 federal consent decree and is meant to reduce sanitary sewer overflows. The sales taxes behind the bonds run to 2059.",
+     "url": "https://www.spartnerships.com/arkansas-voters-pass-385m-bond-for-sewer-upgrades/",
+     "src": "Strategic Partnerships",
+     "date": "2025-05-21"
+    }
+   ],
+   "pages": [
+    {
+     "label": "Election result (Strategic Partnerships)",
+     "url": "https://www.spartnerships.com/arkansas-voters-pass-385m-bond-for-sewer-upgrades/"
+    }
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "ardot-stip-2027",
+   "client": "Arkansas Department of Transportation",
+   "state": "AR",
+   "place": "Statewide",
+   "name": "Statewide Transportation Improvement Program, 2027–2030 (draft)",
+   "kind": "cip",
+   "stage": "plan",
+   "amount": 5904900000,
+   "amountNote": "the four years of the draft's financial summary, added up",
+   "horizon": "2027–2030",
+   "draft": true,
+   "types": [
+    "road"
+   ],
+   "facts": [
+    {
+     "text": "The draft's financial summary, in millions: $1,428.4 in 2027, $1,605.5 in 2028, $1,290.8 in 2029 and $1,580.2 in 2030. Among its jobs: Interstate 49 from Clear Creek Road to Interstate 40, Phase 2, at an estimated $345.7 million.",
+     "url": "https://media.ark.org/ardot/2027-2030_STIP_Draft_General_Electronic.pdf",
+     "src": "Arkansas Department of Transportation"
+    },
+    {
+     "text": "The Highway Commission released the draft for federal fiscal years 2027–2030 on June 26, 2026 and took comments through July 28, 2026.",
+     "url": "https://portal.arkansas.gov/news/arkansas-state-highway-commission-releases-draft-statewide-transportation-improvement-program-stip-for-public-comment/",
+     "src": "State of Arkansas",
+     "date": "2026-06-26"
+    },
+    {
+     "text": "The department had 230 active projects in early October 2025, with a projected cost of $2.4 billion.",
+     "url": "https://senate.arkansas.gov/senate-news/posts/2025/12/arkansas-department-of-transportation-ardot/",
+     "src": "Arkansas Senate",
+     "date": "2025-12-24"
+    }
+   ],
+   "note": "BonRadar does not read the department's consultant advertisements yet. They are on the second page below.",
+   "pages": [
+    {
+     "label": "The program and its project lists",
+     "url": "https://www.ardot.gov/STIP"
+    },
+    {
+     "label": "Consultant advertisements",
+     "url": "https://ardot.gov/divisions/consultant-services-2/advertisements"
+    },
+    {
+     "label": "Draft 2027–2030 (PDF)",
+     "url": "https://media.ark.org/ardot/2027-2030_STIP_Draft_General_Electronic.pdf"
+    }
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "little-rock-streets-2027",
+   "client": "City of Little Rock",
+   "state": "AR",
+   "place": "Little Rock",
+   "name": "Street and drainage projects, 2027–2029",
+   "kind": "cip",
+   "stage": "plan",
+   "amount": 41340000,
+   "amountNote": "about",
+   "horizon": "2027–2029",
+   "types": [
+    "road",
+    "drain"
+   ],
+   "facts": [
+    {
+     "text": "A resolution before the Board of Directors on September 15, 2026 authorizes about $41,340,000 of street and drainage projects, named in each ward for 2027, 2028 and 2029. The money is the city's planned 2026 capital improvement bonds for streets and drainage, which voters approved (Ordinance 22,192 of November 15, 2022).",
+     "url": "https://littlerock.gov/wp-content/uploads/meeting-agenda/AGENDA%20-%20WEB%20-%209-15-2026/BC-2026StreetandDrainageCIPProjectS.pdf",
+     "src": "City of Little Rock",
+     "date": "2026-09-15"
+    }
+   ],
+   "pages": [
+    {
+     "label": "The board item (PDF)",
+     "url": "https://littlerock.gov/wp-content/uploads/meeting-agenda/AGENDA%20-%20WEB%20-%209-15-2026/BC-2026StreetandDrainageCIPProjectS.pdf"
+    }
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "bentonville-capital-2027",
+   "client": "City of Bentonville",
+   "state": "AR",
+   "place": "Bentonville",
+   "name": "Capital projects in the 2027 budget",
+   "kind": "cip",
+   "stage": "plan",
+   "amount": null,
+   "horizon": "2027",
+   "types": [
+    "water",
+    "drain",
+    "road",
+    "park"
+   ],
+   "parts": [
+    {
+     "label": "Electric",
+     "amount": 12900000,
+     "type": "other"
+    },
+    {
+     "label": "Parks",
+     "amount": 12400000,
+     "type": "park"
+    },
+    {
+     "label": "Water",
+     "amount": 8300000,
+     "type": "water"
+    },
+    {
+     "label": "Sewer rehabilitation",
+     "amount": 2200000,
+     "type": "water"
+    },
+    {
+     "label": "Drainage projects",
+     "amount": 2000000,
+     "type": "drain"
+    },
+    {
+     "label": "Streets",
+     "amount": 1500000,
+     "type": "road"
+    }
+   ],
+   "facts": [
+    {
+     "text": "The 2027 budget puts about $8.3 million into water (including $1.6 million for water line improvements on Water Tower Road), about $2.2 million into sewer rehabilitation, more than $2 million into drainage projects and about $1.5 million into streets.",
+     "url": "https://www.axios.com/local/nw-arkansas/2026/12/03/bentonville-2027-budget",
+     "src": "Axios Northwest Arkansas",
+     "date": "2026-12-03"
+    }
+   ],
+   "pages": [
+    {
+     "label": "What is in the 2027 budget (Axios)",
+     "url": "https://www.axios.com/local/nw-arkansas/2026/12/03/bentonville-2027-budget"
+    }
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "springdale-2023-bond",
+   "client": "City of Springdale",
+   "state": "AR",
+   "place": "Springdale",
+   "name": "2023 Bond Issues",
+   "kind": "bond",
+   "stage": "approved",
+   "decided": "2023-05",
+   "amount": 175250000,
+   "amountNote": "the four questions added up",
+   "types": [
+    "road",
+    "park",
+    "bldg"
+   ],
+   "parts": [
+    {
+     "label": "Street improvements",
+     "amount": 135000000,
+     "type": "road"
+    },
+    {
+     "label": "Parks and recreation",
+     "amount": 16250000,
+     "type": "park"
+    },
+    {
+     "label": "Senior center",
+     "amount": 16250000,
+     "type": "bldg"
+    },
+    {
+     "label": "Fire station",
+     "amount": 7750000,
+     "type": "bldg"
+    }
+   ],
+   "facts": [
+    {
+     "text": "Voters passed four bond issues in May 2023: $135 million for street improvements (86 percent for), $16.25 million for parks, $16.25 million for a senior center and $7.75 million for a fire station.",
+     "url": "https://www.axios.com/local/nw-arkansas/2023/05/10/northwest-arkansas-special-election-results-benton-washington",
+     "src": "Axios Northwest Arkansas",
+     "date": "2023-05-10"
+    }
+   ],
+   "pages": [
+    {
+     "label": "Election result (Axios)",
+     "url": "https://www.axios.com/local/nw-arkansas/2023/05/10/northwest-arkansas-special-election-results-benton-washington"
     }
    ],
    "checked": "2026-12-29"

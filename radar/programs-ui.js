@@ -1,6 +1,7 @@
 /* Early signs tab: the drawings (browser global RadarProgramsUI). Everything here is built from RadarPrograms' model and returns HTML;
-   app.js decides what is shown and handles the taps. Three views inside the tab:
-     programs   bond programs and capital plans, grouped by where they stand
+   app.js decides what is shown and handles the taps. Four views inside the tab:
+     programs   bond programs, capital plans and funding rounds, grouped by where they stand
+     opps       opportunities: single projects inside a program, each with a page of its own, grouped by where design stands
      council    early signs read from council and court agendas
      projects   a client's capital projects that are in design (Houston publishes them as data) */
 (function (root, factory) {
@@ -12,7 +13,7 @@
   var COLOR = { drain: '#1f6fd1', water: '#0f9aa8', road: '#d9822b', park: '#3f9a4d', bldg: '#b0558f', other: '#8a8f99' };
   var SIG_COLOR = { bond: '#6b5bd6', plan: '#1f6fd1', grant: '#3f9a4d', fund: '#d9822b', rfq: '#c0263b', study: '#0f9aa8' };
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  var VIEWS = [['programs', 'Programs'], ['council', 'Council agendas'], ['projects', 'Projects in design']];
+  var VIEWS = [['programs', 'Programs'], ['opps', 'Opportunities'], ['council', 'Council agendas'], ['projects', 'Projects in design']];
   function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many || one + 's'); }
   function link(url, label) { return '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(label) + '</a>'; }
   function dayParts(s) { var m = /^(\d{4})-(\d{2})(?:-(\d{2}))?/.exec(s || ''); return m ? { y: +m[1], m: +m[2], d: m[3] ? +m[3] : 0 } : null; }
@@ -24,6 +25,8 @@
   function cardLine(v) {
     var bits = [];
     if (v.group === 'vote') bits.push(v.votePassed ? 'Vote held, result not checked yet' : v.daysToVote !== null ? 'Vote in ' + plural(v.daysToVote, 'day') : 'Vote ' + RP.fmtWhen(v.nextDate));
+    else if (v.next && !v.next.past) bits.push('<b class="hot">' + esc(v.next.label) + ' ' + (v.next.days !== null ? RP.inDays(v.next.days) : RP.fmtWhen(v.next.date)) + '</b>');
+    if (v.opps.length) bits.push('<b>' + plural(v.opps.length, 'opportunity', 'opportunities') + ' inside</b>');
     if (v.civil.length) bits.push(v.civil.slice(0, 3).map(function (c) { return esc(c.label.replace(' & flood', '').replace(' & bridges', '').replace(' & wastewater', '')) + ' ' + RP.money(c.amount); }).join(' · '));
     else if (!v.amount) bits.push('No total announced yet');
     if (v.projects.length) bits.push('<b>' + v.projects.length + ' projects in design</b>');
@@ -55,13 +58,116 @@
   /** Head of the programs view. vs: the programs shown. all: before the type filter (for the chips). */
   function programsHead(model, vs, all, o) {
     var tx = vs.filter(function (v) { return v.texas; }).length;
-    return '<p class="lead"><b>' + plural(vs.length, 'capital program') + '</b>' + (o.where === 'all' && tx && tx < vs.length ? ' (' + tx + ' in Texas)' : '') + ': bond programs and capital plans, long before a request for qualifications. The time to meet the client and shape a team.</p>' +
-      stages(model, vs) + typeChips(model.typeCounts(all), o.type) +
+    return '<p class="lead"><b>' + plural(vs.length, 'capital program') + '</b>' + (o.where === 'all' && !o.state && tx && tx < vs.length ? ' (' + tx + ' in Texas)' : '') + ': bond programs, capital plans and funding rounds, long before a request for qualifications. The time to meet the client and shape a team.</p>' +
+      stages(model, vs) + stateChips(o.states || [], o.state) + typeChips(model.typeCounts(all), o.type) + ahead(model, vs) +
       '<details class="cover"><summary><b>Read by hand, not by a feed:</b> ' + plural(model.size, 'program') + ', last checked ' + esc(RP.fmtWhen(model.checked)) + '.</summary>' +
-      '<p>Each program was read on the client\'s own pages (and, where those say less, in local news), and every fact links to the page it came from. The list is the largest Texas cities and counties first, then large cities in other states. It is <b>not every program</b>: most cities announce a bond in council meetings and news months before any list has it.</p>' +
+      '<p>Each program was read on the client\'s own pages (and, where those say less, in local news), and every fact links to the page it came from. The list is Texas cities, counties and agencies first, then Arkansas, then large cities in other states. It is <b>not every program</b>: most cities announce a bond in council meetings and news months before any list has it.</p>' +
       '<p>For every bond election in Texas, with its ballot wording and result, the State Comptroller keeps the ' + link('https://comptroller.texas.gov/transparency/local/hb103/hb103-simple.php', 'Local Government Bond, Tax and Project Database') + '.</p></details>';
   }
+  /** The states of what is listed, as chips. states: model.states(list before the state filter). */
+  function stateChips(states, cur) {
+    if (states.length < 2 && !cur) return '';
+    return '<div class="tchips schips" role="group" aria-label="State">' + states.map(function (x) {
+      return '<button type="button" class="tchip st' + (cur === x.state ? ' on' : '') + '" data-estate="' + esc(x.state) + '" aria-pressed="' + (cur === x.state) + '">' + esc(x.label) + ' <b>' + x.n + '</b></button>';
+    }).join('') + (cur ? '<button type="button" class="tchip clear" data-estate="">Show all states</button>' : '') + '</div>';
+  }
+  /** The dated steps that are still ahead (a vote, an application deadline), the soonest first. Each opens its program. */
+  function ahead(model, vs) {
+    var a = model.ahead(vs); if (!a.length) return '';
+    return '<section class="eahead" aria-label="Dates ahead"><h3>Dates ahead</h3><ol>' + a.slice(0, 6).map(function (x) {
+      var d = dayParts(x.date);
+      return '<li><button type="button" data-goto="' + esc(x.v.id) + '"><span class="ead"><b>' + (d ? MON[d.m - 1] + (d.d ? ' ' + d.d : '') : '') + '</b><i>' + (d ? d.y : '') + '</i></span>' +
+        '<span class="eat"><b>' + esc(x.v.p.client) + '</b><span>' + esc(x.label || 'Next step') + (x.days !== null ? ' · ' + RP.inDays(x.days) : '') + (x.v.amountShort ? ' · ' + esc(x.v.amountShort) : '') + '</span></span></button></li>';
+    }).join('') + '</ol></section>';
+  }
   function groupHead(g) { return '<h2>' + esc(g.label) + ' <span>' + g.items.length + '</span></h2><p class="gwhy">' + esc(g.why) + '</p>'; }
+
+  // ---------- opportunities: single projects inside a program ----------
+  function stepOf(o) { return RP.STEPS.filter(function (x) { return x.id === o.step; })[0] || RP.STEPS[1]; }
+  function li(t) { return '<li>' + esc(t) + '</li>'; }
+  /** The date block of an opportunity's card says where its design stands. */
+  function oppWhen(o) { var st = stepOf(o); return '<div class="when w-prog w-step w-s-' + esc(o.step) + '"><b>' + esc(st.top) + '</b><span>' + esc(st.bottom) + '</span></div>'; }
+  function oppLine(o) {
+    return '<p class="pline">' + esc(o.x.short) + (o.v ? ' <span class="sep">|</span> In the ' + esc(o.v.p.name) : '') + '</p>';
+  }
+  /** Where design stands across a list, as one row per step with a bar. */
+  function steps(model, os) {
+    var gs = {}; model.oppGroups(os).forEach(function (g) { gs[g.id] = g; });
+    var max = Math.max.apply(null, RP.STEPS.map(function (x) { return gs[x.id] ? gs[x.id].items.length : 0; }).concat([1]));
+    return '<div class="esteps" role="img" aria-label="Opportunities by where design stands">' + RP.STEPS.map(function (x) {
+      var items = gs[x.id] ? gs[x.id].items : [], total = items.reduce(function (a, o) { return a + o.cost; }, 0);
+      return '<div class="estp estp-' + x.id + (items.length ? '' : ' none') + '"><span class="espl">' + esc(x.label) + '</span><span class="espb"><i style="width:' + (items.length ? Math.max(6, Math.round(100 * items.length / max)) : 0) + '%"></i></span><b>' + items.length + '</b><span class="espm">' + (total ? RP.money(total) : '') + '</span></div>';
+    }).join('') + '</div>';
+  }
+  /** Head of the opportunities view. list: what is shown. all: before the type filter. o: { type, state, states } */
+  function oppsHead(model, list, all, o) {
+    var n = {}; all.forEach(function (x) { x.types.forEach(function (t) { n[t] = (n[t] || 0) + 1; }); });
+    var counts = Object.keys(n).map(function (t) { return { type: t, label: RP.TYPES[t], n: n[t] }; }).sort(function (a, b) { return b.n - a.n; });
+    var hosts = {}; model.opps.forEach(function (x) { if (x.v) hosts[x.v.p.client] = 1; });
+    return '<p class="lead"><b>' + plural(list.length, 'opportunity', 'opportunities') + '</b>: single projects inside a bond program or a capital plan, each with a page of its own. The earliest chance comes first: the projects whose design has not been bought yet.</p>' +
+      steps(model, list) + stateChips(o.states || [], o.state) + typeChips(counts, o.type) +
+      '<details class="cover"><summary><b>A first example:</b> ' + esc(Object.keys(hosts).join(', ')) + ', read by hand on ' + esc(RP.fmtWhen(model.oppsChecked)) + '.</summary>' +
+      '<p>Each project was read on the client\'s own pages: its bond book, the project sheet of each road and the public meeting notices. Every fact links to the page it came from. Costs are the client\'s estimates for the whole project, never a fee.</p>' +
+      '<p><b>BonRadar\'s reading</b> on each page is an analysis of those facts, and is marked as one. The council records on each page are looked up when you open it.</p>' +
+      '<p>The other programs do not have their projects broken out yet.</p></details>';
+  }
+  /** The road from money to construction as four dots: what is done, what comes next, what the sources do not say. */
+  function oppTrack(o) {
+    var at = RP.TRACK_AT[o.step] || RP.TRACK_AT.open, WORD = { done: 'done', now: 'next', ask: 'not stated', todo: 'later' };
+    return '<ol class="otrack" aria-label="How far this project has come">' + RP.TRACK.map(function (t, i) {
+      return '<li class="ot-' + at[i] + '"><i>' + (at[i] === 'done' ? '✓' : at[i] === 'ask' ? '?' : '') + '</i><b>' + esc(t) + '</b><span>' + WORD[at[i]] + '</span></li>';
+    }).join('') + '</ol>';
+  }
+  function oppStatus(o) { var st = stepOf(o); return '<div class="bigdue ' + (o.step === 'design' ? 'warm' : '') + '"><b>' + esc(st.label) + '</b><span>' + esc(o.x.stepWhy || st.why) + '</span></div>' + oppTrack(o); }
+  /** The facts of one opportunity, as the sources state them. */
+  function oppFacts(o) {
+    var x = o.x, v = o.v, st = stepOf(o), out = '';
+    if (o.stale) out += '<p class="note"><b>Checked a while ago</b> (' + esc(RP.fmtWhen(o.checked)) + '). Projects move: open the client\'s page before you rely on this.</p>';
+    out += '<dl class="facts"><dt>What it is</dt><dd>' + esc(x.short) + '.</dd>' +
+      '<dt>Where</dt><dd>' + esc(x.limits || o.place) + (x.district ? ' · Council District ' + esc(x.district) : '') + '</dd>' +
+      (v ? '<dt>Part of</dt><dd><button type="button" class="linkbtn" data-goto="' + esc(v.id) + '">' + esc(v.title) + '</button>' + (v.amountShort ? ' (' + esc(v.amountShort) + ')' : '') + '</dd>' : '') +
+      '<dt>Design</dt><dd><b>' + esc(st.label) + '.</b> ' + esc(st.why) + '</dd>' +
+      '<dt>Project cost</dt><dd>' + (o.cost ? '<b>' + esc(o.costShort) + '</b>' + (x.costNote ? (/^(?:in|with) /.test(x.costNote) ? ' ' : ', ') + esc(x.costNote) : '') + '. The client\'s estimate for the whole project, not a fee.' : 'Not stated in the sources read.') + '</dd>' +
+      (x.bond ? '<dt>In the program</dt><dd><b>' + RP.money(x.bond.amount) + '</b>, from ' + esc(x.bond.note) + '.</dd>' : '') +
+      (x.partners && x.partners.length ? '<dt>Who pays</dt><dd>' + x.partners.map(esc).join(' · ') + '</dd>' : '') +
+      (x.watch && x.watch.length ? '<dt>What the client flags</dt><dd><ul class="pfacts">' + x.watch.map(li).join('') + '</ul></dd>' : '') + '</dl>';
+    return out;
+  }
+  /** BonRadar's own analysis, kept apart from the facts and named as what it is. */
+  function oppReading(o) {
+    var r = o.x.reading || []; if (!r.length) return '';
+    return '<section class="psec oread"><h3>BonRadar\'s reading</h3><p class="hint">An analysis by BonRadar of the facts on this page. It is not a statement by the client: check it before you act on it.</p><ul class="pfacts">' + r.map(li).join('') + '</ul></section>';
+  }
+  function recordRow(r) {
+    var kind = r.open ? 'on the agenda' : r.kind === 'amendment' ? 'amendment' : r.kind === 'renewal' ? 'renewal' : 'approved';
+    return '<li><b>' + esc(r.firms.join(', ') || 'No firm named') + '</b>' + (r.amount > 0 ? ' · ' + RP.money(r.amount) : '') + ' · ' + esc(RP.fmtWhen(r.date)) + ' · ' + kind +
+      '<span class="orx">' + esc(r.title) + (r.title && r.title.length >= 140 ? '…' : '') + '</span>' + (r.url ? '<span class="hint">' + link(r.url, 'Open the record') + '</span>' : '') + '</li>';
+  }
+  /** Has a firm been hired for it? named: RadarIntel's named() for the client's council (null: the client has no records here).
+      state: 'loading' | 'none' (the records did not download) | 'in'. sigs: the council's agenda items that name it. */
+  function oppRecords(o, named, sigs, state, model) {
+    var head = '<section class="psec orec"><h3>Has a firm been hired for it?' + (named && named.rows.length ? ' <span>' + named.rows.length + '</span>' : '') + '</h3>';
+    if (state === 'loading') return head + '<p class="hint">Looking in the council records… It fills in by itself.</p></section>';
+    if (state === 'none') return head + '<p class="hint">The council records did not download, so this cannot be answered now.</p></section>';
+    if (!named) return head + '<p class="hint">BonRadar does not read this client\'s council records, so it cannot say. Ask the client.</p></section>';
+    var span = named.from && named.to ? ' (' + esc(RP.fmtWhen(named.from.slice(0, 7))) + ' to ' + esc(RP.fmtWhen(named.to.slice(0, 7))) + ')' : '';
+    var body = named.rows.length
+      ? '<p class="hint">' + plural(named.rows.length, 'record') + ' of the ' + esc(named.court || 'council') + (named.rows.length === 1 ? ' that hires a firm and names this road' : ' that hire a firm and name this road') + span + '. Read the wording: a record can be about another stretch of the same road.</p><ul class="orows">' + named.rows.slice(0, 8).map(recordRow).join('') + '</ul>'
+      : '<p class="onone"><b>No record found.</b> None of the ' + named.n + ' ' + esc(named.court || 'council') + ' items BonRadar holds for the ' + esc(named.client) + span + ' that hire a firm names this road.</p><p class="hint">That is a sign that design has not been awarded, not proof. BonRadar keeps the first words of each item, so a road named late in a long title is missed.</p>';
+    if (sigs && sigs.length) body += '<h4>On the agendas</h4>' + sigs.slice(0, 4).map(function (g) { return signalRow(g, model); }).join('');
+    return head + body + '</section>';
+  }
+  /** Every fact with the page it was read from, the pages to open, and the day it was checked. */
+  function oppSources(o) {
+    var x = o.x;
+    return '<section class="psec"><h3>What the sources say</h3><ul class="pfacts">' + (x.facts || []).map(factRow).join('') + '</ul>' +
+      '<dl class="facts"><dt>Pages</dt><dd>' + (x.pages || []).map(function (g) { return link(g.url, g.label); }).join('<br>') + '</dd>' +
+      '<dt>Checked</dt><dd>' + esc(RP.fmtWhen(o.checked)) + ', by reading the pages above.</dd></dl></section>';
+  }
+  /** One opportunity as a row inside its program's screen. */
+  function oppRow(o) {
+    return '<li><button type="button" class="orow" data-goto="' + esc(o.id) + '"><span class="orow-s s-' + esc(o.step) + '">' + esc(o.stepLabel) + '</span><b>' + esc(o.title) + '</b><span class="hint">' + esc(o.x.short) + (o.costShort ? ' · ' + esc(o.costShort) : '') + '</span></button></li>';
+  }
 
   // ---------- council agendas ----------
   function sourceLine(model) {
@@ -69,7 +175,7 @@
     if (!ks.length) return '';
     var ok = ks.filter(function (k) { return src[k].ok; }), bad = ks.filter(function (k) { return !src[k].ok; });
     var names = function (a) { return a.map(function (k) { return esc(src[k].client); }).join(', '); };
-    if (!model.signalsAt) return '<p class="note">The council agendas have <b>not been read yet</b>. The first reading comes with the next weekly refresh: ' + names(ks) + '.</p>';
+    if (!model.signalsAt) return '<p class="note"><b>Nothing is wrong: this list has not been filled yet.</b> The council agendas are read once a week, and the first reading comes with the next weekly refresh (Monday morning): ' + names(ks) + '.</p>';
     return '<p class="hint esrc">Read once a week from the agendas of ' + names(ok.length ? ok : ks) + '.' + (bad.length && ok.length ? ' <b>Not read at the last refresh:</b> ' + names(bad) + '.' : '') + '</p>';
   }
   function kindChips(model, list, cur) {
@@ -90,13 +196,13 @@
   }
   function councilHead(model, list, all, o) {
     var ahead = list.filter(function (s) { return s.up; }).length;
-    return '<p class="lead"><b>' + plural(list.length, 'early sign') + '</b> on council and court agendas' + (ahead ? ', <b class="hot">' + ahead + ' at meetings still ahead</b>' : '') + ': bond elections, capital plans, grants and cost-sharing agreements. Each comes before a design contract.</p>' +
+    return '<p class="lead"><b>' + (model.signalsAt ? plural(list.length, 'early sign') : 'Early signs') + '</b> on council and court agendas' + (ahead ? ', <b class="hot">' + ahead + ' at meetings still ahead</b>' : '') + ': bond elections, capital plans, grants and cost-sharing agreements. Each comes before a design contract.</p>' +
       kindChips(model, all, o.kind) + sourceLine(model) +
       '<details class="cover"><summary><b>How to read these:</b> the item\'s own wording, nothing added.</summary><ul class="ekinds">' + Object.keys(RP.SIGNAL_KINDS).map(function (k) { return '<li><b>' + esc(RP.SIGNAL_KINDS[k]) + '.</b> ' + esc(RP.SIGNAL_WHY[k]) + '</li>'; }).join('') +
       '</ul><p>"On the agenda" means the outcome was not published when the agenda was read. Items that hire a named firm are not here: they are in each client\'s Intel room.</p></details>';
   }
   function councilList(model, list, o) {
-    if (!list.length) return '<p class="empty">' + (model.signalsAt ? 'No agenda item matches.' : 'Nothing to show until the council agendas are first read.') + '</p>';
+    if (!list.length) return '<p class="empty">' + (model.signalsAt ? 'No agenda item matches.' : 'No agenda items yet. They appear here after the first weekly reading. Programs and Opportunities are filled now.') + '</p>';
     var max = o.all ? list.length : 30;
     return list.slice(0, max).map(function (s) { return signalRow(s, model); }).join('') + (list.length > max ? '<button type="button" class="btn wide ghost" data-earlyall>Show all ' + list.length + '</button>' : '');
   }
@@ -140,9 +246,10 @@
   function statusBlock(v) {
     var p = v.p, big, small;
     if (v.group === 'vote') { big = v.nextDate ? RP.fmtWhen(v.nextDate) : 'Vote planned'; small = ((p.next && p.next.label) || 'Vote') + (v.votePassed ? ' · held, result not checked here yet' : v.daysToVote !== null ? ' · in ' + plural(v.daysToVote, 'day') : ''); }
-    else if (v.group === 'plan') { big = v.amountShort || 'Capital plan'; small = (p.horizon ? p.horizon + ' · ' : '') + (p.decided ? 'approved ' + RP.fmtWhen(p.decided) : 'adopted plan'); }
+    else if (v.next && !v.next.past) { big = RP.fmtWhen(v.next.date); small = (v.next.label || 'Next step') + (v.next.days !== null ? ' · ' + RP.inDays(v.next.days) : ''); }
+    else if (v.group === 'plan') { big = v.amountShort || RP.planWord(p); small = (p.horizon ? p.horizon + ' · ' : '') + (p.decided ? 'approved ' + RP.fmtWhen(p.decided) : RP.planWord(p).toLowerCase()); }
     else { big = p.decided ? 'Approved ' + RP.fmtWhen(p.decided) : 'Approved by voters'; small = v.group === 'new' ? 'Work is starting: first design contracts usually follow in one to two years' : 'Under way: later phases, inspection and testing are what is still to come'; }
-    return '<div class="bigdue ' + (v.group === 'vote' && !v.votePassed ? 'warm' : '') + '"><b>' + esc(big) + '</b><span>' + esc(small) + '</span></div>';
+    return '<div class="bigdue ' + ((v.group === 'vote' && !v.votePassed) || (v.next && !v.next.past) ? 'warm' : '') + '"><b>' + esc(big) + '</b><span>' + esc(small) + '</span></div>';
   }
   function moneyBars(v) {
     var ps = (v.p.parts || []).filter(function (x) { return x.amount > 0; }); if (!ps.length) return '';
@@ -163,6 +270,9 @@
       (p.note ? '<dt>BonRadar\'s note</dt><dd>' + esc(p.note) + '</dd>' : '') +
       '<dt>Pages</dt><dd>' + (p.pages || []).map(function (x) { return link(x.url, x.label); }).join('<br>') + '</dd>' +
       '<dt>Checked</dt><dd>' + esc(RP.fmtWhen(p.checked)) + ', by reading the pages above. Checked again each month.</dd></dl>';
+    if (v.opps.length) {
+      out += '<section class="psec"><h3>Opportunities inside <span>' + v.opps.length + '</span></h3><p class="hint">Single projects of this program, each with a page of its own. The earliest chance first.</p><ul class="orowl">' + v.opps.map(oppRow).join('') + '</ul></section>';
+    }
     if (v.projects.length) {
       out += '<section class="psec"><h3>Projects in design <span>' + v.projects.length + '</span></h3><p class="hint">Soonest construction start first. Read weekly from the city\'s map data.</p><ul class="pjs">' + v.projects.slice(0, 6).map(projectRow).join('') + '</ul>' +
         '<button type="button" class="btn wide ghost" data-early="projects" data-close-first>See all ' + v.projects.length + ' projects</button></section>';
@@ -177,5 +287,6 @@
   }
 
   return { when: when, cardLine: cardLine, switcher: switcher, stages: stages, programsHead: programsHead, groupHead: groupHead, councilHead: councilHead, councilList: councilList, signalRow: signalRow,
-    projectsOf: projectsOf, projectsHead: projectsHead, projectsList: projectsList, statusBlock: statusBlock, sheetFacts: sheetFacts, COLOR: COLOR, VIEWS: VIEWS };
+    projectsOf: projectsOf, projectsHead: projectsHead, projectsList: projectsList, statusBlock: statusBlock, sheetFacts: sheetFacts, COLOR: COLOR, VIEWS: VIEWS,
+    stateChips: stateChips, ahead: ahead, steps: steps, oppWhen: oppWhen, oppLine: oppLine, oppsHead: oppsHead, oppStatus: oppStatus, oppFacts: oppFacts, oppReading: oppReading, oppRecords: oppRecords, oppSources: oppSources, oppRow: oppRow };
 });

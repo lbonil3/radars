@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-build="58">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -27,6 +27,33 @@ window.RadarLoadError=function(name){
   p.textContent='This page failed to load a required file ('+name+'). Check your connection and refresh.';
   function put(){document.body?document.body.insertBefore(p,document.body.firstChild):document.addEventListener('DOMContentLoaded',put);}
   put();
+};
+/* One release is one set of files: this page is the build named in data-build on <html>, and app.js says which build it is.
+   For a few minutes after an update a browser can still pair the two wrongly, because it keeps its own copy of each file for up to
+   ten minutes. RadarRenew then fetches this page's files again past those copies and loads the page once more. A second mix within
+   a minute gets a note with a Reload button instead of another reload, so the page can never reload in a loop.
+   Returns true when a reload is on its way. */
+window.RadarRenew=function(force){
+  if(window.RadarRenewing)return true;
+  if(document.getElementById('radar-load-error'))return false;
+  var K='radar.renew',now=Date.now(),go=!!force;   // force: the person pressed Reload, so there is no loop to fear
+  try{if(go||now-(Number(sessionStorage.getItem(K))||0)>=60000){sessionStorage.setItem(K,String(now));go=go||sessionStorage.getItem(K)===String(now);}}catch(e){}
+  if(!go){   // it tried less than a minute ago, or this browser cannot remember that it tried
+    if(!document.getElementById('radar-renew')){
+      var p=document.createElement('p');p.id='radar-renew';p.setAttribute('role','alert');
+      p.textContent='BonRadar was updated a moment ago and this page still has part of the earlier version. ';
+      var b=document.createElement('button');b.type='button';b.textContent='Reload';b.onclick=function(){window.RadarRenew(true);};p.appendChild(b);
+      var put=function(){document.body?document.body.insertBefore(p,document.body.firstChild):document.addEventListener('DOMContentLoaded',put);};
+      put();
+    }
+    return false;
+  }
+  window.RadarRenewing=true;
+  var urls=[location.href.split('#')[0]];
+  [].forEach.call(document.querySelectorAll('script[src],link[rel="stylesheet"][href]'),function(el){urls.push(el.src||el.href);});
+  var again=function(){location.reload();};
+  Promise.all(urls.map(function(u){return fetch(u,{cache:'reload'}).then(function(r){return r.text();}).catch(function(){});})).then(again,again);
+  return true;
 };
 </script>
   <meta name="format-detection" content="telephone=no">
@@ -147,5 +174,6 @@ window.RadarLoadError=function(name){
 <script src="programs.js" onerror="RadarLoadError(this.src)"></script>
 <script src="programs-ui.js" onerror="RadarLoadError(this.src)"></script>
 <script src="app.js" onerror="RadarLoadError(this.src)"></script>
+<script>if(String(window.RadarBuild)!==document.documentElement.getAttribute('data-build'))RadarRenew();</script>
 </body>
 </html>

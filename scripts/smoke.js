@@ -4,7 +4,7 @@
 // This tests behavior, not source text, so the big app files can be split up safely later.
 // Needs Playwright (npm i --no-save playwright && npx playwright install chromium). Run: node scripts/smoke.js
 'use strict';
-const http = require('http'), fs = require('fs'), path = require('path');
+const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto');
 const ROOT = path.join(__dirname, '..');
 let chromium; try { ({ chromium } = require('playwright')); } catch (e) { console.log('smoke: playwright not installed, skipped'); process.exit(0); }
 
@@ -13,8 +13,23 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 // net.down: the server hangs up on every request (no connection at all). The browser's own offline mode does not reach the requests
 // a service worker makes in every Playwright version, and a worker treats an error answer and no answer differently, so the
 // no-connection checks use both.
-const net = { fail: null, hang: null, down: false, held: [] };
-function netOk() { net.fail = null; net.hang = null; net.down = false; net.held.splice(0).forEach((r) => r.destroy()); }
+// net.pages: answer the way GitHub Pages does. Every file comes with "Cache-Control: max-age=600" (the browser may reuse its own
+// copy for ten minutes without asking) and an ETag (so the server can answer "not changed"). The other checks leave it off.
+// net.next: the server publishes the next release: the same files with the release number one higher (see STAMPS).
+// net.stale: { re, times }: files still served from the release before, for that many requests (a page and a script of two releases).
+const net = { fail: null, hang: null, down: false, held: [], pages: false, next: false, stale: null };
+function netOk() { net.fail = null; net.hang = null; net.down = false; net.pages = false; net.next = false; net.stale = null; net.held.splice(0).forEach((r) => r.destroy()); }
+// Where a release carries its number. shared/test-cache.js checks that the three agree.
+const STAMPS = { '/shared/cache.js': /(var VERSION = )(\d+)(;)/, '/radar/index.html': /(<html lang="en" data-build=")(\d+)(">)/, '/radar/app.js': /(\n  var BUILD = )(\d+)(;)/ };
+function published(p, f) {
+  const body = fs.readFileSync(f);
+  let next = net.next && !!STAMPS[p];
+  if (next && net.stale && net.stale.times > 0 && net.stale.re.test(p)) { net.stale.times--; next = false; }
+  if (!next) return body;
+  const out = body.toString('utf8').replace(STAMPS[p], (m, a, n, z) => a + (Number(n) + 1) + z);
+  if (out === body.toString('utf8')) throw new Error('smoke: no release number found in ' + p);
+  return Buffer.from(out);
+}
 function serve() {
   return new Promise((res) => {
     const s = http.createServer((q, r) => {
@@ -23,6 +38,11 @@ function serve() {
       if (net.hang && net.hang.test(p)) { net.held.push(r); return; }
       if (net.fail && net.fail.test(p)) { r.writeHead(503); r.end(); return; }
       const f = path.join(ROOT, p); if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end(); return; }
+      if (net.pages) {
+        const body = published(p, f), etag = '"' + crypto.createHash('md5').update(body).digest('hex') + '"', head = { etag, 'cache-control': 'max-age=600' };
+        if (q.headers['if-none-match'] === etag) { r.writeHead(304, head); r.end(); return; }
+        r.writeHead(200, Object.assign({ 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }, head)); r.end(body); return;
+      }
       r.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r);
     }).listen(0, () => res(s));
   });
@@ -132,8 +152,29 @@ function serve() {
       await p.click('#earlyHead [data-early="projects"]'); await p.waitForTimeout(150);
       must(await p.locator('#earlyList .pj').count() >= 20 && await p.isVisible('#earlyHead .mbars'), 'early signs: projects in design');
       await p.click('#earlyHead [data-early="council"]'); await p.waitForTimeout(150);
-      must(/early sign/.test(await p.textContent('#earlyHead')), 'early signs: council agendas');
+      must(/early signs?/i.test(await p.textContent('#earlyHead')), 'early signs: council agendas');
+      // opportunities: the single projects inside a program, by where design stands. Each has a page of its own: the facts as the
+      // client states them, BonRadar's reading under its own name, the council records that name it, and a way to its program and back
+      await p.click('#earlyHead [data-early="opps"]'); await p.waitForSelector('#earlyList [data-open^="o:"]', { timeout: 5000 });
+      must(await p.isVisible('#earlyHead .esteps') && await p.locator('#earlyList [data-open^="o:"]').count() >= 10 && /Design is ahead/.test(await p.locator('#earlyList .egrp').first().textContent()), 'early signs: opportunities by where design stands');
+      must(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'the opportunities view is wider than the screen');
+      await p.locator('#earlyList [data-open="o:fw-altamesa-east"] h3').click(); await p.waitForTimeout(200);
+      const ob = await p.textContent('#sheetBody');
+      must(await p.isVisible('#sheet') && /Open the project sheet/.test(ob) && /BonRadar's reading/.test(ob) && /not a statement by the client/.test(ob) && /Has a firm been hired for it\?/.test(ob), 'an opportunity page: its reading and the council records');
+      must(await p.isVisible('#sheetBody .otrack') && await p.locator('#sheetBody .pfacts li a[href^="https://"]').count() >= 2, 'an opportunity page: the track and its sourced facts');
+      await p.click('#sheetBody [data-goto="p:fw-2026-bond"]'); await p.waitForTimeout(200);
+      must(/Opportunities inside/.test(await p.textContent('#sheetBody')) && await p.locator('#sheetBody .orow').count() >= 10, 'an opportunity leads to its program, which lists its opportunities');
+      await p.goBack(); await p.waitForTimeout(250);
+      must(/BonRadar's reading/.test(await p.textContent('#sheetBody')), 'Back did not return to the opportunity page');
+      await p.goBack(); await p.waitForTimeout(250);
+      must(!(await p.isVisible('#sheet')), 'Back did not close the opportunity page');
       await p.click('#earlyHead [data-early="programs"]'); await p.waitForTimeout(100);
+      // the states as chips, and the dated steps that are still ahead
+      must(await p.isVisible('#earlyHead .eahead') && /in \d+ days/.test(await p.textContent('#earlyHead .eahead')), 'early signs: the dates ahead');
+      await p.click('#earlyHead [data-estate="AR"]'); await p.waitForTimeout(150);
+      must(await p.locator('#earlyList [data-open^="p:"]').count() >= 8 && !/, TX/.test(await p.textContent('#earlyList')), 'the Arkansas chip shows Arkansas programs only');
+      must(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'the programs view is wider than the screen');
+      await p.click('#earlyHead [data-estate=""]'); await p.waitForTimeout(100);
       await p.click('.tabs [data-tab="mine"]'); await p.waitForTimeout(150);
       must(await p.locator('#mineList [data-open^="p:"]').count() === 1, 'a pursued program is in My pursuits');
       if (w >= 900) must(await p.locator('#mineList table.otable tbody tr').count() >= 2, 'My pursuits as a table keeps every saved row, whatever the sort');
@@ -263,6 +304,15 @@ function serve() {
     const p = await ctx.newPage(), errs = watch(p);
     return { p, ctx, errs };
   }
+  await check('an opportunity has an address of its own', async () => {
+    const { p, ctx, errs } = await phone(false);
+    await p.goto(base + '/radar/#o:fw-risinger'); await p.waitForSelector('#sheetBody .otrack', { timeout: 15000 });
+    must(/West Risinger Road/.test(await p.textContent('#sheetTitle')) && /Copy the link to this page/.test(await p.textContent('#sheetBody')), 'the address did not open the opportunity page');
+    await p.waitForFunction(() => !/Looking in the council records/.test(document.querySelector('#sheetDeep').textContent), null, { timeout: 15000 });
+    must(/No record found|record of the|records of the|did not download/.test(await p.textContent('#sheetDeep .orec')), 'the council records were not looked up');
+    must(errs.length === 0, 'errors: ' + errs.join(' | '));
+    await ctx.close();
+  });
   const ahead = async (p, sec) => { for (let i = 0; i < sec; i += 5) { await p.clock.fastForward(5000); await p.waitForTimeout(60); } };   // let the time limits pass without waiting for them
   await check('downloads fail: the detail screen says so, and Try again fills it in', async () => {
     const a = await phone(false); await a.p.goto(base + '/radar/'); await a.p.waitForSelector('#nowList [data-open]');
@@ -331,6 +381,58 @@ function serve() {
     must(s.gng === 'ready' && s.intel === 'ready' && !/did not download/.test(s.deep), 'the saved copy did not stay on the detail screen');
     netOk(); await p.keyboard.press('Escape'); await p.waitForTimeout(150); await p.click('#staleAlert [data-retry]');
     await p.waitForFunction(() => document.getElementById('staleAlert').textContent === '' && !/checking/.test(document.getElementById('fresh').textContent), null, { timeout: 15000 });
+    must(!errs.length, errs.join(' | ')); await ctx.close();
+  });
+
+  // An update. On 2026-12-29 a reload minutes after a release showed the new page (four tabs) run by the app.js and style.css the
+  // browser had saved before it: the Early signs tab with nothing in it. These contexts set no route, because a route switches the
+  // browser's own file cache off and that cache is what is being tested.
+  console.log('an update, width 1280');
+  const BUILD = Number(/var VERSION = (\d+);/.exec(fs.readFileSync(path.join(ROOT, 'shared/cache.js'), 'utf8'))[1]);
+  async function desk(sw) {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: sw ? 'allow' : 'block' });
+    const p = await ctx.newPage(), errs = watch(p), n = { loads: 0 };
+    p.on('load', () => { n.loads++; });
+    return { p, ctx, errs, n };
+  }
+  // Wait until the page has stopped loading itself again and its lists are filled, then say what is on it.
+  async function settled(p, n) {
+    for (let seen = -1, t0 = Date.now(); seen !== n.loads && Date.now() - t0 < 40000;) { seen = n.loads; await new Promise((r) => setTimeout(r, 2000)); }
+    await p.waitForFunction(() => /\d/.test((document.getElementById('cNow') || {}).textContent || '') && /\d/.test((document.getElementById('cEarly') || {}).textContent || ''), null, { timeout: 20000 }).catch(() => {});
+    return Object.assign(await p.evaluate(() => ({ page: Number(document.documentElement.getAttribute('data-build')), script: window.RadarBuild, tabs: document.querySelectorAll('[data-tab]').length,
+      early: (document.getElementById('cEarly') || {}).textContent, note: (document.getElementById('radar-renew') || {}).textContent || '' })), { loads: n.loads });
+  }
+  const whole = (s, build) => s.page === build && s.script === build && s.tabs === 4 && /\d/.test(s.early) && !s.note;
+  for (const sw of [true, false]) {
+    await check('a release is published while the app is open, then the page is reloaded: the new release, whole' + (sw ? ' (the worker asks the server for every file)' : ' (no worker: the page reloads itself once)'), async () => {
+      netOk(); net.pages = true;
+      const { p, ctx, errs, n } = await desk(sw);
+      await p.goto(base + '/radar/'); let s = await settled(p, n);
+      must(whole(s, BUILD), 'the app did not open as build ' + BUILD + ': ' + JSON.stringify(s));
+      if (sw) for (const t0 = Date.now(); !(await p.evaluate(() => !!navigator.serviceWorker.controller));) { if (Date.now() - t0 > 30000) throw new Error('the app\'s worker never took over'); await new Promise((r) => setTimeout(r, 100)); }
+      net.next = true; n.loads = 0;
+      await p.reload(); s = await settled(p, n);
+      must(whole(s, BUILD + 1), 'a page and a script of two releases: ' + JSON.stringify(s));
+      must(s.loads === (sw ? 1 : 2), 'the page loaded ' + s.loads + ' times');
+      await p.click('[data-tab="early"]'); await p.waitForSelector('#earlyList [data-open]', { timeout: 5000 });
+      must(!errs.length, errs.join(' | ')); await ctx.close();
+    });
+  }
+  await check('an older page arrives with the newer script: the page reloads itself once and is whole', async () => {
+    netOk(); net.pages = true; net.next = true; net.stale = { re: /^\/radar\/index\.html$/, times: 1 };
+    const { p, ctx, errs, n } = await desk(false);
+    await p.goto(base + '/radar/'); const s = await settled(p, n);
+    must(whole(s, BUILD + 1) && s.loads === 2, 'not whole after one reload: ' + JSON.stringify(s));
+    must(!errs.length, errs.join(' | ')); await ctx.close();
+  });
+  await check('a page and a script that stay two releases apart: one reload, then a note with a Reload button, never a loop', async () => {
+    netOk(); net.pages = true; net.next = true; net.stale = { re: /^\/radar\/index\.html$/, times: 1e9 };
+    const { p, ctx, errs, n } = await desk(false);
+    await p.goto(base + '/radar/'); let s = await settled(p, n); await p.waitForTimeout(3000); s.loads = n.loads;
+    must(s.loads === 2, 'the page loaded ' + s.loads + ' times');
+    must(/was updated a moment ago/.test(s.note) && /\d/.test(s.early), 'no note, or the app did not start: ' + JSON.stringify(s));
+    n.loads = 0; await p.click('#radar-renew button'); s = await settled(p, n); await p.waitForTimeout(3000);
+    must(n.loads === 1 && /was updated a moment ago/.test(s.note), 'Reload should load the page once more: ' + n.loads + ' loads, ' + JSON.stringify(s));
     must(!errs.length, errs.join(' | ')); await ctx.close();
   });
   netOk();
