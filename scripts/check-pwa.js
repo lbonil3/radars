@@ -13,7 +13,7 @@ assert.ok(m.icons.some((i) => i.sizes === '512x512' && /any/.test(i.purpose || '
 assert.ok(m.icons.some((i) => i.sizes === '512x512' && /maskable/.test(i.purpose || '')), '512 maskable icon');
 assert.deepStrictEqual(pngSize('icons/apple-touch-icon.png'), [180, 180]);
 const html = rd('index.html').toString();
-for (const s of ['rel="manifest" href="manifest.webmanifest"', 'name="theme-color" content="' + m.theme_color + '"', 'apple-mobile-web-app-capable', 'apple-mobile-web-app-title" content="BonRadar"', 'rel="apple-touch-icon" href="icons/apple-touch-icon.png"', "register('sw.js')", 'id="installBtn"', 'beforeinstallprompt', 'id="iosHint"', 'display-mode: standalone'])
+for (const s of ['rel="manifest" href="manifest.webmanifest"', 'name="theme-color" content="' + m.theme_color + '"', 'apple-mobile-web-app-capable', 'apple-mobile-web-app-title" content="BonRadar"', 'rel="apple-touch-icon" href="icons/apple-touch-icon.png"', "register('sw.js', { updateViaCache: 'none' })", 'id="installBtn"', 'beforeinstallprompt', 'id="iosHint"', 'display-mode: standalone'])
   assert.ok(html.includes(s), 'index.html missing ' + s);
 const sw = rd('sw.js').toString();
 const files = require('../shared/cache.js').files('home');

@@ -56,6 +56,24 @@ Shared pieces: Today briefing (`shared/briefing.js`), stale-data alert (data ove
 here" lines (`shared/format.js`), fit score and My firm (`shared/fit.js`, `fit-ui.js`), watchlist sync through a
 private GitHub Gist (`shared/sync.js`, `sync-ui.js`, file `radar.json`), who usually wins (`shared/compete.js`).
 
+## Updates: one release, one set of files
+
+GitHub Pages lets a browser reuse its own copy of a file for ten minutes without asking the server, and each file is on its own
+clock. A reload minutes after a release therefore fetched the new page and kept the `app.js` and `style.css` it had saved before:
+on 2026-12-29 that showed the Early signs tab with nothing in it. Two things now keep a release whole:
+
+- The app's worker (`radar/sw.js`) and the home page's (`sw.js`) send every request with cache `no-cache`, so the browser asks the
+  server each time and gets a short "not changed" answer when its copy is current. The check for a newer worker does the same
+  (`updateViaCache: 'none'`).
+- A release carries one number in three places: `VERSION` in `shared/cache.js`, `data-build` on `<html>` in `radar/index.html`,
+  `BUILD` in `radar/app.js`. **Raise all three together in every change to the app** (`shared/test-cache.js` fails otherwise).
+  When the page and the script disagree, the page fetches its files again past the browser's copies and loads once more
+  (`RadarRenew` in `radar/index.html`). If they still disagree it shows a note with a Reload button instead of reloading again.
+  This covers a browser where the worker is not in control yet, and the first load after the release that brought the worker's fix.
+
+Opening the app again more than ten minutes after its last use always gave the new release, and still does.
+`scripts/smoke.js` plays each case against a server that answers the way GitHub Pages does.
+
 ## Rebuilding data (Node 18+)
 
     node scripts/build-national.js        # -> national/data/{national,roadway,pse,cost-prices}.json (reads bid-cost/prices.json)

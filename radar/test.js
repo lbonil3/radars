@@ -125,7 +125,7 @@ assert.ok(home.includes('href="radar/"') && !home.includes('href="national/"') &
 const appJs = fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8');
 assert.ok(/<a class="iconbtn line" id="btnHome" href="\.\.\/" aria-label="Home page"/.test(html), 'radar/index.html: the Home button is a link to the home page');
 assert.ok(/\[\?&\]home\\b/.test(home) && appJs.includes("homeBtn.setAttribute('href', '../?home')"), 'installed app: the home page forwards to Radar unless the Home button asks for it');
-assert.ok(appJs.includes("navigator.serviceWorker.register('../sw.js')"), 'the app asks the home page\'s worker to save the home page');
+assert.ok(appJs.includes("navigator.serviceWorker.register('../sw.js', { updateViaCache: 'none' })"), 'the app asks the home page\'s worker to save the home page');
 const man = j('radar/manifest.webmanifest');
 assert.ok(man.scope === '../' && man.start_url === './index.html', 'an app installed from Radar keeps the home page inside its own window, and still starts in Radar');
 // the old addresses forward to Radar and their service workers remove themselves

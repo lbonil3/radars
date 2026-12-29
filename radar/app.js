@@ -7,6 +7,11 @@
    The lists come from pursue.js (what counts, duplicates merged, what is left out and why). */
 (function () {
   'use strict';
+  // Which release this file belongs to. The page carries the same number (data-build on <html>). When the two differ, the browser
+  // has paired a page and a script from two releases: the page's RadarRenew fetches its files again and loads once more.
+  var BUILD = 57;
+  window.RadarBuild = BUILD;
+  if (document.documentElement.getAttribute('data-build') !== String(BUILD) && window.RadarRenew && window.RadarRenew()) return;
   var M = window.RadarModelAll, P = window.RadarPursue, F = window.RadarFormat, NRC = window.NRC, CP = window.RadarCapture;
   var TOOLS = window.RadarTools, COMP = window.RadarCompete, INTEL = window.RadarIntel, INTEL_UI = window.RadarIntelUI;
   var RP = window.RadarPrograms, RPU = window.RadarProgramsUI;
@@ -812,7 +817,8 @@
   var workers = 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost');
   // The home page's own worker saves that page on this device, so the Home button (and the installed app, which starts on the home
   // page) works with no connection. It is asked for after today's downloads, so it never competes with them on a slow connection.
-  var homeWorker = function () { if (workers) navigator.serviceWorker.register('../sw.js').catch(function () {}); };
+  var homeWorker = function () { if (workers) navigator.serviceWorker.register('../sw.js', { updateViaCache: 'none' }).catch(function () {}); };
   loadToday().then(homeWorker, homeWorker);
-  if (workers) navigator.serviceWorker.register('sw.js').catch(function () {});
+  // updateViaCache none: the check for a newer worker also asks the server for ../shared/cache.js, where the version number lives.
+  if (workers) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(function () {});
 })();

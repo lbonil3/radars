@@ -73,5 +73,5 @@ for (const f of ['refresh-national.yml', 'refresh-opportunities.yml', 'refresh-i
   assert.ok(/contents: write/.test(y) && /if: failure\(\)[\s\S]*node scripts\/alert\.js fail "Home page numbers"/.test(y) && /if: success\(\)[\s\S]*node scripts\/alert\.js ok "Home page numbers"/.test(y), 'home numbers: failure alert, closed after a good run');
 }
 const sw = fs.readFileSync(path.join(__dirname, '..', 'radar', 'sw.js'), 'utf8');
-assert.ok(/e\.respondWith\(fetch\(req\)/.test(sw), 'radar sw is network-first so refreshed data reaches installed users');
+assert.ok(/e\.respondWith\(current\(req\)/.test(sw) && sw.indexOf("function current(req) { return fetch(req, { cache: 'no-cache' }); }") >= 0, 'radar sw is network-first, and the network is the server (not the browser\'s ten-minute copy), so refreshed data and a new release reach installed users');
 console.log('check-workflows ok');
