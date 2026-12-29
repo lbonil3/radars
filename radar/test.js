@@ -116,7 +116,7 @@ assert.ok(real.some((r) => r.origin === 'national') && real.some((r) => r.origin
 
 // ---- the page wires every module and the home page points to it
 const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
-['model.js', 'pursue.js', 'watch.js', 'app.js', '../shared/design.css', '../shared/sync-ui.js', '../shared/compete.js', 'data-tab="now"', 'data-tab="soon"', 'data-tab="mine"', 'id="staleAlert"', 'id="syncBar"', 'id="leftout"']
+['model.js', 'pursue.js', 'watch.js', 'app.js', '../shared/design.css', '../shared/sync-ui.js', '../shared/compete.js', 'programs.js', 'programs-ui.js', 'data-tab="now"', 'data-tab="soon"', 'data-tab="early"', 'id="vEarly"', 'data-tab="mine"', 'id="staleAlert"', 'id="syncBar"', 'id="leftout"']
   .forEach((k) => assert.ok(html.includes(k), 'radar/index.html has ' + k));
 const home = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 assert.ok(home.includes('href="radar/"') && !home.includes('href="national/"') && !home.includes('href="texas/"'), 'home: one Radar, no old apps');

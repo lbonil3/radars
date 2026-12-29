@@ -35,7 +35,8 @@ Small files, one job each, no build step:
 | `radar/pursue.js` | Decides what is worth showing: open consultant solicitations due today or later (Open now), forecasts dated this month or later (Coming up), duplicates across portals merged, work type, money label, and a count of everything left out and why. |
 | `radar/intel.js`, `intel-ui.js` | Intel room on each opportunity: the client's key contacts (below), likely competitors, teaming partners (subs on winning teams, primes that win), and the documents behind every number. Evidence is TxDOT PEPS selection results (`radar/data/peps.json`) and each client's own award records: engineering approvals by councils and boards (`radar/data/local-awards.json`: Harris County, Houston and 18 Legistar clients in and outside Texas; while Legistar refuses outside readers, Harris County, Fort Worth, Austin and Dallas are also read from their own agenda documents, meeting pages and open data, see `scripts/other-records.js`, and the room says which records come from that second source), architect-engineer awards by the federal offices with a notice on the board (`radar/data/federal-awards.json`, USAspending.gov, matched by the office code at the start of the solicitation number) and state lists (`radar/data/state-awards.json`: DC contract awards, TxDOT Aviation, Colorado DOT, Louisiana DOTD). Each file names its sources and which board items they answer (`sources[c].srcs`, `agency`, `fed`), so adding a client is a data change, not an app change. Most records name the winner only; where a record lists the firms that competed or the number of responses, that is shown too. Other Texas clients get TxDOT evidence for the same kind of work, labeled as not that client's; a client with no data is shown as such. Contacts come only from the notice (SAM.gov points of contact, TxDOT district and meetings). |
 | `radar/contacts.js` | Client key contacts, the first part of the Intel room: the people to know at the client (director, county or city engineer, the district engineer of a TxDOT job, the procurement head), the contact on the notice, and recent news and appointments there. Read from `radar/data/contacts.json`. A job is matched to a client by its feed or by the client's name, and to a part of the client (a district, a department) by its title. An open solicitation carries a caution about contact rules, with the client's own rule where one was read. |
-| `radar/app.js` | The screen only: three views, the deadline strip and month bars, detail sheet (decision, notes, calendar file, go / no-go checklist, letter starter), settings. |
+| `radar/programs.js`, `programs-ui.js` | Early signs: what is known before a request for qualifications exists (below). The model and the file's rules, and the drawings. |
+| `radar/app.js` | The screen only: four views, the deadline strip and month bars, detail sheet (decision, notes, calendar file, go / no-go checklist, letter starter), settings. |
 
 Stages: Open now, Forecast, Pipeline (Texas projects in planning or design), Awarded, Closed. "Consultant work only"
 hides construction and supply bids (Pipeline projects pass it: no consultant is hired yet). Money rule: only a stated
@@ -63,6 +64,8 @@ private GitHub Gist (`shared/sync.js`, `sync-ui.js`, file `radar.json`), who usu
     node scripts/build-local-awards.js    # -> radar/data/local-awards.json (Legistar web API for councils and boards, Houston PrimeGov agendas; a second source for four Texas clients, needs pdftotext)
     node scripts/build-federal-awards.js  # -> radar/data/federal-awards.json (USAspending.gov, for the offices in national/data today)
     node scripts/build-state-awards.js    # -> radar/data/state-awards.json (DC open data, TxDOT Aviation notices, Colorado and Louisiana DOT lists)
+    node scripts/build-programs.js        # -> radar/data/program-projects.json (Early signs: Houston's capital projects in design, from the city's map service)
+    node scripts/build-signals.js         # -> radar/data/council-signals.json (Early signs: agenda items that come before a design contract; needs pdftotext)
     node scripts/build-home-stats.js      # -> home/stats.json (the home page's numbers, counted with the app's own rules; reads no network)
     node scripts/build-us-geo.js          # one-time: national/us-geo.js state outlines
 
@@ -143,6 +146,49 @@ pages are read again, people who moved are corrected, new appointments and news 
 looked up. The result comes as a small pull request. The file covers clients in and outside Texas, and a federal office only
 where its leaders are published (an Army Corps district, a federal highway division); for other federal jobs the contracting
 officer on the notice is the contact.
+
+## Early signs (`radar/data/programs.json`, `program-projects.json`, `council-signals.json`)
+
+The fourth tab is for work that has no solicitation yet. By the time a request for qualifications is out, the firms that knew the
+program was coming have already met the client. Three kinds of evidence, each from its own file:
+
+**Capital programs (`programs.json`)**: bond programs and capital improvement plans of large Texas cities, counties and agencies,
+and of large cities in other states. Like the client contacts, this file is researched, not scraped: a bond is announced in
+council meetings, on a city's bond page and in local news, in no common format. Rules, checked by `radar/test-programs.js`
+(`RadarPrograms.problems`):
+
+- Every fact carries the https link it was read from and the name of that source. No link, no fact. Nothing from memory.
+- Every program carries the day it was checked. The app shows it, and adds a caution when it is more than 75 days old.
+- `stage` is `vote` (voters decide on a day that is still ahead, `next.date`), `approved` (with the day, `decided`) or `plan`
+  (a plan a governing body adopts). The app shows an approved program as "work is starting" for two years, then as "under way",
+  and stops counting down to a vote once its day has passed, saying that the result has not been checked.
+- `amount` is the program's size as the source states it, never a fee. `parts` are its propositions or categories with their
+  amounts; they cannot add up to more than the total. No total announced is `null`, and the app says so.
+- It is not every program. The app says that, and links the Texas Comptroller's Local Government Bond, Tax and Project Database
+  for every bond election in the state.
+
+**Projects in design (`program-projects.json`, `scripts/build-programs.js`)**: where a client publishes the projects inside its
+plan as data, they are read weekly. Today that is the City of Houston: the "CIP Active All" layer of Houston Public Works' map
+service (`geogimsms.houstontx.gov`, no robots.txt, one request per 2,000 rows). Each row carries a stage letter, E or C. Rows
+marked E have construction dates ahead of them and rows marked C behind them, so E is read as engineering (design) and C as
+construction; that reading is BonRadar's and the app says so. Rows that share a project number are one project; only projects
+with a row in design are kept, soonest construction start first. A read that fails, or that suddenly finds fewer than 40
+projects, keeps the earlier list and says so. Looked at and not used: the test server's "programmed" and "unfunded" layers (stale
+since 2024).
+
+**Council agendas (`council-signals.json`, `scripts/council-signals.js`, `scripts/build-signals.js`)**: the award records keep
+the agenda items in which a council hires an engineer; by then it is too late. This reader keeps the items that come before:
+a bond election called or shaped (`bond`), a capital plan or master plan adopted (`plan`), a grant asked for or accepted
+(`grant`), a cost-sharing agreement between public bodies (`fund`), a request to advertise for qualifications (`rfq`), a study
+or preliminary engineering report accepted (`study`). Read from the same public pages as the award records (`other-records.js`
+tells this reader about every item it sees): Houston, Harris County, Fort Worth, Austin, Dallas. Agendas posted for meetings up
+to three weeks ahead are read too and marked. An item that hires a named firm is an award, not an early sign; wording that only
+says where money comes from ("2022 Bond Program", "Amend the Fiscal Years 2027-2031 Capital Improvement Program") is not a sign;
+except for bond elections and capital plans, an item must be about civil works. The record is the item's own wording, its day
+and its link. Items are kept for 240 days. A source that fails keeps what it gave before, and the run never fails the refresh.
+
+A program can be saved, pursued or passed like any listing (ids `p:<id>`), with a next step and notes, and shows in My pursuits.
+Its screen also shows the client's key contacts and the firms its council has hired (`RadarIntel.forClient`).
 
 ## Tests
 

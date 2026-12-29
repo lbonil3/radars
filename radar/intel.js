@@ -289,6 +289,18 @@
         out.contacts = contactsOf(it);
         out.client = clientFor ? clientFor.forItem(it, { today: opts.today }) : null;   // null: the contacts file is not here
         return out;
+      },
+      /** A capital program (Early signs): there is no solicitation yet, so no race to read. What is known is the client: the firms
+          its council or board has hired, and the people to know there. it: the program as a board item (RadarPrograms.item). */
+      forClient: function (it, opts) {
+        opts = opts || {};
+        var out = { kind: 'none', scope: { client: it.agency }, n: 0, program: true, contacts: [] };
+        if (localFor) {
+          var lo = localFor(it);
+          if (lo) { out.local = lo; var mk = key(opts.firmName); if (mk && lo.winners) lo.you = lo.winners.filter(function (w) { return key(w.firm) === mk; })[0] || null; }
+        }
+        out.client = clientFor ? clientFor.forItem(it, { today: opts.today }) : null;
+        return out;
       }
     };
   }

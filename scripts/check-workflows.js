@@ -23,7 +23,8 @@ for (const [f, build, data, min, stamp] of [['refresh-national.yml', 'scripts/bu
 {
   const y = fs.readFileSync(path.join(W, 'refresh-intel.yml'), 'utf8');
   for (const b of ['build-local-awards.js', 'build-federal-awards.js', 'build-state-awards.js']) assert.ok(y.includes('node scripts/' + b), 'refresh-intel runs ' + b);
-  assert.ok(y.includes('node radar/test-local.js') && y.includes('node radar/test-intel.js'), 'refresh-intel tests the new data');
+  for (const b of ['build-programs.js', 'build-signals.js']) assert.ok(y.includes('node scripts/' + b), 'refresh-intel runs ' + b + ' (Early signs)');
+  assert.ok(y.includes('node radar/test-local.js') && y.includes('node radar/test-intel.js') && y.includes('node radar/test-programs.js'), 'refresh-intel tests the new data');
   assert.ok(y.indexOf('node radar/test-local.js') < y.indexOf('git commit'), 'tests run before the commit');
   assert.ok(/ref: \$\{\{ github\.ref \}\}/.test(y.slice(y.indexOf('  refresh:'))), 'the Intel refresh reads the data as it is when the job starts, so it sees what the national refresh has just written');
 }

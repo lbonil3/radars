@@ -5,6 +5,9 @@
 #                                   Legistar refuses outside readers: scripts/other-records.js)
 #   radar/data/federal-awards.json  architect-engineer awards by the federal offices with a notice on the board (USAspending.gov)
 #   radar/data/state-awards.json    DC contract awards, TxDOT Aviation, Colorado DOT and Louisiana DOTD consultant selections
+#   radar/data/program-projects.json  Early signs: the City of Houston's capital projects in design (the city's map service)
+#   radar/data/council-signals.json   Early signs: agenda items that come before a design contract (bond elections, capital plans,
+#                                     grants, cost-sharing agreements), from the same council pages as the award records
 # Each reader keeps what it had when a source does not answer, so one quiet or broken site never fails the refresh.
 # Only new or changed records are fetched after the first read (TxDOT: the last 120 days; councils: items changed in 45 days,
 # or since the last good read when a council's records site was closed for longer), so a weekly run misses nothing. Two slots, the weekly one and a backup that does nothing when the first one ran: see
@@ -59,10 +62,13 @@ jobs:
           node scripts/build-local-awards.js
           node scripts/build-federal-awards.js
           node scripts/build-state-awards.js
+          node scripts/build-programs.js
+          node scripts/build-signals.js
       - name: Re-run tests on the new data
         run: |
           node radar/test-intel.js
           node radar/test-local.js
+          node radar/test-programs.js
       - name: Commit if changed
         run: |
           if git diff --quiet -- radar/data/; then

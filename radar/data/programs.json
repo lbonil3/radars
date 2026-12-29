@@ -1,0 +1,1048 @@
+{
+ "about": "Capital programs of large cities, counties and agencies: bond programs and capital improvement plans. Researched from public pages (the client's own program page, its budget documents, a news story). Every fact carries the https link it was read from, and every program the day it was last checked. Rules: radar/programs.js (problems). Do not write a figure from memory.",
+ "checked": "2026-12-29",
+ "programs": [
+  {
+   "id": "sa-2027-bond",
+   "client": "City of San Antonio",
+   "state": "TX",
+   "place": "San Antonio",
+   "name": "2027–2032 Bond Program",
+   "kind": "bond",
+   "stage": "vote",
+   "amount": 650000000,
+   "amountNote": "proposed: a $442 million general obligation bond for voters, plus a $208 million storm water revenue bond that City Council approves",
+   "next": {
+    "date": "2027-05-01",
+    "label": "Election day"
+   },
+   "types": [
+    "road",
+    "drain",
+    "park",
+    "bldg"
+   ],
+   "parts": [
+    {
+     "label": "Streets",
+     "amount": 259000000,
+     "type": "road"
+    },
+    {
+     "label": "Drainage and flood control (storm water revenue bond)",
+     "amount": 208000000,
+     "type": "drain"
+    },
+    {
+     "label": "Parks",
+     "amount": 98000000,
+     "type": "park"
+    },
+    {
+     "label": "Affordable housing",
+     "amount": 50000000,
+     "type": "other"
+    },
+    {
+     "label": "Municipal facilities",
+     "amount": 35000000,
+     "type": "bldg"
+    }
+   ],
+   "facts": [
+    {
+     "text": "Election day is Saturday, May 1, 2027. Voters decide proposition by proposition, grouped by type of project, not on the whole program at once.",
+     "url": "https://www.sa.gov/2027Bond",
+     "src": "City of San Antonio"
+    },
+    {
+     "text": "The $208 million for drainage and flood control is a storm water revenue bond: it is paid by a proposed increase of the storm water fee and approved by City Council, not by voters.",
+     "url": "https://www.sa.gov/2027Bond",
+     "src": "City of San Antonio"
+    },
+    {
+     "text": "City Council shaped the $650 million package at the end of October 2026: $259 million for streets, $98 million for parks, $50 million for affordable housing and $35 million for municipal facilities, plus the $208 million for drainage, raised from $175 million at council members' request.",
+     "url": "https://www.tpr.org/government-politics/2026-10-30/city-council-came-together-to-shape-2027-bond-valued-at-442m-plus-208m-for-flood-control",
+     "src": "Texas Public Radio",
+     "date": "2026-10"
+    },
+    {
+     "text": "The city's timeline: bond committee meetings in November and December 2026, action by the Mayor and City Council in January and February 2027, and the public vote in May 2027.",
+     "url": "https://www.sa.gov/2027Bond",
+     "src": "City of San Antonio"
+    },
+    {
+     "text": "The committees' final recommendations go to City Council on January 20, 2027.",
+     "url": "https://www.tpr.org/government-politics/2026-10-30/city-council-came-together-to-shape-2027-bond-valued-at-442m-plus-208m-for-flood-control",
+     "src": "Texas Public Radio",
+     "date": "2026-10"
+    }
+   ],
+   "pages": [
+    {
+     "label": "Program page",
+     "url": "https://www.sa.gov/2027Bond"
+    },
+    {
+     "label": "Reports and presentations (project details)",
+     "url": "https://www.sa.gov/Directory/Departments/CDD/Bond-Programs/2027-Bond/Reports-Presentations"
+    },
+    {
+     "label": "Community committees",
+     "url": "https://www.sa.gov/Directory/Departments/CDD/Bond-Programs/2027-Bond/Committees"
+    },
+    {
+     "label": "Map of bond projects",
+     "url": "https://cosagis.maps.arcgis.com/apps/webappviewer/index.html?id=939d9e04b9f94afd877fa335f9ff5444"
+    }
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "georgetown-2027-bond",
+   "client": "City of Georgetown",
+   "state": "TX",
+   "place": "Georgetown",
+   "name": "2027 bond election (roads and parks)",
+   "kind": "bond",
+   "stage": "vote",
+   "amount": null,
+   "amountNote": "no total announced yet",
+   "next": {
+    "date": "2027-05",
+    "label": "Bond election planned"
+   },
+   "types": [
+    "road",
+    "park",
+    "bldg"
+   ],
+   "parts": [],
+   "facts": [
+    {
+     "text": "The city plans to call a bond election for May 2027. About $300 million in transportation projects are identified for fiscal years 2029 to 2038, about $168 million of them near-term needs.",
+     "url": "https://www.kxan.com/news/local/georgetown/georgetown-planning-2027-bond-election-focused-on-roads-parks/amp/",
+     "src": "KXAN",
+     "date": "2026-06"
+    },
+    {
+     "text": "Nine roadway expansions are proposed, among them FM 971, SH 29 East, the Southwest Bypass and Stadium Drive, with intersection improvements and the sidewalk master plan. The largest park project is San Gabriel Park Phase IV, about $73 million.",
+     "url": "https://www.kxan.com/news/local/georgetown/georgetown-planning-2027-bond-election-focused-on-roads-parks/amp/",
+     "src": "KXAN",
+     "date": "2026-06"
+    },
+    {
+     "text": "A final proposal was expected in late 2026 or early 2027, after more council workshops.",
+     "url": "https://www.kxan.com/news/local/georgetown/georgetown-planning-2027-bond-election-focused-on-roads-parks/amp/",
+     "src": "KXAN",
+     "date": "2026-06"
+    }
+   ],
+   "pages": [
+    {
+     "label": "News story with the project list",
+     "url": "https://www.kxan.com/news/local/georgetown/georgetown-planning-2027-bond-election-focused-on-roads-parks/amp/"
+    }
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "new-braunfels-2027-bond",
+   "client": "City of New Braunfels",
+   "state": "TX",
+   "place": "New Braunfels",
+   "name": "2027 bond election (streets, drainage, parks)",
+   "kind": "bond",
+   "stage": "vote",
+   "amount": null,
+   "amountNote": "no total announced yet",
+   "next": {
+    "date": "2027-05",
+    "label": "Bond election possible"
+   },
+   "types": [
+    "road",
+    "drain",
+    "park",
+    "bldg"
+   ],
+   "parts": [],
+   "facts": [
+    {
+     "text": "The city could call a bond election for May 2027; it would be called in early 2027. Staff was to bring a range of bond scenarios to City Council in the fall of 2026.",
+     "url": "https://communityimpact.com/new-braunfels/government/new-braunfels-discusses-5-proposed-projects-for-2027-bond-election/",
+     "src": "Community Impact",
+     "date": "2026-07"
+    },
+    {
+     "text": "Five propositions are discussed: citywide street, pedestrian and intersection improvements; citywide drainage improvements (two projects, at Blieders Creek and Cross Street); Northwest Park Phase 1 (staff projects $25 million); a public safety training facility; and fire and police vehicles.",
+     "url": "https://communityimpact.com/new-braunfels/government/new-braunfels-discusses-5-proposed-projects-for-2027-bond-election/",
+     "src": "Community Impact",
+     "date": "2026-07"
+    }
+   ],
+   "pages": [
+    {
+     "label": "News story with the five propositions",
+     "url": "https://communityimpact.com/new-braunfels/government/new-braunfels-discusses-5-proposed-projects-for-2027-bond-election/"
+    }
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "abq-2027-bond",
+   "client": "City of Albuquerque",
+   "state": "NM",
+   "place": "Albuquerque",
+   "name": "2027 General Obligation Bond Program",
+   "kind": "bond",
+   "stage": "vote",
+   "amount": null,
+   "amountNote": "no total on the program page",
+   "next": {
+    "date": "2027-11",
+    "label": "Municipal election"
+   },
+   "types": [
+    "road",
+    "drain",
+    "park",
+    "bldg"
+   ],
+   "parts": [],
+   "facts": [
+    {
+     "text": "The program is in planning. City Council analyzes it and holds public hearings, with any amendments adopted in spring 2027, and voters decide at the municipal election in November 2027.",
+     "url": "https://www.cabq.gov/municipaldevelopment/programs/2027-g-o-bond-program",
+     "src": "City of Albuquerque"
+    },
+    {
+     "text": "It pays for streets, storm drainage, public transportation, parks, libraries, museums, senior and community centers, and police and fire facilities.",
+     "url": "https://www.cabq.gov/municipaldevelopment/programs/2027-g-o-bond-program",
+     "src": "City of Albuquerque"
+    }
+   ],
+   "pages": [
+    {
+     "label": "Program page",
+     "url": "https://www.cabq.gov/municipaldevelopment/programs/2027-g-o-bond-program"
+    },
+    {
+     "label": "Bond book as sent to the planning commission (PDF)",
+     "url": "https://www.cabq.gov/municipaldevelopment/documents/0-epc-book.pdf"
+    }
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "fw-2026-bond",
+   "client": "City of Fort Worth",
+   "state": "TX",
+   "place": "Fort Worth",
+   "name": "2026 Bond Program",
+   "kind": "bond",
+   "stage": "approved",
+   "decided": "2026-05-02",
+   "amount": 845000000,
+   "amountNote": "six propositions, all approved",
+   "types": [
+    "road",
+    "park",
+    "bldg"
+   ],
+   "parts": [
+    {
+     "label": "Streets and mobility (Proposition A)",
+     "amount": 511480700,
+     "type": "road"
+    },
+    {
+     "label": "Parks, recreation and open space (B)",
+     "amount": 185140000,
+     "type": "park"
+    },
+    {
+     "label": "Police, fire and emergency communications (E)",
+     "amount": 63919300,
+     "type": "bldg"
+    },
+    {
+     "label": "Animal care and shelter (F)",
+     "amount": 59874000,
+     "type": "bldg"
+    },
+    {
+     "label": "Libraries (C)",
+     "amount": 14586000,
+     "type": "bldg"
+    },
+    {
+     "label": "Affordable housing (D)",
+     "amount": 10000000,
+     "type": "other"
+    }
+   ],
+   "facts": [
+    {
+     "text": "Voters approved all six propositions on May 2, 2026, $845 million in total. The results were certified on May 12, 2026.",
+     "url": "https://www.fortworthtexas.gov/departments/the-fwlab/2026-bond",
+     "src": "City of Fort Worth"
+    },
+    {
+     "text": "Proposition A, streets and mobility infrastructure, is $511,480,700: about 61 percent of the program.",
+     "url": "https://www.fortworthtexas.gov/departments/the-fwlab/2026-bond",
+     "src": "City of Fort Worth"
+    }
+   ],
+   "pages": [
+    {
+     "label": "Program page",
+     "url": "https://www.fortworthtexas.gov/departments/the-fwlab/2026-bond"
+    },
+    {
+     "label": "Bond book with the projects (PDF)",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/5/the-fwlab/documents/bond-program/2026-bond-program/2026-bond-program-booklet_final_260325_digital-1.pdf"
+    },
+    {
+     "label": "City capital projects",
+     "url": "https://www.fortworthtexas.gov/projects"
+    }
+   ],
+   "checked": "2026-12-29",
+   "council": "fw"
+  },
+  {
+   "id": "austin-2026-bond",
+   "client": "City of Austin",
+   "state": "TX",
+   "place": "Austin",
+   "name": "2026 Bond (parks and libraries)",
+   "kind": "bond",
+   "stage": "approved",
+   "decided": "2026-11-03",
+   "amount": 295000000,
+   "amountNote": "two propositions, both approved",
+   "types": [
+    "park",
+    "bldg"
+   ],
+   "parts": [
+    {
+     "label": "Parks and recreation, related infrastructure and land (Proposition A)",
+     "amount": 260000000,
+     "type": "park"
+    },
+    {
+     "label": "Libraries (B)",
+     "amount": 35000000,
+     "type": "bldg"
+    }
+   ],
+   "facts": [
+    {
+     "text": "Voters approved both propositions on November 3, 2026: $260 million for parks and recreation improvements, related infrastructure and land, and $35 million for libraries. There is no street or drainage proposition in this bond.",
+     "url": "https://www.austintexas.gov/communications/news/austin-voters-approve-295-million-bond-package",
+     "src": "City of Austin",
+     "date": "2026-11"
+    },
+    {
+     "text": "City staff begins project planning now. Funding allocations, spending and project details are expected on the Austin Bond Dashboard in early 2027.",
+     "url": "https://www.austintexas.gov/communications/news/austin-voters-approve-295-million-bond-package",
+     "src": "City of Austin",
+     "date": "2026-11"
+    }
+   ],
+   "pages": [
+    {
+     "label": "City news release",
+     "url": "https://www.austintexas.gov/communications/news/austin-voters-approve-295-million-bond-package"
+    },
+    {
+     "label": "How the bond was developed",
+     "url": "https://www.austintexas.gov/department/2026-bond-development"
+    },
+    {
+     "label": "About the Austin Bond Dashboard",
+     "url": "https://www.austintexas.gov/capital-delivery/austin-bond-dashboard-faq"
+    }
+   ],
+   "checked": "2026-12-29",
+   "council": "aus"
+  },
+  {
+   "id": "raleigh-2026-bond",
+   "client": "City of Raleigh",
+   "state": "NC",
+   "place": "Raleigh",
+   "name": "2026 Bond Referendum (transportation and housing)",
+   "kind": "bond",
+   "stage": "approved",
+   "decided": "2026-11-03",
+   "amount": 203000000,
+   "amountNote": "two bonds, both approved",
+   "types": [
+    "road"
+   ],
+   "parts": [
+    {
+     "label": "Transportation",
+     "amount": 101500000,
+     "type": "road"
+    },
+    {
+     "label": "Housing",
+     "amount": 101500000,
+     "type": "other"
+    }
+   ],
+   "facts": [
+    {
+     "text": "Voters approved $203 million on November 3, 2026: $101.5 million for transportation and $101.5 million for housing.",
+     "url": "https://raleighnc.gov/government/2026-bond-referendum",
+     "src": "City of Raleigh"
+    },
+    {
+     "text": "The transportation bond: $51.5 million for three road projects (Marsh Creek Road and Trawick Road West, Ebenezer Church Road, and general-purpose lanes along the Southern Bus Rapid Transit corridor), $40 million for transportation plans and programs adopted by City Council, and $10 million for neighborhood traffic management.",
+     "url": "https://raleighnc.gov/government/2026-bond-referendum",
+     "src": "City of Raleigh"
+    }
+   ],
+   "pages": [
+    {
+     "label": "Program page",
+     "url": "https://raleighnc.gov/government/2026-bond-referendum"
+    },
+    {
+     "label": "Fact sheet (PDF)",
+     "url": "https://cityofraleigh0drupal.blob.core.usgovcloudapi.net/drupal-prod/COR17/bond-referendum-fact-sheet-2026.pdf"
+    }
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "okc-2025-bond",
+   "client": "City of Oklahoma City",
+   "state": "OK",
+   "place": "Oklahoma City",
+   "name": "2025 General Obligation Bond Program",
+   "kind": "bond",
+   "stage": "approved",
+   "decided": "2025-10-14",
+   "amount": 2700000000,
+   "amountNote": "eleven propositions, all approved",
+   "types": [
+    "road",
+    "drain",
+    "park",
+    "bldg"
+   ],
+   "parts": [
+    {
+     "label": "Streets (382 projects)",
+     "amount": 1350000000,
+     "type": "road"
+    },
+    {
+     "label": "Parks and recreational facilities",
+     "amount": 414290000,
+     "type": "park"
+    },
+    {
+     "label": "Economic and community development",
+     "amount": 175000000,
+     "type": "other"
+    },
+    {
+     "label": "Drainage control (44 projects)",
+     "amount": 140440000,
+     "type": "drain"
+    },
+    {
+     "label": "Fire facilities",
+     "amount": 130000000,
+     "type": "bldg"
+    },
+    {
+     "label": "Transit and parking",
+     "amount": 129670000,
+     "type": "other"
+    },
+    {
+     "label": "Police, courts and family justice facilities",
+     "amount": 107340000,
+     "type": "bldg"
+    },
+    {
+     "label": "Bridges (25 projects)",
+     "amount": 90600000,
+     "type": "road"
+    },
+    {
+     "label": "Traffic systems (25 projects)",
+     "amount": 81000000,
+     "type": "road"
+    },
+    {
+     "label": "Libraries and learning centers",
+     "amount": 52480000,
+     "type": "bldg"
+    },
+    {
+     "label": "City maintenance, data and services facilities",
+     "amount": 47000000,
+     "type": "bldg"
+    }
+   ],
+   "facts": [
+    {
+     "text": "Voters approved the $2.7 billion program on October 14, 2025: 547 projects, 433 of them for streets, bridges and traffic improvements.",
+     "url": "https://www.okc.gov/Infrastructure-Development/2025-GO-Bond",
+     "src": "City of Oklahoma City"
+    },
+    {
+     "text": "Streets are $1.35 billion for 382 projects, drainage control $140.44 million for 44 projects, bridges $90.6 million for 25 projects and traffic systems $81 million for 25 projects.",
+     "url": "https://www.okc.gov/Infrastructure-Development/2025-GO-Bond",
+     "src": "City of Oklahoma City"
+    },
+    {
+     "text": "Each proposition won more than 75 percent of the vote. The bonds begin to be issued in 2026.",
+     "url": "https://www.kgou.org/oklahoma-election-results-october-2025",
+     "src": "KGOU",
+     "date": "2025-10"
+    }
+   ],
+   "pages": [
+    {
+     "label": "Program page",
+     "url": "https://www.okc.gov/Infrastructure-Development/2025-GO-Bond"
+    },
+    {
+     "label": "List of approved projects",
+     "url": "https://experience.arcgis.com/experience/8e2cc4af1fef4c90b73c0cf272a50c1a"
+    },
+    {
+     "label": "Map with timeline and project status",
+     "url": "https://www.arcgis.com/apps/dashboards/a05d9b471a994db9951cbbfc5172dcea"
+    }
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "denver-2025-bond",
+   "client": "City and County of Denver",
+   "state": "CO",
+   "place": "Denver",
+   "name": "Vibrant Denver Bond",
+   "kind": "bond",
+   "stage": "approved",
+   "decided": "2025-11-04",
+   "amount": 950000000,
+   "amountNote": "five ballot questions, all approved",
+   "types": [
+    "road",
+    "park",
+    "bldg"
+   ],
+   "parts": [
+    {
+     "label": "Transportation and mobility (question 2A), more than",
+     "amount": 441000000,
+     "type": "road"
+    }
+   ],
+   "facts": [
+    {
+     "text": "Voters approved the $950 million bond on November 4, 2025, for roads, bridges, parks, playgrounds, recreation centers and libraries. It adds no new taxes.",
+     "url": "https://denvergov.org/Government/Citywide-Programs-and-Initiatives/GO-Bonds/2025-Vibrant-Denver-Bond",
+     "src": "City and County of Denver"
+    },
+    {
+     "text": "Question 2A carries more than $441 million for transportation and mobility projects, among them repairs to the 6th and 8th Avenue viaducts, $29 million for the Santa Fe Arts District and $15 million for Evans Avenue.",
+     "url": "https://www.denver7.com/news/politics/denver-voters-to-decide-on-441-million-ballot-measure-focused-on-transportation-and-mobility-improvements",
+     "src": "Denver7",
+     "date": "2025-10"
+    }
+   ],
+   "pages": [
+    {
+     "label": "Program page (map and list of all projects)",
+     "url": "https://denvergov.org/Government/Citywide-Programs-and-Initiatives/GO-Bonds/2025-Vibrant-Denver-Bond"
+    }
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "houston-cip-2027",
+   "client": "City of Houston",
+   "state": "TX",
+   "place": "Houston",
+   "name": "Capital Improvement Plan, fiscal years 2027–2031",
+   "kind": "cip",
+   "stage": "plan",
+   "amount": 17993053000,
+   "amountNote": "five years, all funding sources",
+   "types": [
+    "drain",
+    "road",
+    "water",
+    "bldg"
+   ],
+   "parts": [
+    {
+     "label": "Water",
+     "amount": 5061666000,
+     "type": "water"
+    },
+    {
+     "label": "Wastewater",
+     "amount": 3543411000,
+     "type": "water"
+    },
+    {
+     "label": "Component units",
+     "amount": 2939023000,
+     "type": "other"
+    },
+    {
+     "label": "Aviation facilities",
+     "amount": 2699784000,
+     "type": "other"
+    },
+    {
+     "label": "Street and traffic control",
+     "amount": 1580223000,
+     "type": "road"
+    },
+    {
+     "label": "Storm drainage system",
+     "amount": 1279883000,
+     "type": "drain"
+    },
+    {
+     "label": "Public improvement programs (fire, police, parks, libraries, city buildings)",
+     "amount": 479657000,
+     "type": "bldg"
+    },
+    {
+     "label": "Technology and fleet",
+     "amount": 387098000,
+     "type": "other"
+    }
+   ],
+   "facts": [
+    {
+     "text": "The plan is an estimated $17.9 billion from all funding sources over five years. Its first year runs from July 1, 2026 to June 30, 2027, and the city writes a new five-year plan every year.",
+     "url": "https://www.houstontx.gov/cip/27cipadopt/introduction.pdf",
+     "src": "City of Houston"
+    },
+    {
+     "text": "Storm drainage is $1.28 billion and street and traffic control $1.58 billion over the five years. Both are paid through Build Houston Forward: the drainage utility fee, developer impact fees, part of the property tax, and other governments such as METRO and TxDOT.",
+     "url": "https://www.houstontx.gov/cip/27cipadopt/introduction.pdf",
+     "src": "City of Houston"
+    },
+    {
+     "text": "The plan's fund table counts on $258.9 million from a future bond election in fiscal years 2027 to 2030. The last three public improvement bond elections were $410 million (2012), $495 million (2017) and $478 million (2022).",
+     "url": "https://www.houstontx.gov/cip/27cipadopt/introduction.pdf",
+     "src": "City of Houston"
+    }
+   ],
+   "pages": [
+    {
+     "label": "The adopted plan, section by section",
+     "url": "https://www.houstontx.gov/cip/27cipadopt/index.html"
+    },
+    {
+     "label": "Storm drainage: every project, year by year (PDF)",
+     "url": "https://www.houstontx.gov/sites/default/files/migrated/cip/27cipadopt/storm.pdf"
+    },
+    {
+     "label": "Street and traffic: every project (PDF)",
+     "url": "https://www.houstontx.gov/sites/default/files/migrated/cip/27cipadopt/street.pdf"
+    },
+    {
+     "label": "Water: every project (PDF)",
+     "url": "https://www.houstontx.gov/sites/default/files/migrated/cip/27cipadopt/water.pdf"
+    },
+    {
+     "label": "Wastewater: every project (PDF)",
+     "url": "https://www.houstontx.gov/sites/default/files/migrated/cip/27cipadopt/wastewater.pdf"
+    }
+   ],
+   "feed": "houston-cip",
+   "checked": "2026-12-29",
+   "horizon": "5 years",
+   "council": "hou"
+  },
+  {
+   "id": "txdot-2027-utp",
+   "client": "Texas Department of Transportation",
+   "state": "TX",
+   "place": "Statewide",
+   "name": "2027 Unified Transportation Program",
+   "kind": "cip",
+   "stage": "plan",
+   "decided": "2026-08",
+   "amount": 138000000000,
+   "amountNote": "ten years",
+   "types": [
+    "road"
+   ],
+   "parts": [
+    {
+     "label": "Projects statewide over ten years",
+     "amount": 95000000000,
+     "type": "road"
+    },
+    {
+     "label": "Project development and routine maintenance",
+     "amount": 43000000000,
+     "type": "road"
+    }
+   ],
+   "facts": [
+    {
+     "text": "The Texas Transportation Commission approved the 2027 program at its August 2026 meeting: about $138 billion over ten years, about $95 billion of it for projects statewide and $43 billion for project development and routine maintenance.",
+     "url": "https://www.txdot.gov/about/newsroom/statewide/new-138-billion-investment-planned-for-texas-transportation.html",
+     "src": "TxDOT",
+     "date": "2026-08"
+    },
+    {
+     "text": "Many of the projects are segments on the list of Texas' 100 most congested roadways, and the money for Texas Clear Lanes goes up.",
+     "url": "https://www.txdot.gov/about/newsroom/statewide/new-138-billion-investment-planned-for-texas-transportation.html",
+     "src": "TxDOT",
+     "date": "2026-08"
+    }
+   ],
+   "note": "The consultant contracts TxDOT plans to advertise are already on Coming up. This is the plan they come from.",
+   "pages": [
+    {
+     "label": "TxDOT news release",
+     "url": "https://www.txdot.gov/about/newsroom/statewide/new-138-billion-investment-planned-for-texas-transportation.html"
+    },
+    {
+     "label": "The program and public comments",
+     "url": "https://www.txdot.gov/projects/planning/utp/utp-public-involvement.html"
+    },
+    {
+     "label": "Fact sheet (PDF)",
+     "url": "https://ftp.txdot.gov/pub/txdot/get-involved/tpp/utp/fact-sheet.pdf"
+    }
+   ],
+   "checked": "2026-12-29",
+   "horizon": "10 years"
+  },
+  {
+   "id": "hcfcd-2018-bond",
+   "client": "Harris County Flood Control District",
+   "state": "TX",
+   "place": "Harris County",
+   "name": "2018 Bond Program",
+   "kind": "bond",
+   "stage": "approved",
+   "decided": "2018-08-25",
+   "amount": 2500000000,
+   "amountNote": "bonds only; partner funds come on top",
+   "types": [
+    "drain"
+   ],
+   "parts": [
+    {
+     "label": "Flood damage reduction projects",
+     "amount": 2500000000,
+     "type": "drain"
+    }
+   ],
+   "facts": [
+    {
+     "text": "Harris County voters approved $2.5 billion in bonds for flood damage reduction projects on August 25, 2018.",
+     "url": "https://www.hcfcd.org/bondprogram",
+     "src": "Harris County Flood Control District"
+    },
+    {
+     "text": "By June 2026, 165 projects had begun construction and 130 of those were complete. 75 projects will not have started construction by 2027, and seven will not start until 2033. The district says 80 percent of the bond fund will be spent by the end of 2028.",
+     "url": "https://abc13.com/post/new-report-shows-hurricane-harvey-bond-projects-have-years-construction-begins/19304940/",
+     "src": "ABC13",
+     "date": "2026-06"
+    },
+    {
+     "text": "In September 2025 the district presented a restructured list of priority projects to Commissioners Court. The shortfall, first put at $1 billion, stood at $400 million after it, to be closed with partner funds and grants. A flood bond dashboard, updated every quarter, was introduced.",
+     "url": "https://communityimpact.com/houston/cypress/government/2025/10/14/a-new-vision-harris-county-restructures-2018-bond-projects-and-funding",
+     "src": "Community Impact",
+     "date": "2025-10"
+    }
+   ],
+   "pages": [
+    {
+     "label": "Program page",
+     "url": "https://www.hcfcd.org/bondprogram"
+    },
+    {
+     "label": "How projects are ranked",
+     "url": "https://www.hcfcd.org/Activity/2018-Bond-Program/Prioritization-Framework"
+    },
+    {
+     "label": "The stages of a project",
+     "url": "https://www.hcfcd.org/Activity/2018-Bond-Program/Project-Lifecycle"
+    },
+    {
+     "label": "Program documents",
+     "url": "https://www.hcfcd.org/Activity/2018-Bond-Program/2018-Bond-Program-Documents"
+    }
+   ],
+   "checked": "2026-12-29",
+   "council": "hc"
+  },
+  {
+   "id": "harris-2022-bond",
+   "client": "Harris County",
+   "state": "TX",
+   "place": "Harris County",
+   "name": "2022 Bond Program (roads, parks, public safety)",
+   "kind": "bond",
+   "stage": "approved",
+   "decided": "2022-11",
+   "amount": 1200000000,
+   "amountNote": "three propositions, each an upper limit",
+   "types": [
+    "road",
+    "drain",
+    "park",
+    "bldg"
+   ],
+   "parts": [
+    {
+     "label": "Roads, drainage and transportation (Proposition B), up to",
+     "amount": 900000000,
+     "type": "road"
+    },
+    {
+     "label": "Parks and trails (C), up to",
+     "amount": 200000000,
+     "type": "park"
+    },
+    {
+     "label": "Public safety facilities (A), up to",
+     "amount": 100000000,
+     "type": "bldg"
+    }
+   ],
+   "facts": [
+    {
+     "text": "Voters approved three propositions totaling $1.2 billion in November 2022. Proposition B, up to $900 million, pays for road rehabilitation and added capacity, roadway and neighborhood drainage, walking, biking and transit access, and safety projects.",
+     "url": "https://oce.harriscountytx.gov/Services/Bond-Projects/",
+     "src": "Harris County Engineer"
+    },
+    {
+     "text": "The $1.1 billion of Propositions B and C is divided among the four county precincts. Professional services are an eligible expense, next to land, labor and materials.",
+     "url": "https://oce.harriscountytx.gov/Services/Bond-Projects/",
+     "src": "Harris County Engineer"
+    }
+   ],
+   "pages": [
+    {
+     "label": "County Engineer: bond projects",
+     "url": "https://oce.harriscountytx.gov/Services/Bond-Projects/"
+    },
+    {
+     "label": "Proposition B: transportation",
+     "url": "https://oce.harriscountytx.gov/Divisions/Bonds-Propositions-Projects/Proposition-B"
+    },
+    {
+     "label": "Project dashboard",
+     "url": "https://app.powerbigov.us/view?r=eyJrIjoiZTZmZTA1NjgtMjYyMi00ZGQ1LTk3M2MtNWI4MThhNTI0MmEwIiwidCI6IjBkOWJjNzljLTU4MWItNDQ3Ny1hY2Y3LThkNzBkZDNlNTU1YSJ9"
+    }
+   ],
+   "checked": "2026-12-29",
+   "council": "hc"
+  },
+  {
+   "id": "dallas-2024-bond",
+   "client": "City of Dallas",
+   "state": "TX",
+   "place": "Dallas",
+   "name": "2024 Bond Program",
+   "kind": "bond",
+   "stage": "approved",
+   "decided": "2024-05-04",
+   "amount": 1250000000,
+   "amountNote": "ten propositions; the amounts below are as City Council put them on the ballot",
+   "types": [
+    "road",
+    "drain",
+    "park",
+    "bldg"
+   ],
+   "parts": [
+    {
+     "label": "Streets and transportation (Proposition A)",
+     "amount": 516500000,
+     "type": "road"
+    },
+    {
+     "label": "Parks and recreation (B)",
+     "amount": 343500000,
+     "type": "park"
+    },
+    {
+     "label": "Public safety facilities (F)",
+     "amount": 95000000,
+     "type": "bldg"
+    },
+    {
+     "label": "Cultural and performing arts facilities (E)",
+     "amount": 75200000,
+     "type": "bldg"
+    },
+    {
+     "label": "Economic development (G)",
+     "amount": 73800000,
+     "type": "other"
+    },
+    {
+     "label": "Flood protection and drainage (C)",
+     "amount": 52100000,
+     "type": "drain"
+    },
+    {
+     "label": "Libraries (D)",
+     "amount": 43500000,
+     "type": "bldg"
+    },
+    {
+     "label": "Housing (H)",
+     "amount": 26400000,
+     "type": "other"
+    },
+    {
+     "label": "Homelessness facilities (I)",
+     "amount": 19000000,
+     "type": "other"
+    },
+    {
+     "label": "Information technology facilities (J)",
+     "amount": 5000000,
+     "type": "other"
+    }
+   ],
+   "facts": [
+    {
+     "text": "Voters approved the $1.25 billion program on May 4, 2024: over 850 projects in ten propositions. The city's goal is to finish nearly all of them in five years.",
+     "url": "https://dallascityhall.com/departments/bond-construction-management/2024-Bond-Dashboard",
+     "src": "City of Dallas"
+    },
+    {
+     "text": "Citywide flood projects and the year each starts, as of September 2026: East Peaks Upper and Middle Basin Relief System ($9.2 million, 2025), Mill Creek Drainage Relief System Phase III ($10.8 million, 2025), Knights Branch Upper Relief System Study ($649,750, 2026) and White Rock Creek Floodplain Management Study Update ($1,035,000, 2026).",
+     "url": "https://dallascityhall.com/departments/bond-construction-management/DCH%20Documents/Bond-Program-Handout/CW-Handout-2024-Bond-Program.pdf",
+     "src": "City of Dallas",
+     "date": "2026-09"
+    },
+    {
+     "text": "Citywide street items that start later: traffic signal and technology upgrades ($16.6 million, 2027), quiet zones ($500,000, 2028) and street lighting ($750,000, 2028).",
+     "url": "https://dallascityhall.com/departments/bond-construction-management/DCH%20Documents/Bond-Program-Handout/CW-Handout-2024-Bond-Program.pdf",
+     "src": "City of Dallas",
+     "date": "2026-09"
+    },
+    {
+     "text": "The amounts by proposition, as City Council sent them to the May 2024 ballot: $516.5 million for streets and transportation, $343.5 million for parks, $52.1 million for flood protection and drainage.",
+     "url": "https://www.axios.com/local/dallas/2024/02/15/city-council-bond-package-may-ballot",
+     "src": "Axios Dallas",
+     "date": "2024-02"
+    }
+   ],
+   "pages": [
+    {
+     "label": "Bond dashboard",
+     "url": "https://dallascityhall.com/departments/bond-construction-management/2024-Bond-Dashboard/Pages/default.aspx"
+    },
+    {
+     "label": "List of all projects (Excel)",
+     "url": "https://dallascityhall.com/departments/bond-construction-management/DCH%20Documents/2024-projects-list-excel.xlsx"
+    },
+    {
+     "label": "Map of the projects",
+     "url": "https://experience.arcgis.com/experience/4d1c69efbdbd4251be15a4937775da3f"
+    },
+    {
+     "label": "Citywide projects and their start years (PDF)",
+     "url": "https://dallascityhall.com/departments/bond-construction-management/DCH%20Documents/Bond-Program-Handout/CW-Handout-2024-Bond-Program.pdf"
+    }
+   ],
+   "checked": "2026-12-29",
+   "council": "dal"
+  },
+  {
+   "id": "phoenix-2023-bond",
+   "client": "City of Phoenix",
+   "state": "AZ",
+   "place": "Phoenix",
+   "name": "2023 General Obligation Bond Program",
+   "kind": "bond",
+   "stage": "approved",
+   "amount": 480426136,
+   "amountNote": "project budgets in the city's October 2026 status report",
+   "types": [
+    "road",
+    "drain",
+    "park",
+    "bldg"
+   ],
+   "parts": [
+    {
+     "label": "Fire, police and streets",
+     "amount": 211546377,
+     "type": "other"
+    },
+    {
+     "label": "Economic development, environment and culture",
+     "amount": 113506596,
+     "type": "other"
+    },
+    {
+     "label": "Library, parks and historic preservation",
+     "amount": 107389191,
+     "type": "park"
+    },
+    {
+     "label": "Affordable housing and senior center",
+     "amount": 47983972,
+     "type": "other"
+    }
+   ],
+   "facts": [
+    {
+     "text": "Through June 30, 2026, $135.7 million of the $480.4 million in project budgets was spent, and $251.0 million is planned for fiscal year 2026-27.",
+     "url": "https://www.phoenix.gov/content/dam/phoenix/bondsite/documents/October-2026-GO-Bond-Status-Update-2.pdf",
+     "src": "City of Phoenix",
+     "date": "2026-10"
+    },
+    {
+     "text": "Drainage: the first set of the Hohokam Drainage Program is designed, with construction expected to begin in February 2027, and the second set is in design. A design consultant is selected for Laveen Flood Mitigation, and the design is expected to take ten months.",
+     "url": "https://www.phoenix.gov/content/dam/phoenix/bondsite/documents/October-2026-GO-Bond-Status-Update-2.pdf",
+     "src": "City of Phoenix",
+     "date": "2026-10"
+    },
+    {
+     "text": "Streets: five Equity Based Transportation Mobility projects go to construction in 2026-27 and two more in 2027-28 if funds are available. All are to be complete by December 31, 2028.",
+     "url": "https://www.phoenix.gov/content/dam/phoenix/bondsite/documents/October-2026-GO-Bond-Status-Update-2.pdf",
+     "src": "City of Phoenix",
+     "date": "2026-10"
+    }
+   ],
+   "pages": [
+    {
+     "label": "Program page",
+     "url": "https://www.phoenix.gov/bond"
+    },
+    {
+     "label": "Status reports",
+     "url": "https://www.phoenix.gov/bond/reports-presentations"
+    },
+    {
+     "label": "October 2026 status report (PDF)",
+     "url": "https://www.phoenix.gov/content/dam/phoenix/bondsite/documents/October-2026-GO-Bond-Status-Update-2.pdf"
+    }
+   ],
+   "checked": "2026-12-29"
+  }
+ ]
+}
