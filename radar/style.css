@@ -354,8 +354,11 @@ ul.who .hint{display:block;font-size:11.5px;text-transform:uppercase;letter-spac
 .note.kopen{margin:0 0 6px;font-size:12.5px;line-height:1.42}.kopen a{color:inherit;font-weight:600}
 
 /* Early signs: programs before any request for qualifications, council agenda items, projects in design */
-@media (max-width:520px){.radar .tabs{padding:0 4px}.radar .tabs button{flex:1 1 auto;font-size:13px;padding:12px 2px 11px;letter-spacing:-.01em}
-  .radar .tabs .tcount{min-width:0;padding:0;margin-left:1px;background:none;font-size:11px;font-weight:700;color:var(--faint)}.radar .tabs button.on .tcount{background:none;color:var(--acc)}}
+/* Four tabs on a phone: smaller type and plain counts, so they fit 360 px. Where a device's font is wider still, the row scrolls
+   sideways by itself instead of making the whole page wider than the screen. */
+@media (max-width:520px){.radar .tabs{padding:0 4px;overflow-x:auto;scrollbar-width:none}.radar .tabs::-webkit-scrollbar{display:none}
+  .radar .tabs button{flex:1 0 auto;font-size:12.5px;padding:12px 2px 11px;letter-spacing:-.01em}.radar .tabs button.on::after{bottom:0}
+  .radar .tabs .tcount{min-width:0;padding:0;margin-left:0;background:none;font-size:10.5px;font-weight:700;color:var(--faint)}.radar .tabs button.on .tcount{background:none;color:var(--acc)}}
 .layout.off{visibility:hidden}
 .eviews{display:flex;gap:4px;padding:3px;margin:2px 0 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
 .eviews button{flex:1 1 auto;min-height:36px;border:0;border-radius:999px;background:transparent;font-size:13px;font-weight:650;color:var(--dim);padding:0 8px;white-space:nowrap}
