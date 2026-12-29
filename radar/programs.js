@@ -1,28 +1,41 @@
 /* Early signs (browser global RadarPrograms; Node module): what is known about work before a request for qualifications exists.
-   Three kinds of evidence, each from its own file:
-     radar/data/programs.json          capital programs: bond programs and capital improvement plans of large cities, counties and
-                                       agencies. Researched from public pages, like the client contacts. Every fact carries the link
-                                       it was read from, and every program the day it was last checked. Nothing is written from memory.
+   Four kinds of evidence, each from its own file:
+     radar/data/programs.json          capital programs: bond programs, capital improvement plans and state funding rounds of cities,
+                                       counties and agencies. Researched from public pages, like the client contacts. Every fact carries
+                                       the link it was read from, and every program the day it was last checked. Nothing from memory.
+     radar/data/program-opps.json      opportunities: single projects inside a program, each with a page of its own in the app
+                                       (#o:<id>). Read from the client's own project sheets, with the same rules as the programs.
      radar/data/program-projects.json  the projects inside a program, where the client publishes them as data (scripts/build-programs.js)
      radar/data/council-signals.json   items on council and court agendas that come before a design contract: a bond election called,
                                        a capital plan adopted, a grant or a partner agreement for a project (scripts/build-signals.js)
 
    A program: { id, client, state, place, name, kind, stage, amount, amountNote, decided, next: { date, label }, horizon, types,
                 parts: [{ label, amount, type }], facts: [{ text, url, src, date }], pages: [{ label, url }], note, feed, council, checked }
-     kind     bond (a bond program) | cip (a capital plan)
+     kind     bond (a bond program) | cip (a capital plan) | fund (a state fund that pays for local projects, round by round)
      stage    vote      voters decide on a day that is still ahead (next.date)
               approved  voters approved it (decided: the day). The app shows it as "work is starting" for NEW_MONTHS, then as "under way".
               plan      a plan the governing body adopts (a five-year CIP, a ten-year program)
      amount   dollars as the source states them, or null when no total is announced
      types    the kinds of work the program pays for (road, drain, water, park, bldg)
      feed     the id of its project list in program-projects.json
-     council  the id of the client's records in council-signals.json and local-awards.json (hou, hc, fw, dal, aus)                */
+     draft    true for a plan that is published as a draft
+     next     for a vote: the election. For any other program: a dated step that is still ahead (an application deadline).
+     council  the id of the client's records in council-signals.json and local-awards.json (hou, hc, fw, dal, aus)
+
+   An opportunity: { id, program, name, limits, district, step, stepWhy, short, what, types, cost, costNote, bond: { amount, note },
+                     partners: [..], watch: [..], facts, pages, reading: [..], match: [..], checked }
+     program  the id of the program it belongs to
+     step     where its design stands, as the sources state it (STEPS below)
+     cost     the client's estimate for the whole project, in dollars, or null. Never a fee.
+     watch    what the client itself flags about the project (complexity, floodplain, railroad), in the sheet's words
+     reading  BonRadar's own reading of the facts. Shown under that name, apart from the facts.
+     match    phrases (small letters) that find the project in the council's records: "altamesa", "bonds ranch road"          */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.RadarPrograms = factory();
 })(typeof window !== 'undefined' ? window : this, function () {
   'use strict';
-  var KINDS = { bond: 'Bond program', cip: 'Capital plan' };
+  var KINDS = { bond: 'Bond program', cip: 'Capital plan', fund: 'Funding round' };
   var STAGES = ['vote', 'approved', 'plan'];
   var TYPES = { drain: 'Drainage & flood', road: 'Roads & bridges', water: 'Water & wastewater', park: 'Parks & trails', bldg: 'Buildings', other: 'Other' };
   var CIVIL = ['drain', 'road', 'water'];
@@ -31,9 +44,22 @@
   var GROUPS = [
     { id: 'vote', label: 'A vote is ahead', why: 'Voters have not decided yet, and the project list is still being shaped. This is the time to learn what the client wants built, long before a request for qualifications.' },
     { id: 'new', label: 'Approved, work is starting', why: 'Approved in the last two years. The first design contracts of a new program usually follow in its first one to two years.' },
-    { id: 'plan', label: 'Capital plans', why: 'A plan the governing body adopts. It names the projects that get design and construction money in each of the years ahead.' },
+    { id: 'plan', label: 'Plans and funding rounds', why: 'A plan the governing body adopts, or a state fund that pays for local projects. Both name the work that gets design and construction money in the years ahead.' },
     { id: 'run', label: 'Under way', why: 'Approved more than two years ago. Much of the design is under contract; later phases, inspection and testing are what is still to come.' }
   ];
+  // Where the design of one project stands. The order is the order of the list: the earliest chance first.
+  var STEPS = [
+    { id: 'design', label: 'Design is ahead', top: 'Design', bottom: 'ahead', why: 'The program pays for design and land only. The design contract is the thing to go after.' },
+    { id: 'open', label: 'Funded, designer not named', top: 'Funded', bottom: 'designer unknown', why: 'The program pays for the project, and its sources do not say who designs it. Ask the client where design stands.' },
+    { id: 'partly', label: 'Partly designed', top: 'Part', bottom: 'designed', why: 'Part of the design was paid for earlier. The rest of the design and the services during construction are still to come.' },
+    { id: 'idea', label: 'Planned, no money named', top: 'Idea', bottom: 'no money yet', why: 'On the client\'s plan, with no funding named. Worth knowing early. Not a contract soon.' },
+    { id: 'designed', label: 'Already designed', top: 'Design', bottom: 'done', why: 'The source marks it as designed. What is left: services during construction, inspection and testing.' }
+  ];
+  var STEP = {}; STEPS.forEach(function (x, i) { STEP[x.id] = x; x.n = i; });
+  // The road from money to construction, and how far each step of STEPS has come on it: done | now (the next thing to happen) | ask (the sources do not say) | todo
+  var TRACK = ['Money approved', 'Designer hired', 'Design', 'Construction'];
+  var TRACK_AT = { design: ['done', 'now', 'todo', 'todo'], open: ['done', 'ask', 'ask', 'todo'], partly: ['done', 'done', 'now', 'todo'], idea: ['now', 'todo', 'todo', 'todo'], designed: ['done', 'done', 'done', 'now'] };
+  var STATES = { AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado', CT: 'Connecticut', DE: 'Delaware', DC: 'Washington, DC', FL: 'Florida', GA: 'Georgia', HI: 'Hawaii', ID: 'Idaho', IL: 'Illinois', IN: 'Indiana', IA: 'Iowa', KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana', ME: 'Maine', MD: 'Maryland', MA: 'Massachusetts', MI: 'Michigan', MN: 'Minnesota', MS: 'Mississippi', MO: 'Missouri', MT: 'Montana', NE: 'Nebraska', NV: 'Nevada', NH: 'New Hampshire', NJ: 'New Jersey', NM: 'New Mexico', NY: 'New York', NC: 'North Carolina', ND: 'North Dakota', OH: 'Ohio', OK: 'Oklahoma', OR: 'Oregon', PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina', SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas', UT: 'Utah', VT: 'Vermont', VA: 'Virginia', WA: 'Washington', WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming' };
   var SIGNAL_KINDS = { bond: 'Bond election', plan: 'Plan', grant: 'Grant', fund: 'Partner funding', rfq: 'Request ahead', study: 'Study' };
   var SIGNAL_WHY = {
     bond: 'The council is calling, shaping or reporting on a bond election.',
@@ -74,8 +100,17 @@
     return out.sort(function (a, b) { return b.amount - a.amount; });
   }
 
-  /** data: programs.json. feeds: program-projects.json (or null). signals: council-signals.json (or null). today: YYYY-MM-DD. */
-  function build(data, feeds, signals, today) {
+  /** How far off a date is: { date, label, past, days } (days: null for a month-only date or one that has passed). */
+  function nextOf(p, today) {
+    var d = p.next && p.next.date ? p.next.date : null; if (!d) return null;
+    var past = isPast(d, today);
+    return { date: d, label: p.next.label || '', past: past, days: parts(d).d && !past ? dayNum(d) - dayNum(today) : null };
+  }
+  function inDays(n) { return n === 0 ? 'today' : n === 1 ? 'tomorrow' : 'in ' + n + ' days'; }
+
+  /** data: programs.json. feeds: program-projects.json (or null). signals: council-signals.json (or null). today: YYYY-MM-DD.
+      odata: program-opps.json (or null). */
+  function build(data, feeds, signals, today, odata) {
     var F = (feeds && feeds.feeds) || {}, sigs = ((signals && signals.signals) || []).slice().sort(function (a, b) { return a.t < b.t ? 1 : a.t > b.t ? -1 : 0; });
     var sources = (signals && signals.sources) || {};
     var list = ((data && data.programs) || []).map(function (p) {
@@ -83,12 +118,12 @@
       var civil = byType(p).filter(function (x) { return CIVIL.indexOf(x.type) >= 0; });
       var types = (p.types || []).filter(function (t) { return TYPES[t]; }), main = types.filter(function (t) { return CIVIL.indexOf(t) >= 0; })[0] || types[0] || 'other';
       var nextDate = p.next && p.next.date ? p.next.date : null;
-      var text = [p.client, p.name, p.place, p.state, KINDS[p.kind], p.amountNote, p.note].concat((p.facts || []).map(function (f) { return f.text; }), (p.parts || []).map(function (x) { return x.label; }), types.map(function (t) { return TYPES[t]; })).filter(Boolean).join(' ').toLowerCase();
+      var text = [p.client, p.name, p.place, p.state, STATES[p.state], KINDS[p.kind], p.amountNote, p.note, p.next && p.next.label].concat((p.facts || []).map(function (f) { return f.text; }), (p.parts || []).map(function (x) { return x.label; }), types.map(function (t) { return TYPES[t]; })).filter(Boolean).join(' ').toLowerCase();
       var v = {
         id: 'p:' + p.id, p: p, group: g, texas: p.state === 'TX', types: types, main: main, civil: civil, text: text,
         title: p.client + ': ' + p.name, kindLabel: KINDS[p.kind] || 'Program',
         amount: p.amount > 0 ? p.amount : 0, amountShort: p.amount > 0 ? money(p.amount) : '',
-        nextDate: nextDate, votePassed: g === 'vote' && !!nextDate && isPast(nextDate, today),
+        nextDate: nextDate, next: nextOf(p, today), state: p.state || '', opps: [], votePassed: g === 'vote' && !!nextDate && isPast(nextDate, today),
         daysToVote: g === 'vote' && nextDate && parts(nextDate).d && !isPast(nextDate, today) ? dayNum(nextDate) - dayNum(today) : null,
         stale: age !== null && age > STALE_DAYS, checked: p.checked || '',
         feed: feed, projects: feed && Array.isArray(feed.projects) ? feed.projects : [],
@@ -106,22 +141,75 @@
       return String(1e8 - (dayNum(p.decided) || 0));   // newest decision first; no date last
     };
     list.sort(function (a, b) { return order[a.group] - order[b.group] || (a.texas === b.texas ? 0 : a.texas ? -1 : 1) || (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0); });
-    var byId = {}; list.forEach(function (v) { byId[v.id] = v; });
+    var byId = {}, byPid = {}; list.forEach(function (v) { byId[v.id] = v; byPid[v.p.id] = v; });
+
+    // the opportunities: single projects inside a program
+    var opps = ((odata && odata.opps) || []).filter(function (x) { return x && x.id && x.name; }).map(function (x) {
+      var v = byPid[x.program] || null, p = v ? v.p : {};
+      var types = (x.types || []).filter(function (t) { return TYPES[t]; }), main = types.filter(function (t) { return CIVIL.indexOf(t) >= 0; })[0] || types[0] || 'other';
+      var st = STEP[x.step] || STEP.open, age = x.checked ? dayNum(today) - dayNum(x.checked) : null;
+      var o = {
+        id: 'o:' + x.id, x: x, v: v, client: p.client || '', state: p.state || '', place: p.place || '', texas: p.state === 'TX',
+        step: st.id, stepLabel: st.label, types: types, main: main,
+        title: x.name + (x.limits ? ', ' + x.limits : ''), cost: x.cost > 0 ? x.cost : 0, costShort: x.cost > 0 ? money(x.cost) : '',
+        stale: age !== null && age > STALE_DAYS, checked: x.checked || '',
+        text: [x.name, x.limits, x.short, x.what, p.client, p.name, p.place, p.state, STATES[p.state], st.label, x.district ? 'district ' + x.district : ''].concat(x.partners || [], x.watch || [], (x.facts || []).map(function (f) { return f.text; }), types.map(function (t) { return TYPES[t]; })).filter(Boolean).join(' ').toLowerCase()
+      };
+      if (v) v.opps.push(o);
+      return o;
+    });
+    opps.sort(function (a, b) { return STEP[a.step].n - STEP[b.step].n || b.cost - a.cost || (a.title < b.title ? -1 : 1); });
+    list.forEach(function (v) { v.opps.sort(function (a, b) { return STEP[a.step].n - STEP[b.step].n || b.cost - a.cost; }); });
+    var oppById = {}; opps.forEach(function (o) { oppById[o.id] = o; });
 
     return {
       list: list, byId: byId, size: list.length, checked: (data && data.checked) || '',
+      opps: opps, oppById: oppById, oppsChecked: (odata && odata.checked) || '',
+      /** The opportunities to show: f = { where, state, type, q, program, hide(o) }. */
+      oppsFor: function (f) {
+        f = f || {}; var ws = words(f.q);
+        return opps.filter(function (o) {
+          if (f.where === 'texas' && !o.texas) return false;
+          if (f.where === 'national' && o.texas) return false;
+          if (f.state && o.state !== f.state) return false;
+          if (f.program && (!o.v || o.v.id !== f.program)) return false;
+          if (f.type && o.types.indexOf(f.type) < 0) return false;
+          if (f.hide && f.hide(o)) return false;
+          return !ws.length || has(o.text, ws);
+        });
+      },
+      /** Split opportunities by where their design stands, the earliest chance first, leaving out the empty steps. */
+      oppGroups: function (os) {
+        return STEPS.map(function (s) { return { id: s.id, label: s.label, why: s.why, items: os.filter(function (o) { return o.step === s.id; }) }; }).filter(function (g) { return g.items.length; });
+      },
+      /** How many of a list are in each state, the largest first: [{ state, label, n }] */
+      states: function (xs) {
+        var n = {}; xs.forEach(function (x) { if (x.state) n[x.state] = (n[x.state] || 0) + 1; });
+        return Object.keys(n).map(function (k) { return { state: k, label: STATES[k] || k, n: n[k] }; }).sort(function (a, b) { return b.n - a.n || (a.label < b.label ? -1 : 1); });
+      },
+      /** The dated steps that are still ahead, the soonest first: [{ v, date, label, days }] */
+      ahead: function (vs) {
+        return vs.filter(function (v) { return v.next && !v.next.past; }).map(function (v) { return { v: v, date: v.next.date, label: v.next.label, days: v.next.days }; })
+          .sort(function (a, b) { return dayNum(a.date) - dayNum(b.date); });
+      },
+      /** The money of a list of programs by kind of work, the largest first: [{ type, label, amount }]. Only parts that state an amount count. */
+      moneyByType: function (vs) {
+        var sum = {}; vs.forEach(function (v) { byType(v.p).forEach(function (x) { sum[x.type] = (sum[x.type] || 0) + x.amount; }); });
+        return Object.keys(sum).map(function (t) { return { type: t, label: TYPES[t] || TYPES.other, amount: sum[t] }; }).sort(function (a, b) { return b.amount - a.amount; });
+      },
       signals: sigs, sources: sources, signalsAt: (signals && signals.generatedAt) || null,
       feeds: F, feedsAt: (feeds && feeds.generatedAt) || null,
-      /** The programs to show: f = { where: all|texas|national, type, q, hide(v) }. */
+      /** The programs to show: f = { where: all|texas|national, state, type, q, hide(v) }. */
       filter: function (f) {
         f = f || {}; var ws = words(f.q);
         return list.filter(function (v) {
           if (f.where === 'texas' && !v.texas) return false;
           if (f.where === 'national' && v.texas) return false;
+          if (f.state && v.state !== f.state) return false;
           if (f.type && v.types.indexOf(f.type) < 0) return false;
           if (f.hide && f.hide(v)) return false;
           if (!ws.length) return true;
-          return has(v.text, ws) || projectsMatching(v, ws).length > 0;
+          return has(v.text, ws) || projectsMatching(v, ws).length > 0 || v.opps.some(function (o) { return has(o.text, ws); });
         });
       },
       /** Split a list into the four groups, in order, leaving out the empty ones. */
@@ -157,10 +245,13 @@
   function whenOf(v) {
     var p = v.p, d = parts(v.nextDate);
     if (v.group === 'vote') return d ? { top: MON[(d.m || 1) - 1], bottom: d.d ? String(d.d) : String(d.y), tone: 'vote' } : { top: 'Vote', bottom: 'no date', tone: 'vote' };
-    if (v.group === 'plan') return { top: 'Plan', bottom: p.horizon || 'adopted', tone: 'plan' };
+    if (v.next && !v.next.past && d) return { top: MON[(d.m || 1) - 1], bottom: d.d ? String(d.d) : String(d.y), tone: 'vote' };   // a deadline ahead
+    if (v.group === 'plan') return { top: p.kind === 'fund' ? 'Fund' : 'Plan', bottom: p.horizon || 'adopted', tone: 'plan' };
     var y = parts(p.decided);
     return { top: y ? String(y.y) : 'Yes', bottom: v.group === 'new' ? 'approved' : 'under way', tone: v.group };
   }
+  /** What a plan is called: a draft is a draft, and only a plan with its approval date is called adopted. */
+  function planWord(p) { return p.kind === 'fund' ? 'Funding round' : p.draft ? 'Draft plan' : p.decided ? 'Adopted plan' : 'Capital plan'; }
   /** One sentence on where the program stands, from its dates. */
   function statusOf(v) {
     var p = v.p;
@@ -168,10 +259,11 @@
       if (!v.nextDate) return 'A vote is planned; no date is set yet.';
       var lab = (p.next && p.next.label) || 'Vote';
       if (v.votePassed) return lab + ' was ' + fmtWhen(v.nextDate) + '. The result has not been checked here yet.';
-      return lab + ': ' + fmtWhen(v.nextDate) + (v.daysToVote !== null ? ' (' + (v.daysToVote === 0 ? 'today' : v.daysToVote === 1 ? 'tomorrow' : 'in ' + v.daysToVote + ' days') + ')' : '') + '.';
+      return lab + ': ' + fmtWhen(v.nextDate) + (v.daysToVote !== null ? ' (' + inDays(v.daysToVote) + ')' : '') + '.';
     }
-    if (v.group === 'plan') return (p.kind === 'cip' ? 'Adopted plan' : 'Plan') + (p.horizon ? ', ' + p.horizon : '') + (p.decided ? ', approved in ' + fmtWhen(p.decided) : '') + '.';
-    return p.decided ? 'Approved by voters ' + (parts(p.decided).d ? 'on ' : 'in ') + fmtWhen(p.decided) + '.' : 'Approved by voters. Work is under way.';
+    var step = v.next && !v.next.past ? ' ' + (v.next.label || 'Next step') + ': ' + fmtWhen(v.next.date) + (v.next.days !== null ? ' (' + inDays(v.next.days) + ')' : '') + '.' : '';
+    if (v.group === 'plan') return planWord(p) + (p.horizon ? ', ' + p.horizon : '') + (p.decided ? ', approved ' + (parts(p.decided).d ? 'on ' : 'in ') + fmtWhen(p.decided) : '') + '.' + step;
+    return (p.decided ? 'Approved by voters ' + (parts(p.decided).d ? 'on ' : 'in ') + fmtWhen(p.decided) + '.' : 'Approved by voters. Work is under way.') + step;
   }
   /** A program as a board item, so it can be saved to My pursuits with a decision and notes like any listing. */
   function item(v) {
@@ -179,9 +271,20 @@
     return {
       id: v.id, ids: [v.id], program: v, title: v.title, agency: p.client, place: p.place && p.place !== p.client ? p.place + (p.state ? ', ' + p.state : '') : p.state || '',
       type: v.main, typeLabel: v.kindLabel, core: true, money: { kind: v.amount ? 'stated' : 'none', v: v.amount, short: v.amountShort, long: v.amount ? v.amountShort + ': the size of the program' + (p.amountNote ? ' (' + p.amountNote + ')' : '') + ', as the source states it. Not a fee.' : 'No total announced.' },
-      links: pages, due: null, date: v.nextDate || p.decided || '0000', dateText: v.group === 'vote' && v.nextDate ? 'Vote ' + shortWhen(v.nextDate) : v.group === 'plan' ? 'Plan' : p.decided ? 'Approved ' + shortWhen(p.decided) : 'Under way',
+      links: pages, due: null, date: v.nextDate || p.decided || '0000', dateText: v.group === 'vote' && v.nextDate ? 'Vote ' + shortWhen(v.nextDate) : v.next && !v.next.past ? 'Next step ' + shortWhen(v.next.date) : v.group === 'plan' ? 'Plan' : p.decided ? 'Approved ' + shortWhen(p.decided) : 'Under way',
       days: null, undated: false, detail: '', why: '',
       rec: { id: v.id, title: v.title, agency: p.client, state: p.state, stage: 'program', srcLabel: 'Program page', url: pages.length ? pages[0].url : '', src: '', raw: {} }
+    };
+  }
+
+  /** An opportunity as a board item: it has its own address (#o:<id>) and can be saved to My pursuits with a decision and notes. */
+  function oppItem(o) {
+    var x = o.x, pages = (x.pages || []).map(function (g) { return { label: g.label, url: g.url }; });
+    return {
+      id: o.id, ids: [o.id], opp: o, title: o.title, agency: o.client, place: o.place && o.place !== o.client ? o.place + (o.state ? ', ' + o.state : '') : o.state || '',
+      type: o.main, typeLabel: TYPES[o.main] || 'Opportunity', core: true, money: { kind: o.cost ? 'stated' : 'none', v: o.cost, short: o.costShort, long: o.cost ? o.costShort + ': the client\'s estimate for the whole project' + (x.costNote ? ' (' + x.costNote + ')' : '') + '. Not a fee.' : 'No cost stated.' },
+      links: pages, due: null, date: (o.v && o.v.p.decided) || '0000', dateText: o.stepLabel, days: null, undated: false, detail: x.short || '', why: '',
+      rec: { id: o.id, title: o.title, agency: o.client, state: o.state, stage: 'program', srcLabel: 'Project sheet', url: pages.length ? pages[0].url : '', src: '', raw: {} }
     };
   }
 
@@ -203,6 +306,7 @@
       if (STAGES.indexOf(p.stage) < 0) bad(w, 'stage must be one of ' + STAGES.join(', '));
       if (p.amount !== null && !(typeof p.amount === 'number' && p.amount > 0)) bad(w, 'amount is dollars as a number, or null when no total is announced');
       if (p.stage === 'vote' && !(p.next && date(p.next.date, true) && p.next.label)) bad(w, 'a vote that is ahead needs next.date (YYYY-MM or YYYY-MM-DD) and next.label');
+      if (p.stage !== 'vote' && p.next && !(date(p.next.date, true) && p.next.label)) bad(w, 'a next step needs next.date (YYYY-MM or YYYY-MM-DD) and next.label');
       if (p.decided && !date(p.decided, true)) bad(w, 'decided must be YYYY, YYYY-MM or YYYY-MM-DD');
       if (!(Array.isArray(p.types) && p.types.length && p.types.every(function (t) { return TYPES[t] && t !== 'other'; }))) bad(w, 'types must name the kinds of work it pays for: ' + Object.keys(TYPES).filter(function (t) { return t !== 'other'; }).join(', '));
       if (!date(p.checked)) bad(w, 'needs the day it was checked, YYYY-MM-DD');
@@ -229,6 +333,47 @@
     return out;
   }
 
-  return { build: build, problems: problems, item: item, groupOf: groupOf, byType: byType, money: money, fmtWhen: fmtWhen, shortWhen: shortWhen, monthsBetween: monthsBetween, isPast: isPast,
+  /** Everything that is wrong with an opportunities file. programs: programs.json, to check that each one names a program in it. */
+  function oppProblems(data, programs) {
+    var out = [], ids = {}, pids = {};
+    function bad(where, what) { out.push(where + ': ' + what); }
+    function link(u) { return /^https:\/\/[^\s"<>]+$/.test(u || ''); }
+    function date(s, loose) { var p = parts(s); return !!p && (loose || p.d > 0) && (!p.m || (p.m >= 1 && p.m <= 12)) && (!p.d || (p.d >= 1 && p.d <= 31)); }
+    function texts(a) { return Array.isArray(a) && a.every(function (t) { return typeof t === 'string' && t.trim().length > 0; }); }
+    ((programs && programs.programs) || []).forEach(function (p) { pids[p.id] = 1; });
+    if (!data || !Array.isArray(data.opps)) return ['the file needs an opps list'];
+    if (!date(data.checked)) bad('file', 'needs the day it was checked, YYYY-MM-DD');
+    data.opps.forEach(function (x, i) {
+      var w = 'opportunity ' + (x && x.id ? x.id : i + 1);
+      if (!x || !x.id || !x.name) return bad(w, 'needs an id and a name');
+      if (!/^[a-z0-9-]+$/.test(x.id)) bad(w, 'id may hold small letters, digits and dashes only');
+      if (ids[x.id]) bad(w, 'id is used twice'); ids[x.id] = 1;
+      if (!pids[x.program]) bad(w, 'program must be the id of a program in programs.json');
+      if (!STEP[x.step]) bad(w, 'step must be one of ' + STEPS.map(function (s) { return s.id; }).join(', '));
+      if (!x.stepWhy) bad(w, 'needs stepWhy: what the source says about where design stands');
+      if (!x.short) bad(w, 'needs short: one line on what is to be built');
+      if (!(Array.isArray(x.types) && x.types.length && x.types.every(function (t) { return TYPES[t] && t !== 'other'; }))) bad(w, 'types must name the kinds of work: ' + Object.keys(TYPES).filter(function (t) { return t !== 'other'; }).join(', '));
+      if (x.cost !== null && !(typeof x.cost === 'number' && x.cost > 0)) bad(w, 'cost is dollars as a number, or null when the source states none');
+      if (x.bond && !(typeof x.bond.amount === 'number' && x.bond.amount > 0 && x.bond.note)) bad(w, 'bond needs an amount in dollars and a note saying where the figure is from');
+      if (x.partners && !texts(x.partners)) bad(w, 'partners is a list of names');
+      if (x.watch && !texts(x.watch)) bad(w, 'watch is a list of sentences');
+      if (x.reading && !texts(x.reading)) bad(w, 'reading is a list of sentences');
+      if (!(Array.isArray(x.match) && x.match.length && x.match.every(function (m) { return typeof m === 'string' && m.length >= 5 && m === m.toLowerCase(); }))) bad(w, 'match needs at least one phrase of five or more small letters that finds it in council records');
+      if (!date(x.checked)) bad(w, 'needs the day it was checked, YYYY-MM-DD');
+      if (!(x.facts && x.facts.length)) bad(w, 'needs at least one fact');
+      (x.facts || []).forEach(function (f, j) {
+        var fw = w + ' fact ' + (j + 1);
+        if (!f || !f.text) return bad(fw, 'needs its text');
+        if (!link(f.url)) bad(fw, 'needs the https link it was read from');
+        if (!f.src) bad(fw, 'needs the name of its source');
+        if (f.date && !date(f.date, true)) bad(fw, 'date must be YYYY-MM or YYYY-MM-DD');
+      });
+      if (!(x.pages && x.pages.length)) bad(w, 'needs at least one page to open');
+      (x.pages || []).forEach(function (g) { if (!g || !g.label || !link(g.url)) bad(w, 'every page needs a label and an https link'); });
+    });
+    return out;
+  }
+
+  return { build: build, problems: problems, oppProblems: oppProblems, item: item, oppItem: oppItem, planWord: planWord, STEPS: STEPS, TRACK: TRACK, TRACK_AT: TRACK_AT, STATES: STATES, inDays: inDays, groupOf: groupOf, byType: byType, money: money, fmtWhen: fmtWhen, shortWhen: shortWhen, monthsBetween: monthsBetween, isPast: isPast,
     KINDS: KINDS, TYPES: TYPES, GROUPS: GROUPS, SIGNAL_KINDS: SIGNAL_KINDS, SIGNAL_WHY: SIGNAL_WHY, NEW_MONTHS: NEW_MONTHS, STALE_DAYS: STALE_DAYS };
 });

@@ -165,13 +165,13 @@ looked up. The result comes as a small pull request. The file covers clients in 
 where its leaders are published (an Army Corps district, a federal highway division); for other federal jobs the contracting
 officer on the notice is the contact.
 
-## Early signs (`radar/data/programs.json`, `program-projects.json`, `council-signals.json`)
+## Early signs (`radar/data/programs.json`, `program-opps.json`, `program-projects.json`, `council-signals.json`)
 
 The fourth tab is for work that has no solicitation yet. By the time a request for qualifications is out, the firms that knew the
-program was coming have already met the client. Three kinds of evidence, each from its own file:
+program was coming have already met the client. Four kinds of evidence, each from its own file:
 
-**Capital programs (`programs.json`)**: bond programs and capital improvement plans of large Texas cities, counties and agencies,
-and of large cities in other states. Like the client contacts, this file is researched, not scraped: a bond is announced in
+**Capital programs (`programs.json`)**: bond programs, capital improvement plans and state funding rounds of Texas cities,
+counties and agencies, of Arkansas, and of large cities in other states. The app lists the states as chips. Like the client contacts, this file is researched, not scraped: a bond is announced in
 council meetings, on a city's bond page and in local news, in no common format. Rules, checked by `radar/test-programs.js`
 (`RadarPrograms.problems`):
 
@@ -180,10 +180,34 @@ council meetings, on a city's bond page and in local news, in no common format. 
 - `stage` is `vote` (voters decide on a day that is still ahead, `next.date`), `approved` (with the day, `decided`) or `plan`
   (a plan a governing body adopts). The app shows an approved program as "work is starting" for two years, then as "under way",
   and stops counting down to a vote once its day has passed, saying that the result has not been checked.
+- `kind` is `bond`, `cip` (a capital plan) or `fund` (a state fund that pays for local projects, round by round: the Texas
+  Flood Infrastructure Fund, Arkansas' water bonds). A plan is called "adopted" only when `decided` gives the day; `draft: true`
+  makes it a "draft plan".
+- Any program may carry `next`: a dated step that is still ahead (an application deadline). The app lists these under "Dates
+  ahead", the soonest first, and stops announcing one once its day has passed.
 - `amount` is the program's size as the source states it, never a fee. `parts` are its propositions or categories with their
   amounts; they cannot add up to more than the total. No total announced is `null`, and the app says so.
 - It is not every program. The app says that, and links the Texas Comptroller's Local Government Bond, Tax and Project Database
   for every bond election in the state.
+
+**Opportunities (`program-opps.json`)**: the single projects inside a program, each with a page of its own in the app. Its address
+is `radar/#o:<id>`, it can be saved, pursued and annotated like a listing, and Back returns from a program to the project it
+was opened from. The file is researched by hand like the programs, from the client's own pages (a bond book, a project sheet, a
+public meeting notice). Rules, checked by `radar/test-programs.js` (`RadarPrograms.oppProblems`):
+
+- `program` names a program in `programs.json`. Every fact carries its https link and source, and every opportunity its checked day.
+- `step` says where design stands, as the sources state it: `design` (the program pays for design and land only), `open` (funded,
+  no designer named in the sources), `partly`, `idea` (no money named) or `designed`. `stepWhy` gives the source's words. The
+  list is sorted by it, the earliest chance first.
+- `cost` is the client's estimate for the whole project, never a fee. `watch` is what the client itself flags.
+- `reading` is BonRadar's own analysis. The page shows it in a box of its own, under that name, apart from the facts, and says
+  it is not a statement by the client. A fact must not hold a guess word: the test refuses "likely", "may be" and "suggests".
+- `match` holds the phrases that find the project in the council's records. "Has a firm been hired for it?" on the page is not
+  written by hand: it is looked up, when the page opens, in the award records behind the Intel room (`RadarIntel.named`). No
+  record is a sign that design has not been awarded, not proof, and the page says so.
+
+The first program broken out this way is Fort Worth's 2026 bond (15 road projects, read 2026-12-29 from the bond book and the
+project sheets of the city's Transportation Investment Program).
 
 **Projects in design (`program-projects.json`, `scripts/build-programs.js`)**: where a client publishes the projects inside its
 plan as data, they are read weekly. Today that is the City of Houston: the "CIP Active All" layer of Houston Public Works' map

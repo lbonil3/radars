@@ -152,8 +152,29 @@ function serve() {
       await p.click('#earlyHead [data-early="projects"]'); await p.waitForTimeout(150);
       must(await p.locator('#earlyList .pj').count() >= 20 && await p.isVisible('#earlyHead .mbars'), 'early signs: projects in design');
       await p.click('#earlyHead [data-early="council"]'); await p.waitForTimeout(150);
-      must(/early sign/.test(await p.textContent('#earlyHead')), 'early signs: council agendas');
+      must(/early signs?/i.test(await p.textContent('#earlyHead')), 'early signs: council agendas');
+      // opportunities: the single projects inside a program, by where design stands. Each has a page of its own: the facts as the
+      // client states them, BonRadar's reading under its own name, the council records that name it, and a way to its program and back
+      await p.click('#earlyHead [data-early="opps"]'); await p.waitForSelector('#earlyList [data-open^="o:"]', { timeout: 5000 });
+      must(await p.isVisible('#earlyHead .esteps') && await p.locator('#earlyList [data-open^="o:"]').count() >= 10 && /Design is ahead/.test(await p.locator('#earlyList .egrp').first().textContent()), 'early signs: opportunities by where design stands');
+      must(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'the opportunities view is wider than the screen');
+      await p.locator('#earlyList [data-open="o:fw-altamesa-east"] h3').click(); await p.waitForTimeout(200);
+      const ob = await p.textContent('#sheetBody');
+      must(await p.isVisible('#sheet') && /Open the project sheet/.test(ob) && /BonRadar's reading/.test(ob) && /not a statement by the client/.test(ob) && /Has a firm been hired for it\?/.test(ob), 'an opportunity page: its reading and the council records');
+      must(await p.isVisible('#sheetBody .otrack') && await p.locator('#sheetBody .pfacts li a[href^="https://"]').count() >= 2, 'an opportunity page: the track and its sourced facts');
+      await p.click('#sheetBody [data-goto="p:fw-2026-bond"]'); await p.waitForTimeout(200);
+      must(/Opportunities inside/.test(await p.textContent('#sheetBody')) && await p.locator('#sheetBody .orow').count() >= 10, 'an opportunity leads to its program, which lists its opportunities');
+      await p.goBack(); await p.waitForTimeout(250);
+      must(/BonRadar's reading/.test(await p.textContent('#sheetBody')), 'Back did not return to the opportunity page');
+      await p.goBack(); await p.waitForTimeout(250);
+      must(!(await p.isVisible('#sheet')), 'Back did not close the opportunity page');
       await p.click('#earlyHead [data-early="programs"]'); await p.waitForTimeout(100);
+      // the states as chips, and the dated steps that are still ahead
+      must(await p.isVisible('#earlyHead .eahead') && /in \d+ days/.test(await p.textContent('#earlyHead .eahead')), 'early signs: the dates ahead');
+      await p.click('#earlyHead [data-estate="AR"]'); await p.waitForTimeout(150);
+      must(await p.locator('#earlyList [data-open^="p:"]').count() >= 8 && !/, TX/.test(await p.textContent('#earlyList')), 'the Arkansas chip shows Arkansas programs only');
+      must(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'the programs view is wider than the screen');
+      await p.click('#earlyHead [data-estate=""]'); await p.waitForTimeout(100);
       await p.click('.tabs [data-tab="mine"]'); await p.waitForTimeout(150);
       must(await p.locator('#mineList [data-open^="p:"]').count() === 1, 'a pursued program is in My pursuits');
       if (w >= 900) must(await p.locator('#mineList table.otable tbody tr').count() >= 2, 'My pursuits as a table keeps every saved row, whatever the sort');
@@ -283,6 +304,15 @@ function serve() {
     const p = await ctx.newPage(), errs = watch(p);
     return { p, ctx, errs };
   }
+  await check('an opportunity has an address of its own', async () => {
+    const { p, ctx, errs } = await phone(false);
+    await p.goto(base + '/radar/#o:fw-risinger'); await p.waitForSelector('#sheetBody .otrack', { timeout: 15000 });
+    must(/West Risinger Road/.test(await p.textContent('#sheetTitle')) && /Copy the link to this page/.test(await p.textContent('#sheetBody')), 'the address did not open the opportunity page');
+    await p.waitForFunction(() => !/Looking in the council records/.test(document.querySelector('#sheetDeep').textContent), null, { timeout: 15000 });
+    must(/No record found|record of the|records of the|did not download/.test(await p.textContent('#sheetDeep .orec')), 'the council records were not looked up');
+    must(errs.length === 0, 'errors: ' + errs.join(' | '));
+    await ctx.close();
+  });
   const ahead = async (p, sec) => { for (let i = 0; i < sec; i += 5) { await p.clock.fastForward(5000); await p.waitForTimeout(60); } };   // let the time limits pass without waiting for them
   await check('downloads fail: the detail screen says so, and Try again fills it in', async () => {
     const a = await phone(false); await a.p.goto(base + '/radar/'); await a.p.waitForSelector('#nowList [data-open]');
