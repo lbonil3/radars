@@ -325,4 +325,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
-module.exports = { pack, unpack, span, sinceFor, lastRead, refused, otherSince, withOther, current, newestDate, MODIFIED_DAYS, QUIET_DAYS, CLIENTS, HC, ACRONYM };
+module.exports = { ask, pdf, PRIMEGOV, pack, unpack, span, sinceFor, lastRead, refused, otherSince, withOther, current, newestDate, MODIFIED_DAYS, QUIET_DAYS, CLIENTS, HC, ACRONYM };

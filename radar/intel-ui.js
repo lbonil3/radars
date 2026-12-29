@@ -82,7 +82,7 @@
   /** x.client: RadarContacts.forItem() result, or null when the contacts file is not here. o: { noticeUrl, agency, clientUnknown, open } */
   function clientBlock(x, o) {
     var c = x.client, name = (c && c.client) || (o.clientUnknown ? '' : o.agency || ''), lead, left = [], right = [];
-    if (!c) lead = 'The list of client contacts did not load, so only the contact on the notice is shown.';
+    if (!c) lead = o.program ? 'The list of client contacts did not load.' : 'The list of client contacts did not load, so only the contact on the notice is shown.';
     else if (c.known) {
       // a client on file can still have nobody for this kind of job (its people are filed by work type or district)
       lead = (c.people ? 'Who to know at <b>' + esc(name) + '</b>: ' + plural(c.people, 'person', 'people') + (c.news.length ? ' and ' + plural(c.news.length, 'news item') : '')
@@ -90,7 +90,7 @@
         (c.checked ? ' and last checked on <b>' + esc(fmtDay(c.checked)) + '</b>' : '') + '. Each line links to the page it was read from.' + (c.stale ? ' That check is a while ago and people move: confirm before you call.' : '');
     } else if (o.clientUnknown || !name) lead = '<b>BidNet does not name the client, so there is nobody to look up yet.</b> The notice itself names the buyer.';
     else {
-      lead = '<b>Nobody has looked up ' + esc(name) + ' yet.</b> Only the contact on the notice is shown. Two searches to start from: ' +
+      lead = '<b>Nobody has looked up ' + esc(name) + ' yet.</b> ' + (o.program ? '' : 'Only the contact on the notice is shown. ') + 'Two searches to start from: ' +
         search('"' + name + '" director OR "chief engineer" OR "city engineer" OR "executive director"', 'its leadership') + ' and ' + search('"' + name + '" appointed OR named OR hires OR retires director engineer', 'its news') + '.';
     }
     var rule = c && c.rule;
@@ -103,13 +103,13 @@
       left.push('<h5>' + esc(g.name) + '</h5>' + (g.people.length ? '<ul class="kp">' + g.people.map(personRow).join('') + '</ul>' : '') +
         (g.pages.length ? '<p class="hint kpages">Check it yourself: ' + g.pages.map(function (p) { return '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.label) + '</a>'; }).join(' · ') + '</p>' : ''));
     });
-    right.push('<h5>On the notice</h5>' + noticeContacts(x, o.noticeUrl));
+    if (!o.program) right.push('<h5>On the notice</h5>' + noticeContacts(x, o.noticeUrl));   // a program has no notice yet
     var news = (c && c.news) || [];
     if (news.length) right.push('<h5>News and appointments</h5><ul class="knews">' + news.slice(0, 4).map(newsRow).join('') + '</ul>' +
       (news.length > 4 ? '<details class="imore"><summary>All ' + news.length + ' news items</summary><ul class="knews">' + news.slice(4).map(newsRow).join('') + '</ul></details>' : ''));
     else if (c && c.known) right.push('<h5>News and appointments</h5><p class="hint">Nothing recorded for this client yet.</p>');
     return '<div class="kclient"><h3>Client key contacts</h3><p class="ibasis">' + lead + '</p>' + caution +
-      '<div class="kgrid' + (left.length ? '' : ' one') + '">' + (left.length ? '<div class="kcol">' + left.join('') + '</div>' : '') + '<div class="kcol">' + right.join('') + '</div></div></div>';
+      '<div class="kgrid' + (left.length && right.length ? '' : ' one') + '">' + (left.length ? '<div class="kcol">' + left.join('') + '</div>' : '') + (right.length ? '<div class="kcol">' + right.join('') + '</div>' : '') + '</div></div>';
   }
 
   // the three calls the evidence points to first: two subs (one HUB/DBE when there is one) and one prime
@@ -205,12 +205,13 @@
     return bits.join(' · ') || 'No selection or award records for this client yet';
   }
 
-  /** x: RadarIntel.forItem() result. o: { noticeUrl, agency, clientUnknown, open } (open: the solicitation is taking responses now) */
+  /** x: RadarIntel.forItem() result. o: { noticeUrl, agency, clientUnknown, open } (open: the solicitation is taking responses now).
+      o.program: x is RadarIntel.forClient() for a capital program, which has no notice and no race yet. */
   function html(x, o) {
     o = o || {};
     var s = x.scope || {}, parts = [];
     var head = '<div class="ihead"><span class="eyebrow">Intel room</span></div>' + clientBlock(x, o) +
-      '<h3 class="irace">' + (x.kind === 'txdot' || (x.local && x.local.n) ? 'Who is in this race' : 'What the award records know') + '</h3>';
+      '<h3 class="irace">' + (o.program ? 'Who this client has hired' : x.kind === 'txdot' || (x.local && x.local.n) ? 'Who is in this race' : 'What the award records know') + '</h3>';
     if (x.local) parts.push(localBlock(x.local));
     if (x.local && x.kind === 'txdot') parts.push('<h4 class="isub">Teaming evidence from TxDOT</h4>');
     if (x.kind === 'txdot') {

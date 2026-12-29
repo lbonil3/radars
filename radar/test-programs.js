@@ -1,0 +1,208 @@
+// Tests for the Early signs tab: the researched programs file and its rules (programs.js), the reader of Houston's capital
+// projects (scripts/build-programs.js), and the early signs read from council agendas (scripts/council-signals.js, build-signals.js).
+const assert = require('assert'), fs = require('fs'), path = require('path');
+const P = require('./programs.js');
+const BP = require('../scripts/build-programs.js'), CS = require('../scripts/council-signals.js'), BS = require('../scripts/build-signals.js'), OR = require('../scripts/other-records.js');
+const read = (f) => JSON.parse(fs.readFileSync(path.join(__dirname, 'data', f), 'utf8'));
+
+// ---- the programs file that ships: every rule holds
+const data = read('programs.json'), feeds = read('program-projects.json'), signals = read('council-signals.json');
+assert.deepStrictEqual(P.problems(data), [], 'the programs file breaks none of its rules');
+assert.ok(data.programs.length >= 12, 'a real list of programs');
+assert.ok(data.programs.filter((p) => p.state === 'TX').length >= 8 && data.programs.some((p) => p.state !== 'TX'), 'Texas first, and the largest programs elsewhere');
+data.programs.forEach((p) => p.facts.forEach((f) => assert.ok(!/\b(?:probably|likely|we think|should be)\b/i.test(f.text), p.id + ': a fact is what the source says, not a guess')));
+
+// ---- the rules catch what must not ship
+const good = { id: 'x-2027-bond', client: 'City of X', state: 'TX', place: 'X', name: '2027 Bond', kind: 'bond', stage: 'vote', amount: 100e6, next: { date: '2027-05-01', label: 'Election day' }, types: ['road', 'drain'],
+  parts: [{ label: 'Streets', amount: 60e6, type: 'road' }, { label: 'Drainage', amount: 40e6, type: 'drain' }], facts: [{ text: 'Council called the election.', url: 'https://x.gov/bond', src: 'City of X', date: '2026-12-01' }], pages: [{ label: 'Bond page', url: 'https://x.gov/bond' }], checked: '2026-12-29' };
+const file = (o) => ({ checked: '2026-12-29', programs: [Object.assign({}, good, o)] });
+assert.deepStrictEqual(P.problems(file({})), []);
+assert.ok(/https link/.test(P.problems(file({ facts: [{ text: 'A fact.', url: 'http://x.gov', src: 'X' }] })).join()), 'a fact without an https link is refused');
+assert.ok(/at least one fact/.test(P.problems(file({ facts: [] })).join()), 'a program with no fact is refused');
+assert.ok(/name of its source/.test(P.problems(file({ facts: [{ text: 'A fact.', url: 'https://x.gov' }] })).join()));
+assert.ok(/next\.date/.test(P.problems(file({ next: null })).join()), 'a vote that is ahead needs its day');
+assert.ok(/stage must be/.test(P.problems(file({ stage: 'soon' })).join()) && /kind must be/.test(P.problems(file({ kind: 'levy' })).join()));
+assert.ok(/more than its total/.test(P.problems(file({ amount: 90e6 })).join()), 'parts cannot add up to more than the total');
+assert.ok(/checked/.test(P.problems(file({ checked: 'last week' })).join()) && /types must name/.test(P.problems(file({ types: [] })).join()));
+assert.ok(/used twice/.test(P.problems({ checked: '2026-12-29', programs: [good, good] }).join()));
+assert.deepStrictEqual(P.problems(file({ amount: null, parts: [] })), [], 'no total announced is allowed, and says so');
+
+// ---- the model: which group a program is in follows from its dates and today's
+assert.strictEqual(P.groupOf(good, '2026-12-29'), 'vote');
+assert.strictEqual(P.groupOf({ stage: 'approved', decided: '2026-05-02' }, '2026-12-29'), 'new');
+assert.strictEqual(P.groupOf({ stage: 'approved', decided: '2026-05-02' }, '2028-05-02'), 'new', 'two years to the day is still new');
+assert.strictEqual(P.groupOf({ stage: 'approved', decided: '2026-05-02' }, '2028-06-03'), 'run', 'after two years it is under way');
+assert.strictEqual(P.groupOf({ stage: 'approved', decided: '2022-11' }, '2026-12-29'), 'run');
+assert.strictEqual(P.groupOf({ stage: 'approved' }, '2026-12-29'), 'run', 'no date known: under way');
+assert.strictEqual(P.groupOf({ stage: 'plan', decided: '2026-08' }, '2026-12-29'), 'plan');
+assert.deepStrictEqual([P.money(650e6), P.money(2.7e9), P.money(138e9), P.money(17993053000), P.money(52.1e6), P.money(511480700)], ['$650M', '$2.7B', '$138B', '$18B', '$52.1M', '$511M']);
+assert.deepStrictEqual([P.fmtWhen('2027-05-01'), P.fmtWhen('2027-05'), P.fmtWhen('2027'), P.shortWhen('2026-11-03')], ['May 1, 2027', 'May 2027', '2027', 'Nov 3, 2026']);
+assert.deepStrictEqual([P.isPast('2027-05-01', '2027-05-01'), P.isPast('2027-05-01', '2027-05-02'), P.isPast('2027-05', '2027-05-31'), P.isPast('2027-05', '2027-06-01')], [false, true, false, true], 'a month has passed when it is over');
+
+const M = P.build(data, feeds, signals, '2026-12-29');
+assert.strictEqual(M.size, data.programs.length);
+const groups = M.groups(M.list);
+assert.deepStrictEqual(groups.map((g) => g.id), ['vote', 'new', 'plan', 'run'], 'the four groups, the earliest first');
+groups.forEach((g) => { const tx = g.items.map((v) => v.texas); assert.ok(tx.lastIndexOf(true) < (tx.indexOf(false) < 0 ? tx.length : tx.indexOf(false)), g.id + ': Texas first'); });
+const sa = M.byId['p:sa-2027-bond'];
+assert.deepStrictEqual([sa.group, sa.when.top, sa.when.bottom, sa.amountShort, sa.daysToVote, sa.votePassed], ['vote', 'May', '1', '$650M', 123, false]);
+assert.ok(/^Election day: May 1, 2027 \(in 123 days\)\.$/.test(sa.status), sa.status);
+assert.deepStrictEqual(sa.civil.map((c) => c.type), ['road', 'drain'], 'the money for civil works, largest first');
+// the day after the vote, the card stops counting down and says the result was not checked
+const after = P.build(data, feeds, signals, '2027-05-02').byId['p:sa-2027-bond'];
+assert.ok(after.votePassed && after.daysToVote === null && /result has not been checked/.test(after.status));
+// a program checked long ago is shown with a caution
+assert.strictEqual(P.build(data, feeds, signals, '2027-03-20').byId['p:sa-2027-bond'].stale, true);
+assert.strictEqual(sa.stale, false);
+const hou = M.byId['p:houston-cip-2027'];
+assert.ok(hou.projects.length >= 40 && hou.group === 'plan' && hou.when.bottom === '5 years', 'Houston\'s plan carries its projects in design');
+assert.deepStrictEqual(M.filter({ where: 'national' }).map((v) => v.p.state).filter((s) => s === 'TX'), []);
+assert.ok(M.filter({ where: 'texas' }).every((v) => v.texas) && M.filter({ type: 'water' }).every((v) => v.types.indexOf('water') >= 0));
+assert.ok(M.filter({ q: 'storm water revenue' }).some((v) => v.id === 'p:sa-2027-bond'), 'search reads the facts');
+const proj = hou.projects[0], word = proj.t.split(/\s+/).filter((w) => w.length > 5)[0];
+assert.ok(M.filter({ q: word }).some((v) => v.id === hou.id) && M.projectsMatching(hou, word).length >= 1, 'search reads Houston\'s project names');
+// a program as a saved item: an id of its own kind, the program page as its link, no fee
+const it = P.item(sa);
+assert.deepStrictEqual([it.id, it.ids, it.agency, it.core, it.due, it.rec.stage, it.rec.state, it.type], ['p:sa-2027-bond', ['p:sa-2027-bond'], 'City of San Antonio', true, null, 'program', 'TX', 'road']);
+assert.ok(/^https:\/\//.test(it.rec.url) && it.links.length >= 1 && /Not a fee/.test(it.money.long));
+
+// ---- Houston's capital projects: rows of the city's map service -> one line per project that is in design
+const row = (o) => (Object.assign({ CIP_NO: 'M-410041-0002', PROJ_NO: 'M-410041-0002-3', PRO_TYPE: 'Stormwater', PRO_DESC: 'Kuhlman Gully Detention Basin', STAGE: 'E', CONST_STAR: Date.UTC(2029, 5, 24), CONST_END: Date.UTC(2030, 6, 24), MOD_DATE: Date.UTC(2026, 11, 28), COUN_DIST: 'I', tableName: 'Stormwater' }, o));
+const rows = [row({}), row({ tableName: 'Street and Traffic', PRO_DESC: 'Kuhlman Gully: paving', CONST_STAR: Date.UTC(2029, 8, 1) }),
+  row({ CIP_NO: 'S-000500-0200', tableName: 'Water', PRO_DESC: 'Water Line Replacement in Briargrove Area', STAGE: 'C', CONST_STAR: Date.UTC(2026, 2, 1) }),
+  row({ CIP_NO: 'N-100020-0001', tableName: 'Street and Traffic', PRO_DESC: 'Hillcroft Avenue Reconstruction', CONST_STAR: Date.UTC(2026, 5, 1), CONST_END: null, COUN_DIST: 'J' }),
+  row({ CIP_NO: 'R-000265-0150', tableName: 'Wastewater', PRO_DESC: 'Lift Station Renewal: Westpark', CONST_STAR: null, CONST_END: null })];
+const hp = BP.houstonProjects(rows, '2026-12-29');
+assert.deepStrictEqual([hp.rows, hp.design, hp.building], [5, 4, 1]);
+assert.deepStrictEqual(hp.projects.map((p) => [p.no, p.k, p.n, p.cs || null, !!p.late]), [['M-410041-0002', 'drain', 2, '2029-06-24', false], ['R-000265-0150', 'water', 1, null, false], ['N-100020-0001', 'road', 1, '2026-06-01', true]],
+  'rows of one project are one line, named after its drainage row; a project under construction is left out; soonest start first, a start that has passed last');
+assert.strictEqual(hp.projects[0].t, 'Kuhlman Gully Detention Basin');
+// the shipped file: whole, whether or not the last read worked (a failed read keeps the earlier projects and says so)
+assert.ok(feeds.feeds['houston-cip'].projects.every((p) => p.no && p.t && /^(drain|water|road)$/.test(p.k)), 'the shipped project file is whole');
+(signals.signals || []).forEach((s) => assert.ok(s.id && s.c && /^\d{4}-\d{2}-\d{2}$/.test(s.t) && P.SIGNAL_KINDS[s.k] && s.x && /^https:\/\//.test(s.u), 'a shipped agenda item is whole: ' + JSON.stringify(s).slice(0, 120)));
+Object.keys(signals.sources || {}).forEach((c) => assert.ok(signals.sources[c].client && /^https:\/\//.test(signals.sources[c].page), 'a council source names its client and page'));
+
+// ---- early signs in agenda wording: what is one, of which kind, and what is not
+const kind = (t) => { const s = CS.classify(t); return s ? s.k + '/' + s.w : null; };
+assert.strictEqual(kind('Request for approval of an order calling a bond election to be held on November 2, 2027, for road, drainage and park propositions.'), 'bond/drain');
+assert.strictEqual(kind('(ALL) Adopt Resolution Appointing Members to the 2030 Bond Program Citizens Bond Committee'), 'bond/other');
+assert.strictEqual(kind('Approve a resolution directing publication of the notice of intention to issue City of Austin Certificates of Obligation, Series 2027, in an amount not to exceed $85,000,000'), 'bond/other');
+assert.strictEqual(kind('MOTION to adopt the Fiscal Years 2028-2032 Capital Improvement Plan and establish a charge of $75.00 for the adopted CIP documents'), 'plan/other');
+assert.strictEqual(kind('(ALL) Adopt the 2027 Stormwater Master Plan Update as a Guide for Future Drainage Capital Projects'), 'plan/drain');
+assert.strictEqual(kind('Request by the Flood Control District for approval to submit a grant application to the Texas Water Development Board Flood Infrastructure Fund for the Greens Bayou mid-reach channel conveyance improvements project.'), 'grant/drain');
+assert.strictEqual(kind('(CD 2) Authorize Acceptance of a Grant from the Federal Highway Administration through the Texas Department of Transportation in the Amount of $4,000,000.00 for the NE 28th Street Intersection Improvements Project, and Amend the Fiscal Years 2027-2031 Capital Improvement Program'), 'grant/road');
+assert.strictEqual(kind('Request for approval of an interlocal agreement with the City of Pasadena for the design and construction of drainage improvements along Burke Road, Precinct 2.'), 'fund/drain');
+assert.strictEqual(kind('(CD 7) Authorize Execution of an Advance Funding Agreement with the Texas Department of Transportation in the Amount of $12,400,000.00 for the Avondale Haslet Road Widening Project (2022 Bond Program)'), 'fund/road');
+assert.strictEqual(kind('ORDINANCE approving and authorizing Interlocal Agreement between City of Houston and HARRIS COUNTY FLOOD CONTROL DISTRICT for the Inwood Forest Stormwater Detention Basin Project'), 'fund/drain');
+assert.strictEqual(kind('Request for authorization to advertise a request for qualifications for professional engineering services for the Hardy Toll Road downtown connector.'), 'rfq/road');
+assert.strictEqual(kind('Request for approval to accept the preliminary engineering report for the Cypress Creek stormwater detention basin program.'), 'study/drain');
+[ // a firm is hired: an award, not an early sign
+  'Request for approval to execute an agreement with Halff Associates, Inc. in the amount of $500,000.00 for Professional Engineering Services for the Greens Bayou drainage master plan update, Precinct 1.',
+  'Request for approval to negotiate with Clark Condon for Professional Landscape Architecture Services in connection with Hike and Bike Trail Master Plan - 2022',
+  'Authorize negotiation and execution of a contract with Freese and Nichols, Inc. to update the Watershed Protection master plan in an amount not to exceed $2,000,000.',
+  // where the money comes from is not what is decided
+  '(CD 5) Adopt Appropriation Ordinance in the Amount of $350,000.00 in the 2022 Bond Program Fund for the Randol Mill Road Project, and Amend the Fiscal Years 2027-2031 Capital Improvement Program',
+  'Authorize a construction services contract with Tiseo Paving Company for street reconstruction - Not to exceed $4,100,000.00 - Financing: Street and Transportation (A) Fund (2024 General Obligation Bond Fund)',
+  // agreements and grants that build nothing
+  'Request for approval of an interlocal agreement with the City of Houston for law enforcement services in Precinct 4.',
+  'Authorize acceptance of a grant from the Texas Department of State Health Services for immunization outreach.',
+  'Approve the minutes of the December 3, 2026 council meeting.'
+].forEach((t) => assert.strictEqual(kind(t), null, 'not an early sign: ' + t.slice(0, 70)));
+// the award records the app already holds are contracts with firms: none of them is an early sign
+const awards = read('local-awards.json').awards;
+assert.ok(awards.filter((a) => CS.classify(a.x)).length <= awards.length / 200, 'award records are not mistaken for early signs (at most 1 in 200, so one odd title cannot stop a weekly refresh)');
+
+// one Houston agenda: every numbered item, in the city's style
+const houHtml = '<div><p>AGENDA - COUNCIL MEETING Tuesday, January 12, 2027</p><table><tr><td>1.</td><td>PUBLIC HEARING regarding the designation of a reinvestment zone</td></tr>' +
+  '<tr><td>14.</td><td>ORDINANCE approving and authorizing Interlocal Agreement between City of Houston and HARRIS COUNTY FLOOD CONTROL DISTRICT for the Inwood Forest Stormwater Detention Basin Project - DISTRICT A - PECK</td></tr><tr><td>Ordinance Report</td></tr>' +
+  '<tr><td>15.</td><td>ORDINANCE appropriating $2,400,000.00 out of Dedicated Drainage and Street Renewal Capital Fund; awarding contract to REYTEC CONSTRUCTION RESOURCES, INC for Wastewater Collection System Rehabilitation</td></tr>' +
+  '<tr><td>16.</td><td>MOTION to adopt the Fiscal Years 2028-2032 Capital Improvement Plan</td></tr></table></div>';
+assert.deepStrictEqual(CS.houstonItems(houHtml).map((i) => i.n), [1, 14, 15, 16]);
+assert.ok(/^ORDINANCE approving .* DISTRICT A - PECK$/.test(CS.houstonItems(houHtml)[1].text), 'the wording, without the report link under it');
+
+// a record: the item's wording, its day, its link; not approved items are left out; a firm's contract is not a signal
+const made = CS.make({ c: 'hc', date: '2026-12-17', n: 41, text: 'Request for approval of an interlocal agreement with the City of Pasadena for the design and construction of drainage improvements along Burke Road, Precinct 2.', url: 'https://x/agenda', ok: null, meeting: '413000', dept: 'County Engineer' }, '2026-12-29');
+assert.deepStrictEqual(made, { id: 'hc:413000:41', c: 'hc', t: '2026-12-17', k: 'fund', w: 'drain', x: 'Request for approval of an interlocal agreement with the City of Pasadena for the design and construction of drainage improvements along Burke Road, Precinct 2.', u: 'https://x/agenda', m: '413000', d: 'County Engineer', p: 1 });
+assert.strictEqual(CS.make({ c: 'hc', date: '2026-12-17', n: 41, text: made.x, url: 'u', ok: false, meeting: '413000' }, '2026-12-29'), null, 'an item the court did not approve is not kept');
+assert.strictEqual(CS.make({ c: 'fw', date: '2027-01-12', n: '27-0010', text: '(CD 7) ' + made.x, url: 'u', ok: null, meeting: '20270112' }, '2026-12-29').up, 1, 'a meeting that is still ahead is marked');
+assert.ok(!/^\(CD/.test(CS.make({ c: 'fw', date: '2027-01-12', n: '27-0010', text: '(CD 7) ' + made.x, url: 'u', ok: null, meeting: '20270112' }, '2026-12-29').x), 'the council district tag is not part of the wording');
+// kept between runs: a meeting read again replaces its earlier items (a withdrawn item goes away); old ones age out
+const older = { id: 'hc:400000:3', c: 'hc', t: '2026-03-01', k: 'fund', w: 'road', x: 'old', u: 'u', m: '400000' }, gone = { id: 'hc:413000:99', c: 'hc', t: '2026-12-17', k: 'grant', w: 'drain', x: 'withdrawn', u: 'u', m: '413000', p: 1 };
+const other = { id: 'fw:20261208:26-1200', c: 'fw', t: '2026-12-08', k: 'plan', w: 'drain', x: 'kept', u: 'u', m: '20261208', p: 1 };
+const approved = Object.assign({}, made); delete approved.p;
+assert.deepStrictEqual(CS.merge([older, gone, other, made], [approved], { hc: { 413000: 1 } }, '2026-12-29').map((s) => s.id + (s.p ? ' agenda' : '')), ['hc:413000:41', 'fw:20261208:26-1200 agenda'],
+  'newest first; the meeting read again now says approved and lost its withdrawn item; a signal older than ' + CS.KEEP_DAYS + ' days is dropped');
+
+// ---- a whole run, with made-up pages standing in for the five sites
+const hcRow = (id, day) => '<tr>\n<td>\n<a target="_blank" href="/videos/' + id + '">Commissioners Court</a>\n</td>\n<td nowrap>\n  ' + day + '\n</td>\n<td>\n<a target="_blank" href="/videos/' + id + '/agenda">Agenda</a>\n</td>\n</tr>';
+const hcAgenda = (day) => 'Harris County, Texas\n\n                                  Commissioners Court\n                                        Agenda\nThursday, ' + day + '                    9:00 AM\n\nCounty Engineer\n\n' +
+  '      1.   Request for approval of an interlocal agreement with the City of Pasadena for    26-9001\n           the design and construction of drainage improvements along Burke Road,\n           Precinct 2.\n\n' +
+  '      2.   Request for approval to execute an agreement with Zarinkelk Engineering          26-9002\n           Services, Inc. in the amount of $146,492.00 for Professional Engineering\n           Services in connection with a drainage study, Precinct 3.\n\n' +
+  'Flood Control District\n\n      3.   Request for approval to submit a grant application to the Texas Water            26-9003\n           Development Board Flood Infrastructure Fund for the Greens Bayou channel\n           conveyance improvements project.\n';
+const hcResults = 'Results of the Commissioners Court Meeting of 12-03-26\n All agenda items approved as presented with the following exceptions:\n   Page     Item     Department                    Exception\n    2        3       Flood Control District        No Action\n';
+const fwPage = '<a href="/files/assets/public/v/2/city-secretary/documents/calendar/2027-agendas/city-council/01-12-2027-council-meeting.pdf">Agenda</a>';
+const fwAgenda = '      City Council Meeting\n                 AGENDA\nTO BE HELD AT 6:00 pm, Tuesday January 12, 2027\n\n7.1     GENERAL - CONSENT ITEMS\n\n' +
+  '7.1.2   (M&C 27-0010) Advance Funding Agreement for Avondale Haslet Road\n\n        (CD 7) Authorize Execution of an Advance Funding Agreement with the Texas Department of\n        Transportation in the Amount of $12,400,000.00 for the Avondale Haslet Road Widening\n        Project (2022 Bond Program)\n\n' +
+  '7.1.3   (M&C 27-0011) Engineering Agreement\n\n        (CD 9) Authorize Execution of an Engineering Agreement with Stream Water Group, Inc.,\n        in the Amount of $753,560.00 for Water and Sewer Replacement and Amend the Fiscal Years\n        2027-2031 Capital Improvement Program\n';
+const ausItem = (n, day, t) => '<h3 class="edims">Item ' + n + ' - ' + day + '</h3> <p class="edims">' + t + '</p> <h4 class="edims"><b>Work Papers and Other Backup Documentation</b></h4>';
+const ausPage = '<h1>Regular Meeting</h1><p><a href="https://services.austintexas.gov/council_meetings/action_notes.cfm?mid=1540">Actions Taken</a></p>' + ausItem(7, 'December 10, 2026', 'Approve an ordinance amending the Austin Strategic Mobility Plan to add roadway segments.') + ausItem(8, 'December 10, 2026', 'Approve a resolution relating to animal services.');
+const ausActions = '<p>7. Approve an ordinance amending the Austin Strategic Mobility Plan to add roadway segments.<br>Approved on Consent</p>';
+const dalRow = { date: '2026-11-11T00:00:00.000', agenda_item_number: '31', item_type: 'AGENDA', final_action_taken: 'APPROVED', agenda_id: '111126_AG_31', agenda_item_description: 'Authorize an Interlocal Agreement with Dallas County for the design and construction of paving and drainage improvements on Military Parkway - Financing: Street and Transportation (A) Fund' };
+const asked = [];
+const io = {
+  json: async (u) => { asked.push(u); if (/ListArchivedMeetings\?year=2026/.test(u)) return []; if (/ListArchivedMeetings\?year=2027/.test(u)) throw new Error('HTTP 404 ' + u);
+    if (/ListUpcomingMeetings/.test(u)) return [{ title: 'City Council', committeeId: 1, dateTime: '2027-01-12T09:00:00', documentList: [{ id: 5150, templateName: 'HTML Agenda' }] }, { title: 'Budget Committee', committeeId: 7, dateTime: '2027-01-13T09:00:00', documentList: [{ id: 5151, templateName: 'HTML Agenda' }] }];
+    if (/dallasopendata/.test(u)) return [dalRow, dalRow, Object.assign({}, dalRow, { agenda_id: '111126_AG_32', final_action_taken: 'DEFERRED', agenda_item_description: 'Authorize an Interlocal Agreement with Dallas County for the design of drainage improvements on Elam Road' })];
+    throw new Error('not expected ' + u); },
+  text: async (u) => { asked.push(u); if (/compiledMeetingDocumentFileId=5150/.test(u)) return houHtml; if (/swagit\.com\/views\/54/.test(u)) return '<table>' + hcRow('411405', 'Dec 03, 2026') + hcRow('413000', 'Dec 17, 2026') + '</table>';
+    if (/2027-City-Council-Evening-Meetings$/.test(u)) return fwPage; if (/City-Council-(?:Evening|Day)-[Mm]eetings$/.test(u)) return '<p>none</p>';
+    if (/2026_master_index$/.test(u)) return '<a href="/council/2026/20261210-reg">Regular</a>'; if (/2027_master_index$/.test(u)) return ''; if (/20261210-reg$/.test(u)) return ausPage; if (/action_notes/.test(u)) return ausActions;
+    throw new Error('not expected ' + u); },
+  pdf: async (u) => { asked.push(u); if (/411405\/agenda/.test(u)) return hcAgenda('December 3, 2026'); if (/413000\/agenda/.test(u)) return hcAgenda('December 17, 2026'); if (/12-03-26%20exceptions/.test(u)) return hcResults; if (/exceptions\.pdf/.test(u)) throw new Error('HTTP 404 ' + u);
+    if (/01-12-2027-council-meeting\.pdf/.test(u)) return fwAgenda; throw new Error('not expected ' + u); }
+};
+(async () => {
+  const now = Date.parse('2026-12-29T12:00:00Z');
+  const first = await BS.run(null, io, now), f = first.file, by = {};
+  f.signals.forEach((s) => { by[s.id] = s; });
+  assert.deepStrictEqual(Object.keys(f.sources), ['hou', 'hc', 'fw', 'aus', 'dal']);
+  assert.ok(Object.keys(f.sources).every((c) => f.sources[c].ok && f.sources[c].readAt === f.generatedAt && f.sources[c].client && /^https:/.test(f.sources[c].page)), 'every source read, each with its name and page');
+  assert.deepStrictEqual(f.signals.map((s) => [s.id, s.t, s.k, s.w, s.p || 0, s.up || 0]), [
+    ['fw:20270112:27-0010', '2027-01-12', 'fund', 'road', 1, 1],
+    ['hou:5150:14', '2027-01-12', 'fund', 'drain', 1, 1], ['hou:5150:16', '2027-01-12', 'plan', 'other', 1, 1],
+    ['hc:413000:1', '2026-12-17', 'fund', 'drain', 1, 0], ['hc:413000:3', '2026-12-17', 'grant', 'drain', 1, 0],
+    ['aus:20261210reg:7', '2026-12-10', 'plan', 'road', 0, 0],
+    ['hc:411405:1', '2026-12-03', 'fund', 'drain', 0, 0],
+    ['dal:20261111:111126_AG_31', '2026-11-11', 'fund', 'drain', 0, 0]],
+  'newest first. Agendas posted ahead are read and marked; a firm\'s contract, a builder\'s contract, a committee\'s agenda and items that build nothing are left out; the grant the court took no action on (Dec 3) and the deferred Dallas item are not kept');
+  assert.strictEqual(by['hc:413000:1'].d, 'County Engineer');
+  assert.strictEqual(by['aus:20261210reg:7'].u, 'https://www.austintexas.gov/council/2026/20261210-reg#007', 'the link opens the item');
+  assert.deepStrictEqual([f.sources.hc.through, f.sources.fw.through, f.sources.hou.through, f.sources.hou.done], ['2026-12-17', '2027-01-12', '2027-01-12', ['5150']]);
+  assert.ok(/ond%20election|ond\+election/.test(asked.filter((u) => /dallasopendata/.test(u))[0]) && !/ngineering'/.test(asked.filter((u) => /dallasopendata/.test(u))[0].replace(/%27/g, "'").replace(/%25/g, '').replace('ngineering report', '')), 'Dallas is asked for the early-sign words, not the award words');
+
+  // the next week: Houston's agenda is not asked again; Harris County's last weeks are, and the Clerk has posted Dec 17 by then
+  asked.length = 0;
+  const io2 = Object.assign({}, io, { pdf: async (u) => (/12-17-26%20exceptions/.test(u) ? hcResults.replace('12-03-26', '12-17-26').replace('3       Flood', '9       Flood') : io.pdf(u)) });
+  const second = await BS.run(f, io2, now + 7 * 864e5), by2 = {};
+  second.file.signals.forEach((s) => { by2[s.id] = s; });
+  assert.ok(!asked.some((u) => /compiledMeetingDocumentFileId/.test(u)), 'an agenda that gives no outcome is read once');
+  assert.deepStrictEqual([by2['hc:413000:1'].p, by2['hc:413000:3'].p, by2['hou:5150:14'].p, by2['fw:20270112:27-0010'].up], [undefined, undefined, 1, 1], 'Dec 17 now says approved; what was read before is kept');
+  assert.strictEqual(second.file.signals.length, f.signals.length);
+
+  // a site that refuses the reader: its earlier signals stay, the source says it was not read, the run does not fail
+  const io3 = Object.assign({}, io2, { text: async (u) => { if (/swagit/.test(u)) throw new Error('HTTP 403 ' + u); return io2.text(u); } });
+  const third = await BS.run(second.file, io3, now + 15 * 864e5);
+  assert.deepStrictEqual([third.file.sources.hc.ok, third.file.sources.hc.blocked, third.file.sources.hc.readAt, third.file.sources.hc.through], [false, true, second.file.sources.hc.readAt, '2026-12-17']);
+  assert.ok(/^HTTP 403/.test(third.file.sources.hc.error) && third.file.signals.some((s) => s.id === 'hc:413000:1') && third.file.sources.aus.ok);
+  assert.strictEqual(third.file.signals.filter((s) => s.up).length, 0, 'a meeting that has been held is no longer "ahead"');
+
+  // ---- the model reads the signals: newest first, by client for a program, by kind and by words
+  const M2 = P.build(data, feeds, f, '2026-12-29');
+  assert.strictEqual(M2.signals.length, 8);
+  assert.deepStrictEqual(M2.signalsFor({ kind: 'grant' }).map((s) => s.id), ['hc:413000:3']);
+  assert.deepStrictEqual(M2.signalsFor({ q: 'pasadena' }).map((s) => s.id), ['hc:413000:1', 'hc:411405:1']);
+  assert.deepStrictEqual(M2.signalsFor({ where: 'national' }), [], 'every council read today is in Texas');
+  assert.deepStrictEqual(M2.byId['p:houston-cip-2027'].signals.map((s) => s.id), ['hou:5150:14', 'hou:5150:16'], 'a program shows its own client\'s agenda items');
+  assert.ok(M2.byId['p:fw-2026-bond'].signals.length === 1 && M2.byId['p:sa-2027-bond'].signals.length === 0);
+  console.log('program tests passed');
+})().catch((e) => { console.error(e); process.exit(1); });

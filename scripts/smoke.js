@@ -120,6 +120,23 @@ function serve() {
       await p.click('.tabs [data-tab="mine"]'); await p.waitForTimeout(150);
       must(await cards('mineList') >= 1 && /Pursuing/.test(await p.textContent('#mineList')), 'my pursuits');
       must(id && (await p.textContent('#cMine')) !== '', 'pursuit count');
+      // Early signs: the programs by where they stand, a program's screen with its sourced facts, the projects in design, the
+      // council agendas; a program marked "Pursue" lands in My pursuits
+      await p.click('.tabs [data-tab="early"]'); await p.waitForSelector('#earlyList [data-open^="p:"]', { timeout: 15000 });
+      must(await p.isVisible('#earlyHead .estages') && await p.locator('#earlyList .egrp').count() >= 3 && Number(await p.textContent('#cEarly')) >= 10, 'early signs: programs by where they stand');
+      await p.locator('#earlyList [data-open^="p:"] h3').first().click(); await p.waitForTimeout(200);
+      must(await p.isVisible('#sheet') && /Open the program page/.test(await p.textContent('#sheetBody')) && await p.locator('#sheetBody .pfacts li a[href^="https://"]').count() >= 1, 'a program screen with its sourced facts');
+      await p.click('#sheetBody [data-dec="Go"]'); await p.waitForTimeout(150);
+      await p.goBack(); await p.waitForTimeout(250);
+      must(!(await p.isVisible('#sheet')), 'Back did not close the program screen');
+      await p.click('#earlyHead [data-early="projects"]'); await p.waitForTimeout(150);
+      must(await p.locator('#earlyList .pj').count() >= 20 && await p.isVisible('#earlyHead .mbars'), 'early signs: projects in design');
+      await p.click('#earlyHead [data-early="council"]'); await p.waitForTimeout(150);
+      must(/early sign/.test(await p.textContent('#earlyHead')), 'early signs: council agendas');
+      await p.click('#earlyHead [data-early="programs"]'); await p.waitForTimeout(100);
+      await p.click('.tabs [data-tab="mine"]'); await p.waitForTimeout(150);
+      must(await p.locator('#mineList [data-open^="p:"]').count() === 1, 'a pursued program is in My pursuits');
+      if (w >= 900) must(await p.locator('#mineList table.otable tbody tr').count() >= 2, 'My pursuits as a table keeps every saved row, whatever the sort');
       await p.click('#btnSettings'); await p.waitForTimeout(150);
       must(await p.isVisible('#settings') && await p.isVisible('#syncBar') && await p.locator('#health .hrow').count() === 3, 'settings');
       await p.goBack(); await p.waitForTimeout(250);

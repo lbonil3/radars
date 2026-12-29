@@ -12,6 +12,8 @@
    Each route gives back plain agenda items shaped like the Legistar API's (MatterTitle, MatterAgendaDate, MatterStatusName ...),
    so the same rules as for Legistar decide what is an engineering award and who won it (local-awards-parse.js). Nothing is inferred:
    an item whose outcome the source does not give is marked FromAgenda, and the record then says it was read from the agenda.
+   A caller may pass io.seen: it is then told every item of every agenda read (its wording, day, link and outcome), whatever the
+   item is about. build-signals.js uses that to find the items that come before a design contract.
    The reader says who it is (the refresh's own User-Agent) and never tries to pass as something else where a site refuses it.
    Looked at and not used: McKinney (the city's site and its agenda documents refuse the reader), Galveston County (its site refuses
    the reader), Round Rock (its meeting archive asks automated readers to stay out, in robots.txt), NTMWD (agendas name no firm, and
@@ -95,8 +97,9 @@ async function austin(since, today, io) {
       if (page.actions) { try { acts = austinActions(await io.text(page.actions), page.items); } catch (e) { acts = null; } }
       read.push({ key: mt.key, date: mt.date, items: page.items.length, outcome: !!(acts && Object.keys(acts).length) });
       page.items.forEach((it) => {
-        if (!worth(it.text)) return;
         const act = acts ? acts[it.n] : undefined, ok = decided(act);
+        if (io.seen) io.seen({ route: 'austin', date: mt.date, n: it.n, text: it.text, url: mt.url + '#' + ('00' + it.n).slice(-3), ok: ok === true ? true : ok === false || (act && ok === null) ? false : null, meeting: mt.key });
+        if (!worth(it.text)) return;
         // postponed, withdrawn or denied: not an award. Some other action (a hearing held, a briefing): not an approval either.
         if (ok === false || (act && ok === null)) return;
         // approved: a record like any other. No action read for the item (the page is not posted yet): the item as put on the agenda.
@@ -109,9 +112,9 @@ async function austin(since, today, io) {
 
 // ---- City of Dallas: the council's voting record on Dallas OpenData (Socrata dataset ts5d-gdq6)
 const DALLAS = 'https://www.dallasopendata.com/resource/ts5d-gdq6.json', DALLAS_PAGE = 'https://www.dallasopendata.com/d/ts5d-gdq6';
-function dallasUrl(since) {
+function dallasUrl(since, words) {
   const cols = 'date,agenda_item_number,item_type,final_action_taken,agenda_item_description,agenda_id';
-  const where = "date >= '" + since + "T00:00:00' AND (" + WORDS.map((w) => "agenda_item_description like '%" + w + "%'").join(' OR ') + ')';
+  const where = "date >= '" + since + "T00:00:00' AND (" + (words || WORDS).map((w) => "agenda_item_description like '%" + w + "%'").join(' OR ') + ')';
   return DALLAS + '?$select=' + encodeURIComponent(cols) + '&$group=' + encodeURIComponent(cols) + '&$where=' + encodeURIComponent(where) + '&$order=' + encodeURIComponent('date DESC') + '&$limit=5000';
 }
 /** Rows of the voting record (one per item after grouping; one per council member when not grouped) -> one item per agenda item. */
@@ -205,6 +208,7 @@ async function harris(since, today, io) {
     try { res = harrisResults(await io.pdf(harrisResultsUrl(mt.date))); } catch (e) { if (!/^HTTP 404\b|not a PDF/.test(e.message)) throw e; }
     read.push({ key: mt.key, date: mt.date, items: page.items.length, outcome: !!res });
     page.items.forEach((it) => {
+      if (io.seen) io.seen({ route: 'harris', date: mt.date, n: it.n, text: it.text, url: mt.url, ok: res ? !(res[it.n] && !harrisStands(res[it.n])) : null, meeting: mt.key, dept: harrisDept(it.dept) });
       if (!worth(it.text) || (res && res[it.n] && !harrisStands(res[it.n]))) return;
       items.push({ MatterId: mt.date.replace(/-/g, '') + '-' + it.n, MatterTitle: it.text, MatterAgendaDate: mt.date, MatterPassedDate: res ? mt.date : null, MatterStatusName: res ? 'Approved' : '',
         MatterRequester: harrisDept(it.dept), MatterFile: it.file, AgendaDocument: true, FromAgenda: !res, url: mt.url, meeting: mt.key });
@@ -269,6 +273,7 @@ async function fortWorth(since, today, io) {
         if (!page.items.length || (page.date && page.date !== ag.date)) { skipped.push({ key: ag.key, date: ag.date, why: page.items.length ? 'the document is dated ' + page.date : 'no items found' }); continue; }
         read.push({ key: ag.key, date: ag.date, items: page.items.length, outcome: false });
         page.items.forEach((it) => {
+          if (io.seen) io.seen({ route: 'fortworth', date: ag.date, n: it.mc, text: it.text, url: ag.url, ok: null, meeting: ag.key });
           if (!worth(it.text)) return;
           items.push({ MatterId: ag.key + '-' + it.mc, MatterTitle: it.text, MatterAgendaDate: ag.date, MatterPassedDate: null, MatterStatusName: 'On the agenda', MatterTypeName: 'Agenda item', FromAgenda: true, url: ag.url, meeting: ag.key });
         });

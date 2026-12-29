@@ -1,12 +1,15 @@
-/* Radar: the screen. Three views, one job each:
+/* Radar: the screen. Four views, one job each:
      Open now      solicitations you can respond to today, soonest first
      Coming up     forecasts and announcements for the months ahead
+     Early signs   what comes before any request for qualifications: bond programs and capital plans, early signs on council
+                   agendas, capital projects in design (programs.js, programs-ui.js)
      My pursuits   what you saved or are pursuing, with your next step
    The lists come from pursue.js (what counts, duplicates merged, what is left out and why). */
 (function () {
   'use strict';
   var M = window.RadarModelAll, P = window.RadarPursue, F = window.RadarFormat, NRC = window.NRC, CP = window.RadarCapture;
   var TOOLS = window.RadarTools, COMP = window.RadarCompete, INTEL = window.RadarIntel, INTEL_UI = window.RadarIntelUI;
+  var RP = window.RadarPrograms, RPU = window.RadarProgramsUI;
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var store = null; try { store = window.localStorage; } catch (e) { store = null; }
@@ -20,8 +23,12 @@
     home: pref('radar.home', 'tx') === 'off' ? 'off' : 'tx',   // Coming up: Texas first, or by date only
     full: false,    // the full records are in (until then the lists may be the short copy saved on the last visit)
     deep: false,    // the Intel room's records are in
-    load: { busy: true, main: '', deep: '', deepMissed: [] } };   // how the downloads are going: see "load" at the end of this file
-  if (['now', 'soon', 'mine'].indexOf(S.tab) < 0) S.tab = 'now';
+    early: null,    // the Early signs model (programs, their projects, council agenda items), once its files are in
+    eview: pref('radar.early', 'programs'), sigKind: '', eall: false,
+    load: { busy: true, main: '', deep: '', deepMissed: [], early: '' } };   // how the downloads are going: see "load" at the end of this file
+  var TABS = ['now', 'soon', 'early', 'mine'];
+  if (TABS.indexOf(S.tab) < 0) S.tab = 'now';
+  if (['programs', 'council', 'projects'].indexOf(S.eview) < 0) S.eview = 'programs';
 
   var TYPE_COLOR = { drain: '#1f6fd1', water: '#0f9aa8', road: '#d9822b', civil: '#6b5bd6', cei: '#8a8f99', geo: '#8d6e4f', pm: '#8a8f99', lab: '#8a8f99', env: '#3f9a4d', bldg: '#b0558f', survey: '#8a8f99' };
   var DEC = { 'Go': 'Pursuing', 'Undecided': 'Considering', 'No-go': 'Passed' };
@@ -65,6 +72,7 @@
 
   // ---------- one card ----------
   function whenBlock(it, mode) {
+    if (it.program && RPU) return RPU.when(it.program);
     if (mode === 'soon') {
       if (it.announced) return '<div class="when w-ann"><b>New</b><span>no date</span></div>';
       if (it.undated || !it.date) return '<div class="when w-soon"><b class="nd">–</b><span class="nd">no date</span></div>';
@@ -96,12 +104,12 @@
     var d = decOf(it), saved = d && d.dec !== 'No-go';
     var link = it.links[0];
     return '<article class="opp" style="--tc:' + (TYPE_COLOR[it.type] || '#888') + '" data-open="' + esc(it.id) + '">' + whenBlock(it, mode) +
-      '<div class="obody"><h3>' + (mode !== 'mine' ? newTag(it) : '') + esc(it.title) + '</h3>' + whoLine(it, true) +
+      '<div class="obody"><h3>' + (mode !== 'mine' && !it.program ? newTag(it) : '') + esc(it.title) + '</h3>' + whoLine(it, true) + (it.program && RPU ? RPU.cardLine(it.program) : '') +
       '</div><div class="ofoot"><p class="tags"><span class="tag type"><i></i>' + esc(it.typeLabel) + '</span>' + moneyTag(it.money) +
       (it.early ? '<span class="tag warn" title="Market research: answering it gets you on the list before the real solicitation">Sources sought</span>' : '') +
       (it.designBuild ? '<span class="tag warn" title="Design and construction in one contract: you would team with a contractor">Design-build</span>' : '') +
       (d && d.dec === 'Go' ? '<span class="tag go">Pursuing</span>' : '') + '</p>' +
-      '<div class="acts">' + (link ? '<a class="act" href="' + esc(link.url) + '" target="_blank" rel="noopener" aria-label="Open the notice">' + ICON.ext + '</a>' : '') +
+      '<div class="acts">' + (link ? '<a class="act" href="' + esc(link.url) + '" target="_blank" rel="noopener" aria-label="' + (it.program ? 'Open the program page' : 'Open the notice') + '">' + ICON.ext + '</a>' : '') +
       '<button type="button" class="act' + (saved ? ' on' : '') + '" data-save="' + esc(it.id) + '" aria-pressed="' + !!saved + '" aria-label="' + (saved ? 'Saved' : 'Save') + '">' + (saved ? ICON.starOn : ICON.star) + '</button>' +
       (mode !== 'mine' ? '<button type="button" class="act" data-pass="' + esc(it.id) + '" aria-label="Pass: hide it">' + ICON.x + '</button>' : '') + '</div></div></article>';
   }
@@ -166,7 +174,8 @@
   ];
   function sorted(items) {
     var c = COLS.filter(function (x) { return x.k === S.sortBy.k; })[0] || COLS[0], d = S.sortBy.dir;
-    return items.slice().sort(function (a, b) { var x = c.v(a), y = c.v(b); return (x < y ? -1 : x > y ? 1 : 0) * d || (a.date < b.date ? -1 : 1); });
+    var of = function (x) { return x.it || x; };   // My pursuits hands in rows that wrap the item
+    return items.slice().sort(function (a, b) { var x = c.v(of(a)), y = c.v(of(b)); return (x < y ? -1 : x > y ? 1 : 0) * d || ((of(a).date || '') < (of(b).date || '') ? -1 : 1); });
   }
   function dueCell(it, mode) {
     if ((mode === 'soon' || !it.due) && (it.undated || (!it.date && !it.announced))) return '<span class="hint">No date given</span>';
@@ -192,7 +201,7 @@
         '<td class="num">' + (it.money.kind === 'stated' ? '<span class="money">' + esc(it.money.short) + '</span>' : it.money.kind === 'estimate' ? '<span class="hint" title="' + esc(it.money.long) + '">' + esc(it.money.short) + ' est.</span>' : '') + '</td>' +
         '<td class="hint">' + esc(link ? link.label : '') + (it.copies > 1 ? ' +' + (it.copies - 1) : '') + '</td>' +
         (extra ? '<td>' + esc(DEC[x.cap.decision] || '') + '</td>' : '') +
-        '<td class="tacts">' + (link ? '<a class="act" href="' + esc(link.url) + '" target="_blank" rel="noopener" aria-label="Open the notice">' + ICON.ext + '</a>' : '') +
+        '<td class="tacts">' + (link ? '<a class="act" href="' + esc(link.url) + '" target="_blank" rel="noopener" aria-label="' + (it.program ? 'Open the program page' : 'Open the notice') + '">' + ICON.ext + '</a>' : '') +
         '<button type="button" class="act' + (saved ? ' on' : '') + '" data-save="' + esc(it.id) + '" aria-label="' + (saved ? 'Saved' : 'Save') + '">' + (saved ? ICON.starOn : ICON.star) + '</button>' +
         (mode !== 'mine' ? '<button type="button" class="act" data-pass="' + esc(it.id) + '" aria-label="Pass: hide it">' + ICON.x + '</button>' : '') + '</td></tr>';
     };
@@ -273,7 +282,8 @@
       if (!it) {
         var r = S.recs[id], s = c.snap || {};
         it = r ? Object.assign(P.board([r], S.today).now[0] || P.board([r], S.today).soon[0] || itemFromRec(r), {}) : null;
-        if (!it) it = { id: id, ids: [id], title: s.title || id, agency: s.agency || '', place: s.state || '', type: 'civil', typeLabel: 'Saved earlier', core: true, money: { kind: 'none' }, links: s.url ? [{ label: s.src, url: s.url }] : [], due: c.due || null, date: c.due || null, days: c.due ? P.daysBetween(S.today, c.due) : null, gone: true, rec: { state: s.state } };
+        if (!it) it = { id: id, ids: [id], title: s.title || id, agency: s.agency || '', place: s.state || '', type: 'civil', typeLabel: 'Saved earlier', core: true, money: { kind: 'none' }, links: s.url ? [{ label: s.src, url: s.url }] : [], due: c.due || null, date: c.due || null, days: c.due ? P.daysBetween(S.today, c.due) : null, gone: !/^p:/.test(id), rec: { state: s.state } };
+        if (/^p:/.test(id)) it.typeLabel = 'Program';   // a saved program whose file is not in yet: not "no longer listed"
       }
       return { it: it, cap: c, id: id };
     });
@@ -310,13 +320,84 @@
       '<p><b>Fees.</b> A dollar amount without "est." is what the source states (a fee, a contract cap, or the consultant contract value on an agency\'s forecast, such as TxDOT\'s or TPWD\'s). "est. fee" is 5 to 10% of a stated project cost, as a rough design fee. Nothing is estimated from a design-build value.</p>';
   }
   function render() {
-    ['now', 'soon', 'mine'].forEach(function (t) { $('v' + t[0].toUpperCase() + t.slice(1)).hidden = S.tab !== t; });
+    TABS.forEach(function (t) { $('v' + t[0].toUpperCase() + t.slice(1)).hidden = S.tab !== t; });
     document.querySelectorAll('[data-tab]').forEach(function (b) { var on = b.getAttribute('data-tab') === S.tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
     document.querySelectorAll('[data-where]').forEach(function (b) { var on = b.getAttribute('data-where') === S.where; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
     $('controls').hidden = S.tab === 'mine';
     document.querySelectorAll('[data-layout]').forEach(function (b) { var on = b.getAttribute('data-layout') === S.layout; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+    document.querySelectorAll('.layout').forEach(function (el) { el.classList.toggle('off', S.tab === 'early'); });   // Early signs has one layout
+    $('q').placeholder = S.tab === 'early' ? 'Search client, program, project…' : 'Search title, agency, city…';
+    renderEarly();
     if (!S.board) return;
     renderNow(); renderSoon(); renderMine();
+  }
+
+  // ---------- Early signs ----------
+  // What is known before a request for qualifications exists. Three views: the programs, the council agendas, the projects in design.
+  function programItem(v) { if (!v.item) v.item = RP.item(v); return v.item; }
+  function indexPrograms() { if (S.early) S.early.list.forEach(function (v) { S.items[v.id] = programItem(v); }); }
+  function earlyFilter(type) { return { where: S.where, q: S.q, type: type, hide: function (v) { return passed(programItem(v)); } }; }
+  function projectHost() { return S.early ? S.early.list.filter(function (v) { return v.projects.length && (S.where === 'all' || (S.where === 'texas') === v.texas); })[0] || null : null; }
+  function renderEarly() {
+    var E = S.early, L = S.load;
+    if (!RP || !RPU) { $('cEarly').textContent = ''; put($('earlyHead'), ''); put($('earlyList'), empty('This part of the app did not load. Reload the page.')); return; }
+    if (!E) {
+      $('cEarly').textContent = '';
+      put($('earlyHead'), '');
+      put($('earlyList'), L.early === 'none' ? '<p class="empty">The programs list did not download. ' + RETRY_BTN + '</p>' : empty('Loading the programs…'));
+      return;
+    }
+    var all = E.filter(earlyFilter('')), host = projectHost();
+    var sigAll = E.signalsFor({ where: S.where, q: S.q }), sigs = S.sigKind ? sigAll.filter(function (s) { return s.k === S.sigKind; }) : sigAll;
+    var projAll = host ? RPU.projectsOf(host, { q: S.q }) : [];
+    $('cEarly').textContent = all.length || '';
+    var sw = RPU.switcher(S.eview, { programs: all.length, council: sigAll.length, projects: projAll.length });
+    if (S.eview === 'council') {
+      put($('earlyHead'), sw + RPU.councilHead(E, sigs, sigAll, { kind: S.sigKind }));
+      put($('earlyList'), RPU.councilList(E, sigs, { all: S.eall }));
+    } else if (S.eview === 'projects') {
+      if (!host) { put($('earlyHead'), sw); put($('earlyList'), empty(S.where === 'national' ? 'No client outside Texas publishes its projects in design as data that BonRadar reads. Houston does.' : 'The project list did not download.')); return; }
+      var pl = RPU.projectsOf(host, { q: S.q, type: S.type });
+      put($('earlyHead'), sw + RPU.projectsHead(host, pl, { type: S.type }));
+      put($('earlyList'), RPU.projectsList(host, pl, { all: S.eall }));
+    } else {
+      var vs = S.type ? E.filter(earlyFilter(S.type)) : all;
+      put($('earlyHead'), sw + RPU.programsHead(E, vs, all, { where: S.where, type: S.type }));
+      var html = E.groups(vs).map(function (g) {
+        return '<section class="grp egrp"><div class="ghead">' + RPU.groupHead(g) + '</div>' + g.items.map(function (v) {
+          var hit = S.q && v.projects.length ? E.projectsMatching(v, S.q).length : 0;
+          return card(programItem(v), 'early').replace('</article>', (hit ? '<p class="phit">' + hit + ' of its projects in design match "' + esc(S.q) + '"</p>' : '') + '</article>');
+        }).join('') + '</section>';
+      }).join('');
+      put($('earlyList'), html || empty('No program matches.'));
+    }
+  }
+  /** A program's detail screen: where it stands, your decision and notes, what the sources say, its projects, its council's agenda items, the client. */
+  function openProgram(it, fromHistory) {
+    var v = it.program, d = decOf(it), cap = d ? W.cap(d.id) : CP.blank(), cur = d ? d.dec : '';
+    var stat = [['Undecided', 'Save'], ['Go', 'Pursue'], ['No-go', 'Pass']].map(function (x) { return '<button type="button" class="seg1' + (cur === x[0] ? ' on' : '') + '" data-dec="' + x[0] + '" aria-pressed="' + (cur === x[0]) + '">' + x[1] + '</button>'; }).join('');
+    var same = !$('sheet').hidden && $('sheet').getAttribute('data-id') === it.id, open = same ? foldsOpen() : null;
+    $('sheetBody').innerHTML =
+      '<div class="shead"><span class="tag type" style="--tc:' + (RPU.COLOR[it.type] || '#888') + '"><i></i>' + esc(it.typeLabel) + '</span><button type="button" class="btn small" data-close>Close</button></div>' +
+      '<h2 id="sheetTitle">' + esc(it.title) + '</h2>' + whoLine(it, false) + RPU.statusBlock(v) +
+      '<div class="sacts">' + it.links.slice(0, 1).map(function (l) { return '<a class="btn pri" href="' + esc(l.url) + '" target="_blank" rel="noopener">Open the program page ' + ICON.ext + '</a>'; }).join('') + '</div>' +
+      '<div class="decide" role="group" aria-label="Your decision">' + stat + '</div>' +
+      '<section class="notes" aria-label="Your notes"><label>Next step<input id="capNext" maxlength="500" value="' + esc(cap.next) + '" placeholder="Meet the program manager, find out who is on the bond committee…"></label>' +
+      '<label>Notes<textarea id="capNotes" rows="2" maxlength="5000" placeholder="Who you know there, what they want built, who to team with…">' + esc(cap.notes) + '</textarea></label>' +
+      '<div class="nrow"><span class="hint" id="capMsg">' + (window.RadarSync && window.RadarSync.status().on ? 'Synced to your other devices.' : 'Saved on this device.') + '</span><button type="button" class="btn small" data-savenotes="' + esc(it.id) + '">Save notes</button></div></section>' +
+      RPU.sheetFacts(v, S.early) + '<div id="sheetDeep">' + deepSafe(it, open) + '</div>';
+    $('settings').hidden = true; $('sheet').hidden = false; $('sheet').setAttribute('data-id', it.id); document.body.classList.add('sheet-open');
+    if (!same) $('sheetBody').scrollTop = 0;
+    if (!fromHistory) histOpen(it.id);
+  }
+  /** The client behind a program: the people to know there and the firms its council or board has hired. */
+  function programDeep(it, open) {
+    if (!INTEL_UI) return '';
+    var L = S.load, label = 'The client: contacts and past awards';
+    if (!S.deep) return fold('client', 'intelfold', label, L.busy ? '<span class="hint">Loading…</span>' : '<span class="hint">Not downloaded</span>', '', open, L.busy ? '' : '<p class="hint">The award records did not download. ' + RETRY_BTN + '</p>');
+    var firm = window.RadarFirm ? window.RadarFirm.load(store).firm : '', x = S.intel ? S.intel.forClient(it, { firmName: firm, today: S.today }) : null;
+    if (!x) return fold('client', 'intelfold', label, '<span class="hint">Not available</span>', '', open, '<p class="hint">The award records behind this section did not download. ' + RETRY_BTN + '</p>');
+    return fold('client', 'intelfold', label, esc(INTEL_UI.summary(x)), INTEL_UI.html(x, { agency: it.agency, program: true }), open);
   }
 
   // ---------- detail sheet ----------
@@ -324,6 +405,7 @@
   // Intel room sit under a one-line summary each, so the screen is about a phone screen and a half instead of five.
   function openSheet(id, fromHistory) {
     var it = itemById(id); if (!it) return;
+    if (it.program && RPU) { openProgram(it, fromHistory); return; }
     var d = decOf(it), cap = d ? W.cap(d.id) : CP.blank(), cur = d ? d.dec : '';
     var cd = it.days;
     var due = it.due ? '<div class="bigdue ' + (cd <= 2 ? 'hot' : cd <= 7 ? 'warm' : '') + '"><b>' + (cd === 0 ? 'Due today' : cd === 1 ? 'Due tomorrow' : cd > 365 ? 'Open all year' : cd !== null && cd >= 0 ? cd + ' days left' : 'Deadline passed') + '</b><span>' + esc(fmtDate(it.due)) + (it.dateLabel ? ' · ' + esc(it.dateLabel) : '') + '</span></div>'
@@ -364,6 +446,7 @@
   var RETRY_BTN = '<button type="button" class="linkbtn" data-retry>Try again</button>';
   var INTEL_FILES = { 'data/peps.json': 'TxDOT selection results', 'data/local-awards.json': 'city, county and board awards', 'data/federal-awards.json': 'federal awards', 'data/state-awards.json': 'state agency awards', 'data/contacts.json': 'client contacts' };
   function deepHtml(it, open) {
+    if (it.program) return programDeep(it, open);
     var L = S.load, gone = '<span class="hint">Not downloaded</span>';
     if (!S.full || it.rec.slim) {   // the lists can show before the full records are in; these two need them
       // Either the download is still running, or every try is over and it failed. The second is said plainly, with a way to try again.
@@ -469,7 +552,13 @@
   document.addEventListener('click', function (e) {
     var t = e.target, b;
     if ((b = t.closest('[data-close]'))) { closeSheets(); return; }
-    if ((b = t.closest('[data-tab]'))) { S.tab = b.getAttribute('data-tab'); S.type = ''; setPref('radar.view', S.tab); render(); window.scrollTo(0, 0); return; }
+    if ((b = t.closest('[data-tab]'))) { S.tab = b.getAttribute('data-tab'); S.type = ''; S.eall = false; setPref('radar.view', S.tab); render(); window.scrollTo(0, 0); return; }
+    if ((b = t.closest('[data-early]'))) {
+      if (b.hasAttribute('data-close-first')) closeSheets();
+      S.eview = b.getAttribute('data-early'); S.type = ''; S.sigKind = ''; S.eall = false; S.tab = 'early'; setPref('radar.early', S.eview); setPref('radar.view', S.tab); render(); window.scrollTo(0, 0); return;
+    }
+    if ((b = t.closest('[data-sigkind]'))) { S.sigKind = b.getAttribute('data-sigkind'); S.eall = false; render(); return; }
+    if ((b = t.closest('[data-earlyall]'))) { S.eall = true; render(); return; }
     if ((b = t.closest('[data-where]'))) { S.where = b.getAttribute('data-where'); S.type = ''; setPref('radar.where', S.where); render(); return; }
     if ((b = t.closest('[data-type]'))) { S.type = b.getAttribute('data-type'); render(); return; }
     if ((b = t.closest('[data-layout]'))) { S.layout = b.getAttribute('data-layout'); setPref('radar.layout', S.layout); render(); return; }
@@ -580,6 +669,7 @@
   var MAIN = ['../national/data/national.json', '../national/data/roadway.json', '../national/data/pse.json', '../texas/data/opportunities.json', '../national/data/source-status.json', '../texas/data/source-status.json', '../national/data/portals.json', '../national/data/portals-status.json'];
   var NEED = [0, 3];   // the two files the lists cannot be built without
   var DEEP = ['data/peps.json', 'data/local-awards.json', 'data/federal-awards.json', 'data/state-awards.json', 'data/contacts.json'];
+  var EARLY = ['data/programs.json', 'data/program-projects.json', 'data/council-signals.json'];   // Early signs: the first is needed, the other two add to it
   var STALL_MS = 20000, RETRY_MS = 2500, GRACE_MS = 1500, AGAIN_MS = 5000, AUTO_TRIES = 6;
   function later(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }
   /** One try at one file from the network. A slow download that keeps moving is left alone; one that goes silent ends as a failure. */
@@ -622,7 +712,7 @@
       });
     });
   }
-  function indexItems() { S.items = {}; S.board.now.concat(S.board.soon).forEach(function (it) { it.ids.forEach(function (id) { S.items[id] = it; }); }); }
+  function indexItems() { S.items = {}; S.board.now.concat(S.board.soon).forEach(function (it) { it.ids.forEach(function (id) { S.items[id] = it; }); }); indexPrograms(); }
   function quickStart() {
     var snap = null; try { snap = JSON.parse(pref('radar.board', 'null')); } catch (e) { snap = null; }
     var b = P.revive(snap, S.today); if (!b || !(b.now.length + b.soon.length)) return false;
@@ -681,17 +771,27 @@
     L.deep = how; L.deepMissed = how === 'done' ? info.missed : [];
     S.deep = true; fillDeep();
   }
+  /** Early signs: the programs, with their projects and the council agenda items when those files are in. */
+  function useEarly(z, how) {
+    var L = S.load;
+    if (how === 'saved' && S.early) return;
+    if (!z[0] || !RP) { if (how === 'done' && !S.early) { L.early = 'none'; render(); } return; }
+    try { S.early = RP.build(z[0], z[1], z[2], S.today); L.early = how; } catch (e) { if (how === 'done' && !S.early) L.early = 'none'; render(); return; }
+    indexPrograms(); render(); openFromLink();
+    if (!$('sheet').hidden) { var cur = itemById($('sheet').getAttribute('data-id')); if (cur && cur.program) openSheet(cur.id, true); }   // an open program screen takes today's facts
+  }
+  function hasEarly(z) { return !!z[0]; }
   function hasMain(x) { return !!(x[NEED[0]] && x[NEED[1]]); }
   function hasAll(y) { return y.every(Boolean); }
   var lastLoad = 0, autoTries = 0;
   function loadToday() {
     var L = S.load; L.busy = true; lastLoad = Date.now();
-    var a = loadSet(MAIN, hasMain, useMain), b = loadSet(DEEP, hasAll, useDeep);
-    var end = function () { L.busy = false; lastLoad = Date.now(); fillDeep(); };
-    return Promise.all([a, b]).then(end, end);
+    var a = loadSet(MAIN, hasMain, useMain), b = loadSet(DEEP, hasAll, useDeep), c = loadSet(EARLY, hasEarly, useEarly);
+    var end = function () { L.busy = false; lastLoad = Date.now(); fillDeep(); if (!S.early) render(); };
+    return Promise.all([a, b, c]).then(end, end);
   }
   /** Whether a download left something out: then it is worth another try. */
-  function incomplete() { var L = S.load; return L.main !== 'today' || L.deep !== 'done' || L.deepMissed.length > 0 || (INTEL && !S.intel); }
+  function incomplete() { var L = S.load; return L.main !== 'today' || L.deep !== 'done' || L.deepMissed.length > 0 || (INTEL && !S.intel) || (RP && L.early !== 'done'); }
   function tryAgain(byHand) {
     var L = S.load; if (L.busy || !incomplete()) return;
     if (!byHand && (autoTries >= AUTO_TRIES || Date.now() - lastLoad < AGAIN_MS)) return;   // by itself: not in a tight loop, and not without end
