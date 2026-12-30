@@ -8324,6 +8324,2096 @@
     "pump station"
    ],
    "checked": "2026-12-30"
+  },
+  {
+   "id": "dwu-flood-2027",
+   "program": "dallas-capital-2027",
+   "name": "2027 Flood Management and Storm Drainage Projects, Parts 1 to 5",
+   "step": "design",
+   "stepWhy": "Dallas Water Utilities lists it under \"Planned Stormwater Design Projects\" and gives summer 2027 for the request for qualifications.",
+   "ask": {
+    "text": "summer 2027",
+    "from": "2027-06",
+    "to": "2027-08"
+   },
+   "short": "Design of storm drainage, flood management and erosion control projects at various locations, in five parts",
+   "types": [
+    "drain"
+   ],
+   "cost": null,
+   "facts": [
+    {
+     "text": "The list of upcoming architecture and engineering work that Dallas Water Utilities updated in August 2026 names \"2027 Flood Management and Storm Drainage Projects at Various Locations\", Parts 1 to 5, under \"Planned Stormwater Design Projects\": storm drainage, flood management and erosion control. Under \"Schedule (RFQ)\" it says \"Advertise Summer 2027\". Project manager: Curran Stokes.",
+     "url": "https://dallascityhall.com/departments/waterutilities/Documents/2-year%20look%20ahead%20-%20DWU%20Capital%20Projects%20-%20August%202026.pdf",
+     "src": "Dallas Water Utilities, upcoming engineering opportunities",
+     "date": "2026-08"
+    },
+    {
+     "text": "The August 2025 edition of the same list named the 2026 round in six parts, to be advertised in summer 2026, and the 2025 round in nine parts, to be advertised in summer 2025.",
+     "url": "https://dallascityhall.com/departments/waterutilities/PublishingImages/pages/Capital-Improvements/Engineering%20and%20Construction%20Opportunities.pdf",
+     "src": "Dallas Water Utilities, upcoming engineering opportunities (2025 edition)",
+     "date": "2025-08"
+    }
+   ],
+   "reading": [
+    "A round comes every summer, so this is a request to prepare for each year. BonRadar reads each part as a contract of its own, which would hire several firms from one request. The list does not say so: ask the project manager.",
+    "The locations are not named before the request. Dallas' flood and drainage projects from the 2024 bond have pages here. Whether these rounds design them is a question for the project manager.",
+    "BonRadar holds the Dallas council records: the box below shows whether a firm has been hired under this name."
+   ],
+   "pages": [
+    {
+     "label": "The utility's list of upcoming engineering and construction work (PDF, August 2026)",
+     "url": "https://dallascityhall.com/departments/waterutilities/Documents/2-year%20look%20ahead%20-%20DWU%20Capital%20Projects%20-%20August%202026.pdf"
+    },
+    {
+     "label": "The edition of August 2025 (PDF)",
+     "url": "https://dallascityhall.com/departments/waterutilities/PublishingImages/pages/Capital-Improvements/Engineering%20and%20Construction%20Opportunities.pdf"
+    }
+   ],
+   "match": [
+    "flood management and storm drainage",
+    "storm drainage, flood management"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "dwu-flood-2028",
+   "program": "dallas-capital-2027",
+   "name": "2028 Flood Management and Storm Drainage Projects, Parts 1 to 5",
+   "step": "design",
+   "stepWhy": "Dallas Water Utilities lists it under \"Planned Stormwater Design Projects\" and gives summer 2028 for the request for qualifications.",
+   "ask": {
+    "text": "summer 2028",
+    "from": "2028-06",
+    "to": "2028-08"
+   },
+   "short": "Design of storm drainage, flood management and erosion control projects at various locations, in five parts",
+   "types": [
+    "drain"
+   ],
+   "cost": null,
+   "facts": [
+    {
+     "text": "The list that Dallas Water Utilities updated in August 2026 names \"2028 Flood Management and Storm Drainage Projects at Various Locations\", Parts 1 to 5, under \"Planned Stormwater Design Projects\". Under \"Schedule (RFQ)\" it says \"Advertise Summer 2028\". Project manager: Bishnu Subedi.",
+     "url": "https://dallascityhall.com/departments/waterutilities/Documents/2-year%20look%20ahead%20-%20DWU%20Capital%20Projects%20-%20August%202026.pdf",
+     "src": "Dallas Water Utilities, upcoming engineering opportunities",
+     "date": "2026-08"
+    }
+   ],
+   "reading": [
+    "The round after the 2027 one. With more than a year of notice there is time to go after the 2027 round first and learn how the utility scores it.",
+    "Dates on this list move. Read it as the order of the work, and ask the project manager for the month."
+   ],
+   "pages": [
+    {
+     "label": "The utility's list of upcoming engineering and construction work (PDF, August 2026)",
+     "url": "https://dallascityhall.com/departments/waterutilities/Documents/2-year%20look%20ahead%20-%20DWU%20Capital%20Projects%20-%20August%202026.pdf"
+    },
+    {
+     "label": "The edition of August 2025 (PDF)",
+     "url": "https://dallascityhall.com/departments/waterutilities/PublishingImages/pages/Capital-Improvements/Engineering%20and%20Construction%20Opportunities.pdf"
+    }
+   ],
+   "match": [
+    "flood management and storm drainage"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "dwu-ipl-connection",
+   "program": "dallas-capital-2027",
+   "name": "IPL to Dallas System Connection, Preliminary Engineering",
+   "step": "design",
+   "stepWhy": "Listed under \"Planned Water Facility Design Projects\", with the request for qualifications in spring 2027. No project manager is named yet.",
+   "ask": {
+    "text": "spring 2027",
+    "from": "2027-03",
+    "to": "2027-05"
+   },
+   "short": "Preliminary engineering for the connection of the pipeline the list calls IPL to the Dallas water system, building on a feasibility study",
+   "types": [
+    "water"
+   ],
+   "cost": null,
+   "facts": [
+    {
+     "text": "The list that Dallas Water Utilities updated in August 2026 names \"IPL to Dallas System Connection - Preliminary Engineering\" under \"Planned Water Facility Design Projects\": preliminary engineering based on a feasibility study. Under \"Schedule (RFQ)\" it says \"Advertise Spring 2027\". Project manager: \"TBD\".",
+     "url": "https://dallascityhall.com/departments/waterutilities/Documents/2-year%20look%20ahead%20-%20DWU%20Capital%20Projects%20-%20August%202026.pdf",
+     "src": "Dallas Water Utilities, upcoming engineering opportunities",
+     "date": "2026-08"
+    },
+    {
+     "text": "The August 2025 edition listed the same work to be advertised in spring 2026.",
+     "url": "https://dallascityhall.com/departments/waterutilities/PublishingImages/pages/Capital-Improvements/Engineering%20and%20Construction%20Opportunities.pdf",
+     "src": "Dallas Water Utilities, upcoming engineering opportunities (2025 edition)",
+     "date": "2025-08"
+    }
+   ],
+   "reading": [
+    "The date moved by a year between the two editions, so spring 2027 is not firm.",
+    "Preliminary engineering sets the route and the size of the connection. The firm that does it is well placed for the final design.",
+    "BonRadar holds the Dallas council records: the box below shows whether a firm has been hired under this name."
+   ],
+   "pages": [
+    {
+     "label": "The utility's list of upcoming engineering and construction work (PDF, August 2026)",
+     "url": "https://dallascityhall.com/departments/waterutilities/Documents/2-year%20look%20ahead%20-%20DWU%20Capital%20Projects%20-%20August%202026.pdf"
+    },
+    {
+     "label": "The edition of August 2025 (PDF)",
+     "url": "https://dallascityhall.com/departments/waterutilities/PublishingImages/pages/Capital-Improvements/Engineering%20and%20Construction%20Opportunities.pdf"
+    }
+   ],
+   "match": [
+    "dallas system connection",
+    "ipl to dallas"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "dwu-bachman-eastside-mmr",
+   "program": "dallas-capital-2027",
+   "name": "Bachman and East Side Water Treatment Plants, major rehabilitation",
+   "step": "design",
+   "stepWhy": "Listed under \"Planned Water Facility Design Projects\", with the request for qualifications in summer 2027. No project manager is named yet.",
+   "ask": {
+    "text": "summer 2027",
+    "from": "2027-06",
+    "to": "2027-08"
+   },
+   "short": "Design of major rehabilitation at the Bachman and East Side water treatment plants, including chemical systems",
+   "types": [
+    "water"
+   ],
+   "cost": null,
+   "facts": [
+    {
+     "text": "The list that Dallas Water Utilities updated in August 2026 names \"Bachman and East Side WTP MMR\" under \"Planned Water Facility Design Projects\": major rehabilitation, including work on chemical systems. Under \"Schedule (RFQ)\" it says \"Advertise Summer 2027\". Project manager: \"TBD\".",
+     "url": "https://dallascityhall.com/departments/waterutilities/Documents/2-year%20look%20ahead%20-%20DWU%20Capital%20Projects%20-%20August%202026.pdf",
+     "src": "Dallas Water Utilities, upcoming engineering opportunities",
+     "date": "2026-08"
+    }
+   ],
+   "reading": [
+    "Plant rehabilitation goes to firms with treatment plant staff. For a civil or drainage firm the way in is as a subconsultant for site, drainage and survey work.",
+    "Dates on this list move. Read it as the order of the work, and ask the project manager for the month.",
+    "BonRadar holds the Dallas council records: the box below shows whether a firm has been hired under this name."
+   ],
+   "pages": [
+    {
+     "label": "The utility's list of upcoming engineering and construction work (PDF, August 2026)",
+     "url": "https://dallascityhall.com/departments/waterutilities/Documents/2-year%20look%20ahead%20-%20DWU%20Capital%20Projects%20-%20August%202026.pdf"
+    },
+    {
+     "label": "The edition of August 2025 (PDF)",
+     "url": "https://dallascityhall.com/departments/waterutilities/PublishingImages/pages/Capital-Improvements/Engineering%20and%20Construction%20Opportunities.pdf"
+    }
+   ],
+   "match": [
+    "bachman",
+    "east side water treatment",
+    "eastside water treatment"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "dwu-eastside-residuals",
+   "program": "dallas-capital-2027",
+   "name": "East Side Water Treatment Plant residuals: off-site lagoons and filter rehabilitation",
+   "step": "design",
+   "stepWhy": "Listed under \"Planned Water Facility Design Projects\", with the request for qualifications in fall 2027. No project manager is named yet.",
+   "ask": {
+    "text": "fall 2027",
+    "from": "2027-09",
+    "to": "2027-11"
+   },
+   "short": "Design for the plant's residuals: the lagoons are full and the filter facility needs rehabilitation",
+   "types": [
+    "water"
+   ],
+   "cost": null,
+   "facts": [
+    {
+     "text": "The list that Dallas Water Utilities updated in August 2026 names \"East Side WTP Residuals - Off-site Lagoons / Filter Rehabilitation\" under \"Planned Water Facility Design Projects\". It says the lagoons are full and the filter facility needs rehabilitation. Under \"Schedule (RFQ)\" it says \"Advertise Fall 2027\". Project manager: \"TBD\".",
+     "url": "https://dallascityhall.com/departments/waterutilities/Documents/2-year%20look%20ahead%20-%20DWU%20Capital%20Projects%20-%20August%202026.pdf",
+     "src": "Dallas Water Utilities, upcoming engineering opportunities",
+     "date": "2026-08"
+    }
+   ],
+   "reading": [
+    "Off-site lagoons mean earthwork, grading and drainage design next to the process work, which is where a civil firm fits on the team.",
+    "The Water Plant Residuals Monofil Study on the same list looks at where the residuals go. Its result shapes this job.",
+    "Dates on this list move. Read it as the order of the work, and ask the project manager for the month."
+   ],
+   "pages": [
+    {
+     "label": "The utility's list of upcoming engineering and construction work (PDF, August 2026)",
+     "url": "https://dallascityhall.com/departments/waterutilities/Documents/2-year%20look%20ahead%20-%20DWU%20Capital%20Projects%20-%20August%202026.pdf"
+    },
+    {
+     "label": "The edition of August 2025 (PDF)",
+     "url": "https://dallascityhall.com/departments/waterutilities/PublishingImages/pages/Capital-Improvements/Engineering%20and%20Construction%20Opportunities.pdf"
+    }
+   ],
+   "match": [
+    "residuals",
+    "lagoons"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "dwu-reuse-master-plan",
+   "program": "dallas-capital-2027",
+   "name": "Reuse Assessment and Master Plan",
+   "step": "design",
+   "stepWhy": "On the utility's list of upcoming engineering work, with the request for qualifications in fall 2027.",
+   "ask": {
+    "text": "fall 2027",
+    "from": "2027-09",
+    "to": "2027-11"
+   },
+   "short": "An assessment of the demand for reused effluent and of the infrastructure for it at the two wastewater treatment plants the list calls CWWTP and SWWTP",
+   "types": [
+    "water"
+   ],
+   "cost": null,
+   "facts": [
+    {
+     "text": "The list that Dallas Water Utilities updated in August 2026 names \"Reuse Assessment and Master Plan\": effluent reuse demand and infrastructure at CWWTP and SWWTP. Under \"Schedule (RFQ)\" it says \"Advertise Fall 2027\". Project manager: Maria Wang.",
+     "url": "https://dallascityhall.com/departments/waterutilities/Documents/2-year%20look%20ahead%20-%20DWU%20Capital%20Projects%20-%20August%202026.pdf",
+     "src": "Dallas Water Utilities, upcoming engineering opportunities",
+     "date": "2026-08"
+    }
+   ],
+   "reading": [
+    "A master plan names the projects of the ten years after it. The firm that writes it knows them first.",
+    "Dates on this list move. Read it as the order of the work, and ask the project manager for the month.",
+    "BonRadar holds the Dallas council records: the box below shows whether a firm has been hired under this name."
+   ],
+   "pages": [
+    {
+     "label": "The utility's list of upcoming engineering and construction work (PDF, August 2026)",
+     "url": "https://dallascityhall.com/departments/waterutilities/Documents/2-year%20look%20ahead%20-%20DWU%20Capital%20Projects%20-%20August%202026.pdf"
+    },
+    {
+     "label": "The edition of August 2025 (PDF)",
+     "url": "https://dallascityhall.com/departments/waterutilities/PublishingImages/pages/Capital-Improvements/Engineering%20and%20Construction%20Opportunities.pdf"
+    }
+   ],
+   "match": [
+    "reuse assessment",
+    "reuse master plan"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "dwu-swwtp-2028",
+   "program": "dallas-capital-2027",
+   "name": "SWWTP 2028 major maintenance and rehabilitation (mechanical) and Pista Grit improvements",
+   "step": "design",
+   "stepWhy": "On the utility's list of upcoming engineering work, with the request for qualifications in fall 2027. No project manager is named yet.",
+   "ask": {
+    "text": "fall 2027",
+    "from": "2027-09",
+    "to": "2027-11"
+   },
+   "short": "Design for a major maintenance contract, an evaluation of digestion and the rehabilitation of the grit system at the plant the list calls SWWTP",
+   "types": [
+    "water"
+   ],
+   "cost": null,
+   "facts": [
+    {
+     "text": "The list that Dallas Water Utilities updated in August 2026 names \"SWWTP 2028 Major Maintenance and Rehabilitation (Mechanical) & Pista Grit improvements\": a major maintenance contract, a digestion evaluation and grit system rehabilitation. Under \"Schedule (RFQ)\" it says \"Advertise Fall 2027\". Project manager: \"TBD\".",
+     "url": "https://dallascityhall.com/departments/waterutilities/Documents/2-year%20look%20ahead%20-%20DWU%20Capital%20Projects%20-%20August%202026.pdf",
+     "src": "Dallas Water Utilities, upcoming engineering opportunities",
+     "date": "2026-08"
+    }
+   ],
+   "reading": [
+    "Mechanical plant work. It is on this page so that the whole list is here, and it is a team to join more than one to lead for a drainage firm.",
+    "Dates on this list move. Read it as the order of the work, and ask the project manager for the month."
+   ],
+   "pages": [
+    {
+     "label": "The utility's list of upcoming engineering and construction work (PDF, August 2026)",
+     "url": "https://dallascityhall.com/departments/waterutilities/Documents/2-year%20look%20ahead%20-%20DWU%20Capital%20Projects%20-%20August%202026.pdf"
+    },
+    {
+     "label": "The edition of August 2025 (PDF)",
+     "url": "https://dallascityhall.com/departments/waterutilities/PublishingImages/pages/Capital-Improvements/Engineering%20and%20Construction%20Opportunities.pdf"
+    }
+   ],
+   "match": [
+    "major maintenance and rehabilitation",
+    "pista grit"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "dwu-cathodic",
+   "program": "dallas-capital-2027",
+   "name": "Cathodic protection research and study",
+   "step": "design",
+   "stepWhy": "On the utility's list of upcoming engineering work, with the request for qualifications in fall 2027. No project manager is named yet.",
+   "ask": {
+    "text": "fall 2027",
+    "from": "2027-09",
+    "to": "2027-11"
+   },
+   "short": "A study of the water transmission mains for protection against corrosion",
+   "types": [
+    "water"
+   ],
+   "cost": null,
+   "facts": [
+    {
+     "text": "The list that Dallas Water Utilities updated in August 2026 names \"Cathodic Protection/Research/Study\": an evaluation of water transmission mains for corrosion protection. Under \"Schedule (RFQ)\" it says \"Advertise Fall 2027\". Project manager: \"TBD\".",
+     "url": "https://dallascityhall.com/departments/waterutilities/Documents/2-year%20look%20ahead%20-%20DWU%20Capital%20Projects%20-%20August%202026.pdf",
+     "src": "Dallas Water Utilities, upcoming engineering opportunities",
+     "date": "2026-08"
+    }
+   ],
+   "reading": [
+    "A specialist study. Its findings become pipeline rehabilitation projects in later years.",
+    "Dates on this list move. Read it as the order of the work, and ask the project manager for the month."
+   ],
+   "pages": [
+    {
+     "label": "The utility's list of upcoming engineering and construction work (PDF, August 2026)",
+     "url": "https://dallascityhall.com/departments/waterutilities/Documents/2-year%20look%20ahead%20-%20DWU%20Capital%20Projects%20-%20August%202026.pdf"
+    },
+    {
+     "label": "The edition of August 2025 (PDF)",
+     "url": "https://dallascityhall.com/departments/waterutilities/PublishingImages/pages/Capital-Improvements/Engineering%20and%20Construction%20Opportunities.pdf"
+    }
+   ],
+   "match": [
+    "cathodic protection"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "dwu-asr-study",
+   "program": "dallas-capital-2027",
+   "name": "Aquifer Storage and Recovery Feasibility Study",
+   "step": "design",
+   "stepWhy": "Listed under \"Planned Water Resource Planning Projects\", with the request for qualifications in fall 2027.",
+   "ask": {
+    "text": "fall 2027",
+    "from": "2027-09",
+    "to": "2027-11"
+   },
+   "short": "A study of storing lake water underground in wet weather and recovering it in dry weather, with Denton and the Upper Trinity Regional Water District",
+   "types": [
+    "water"
+   ],
+   "cost": null,
+   "facts": [
+    {
+     "text": "The list that Dallas Water Utilities updated in August 2026 names \"Aquifer Storage and Recovery Feasibility Study\" under \"Planned Water Resource Planning Projects\": storing lake water in wet weather and recovering it in dry weather, with Denton and the Upper Trinity Regional Water District. Under \"Schedule (RFQ)\" it says \"Advertise Fall 2027\". Project manager: Sameh Ahmed.",
+     "url": "https://dallascityhall.com/departments/waterutilities/Documents/2-year%20look%20ahead%20-%20DWU%20Capital%20Projects%20-%20August%202026.pdf",
+     "src": "Dallas Water Utilities, upcoming engineering opportunities",
+     "date": "2026-08"
+    },
+    {
+     "text": "The August 2025 edition listed the same study to be advertised in fall 2026.",
+     "url": "https://dallascityhall.com/departments/waterutilities/PublishingImages/pages/Capital-Improvements/Engineering%20and%20Construction%20Opportunities.pdf",
+     "src": "Dallas Water Utilities, upcoming engineering opportunities (2025 edition)",
+     "date": "2025-08"
+    }
+   ],
+   "reading": [
+    "The date moved by a year between the two editions. Three agencies are in it, which is one reason such a study starts late.",
+    "BonRadar holds the Dallas council records: the box below shows whether a firm has been hired under this name."
+   ],
+   "pages": [
+    {
+     "label": "The utility's list of upcoming engineering and construction work (PDF, August 2026)",
+     "url": "https://dallascityhall.com/departments/waterutilities/Documents/2-year%20look%20ahead%20-%20DWU%20Capital%20Projects%20-%20August%202026.pdf"
+    },
+    {
+     "label": "The edition of August 2025 (PDF)",
+     "url": "https://dallascityhall.com/departments/waterutilities/PublishingImages/pages/Capital-Improvements/Engineering%20and%20Construction%20Opportunities.pdf"
+    }
+   ],
+   "match": [
+    "aquifer storage"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "dwu-lakes-guidelines",
+   "program": "dallas-capital-2027",
+   "name": "Lewisville and Ray Roberts Lakes Operational Guidelines",
+   "step": "design",
+   "stepWhy": "Listed under \"Planned Water Resource Planning Projects\", with the request for qualifications in spring 2027.",
+   "ask": {
+    "text": "spring 2027",
+    "from": "2027-03",
+    "to": "2027-05"
+   },
+   "short": "New dependable yield calculations for the two lakes, and support for a future operations model",
+   "types": [
+    "water"
+   ],
+   "cost": null,
+   "facts": [
+    {
+     "text": "The list that Dallas Water Utilities updated in August 2026 names \"Lewisville and Ray Roberts Lakes Operational Guidelines\" under \"Planned Water Resource Planning Projects\": dependable yield calculations and support for a future operations model. Under \"Schedule (RFQ)\" it says \"Advertise Spring 2027\". Project manager: Semu Moges.",
+     "url": "https://dallascityhall.com/departments/waterutilities/Documents/2-year%20look%20ahead%20-%20DWU%20Capital%20Projects%20-%20August%202026.pdf",
+     "src": "Dallas Water Utilities, upcoming engineering opportunities",
+     "date": "2026-08"
+    },
+    {
+     "text": "The August 2025 edition listed the same work to be advertised in spring 2026.",
+     "url": "https://dallascityhall.com/departments/waterutilities/PublishingImages/pages/Capital-Improvements/Engineering%20and%20Construction%20Opportunities.pdf",
+     "src": "Dallas Water Utilities, upcoming engineering opportunities (2025 edition)",
+     "date": "2025-08"
+    }
+   ],
+   "reading": [
+    "Reservoir hydrology and yield modeling: work for a water resources group with reservoir operations experience.",
+    "The date moved by a year between the two editions.",
+    "BonRadar holds the Dallas council records: the box below shows whether a firm has been hired under this name."
+   ],
+   "pages": [
+    {
+     "label": "The utility's list of upcoming engineering and construction work (PDF, August 2026)",
+     "url": "https://dallascityhall.com/departments/waterutilities/Documents/2-year%20look%20ahead%20-%20DWU%20Capital%20Projects%20-%20August%202026.pdf"
+    },
+    {
+     "label": "The edition of August 2025 (PDF)",
+     "url": "https://dallascityhall.com/departments/waterutilities/PublishingImages/pages/Capital-Improvements/Engineering%20and%20Construction%20Opportunities.pdf"
+    }
+   ],
+   "match": [
+    "ray roberts",
+    "operational guidelines"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "dwu-trickling-filter",
+   "program": "dallas-capital-2027",
+   "name": "CWWTP Trickling Filter Alternatives Improvements",
+   "step": "design",
+   "stepWhy": "On the utility's list of upcoming engineering work, with the request for qualifications in fall 2026. BonRadar has not seen the request.",
+   "ask": {
+    "text": "fall 2026",
+    "from": "2026-09",
+    "to": "2026-11"
+   },
+   "short": "Better BOD removal in the first treatment stage at White Rock, starting with a pilot",
+   "types": [
+    "water"
+   ],
+   "cost": null,
+   "facts": [
+    {
+     "text": "The list that Dallas Water Utilities updated in August 2026 names \"CWWTP Trickling Filter Alternatives Improvements\": improving BOD removal at the White Rock first-stage treatment, with a BAF pilot first and other biofilm technologies allowed. Under \"Schedule (RFQ)\" it says \"Advertise Fall 2026\". Project manager: Haibo Cao.",
+     "url": "https://dallascityhall.com/departments/waterutilities/Documents/2-year%20look%20ahead%20-%20DWU%20Capital%20Projects%20-%20August%202026.pdf",
+     "src": "Dallas Water Utilities, upcoming engineering opportunities",
+     "date": "2026-08"
+    },
+    {
+     "text": "The August 2025 edition listed the same work to be advertised in summer 2026.",
+     "url": "https://dallascityhall.com/departments/waterutilities/PublishingImages/pages/Capital-Improvements/Engineering%20and%20Construction%20Opportunities.pdf",
+     "src": "Dallas Water Utilities, upcoming engineering opportunities (2025 edition)",
+     "date": "2025-08"
+    }
+   ],
+   "reading": [
+    "Fall 2026 has passed. Either the request is out, or it moved again as it did between the two editions. Look under Open now and ask the project manager.",
+    "BonRadar holds the Dallas council records: the box below shows whether a firm has been hired under this name."
+   ],
+   "pages": [
+    {
+     "label": "The utility's list of upcoming engineering and construction work (PDF, August 2026)",
+     "url": "https://dallascityhall.com/departments/waterutilities/Documents/2-year%20look%20ahead%20-%20DWU%20Capital%20Projects%20-%20August%202026.pdf"
+    },
+    {
+     "label": "The edition of August 2025 (PDF)",
+     "url": "https://dallascityhall.com/departments/waterutilities/PublishingImages/pages/Capital-Improvements/Engineering%20and%20Construction%20Opportunities.pdf"
+    }
+   ],
+   "match": [
+    "trickling filter"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "dwu-monofil-study",
+   "program": "dallas-capital-2027",
+   "name": "Water Plant Residuals Monofil Study",
+   "step": "design",
+   "stepWhy": "Listed under \"Planned Water Facility Design Projects\", with the request for qualifications in fall 2026. BonRadar has not seen the request.",
+   "ask": {
+    "text": "fall 2026",
+    "from": "2026-09",
+    "to": "2026-11"
+   },
+   "short": "A study of a disposal site for the residuals of the water treatment plants",
+   "types": [
+    "water"
+   ],
+   "cost": null,
+   "facts": [
+    {
+     "text": "The list that Dallas Water Utilities updated in August 2026 names \"Water Plant Residuals Monofil Study\" under \"Planned Water Facility Design Projects\": a study of a disposal site for water plant residuals. Under \"Schedule (RFQ)\" it says \"Advertise Fall 2026\". Project manager: Gomathy Radhakrishna Iyer.",
+     "url": "https://dallascityhall.com/departments/waterutilities/Documents/2-year%20look%20ahead%20-%20DWU%20Capital%20Projects%20-%20August%202026.pdf",
+     "src": "Dallas Water Utilities, upcoming engineering opportunities",
+     "date": "2026-08"
+    },
+    {
+     "text": "The August 2025 edition listed the same study to be advertised in fall 2025.",
+     "url": "https://dallascityhall.com/departments/waterutilities/PublishingImages/pages/Capital-Improvements/Engineering%20and%20Construction%20Opportunities.pdf",
+     "src": "Dallas Water Utilities, upcoming engineering opportunities (2025 edition)",
+     "date": "2025-08"
+    }
+   ],
+   "reading": [
+    "Fall 2026 has passed, and the study had already moved by a year. Look under Open now and ask the project manager.",
+    "A disposal site study is siting, geotechnical and drainage work, closer to civil practice than most of this list.",
+    "BonRadar holds the Dallas council records: the box below shows whether a firm has been hired under this name."
+   ],
+   "pages": [
+    {
+     "label": "The utility's list of upcoming engineering and construction work (PDF, August 2026)",
+     "url": "https://dallascityhall.com/departments/waterutilities/Documents/2-year%20look%20ahead%20-%20DWU%20Capital%20Projects%20-%20August%202026.pdf"
+    },
+    {
+     "label": "The edition of August 2025 (PDF)",
+     "url": "https://dallascityhall.com/departments/waterutilities/PublishingImages/pages/Capital-Improvements/Engineering%20and%20Construction%20Opportunities.pdf"
+    }
+   ],
+   "match": [
+    "monofil"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "dwu-hvac-2026",
+   "program": "dallas-capital-2027",
+   "name": "2026 HVAC assessments, improvements and replacements at various locations",
+   "step": "design",
+   "stepWhy": "Listed under \"Planned Land & Building Utilization Projects\" as a design contract, with the request for qualifications in fall 2026.",
+   "ask": {
+    "text": "fall 2026",
+    "from": "2026-09",
+    "to": "2026-11"
+   },
+   "short": "A design contract for heating and cooling assessments and renovations at the utility's buildings",
+   "types": [
+    "bldg"
+   ],
+   "cost": null,
+   "facts": [
+    {
+     "text": "The list that Dallas Water Utilities updated in August 2026 names \"2026 HVAC Assessments, Improvements and Replacements at Various Locations\" under \"Planned Land & Building Utilization Projects\": a design contract for assessments and renovations. Under \"Schedule (RFQ)\" it says \"Advertise Fall 2026\". Project manager: Raymond Sottilare.",
+     "url": "https://dallascityhall.com/departments/waterutilities/Documents/2-year%20look%20ahead%20-%20DWU%20Capital%20Projects%20-%20August%202026.pdf",
+     "src": "Dallas Water Utilities, upcoming engineering opportunities",
+     "date": "2026-08"
+    }
+   ],
+   "reading": [
+    "Building systems work, here so that the utility's whole list is on BonRadar. Fall 2026 has passed: look under Open now."
+   ],
+   "pages": [
+    {
+     "label": "The utility's list of upcoming engineering and construction work (PDF, August 2026)",
+     "url": "https://dallascityhall.com/departments/waterutilities/Documents/2-year%20look%20ahead%20-%20DWU%20Capital%20Projects%20-%20August%202026.pdf"
+    },
+    {
+     "label": "The edition of August 2025 (PDF)",
+     "url": "https://dallascityhall.com/departments/waterutilities/PublishingImages/pages/Capital-Improvements/Engineering%20and%20Construction%20Opportunities.pdf"
+    }
+   ],
+   "match": [
+    "hvac assessments"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "dwu-roof-2026",
+   "program": "dallas-capital-2027",
+   "name": "2026 roof assessments and replacements at various locations",
+   "step": "design",
+   "stepWhy": "Listed under \"Planned Land & Building Utilization Projects\" as a design contract, with the request for qualifications in fall 2026.",
+   "ask": {
+    "text": "fall 2026",
+    "from": "2026-09",
+    "to": "2026-11"
+   },
+   "short": "A design contract for roof assessments and replacements at the utility's buildings",
+   "types": [
+    "bldg"
+   ],
+   "cost": null,
+   "facts": [
+    {
+     "text": "The list that Dallas Water Utilities updated in August 2026 names \"2026 Roof Assessments and Replacements at Various Locations\" under \"Planned Land & Building Utilization Projects\": a design contract for assessments and replacements. Under \"Schedule (RFQ)\" it says \"Advertise Fall 2026\". Project manager: Raymond Sottilare.",
+     "url": "https://dallascityhall.com/departments/waterutilities/Documents/2-year%20look%20ahead%20-%20DWU%20Capital%20Projects%20-%20August%202026.pdf",
+     "src": "Dallas Water Utilities, upcoming engineering opportunities",
+     "date": "2026-08"
+    }
+   ],
+   "reading": [
+    "Building work, here so that the utility's whole list is on BonRadar. Fall 2026 has passed: look under Open now."
+   ],
+   "pages": [
+    {
+     "label": "The utility's list of upcoming engineering and construction work (PDF, August 2026)",
+     "url": "https://dallascityhall.com/departments/waterutilities/Documents/2-year%20look%20ahead%20-%20DWU%20Capital%20Projects%20-%20August%202026.pdf"
+    },
+    {
+     "label": "The edition of August 2025 (PDF)",
+     "url": "https://dallascityhall.com/departments/waterutilities/PublishingImages/pages/Capital-Improvements/Engineering%20and%20Construction%20Opportunities.pdf"
+    }
+   ],
+   "match": [
+    "roof assessments"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "gar-greenbrook",
+   "program": "garland-cip-2026",
+   "name": "Greenbrook drainage, Phase I",
+   "limits": "Gatewood Road to Broadway Boulevard",
+   "step": "design",
+   "stepWhy": "The council presentation says \"Project design proposed to begin in 2027 due to staff resources and workload\". It names no designer.",
+   "short": "Larger culverts at Broadway Boulevard and a wider channel with vertical walls between Gatewood Road and Broadway Boulevard",
+   "types": [
+    "drain"
+   ],
+   "cost": 6720000,
+   "costNote": "with a 20 percent contingency",
+   "watch": [
+    "\"significant flooding observed around 5 residential and 12 commercial structures\"",
+    "\"Overtopping of Broadway Blvd. by approximately 1.4 feet\"",
+    "\"Overtopping of Gatewood Road by approximately 0.5 feet\""
+   ],
+   "facts": [
+    {
+     "text": "The Gatewood Drainage slides of the council's special work session of January 11, 2025 recommend Phase I for the Greenbrook subdivision: \"Upsize Broadway Blvd culverts\" and \"Widen channel with vertical walls between Gatewood Road and Broadway Boulevard\". Cost: \"$5,600,000 + $1,120,000 (20% Contingency) = $6,720,000\". Funding: \"Project funded with debt service associated with the Stormwater Rate\". Timing: \"Project design proposed to begin in 2027 due to staff resources and workload\".",
+     "url": "https://garlandtx.gov/DocumentCenter/View/20447/Engineering-Drainage-and-Stormwater-CIP-Presentation-2025-PDF?bidId=",
+     "src": "City of Garland, 2025 proposed capital program, Engineering",
+     "date": "2025-01-11"
+    },
+    {
+     "text": "The Greenbrook study area is about 2,000 feet of channel in the Green Acres Addition, between Wynn Joyce Road and Broadway Boulevard, draining 138.4 acres. The same slides describe a second study area, Gatewood, around Redwood Drive and Rollingwood Court (151.5 acres), without a cost.",
+     "url": "https://garlandtx.gov/DocumentCenter/View/20447/Engineering-Drainage-and-Stormwater-CIP-Presentation-2025-PDF?bidId=",
+     "src": "City of Garland, 2025 proposed capital program, Engineering",
+     "date": "2025-01-11"
+    }
+   ],
+   "reading": [
+    "A flood study with a recommended fix exists, so the contract ahead is the final design of culverts and a walled channel: hydraulics, structures and utility work in a built-up area.",
+    "The words about staff workload leave open whether the city designs it with its own engineers or hires a firm. The slides are from January 2025: ask whether the 2027 program keeps the 2027 start.",
+    "The Gatewood study area has no recommendation yet. It is the next one to watch."
+   ],
+   "pages": [
+    {
+     "label": "Engineering slides with the Gatewood Drainage study (PDF)",
+     "url": "https://garlandtx.gov/DocumentCenter/View/20447/Engineering-Drainage-and-Stormwater-CIP-Presentation-2025-PDF?bidId="
+    }
+   ],
+   "match": [
+    "greenbrook",
+    "gatewood"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "gar-north-zone-tower",
+   "program": "garland-cip-2026",
+   "name": "North Zone Water Tower",
+   "step": "design",
+   "stepWhy": "New in the 2026 program. Staff told the council the order is land, then design of about 12 to 18 months, then construction, which is not expected before 2028.",
+   "short": "A 2.5-million-gallon elevated storage tank in the north of the city: property, design and construction",
+   "types": [
+    "water"
+   ],
+   "cost": 11000000,
+   "facts": [
+    {
+     "text": "The water utility's slides for the 2026 proposed capital program list the North Zone Water Tower as new: $995,000 in 2026, $11,000,000 in all, completion in the fourth quarter of 2029. The work is to acquire property, design and build a 2.5-million-gallon elevated storage tank in the north of the city.",
+     "url": "https://garlandtx.gov/DocumentCenter/View/23098/CIP---Water-and-Wastewater-2026-Presentation-PDF?bidId=",
+     "src": "City of Garland, 2026 proposed capital program, Water Utilities"
+    },
+    {
+     "text": "Answering a council member's questions of January 7, 2026, staff wrote that land comes first, with the Real Estate Management Office, then design of about 12 to 18 months, then construction: \"Construction on this tower is not expected to being until 2028.\" The next step was securing a property.",
+     "url": "https://garlandtx.gov/DocumentCenter/View/23204/Staff-Responses-to-Questions-about-the-2026-CIP-PDF",
+     "src": "City of Garland, staff answers on the 2026 capital program",
+     "date": "2026-01-10"
+    }
+   ],
+   "reading": [
+    "Design starts once the land is bought. Counting back from a 2028 construction start, the design contract falls in 2026 or 2027.",
+    "BonRadar does not hold Garland's council records, so it cannot say whether a firm has been hired. Ask Engineering."
+   ],
+   "pages": [
+    {
+     "label": "Water Utilities slides, 2026 program (PDF)",
+     "url": "https://garlandtx.gov/DocumentCenter/View/23098/CIP---Water-and-Wastewater-2026-Presentation-PDF?bidId="
+    },
+    {
+     "label": "Staff answers to council questions (PDF)",
+     "url": "https://garlandtx.gov/DocumentCenter/View/23204/Staff-Responses-to-Questions-about-the-2026-CIP-PDF"
+    }
+   ],
+   "match": [
+    "north zone water tower",
+    "north zone elevated"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "gar-naaman-forest-west",
+   "program": "garland-cip-2026",
+   "name": "Naaman Forest Boulevard",
+   "limits": "west of Holford Road",
+   "step": "idea",
+   "stepWhy": "The mayor's notes say this segment becomes a separate project in the 2027 program, which the council has not adopted yet. They name no designer for it.",
+   "short": "The segment of Naaman Forest west of Holford Road, split off from the Holford Road and Naaman Forest road work",
+   "types": [
+    "road"
+   ],
+   "cost": 5500000,
+   "facts": [
+    {
+     "text": "In his notes for the council work session of December 14, 2026, Mayor Dylan Hedrick writes that the Naaman Forest segment west of Holford Road is split off as a separate $5.5 million project in the 2027 capital program. The road part of the Holford Road and Naaman Forest work, budgeted at $28.6 million in the 2026 program, is now estimated at $13.3 million after $9.9 million of value engineering.",
+     "url": "https://dylanhedrick.substack.com/p/work-session-notes-december-14-2026",
+     "src": "Mayor Dylan Hedrick, work session notes",
+     "date": "2026-12-13"
+    },
+    {
+     "text": "The 2025 program listed \"Holford Rd and Naaman Forest Blvd Improvements\" at $28,830,000 in all, with completion in the fourth quarter of 2028.",
+     "url": "https://garlandtx.gov/DocumentCenter/View/20447/Engineering-Drainage-and-Stormwater-CIP-Presentation-2025-PDF?bidId=",
+     "src": "City of Garland, 2025 proposed capital program, Engineering",
+     "date": "2025-01-11"
+    }
+   ],
+   "reading": [
+    "The segment was part of a road project that was already being designed, so plans for it may exist. Ask whether the 2027 project needs new design or only a new bid.",
+    "BonRadar does not hold Garland's council records, so it cannot say whether a firm has been hired. Ask Engineering."
+   ],
+   "pages": [
+    {
+     "label": "The mayor's notes for the work session of December 14, 2026",
+     "url": "https://dylanhedrick.substack.com/p/work-session-notes-december-14-2026"
+    }
+   ],
+   "match": [
+    "naaman forest"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "gar-shiloh-miller-forest",
+   "program": "garland-cip-2026",
+   "name": "Shiloh Road",
+   "limits": "Miller to Forest",
+   "step": "open",
+   "stepWhy": "The 2025 program showed $450,000 for it that year and completion in the third quarter of 2033. It names no designer.",
+   "short": "The street project on Shiloh Road between Miller and Forest, the segment after Kingsley to Miller",
+   "types": [
+    "road"
+   ],
+   "cost": 43366000,
+   "facts": [
+    {
+     "text": "The streets table of the 2025 proposed capital program lists \"Shiloh Rd, Miller to Forest\": $450,000 in 2025, $43,366,000 in all, completion in the third quarter of 2033, up $3,286,000 from the year before. The table gives no description or phase for it.",
+     "url": "https://garlandtx.gov/DocumentCenter/View/20447/Engineering-Drainage-and-Stormwater-CIP-Presentation-2025-PDF?bidId=",
+     "src": "City of Garland, 2025 proposed capital program, Engineering",
+     "date": "2025-01-11"
+    },
+    {
+     "text": "The neighboring segment, Shiloh Road from Kingsley to Miller, widens the road from four lanes to six and was in continued design and land acquisition in 2025, at $34,278,000 in all.",
+     "url": "https://garlandtx.gov/DocumentCenter/View/20447/Engineering-Drainage-and-Stormwater-CIP-Presentation-2025-PDF?bidId=",
+     "src": "City of Garland, 2025 proposed capital program, Engineering",
+     "date": "2025-01-11"
+    },
+    {
+     "text": "The Engineering bid schedule updated on January 8, 2025 planned the bids for Kingsley to Miller in the fourth quarter of 2026, at an estimate of $25,716,000, with paving, drainage, water and wastewater work.",
+     "url": "https://garlandtx.gov/DocumentCenter/View/400/Bid-Schedule-Updated-182025-PDF",
+     "src": "City of Garland, Engineering bid schedule",
+     "date": "2025-01-08"
+    }
+   ],
+   "reading": [
+    "By total cost the largest street project in the 2025 program, and years from its end date. With only $450,000 budgeted in 2025, most of its design was still ahead then.",
+    "A firm designed Kingsley to Miller. Find out who, and whether that contract also covers Miller to Forest.",
+    "BonRadar does not hold Garland's council records, so it cannot say whether a firm has been hired. Ask Engineering."
+   ],
+   "pages": [
+    {
+     "label": "Engineering slides, 2025 program (PDF)",
+     "url": "https://garlandtx.gov/DocumentCenter/View/20447/Engineering-Drainage-and-Stormwater-CIP-Presentation-2025-PDF?bidId="
+    },
+    {
+     "label": "Engineering bid schedule (PDF)",
+     "url": "https://garlandtx.gov/DocumentCenter/View/400/Bid-Schedule-Updated-182025-PDF"
+    }
+   ],
+   "match": [
+    "shiloh"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "gar-wwtp-master-plan",
+   "program": "garland-cip-2026",
+   "name": "Wastewater treatment plants: projects from the master plan",
+   "step": "idea",
+   "stepWhy": "The master plan was expected by the end of 2026, and its recommendations are to be proposed in the 2027 program. No project or money is named yet.",
+   "short": "Projects that follow from the Wastewater Treatment Plant Master Plan, a condition assessment and 20-year roadmap",
+   "types": [
+    "water"
+   ],
+   "cost": null,
+   "facts": [
+    {
+     "text": "The water utility's slides for the 2026 proposed capital program describe a Wastewater Treatment Plant Master Plan: a comprehensive condition assessment and a 20-year roadmap, with the full report expected by the end of 2026 and its recommendations proposed in the 2027 capital program. The same slides list work at the Rowlett Creek and Duck Creek wastewater treatment plants, $26,369,000 of treatment projects in 2026.",
+     "url": "https://garlandtx.gov/DocumentCenter/View/23098/CIP---Water-and-Wastewater-2026-Presentation-PDF?bidId=",
+     "src": "City of Garland, 2026 proposed capital program, Water Utilities"
+    }
+   ],
+   "reading": [
+    "The 2027 program is where the first projects of the master plan appear. Read the water utility's slides when the council takes it up, in January or February if the calendar is like 2026.",
+    "BonRadar does not hold Garland's council records, so it cannot say whether a firm has been hired. Ask Engineering."
+   ],
+   "pages": [
+    {
+     "label": "Water Utilities slides, 2026 program (PDF)",
+     "url": "https://garlandtx.gov/DocumentCenter/View/23098/CIP---Water-and-Wastewater-2026-Presentation-PDF?bidId="
+    }
+   ],
+   "match": [
+    "wastewater treatment plant master plan",
+    "rowlett creek wwtp",
+    "duck creek wwtp"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "gar-mains-2027",
+   "program": "garland-cip-2026",
+   "name": "Water and wastewater main replacements that begin in 2027",
+   "step": "open",
+   "stepWhy": "The 2026 program marks these as anticipated to begin in 2027, with completion in the fourth quarter of 2028. It names no designer.",
+   "short": "Eight water main and six wastewater main replacements on named streets, from 850 to 6,300 feet each",
+   "types": [
+    "water"
+   ],
+   "cost": 18470000,
+   "costNote": "the fourteen replacements added up by BonRadar",
+   "facts": [
+    {
+     "text": "The wastewater slide of the 2026 proposed capital program marks six main replacements as \"Anticipated to begin in 2027\", all with completion in the fourth quarter of 2028: National Drive, National Circle and National Place (6,300 feet, $4,000,000); Towngate ($1,830,000); Buckethorn and North Spring Court ($545,000); Alexandria ($890,000); Legend ($920,000); Mockingbird, Bluebird and Oriole ($1,580,000).",
+     "url": "https://garlandtx.gov/DocumentCenter/View/23098/CIP---Water-and-Wastewater-2026-Presentation-PDF?bidId=",
+     "src": "City of Garland, 2026 proposed capital program, Water Utilities"
+    },
+    {
+     "text": "The water slide marks eight replacements with the same star, without the footnote, all with completion in the fourth quarter of 2028: National Drive, National Circle and National Place ($2,835,000); Towngate ($1,210,000); Old Forest Lane and Murray ($1,760,000); Guildford ($585,000); Buckethorn and North Spring Court ($385,000); Alexandria ($630,000); Austin and Eleventh Street ($650,000); Legend ($650,000).",
+     "url": "https://garlandtx.gov/DocumentCenter/View/23098/CIP---Water-and-Wastewater-2026-Presentation-PDF?bidId=",
+     "src": "City of Garland, 2026 proposed capital program, Water Utilities"
+    }
+   ],
+   "reading": [
+    "Small pipe jobs that the utility bundles street by street. Ask whether the city designs them with its own staff or hires a firm.",
+    "BonRadar does not hold Garland's council records, so it cannot say whether a firm has been hired. Ask Engineering."
+   ],
+   "pages": [
+    {
+     "label": "Water Utilities slides, 2026 program (PDF)",
+     "url": "https://garlandtx.gov/DocumentCenter/View/23098/CIP---Water-and-Wastewater-2026-Presentation-PDF?bidId="
+    }
+   ],
+   "match": [
+    "national drive",
+    "towngate",
+    "old forest lane",
+    "buckethorn"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "gar-duck-creek-erosion",
+   "program": "garland-cip-2026",
+   "name": "Duck Creek erosion repairs",
+   "district": "4",
+   "step": "open",
+   "stepWhy": "The 2025 program funded design and construction and based the cost on a concept estimate. It names no designer.",
+   "short": "Creek bank stabilization in three areas, to protect the multi-use trail and the low-water crossings",
+   "types": [
+    "drain"
+   ],
+   "cost": 4037000,
+   "facts": [
+    {
+     "text": "The stormwater part of the 2025 proposed capital program lists \"Duck Creek Erosion Engineering\" in Council District 4: creek bank stabilization in three areas, protecting the multi-use trail and low-water crossings. $290,000 in 2025, $4,037,000 in all, completion in the fourth quarter of 2027. The cost rose by $2,787,000 on a conceptual estimate, and the schedule moved by three years and three months because two locations were added.",
+     "url": "https://garlandtx.gov/DocumentCenter/View/20447/Engineering-Drainage-and-Stormwater-CIP-Presentation-2025-PDF?bidId=",
+     "src": "City of Garland, 2025 proposed capital program, Engineering",
+     "date": "2025-01-11"
+    }
+   ],
+   "reading": [
+    "A concept existed in January 2025, so a firm may hold the design. With completion set for the end of 2027, what is left is at most late design and the construction phase.",
+    "BonRadar does not hold Garland's council records, so it cannot say whether a firm has been hired. Ask Engineering."
+   ],
+   "pages": [
+    {
+     "label": "Engineering slides, 2025 program (PDF)",
+     "url": "https://garlandtx.gov/DocumentCenter/View/20447/Engineering-Drainage-and-Stormwater-CIP-Presentation-2025-PDF?bidId="
+    }
+   ],
+   "match": [
+    "duck creek erosion"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "hou-hirsch",
+   "program": "houston-cip-2027",
+   "name": "Hirsch Paving and Drainage",
+   "limits": "Laura Koppe to Crosstimbers",
+   "district": "B",
+   "step": "design",
+   "stepWhy": "The plan puts the design money in fiscal year 2027 and the construction money in 2028. It names no designer.",
+   "short": "A two-lane half-boulevard with curb and gutter, with storm water and wastewater lines upgraded as needed",
+   "types": [
+    "road",
+    "drain"
+   ],
+   "cost": 25049000,
+   "costNote": "design and construction in the five-year plan",
+   "facts": [
+    {
+     "text": "The street and traffic section of the adopted plan lists project N-100024, \"Hirsch Paving and Drainage\", from Laura Koppe to Crosstimbers, Council District B: $1,450,000 of design in fiscal year 2027 and $23,599,000 of construction in fiscal year 2028, $25,049,000 in all. It names no designer.",
+     "url": "https://www.houstontx.gov/cip/27cipadopt/street.pdf",
+     "src": "City of Houston, adopted capital plan, street and traffic"
+    }
+   ],
+   "reading": [
+    "One of two named street projects in the plan with design money in 2027 and construction money in 2028. Most other street projects in it show construction money only, so their design is behind them.",
+    "Fiscal year 2027 runs to June 30, 2027, so the design contract is being awarded about now. BonRadar holds the Houston council records: the box below shows whether a firm has been hired under this name."
+   ],
+   "pages": [
+    {
+     "label": "Street and traffic section of the plan (PDF)",
+     "url": "https://www.houstontx.gov/cip/27cipadopt/street.pdf"
+    },
+    {
+     "label": "The adopted plan",
+     "url": "https://www.houstontx.gov/cip/27cipadopt/index.html"
+    }
+   ],
+   "match": [
+    "hirsch"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "hou-market-square",
+   "program": "houston-cip-2027",
+   "name": "Market Square, Garner Villas and Parkhill",
+   "district": "B",
+   "step": "design",
+   "stepWhy": "The plan puts the design money in fiscal year 2027 and the construction money in 2028. It names no designer.",
+   "short": "Concrete paving with storm drainage, curbs, sidewalks, driveways, street lighting and underground utilities",
+   "types": [
+    "road",
+    "drain"
+   ],
+   "cost": 59950000,
+   "costNote": "design and construction in the five-year plan",
+   "facts": [
+    {
+     "text": "The street and traffic section of the adopted plan lists project N-210010, \"Market Square, Garner Villas, Parkhill\", Council District B: $3,100,000 of design in fiscal year 2027 and $56,850,000 of construction in fiscal year 2028, $59,950,000 in all. It names no designer.",
+     "url": "https://www.houstontx.gov/cip/27cipadopt/street.pdf",
+     "src": "City of Houston, adopted capital plan, street and traffic"
+    }
+   ],
+   "reading": [
+    "The largest street project with design money in 2027: $3.1 million of design for $57 million of construction, a neighborhood rebuild with drainage and utilities.",
+    "Fiscal year 2027 runs to June 30, 2027, so the design contract is being awarded about now. BonRadar holds the Houston council records: the box below shows whether a firm has been hired under this name."
+   ],
+   "pages": [
+    {
+     "label": "Street and traffic section of the plan (PDF)",
+     "url": "https://www.houstontx.gov/cip/27cipadopt/street.pdf"
+    },
+    {
+     "label": "The adopted plan",
+     "url": "https://www.houstontx.gov/cip/27cipadopt/index.html"
+    }
+   ],
+   "match": [
+    "market square",
+    "garner villas",
+    "parkhill"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "hou-street-future-design",
+   "program": "houston-cip-2027",
+   "name": "Future design contracts, street and traffic (citywide)",
+   "step": "design",
+   "stepWhy": "The plan sets aside $4 million of design money in each year from 2027 to 2031 for contracts it does not name yet.",
+   "short": "A yearly allowance for street and traffic design contracts that the plan has not tied to a project",
+   "types": [
+    "road"
+   ],
+   "cost": null,
+   "costNote": "A citywide line, not one project: $4,000,000 of design money in each fiscal year from 2027 to 2031.",
+   "facts": [
+    {
+     "text": "The street and traffic section of the adopted plan lists N-500001, \"Future Design\", citywide, described as \"Future Design Contracts.\": $4,000,000 of design in each fiscal year from 2027 to 2031. The same section holds N-320100, \"Pre-Engineering for Street and Traffic\", $6,000,000 over the plan, for feasibility assessments of need areas.",
+     "url": "https://www.houstontx.gov/cip/27cipadopt/street.pdf",
+     "src": "City of Houston, adopted capital plan, street and traffic"
+    }
+   ],
+   "reading": [
+    "Money for design contracts not yet named. The projects it pays for show up in next year's plan, so the pre-engineering studies of this year are the list to ask the city about."
+   ],
+   "pages": [
+    {
+     "label": "Street and traffic section of the plan (PDF)",
+     "url": "https://www.houstontx.gov/cip/27cipadopt/street.pdf"
+    },
+    {
+     "label": "The adopted plan",
+     "url": "https://www.houstontx.gov/cip/27cipadopt/index.html"
+    }
+   ],
+   "match": [
+    "pre-engineering for street",
+    "future design"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "hou-ww-service-areas",
+   "program": "houston-cip-2027",
+   "name": "Wastewater Treatment Plant Service Areas (citywide program)",
+   "step": "design",
+   "stepWhy": "The plan holds $23.4 million of design money in fiscal year 2027 and more in each later year. It names no designer and no single plant.",
+   "short": "Work that fixes capacity shortfalls in treatment plants and collection systems, for growth and compliance",
+   "types": [
+    "water"
+   ],
+   "cost": null,
+   "costNote": "A citywide program line, not one project: $1,076,413,000 of design and construction over the five years, of which $43,409,000 is design.",
+   "facts": [
+    {
+     "text": "The wastewater section of the adopted plan lists R-001000, \"Wastewater Treatment Plant Service Areas\", citywide: design money of $23,409,000 in fiscal year 2027, $8,000,000 in 2028 and in 2029, and $2,000,000 in 2030 and in 2031. Construction money is $1,033,004,000 over the five years, $705,600,000 of it in 2029.",
+     "url": "https://www.houstontx.gov/cip/27cipadopt/wastewater.pdf",
+     "src": "City of Houston, adopted capital plan, wastewater"
+    }
+   ],
+   "reading": [
+    "BonRadar reads this as a program line, not one project: design contracts under it would be let job by job. The plan does not say how. The figures show how much design the city plans to buy, and in which year.",
+    "The 2029 construction figure is far above the other years, which points to one very large job whose design is bought in 2027 and 2028."
+   ],
+   "pages": [
+    {
+     "label": "Wastewater section of the plan (PDF)",
+     "url": "https://www.houstontx.gov/cip/27cipadopt/wastewater.pdf"
+    },
+    {
+     "label": "The adopted plan",
+     "url": "https://www.houstontx.gov/cip/27cipadopt/index.html"
+    }
+   ],
+   "match": [
+    "wastewater treatment plant service area"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "hou-ww-plant-improvements",
+   "program": "houston-cip-2027",
+   "name": "Wastewater Treatment Plant Improvements (citywide program)",
+   "step": "design",
+   "stepWhy": "The plan holds $5.8 million of design money in fiscal year 2027 and $16 million in each year after. It names no designer and no single plant.",
+   "short": "Upgrades of electrical, mechanical, structural, process and piping systems at the treatment plants",
+   "types": [
+    "water"
+   ],
+   "cost": null,
+   "costNote": "A citywide program line, not one project: $813,842,000 of design and construction over the five years, of which $69,830,000 is design.",
+   "facts": [
+    {
+     "text": "The wastewater section of the adopted plan lists R-000265, \"Wastewater Treatment Plant Improvements\", citywide, at various facilities: design money of $5,830,000 in fiscal year 2027 and $16,000,000 in each year from 2028 to 2031; construction money of $744,012,000 over the five years; $813,842,000 in all.",
+     "url": "https://www.houstontx.gov/cip/27cipadopt/wastewater.pdf",
+     "src": "City of Houston, adopted capital plan, wastewater"
+    }
+   ],
+   "reading": [
+    "BonRadar reads this as a program line, not one project: design contracts under it would be let job by job. The plan does not say how. The figures show how much design the city plans to buy, and in which year.",
+    "The design money almost triples after 2027, so more plant design contracts start in fiscal year 2028, which begins on July 1, 2027."
+   ],
+   "pages": [
+    {
+     "label": "Wastewater section of the plan (PDF)",
+     "url": "https://www.houstontx.gov/cip/27cipadopt/wastewater.pdf"
+    },
+    {
+     "label": "The adopted plan",
+     "url": "https://www.houstontx.gov/cip/27cipadopt/index.html"
+    }
+   ],
+   "match": [
+    "wastewater treatment plant improvements"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "hou-ww-force-mains",
+   "program": "houston-cip-2027",
+   "name": "Wastewater Force Main Renewal (citywide program)",
+   "step": "design",
+   "stepWhy": "The plan holds $6 million of design money in every year from 2027 to 2031. It names no designer.",
+   "short": "Renewal of aging force mains, to cut emergency repairs and sewer overflows",
+   "types": [
+    "water"
+   ],
+   "cost": null,
+   "costNote": "A citywide program line, not one project: $115,104,000 of design and construction over the five years, of which $30,000,000 is design.",
+   "facts": [
+    {
+     "text": "The wastewater section of the adopted plan lists R-000035, \"Wastewater Force Main Renewal\", citywide: design money of $6,000,000 in each fiscal year from 2027 to 2031 and construction money of $85,104,000, $115,104,000 in all. The city has more than 1.5 million feet of force mains.",
+     "url": "https://www.houstontx.gov/cip/27cipadopt/wastewater.pdf",
+     "src": "City of Houston, adopted capital plan, wastewater"
+    }
+   ],
+   "reading": [
+    "BonRadar reads this as a program line, not one project: design contracts under it would be let job by job. The plan does not say how. The figures show how much design the city plans to buy, and in which year."
+   ],
+   "pages": [
+    {
+     "label": "Wastewater section of the plan (PDF)",
+     "url": "https://www.houstontx.gov/cip/27cipadopt/wastewater.pdf"
+    },
+    {
+     "label": "The adopted plan",
+     "url": "https://www.houstontx.gov/cip/27cipadopt/index.html"
+    }
+   ],
+   "match": [
+    "force main renewal"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "hou-ww-neighborhood-sewers",
+   "program": "houston-cip-2027",
+   "name": "Neighborhood Sewer Systems Improvements (citywide program)",
+   "step": "design",
+   "stepWhy": "The plan holds $6 million of design money in every year from 2027 to 2031. It names no designer.",
+   "short": "Replacement and upgrade of worn neighborhood sewers that need frequent repair",
+   "types": [
+    "water"
+   ],
+   "cost": null,
+   "costNote": "A citywide program line, not one project: $253,025,000 of design and construction over the five years, of which $30,000,000 is design.",
+   "facts": [
+    {
+     "text": "The wastewater section of the adopted plan lists R-002011, \"Neighborhood Sewer Systems Improvements\", citywide: design money of $6,000,000 in each fiscal year from 2027 to 2031 and construction money of $223,025,000, $253,025,000 in all.",
+     "url": "https://www.houstontx.gov/cip/27cipadopt/wastewater.pdf",
+     "src": "City of Houston, adopted capital plan, wastewater"
+    }
+   ],
+   "reading": [
+    "BonRadar reads this as a program line, not one project: design contracts under it would be let job by job. The plan does not say how. The figures show how much design the city plans to buy, and in which year."
+   ],
+   "pages": [
+    {
+     "label": "Wastewater section of the plan (PDF)",
+     "url": "https://www.houstontx.gov/cip/27cipadopt/wastewater.pdf"
+    },
+    {
+     "label": "The adopted plan",
+     "url": "https://www.houstontx.gov/cip/27cipadopt/index.html"
+    }
+   ],
+   "match": [
+    "neighborhood sewer system"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "hou-water-main-replacement",
+   "program": "houston-cip-2027",
+   "name": "Neighborhood Water Main Replacement (citywide program)",
+   "step": "design",
+   "stepWhy": "The plan holds $4.5 million of design money in each year from 2027 to 2030. It names no designer.",
+   "short": "Replacement of distribution mains, and larger pipe where mains are too small for the standard",
+   "types": [
+    "water"
+   ],
+   "cost": null,
+   "costNote": "A citywide program line, not one project: $344,349,000 of design and construction over the five years, of which $18,000,000 is design.",
+   "facts": [
+    {
+     "text": "The water section of the adopted plan lists S-000035, \"Neighborhood Water Main Replacement\", citywide: design money of $4,500,000 in each fiscal year from 2027 to 2030 and construction money of $326,349,000, $344,349,000 in all.",
+     "url": "https://www.houstontx.gov/cip/27cipadopt/water.pdf",
+     "src": "City of Houston, adopted capital plan, water"
+    }
+   ],
+   "reading": [
+    "BonRadar reads this as a program line, not one project: design contracts under it would be let job by job. The plan does not say how. The figures show how much design the city plans to buy, and in which year."
+   ],
+   "pages": [
+    {
+     "label": "Water section of the plan (PDF)",
+     "url": "https://www.houstontx.gov/cip/27cipadopt/water.pdf"
+    },
+    {
+     "label": "The adopted plan",
+     "url": "https://www.houstontx.gov/cip/27cipadopt/index.html"
+    }
+   ],
+   "match": [
+    "water main replacement"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "allen-exchange-parkway",
+   "program": "allen-cip-2027",
+   "name": "Exchange Parkway, fifth and sixth lanes",
+   "limits": "SH 121 to Alma Drive",
+   "step": "design",
+   "stepWhy": "The city's engineering presentation lists it among the design projects planned under the 2026–27 program. It names no designer and no cost.",
+   "short": "Two more lanes on Exchange Parkway between SH 121 and Alma Drive",
+   "types": [
+    "road"
+   ],
+   "cost": null,
+   "facts": [
+    {
+     "text": "Reporting on the proposed 2027–31 capital improvement program, which the Planning and Zoning Commission recommended 6-0 on August 4, 2026, Community Impact lists the engineering department's planned design projects for fiscal year 2026–27. One of them: Exchange Parkway, fifth and sixth lanes, SH 121 to Alma Drive. The article says the presentation \"did not include any details on project costs or specific funding sources\".",
+     "url": "https://communityimpact.com/allen/government/roads-parks-utilities-among-priorities-in-allens-proposed-2027-31-capital-improvement-program/",
+     "src": "Community Impact",
+     "date": "2026-08-06"
+    },
+    {
+     "text": "The City Council approved a $380 million budget for fiscal year 2026–27 after a public hearing at its meeting of September 8, 2026. The report on that meeting does not mention the capital improvement program.",
+     "url": "https://communityimpact.com/allen/government/allen-officials-decrease-tax-rate-adopt-380m-fy-2026-27-budget/",
+     "src": "Community Impact",
+     "date": "2026-09-09"
+    }
+   ],
+   "reading": [
+    "Allen named the design projects before hiring for them, which is the moment this page is for. The presentation gave no cost, so the size is not known.",
+    "The council adopted the 2026–27 budget on September 8, 2026, the day the program was due before it. The report on that vote does not mention the capital program, and BonRadar does not hold Allen's council records: ask Engineering whether the project is funded and whether a firm has been chosen."
+   ],
+   "pages": [
+    {
+     "label": "Report on the proposed 2027–31 program (Community Impact)",
+     "url": "https://communityimpact.com/allen/government/roads-parks-utilities-among-priorities-in-allens-proposed-2027-31-capital-improvement-program/"
+    },
+    {
+     "label": "Report on the adopted 2026–27 budget (Community Impact)",
+     "url": "https://communityimpact.com/allen/government/allen-officials-decrease-tax-rate-adopt-380m-fy-2026-27-budget/"
+    }
+   ],
+   "match": [
+    "exchange parkway"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "allen-watters-road",
+   "program": "allen-cip-2027",
+   "name": "Watters Road widening",
+   "limits": "SH 121 to Exchange Parkway",
+   "step": "design",
+   "stepWhy": "The city's engineering presentation lists it among the design projects planned under the 2026–27 program. It names no designer and no cost.",
+   "short": "A wider Watters Road between SH 121 and Exchange Parkway",
+   "types": [
+    "road"
+   ],
+   "cost": null,
+   "facts": [
+    {
+     "text": "Reporting on the proposed 2027–31 capital improvement program, which the Planning and Zoning Commission recommended 6-0 on August 4, 2026, Community Impact lists the engineering department's planned design projects for fiscal year 2026–27. One of them: Watters Road widening, SH 121 to Exchange Parkway. The article says the presentation \"did not include any details on project costs or specific funding sources\".",
+     "url": "https://communityimpact.com/allen/government/roads-parks-utilities-among-priorities-in-allens-proposed-2027-31-capital-improvement-program/",
+     "src": "Community Impact",
+     "date": "2026-08-06"
+    },
+    {
+     "text": "The City Council approved a $380 million budget for fiscal year 2026–27 after a public hearing at its meeting of September 8, 2026. The report on that meeting does not mention the capital improvement program.",
+     "url": "https://communityimpact.com/allen/government/allen-officials-decrease-tax-rate-adopt-380m-fy-2026-27-budget/",
+     "src": "Community Impact",
+     "date": "2026-09-09"
+    }
+   ],
+   "reading": [
+    "Allen named the design projects before hiring for them, which is the moment this page is for. The presentation gave no cost, so the size is not known.",
+    "The council adopted the 2026–27 budget on September 8, 2026, the day the program was due before it. The report on that vote does not mention the capital program, and BonRadar does not hold Allen's council records: ask Engineering whether the project is funded and whether a firm has been chosen."
+   ],
+   "pages": [
+    {
+     "label": "Report on the proposed 2027–31 program (Community Impact)",
+     "url": "https://communityimpact.com/allen/government/roads-parks-utilities-among-priorities-in-allens-proposed-2027-31-capital-improvement-program/"
+    },
+    {
+     "label": "Report on the adopted 2026–27 budget (Community Impact)",
+     "url": "https://communityimpact.com/allen/government/allen-officials-decrease-tax-rate-adopt-380m-fy-2026-27-budget/"
+    }
+   ],
+   "match": [
+    "watters"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "allen-main-butler",
+   "program": "allen-cip-2027",
+   "name": "Main Street and Butler Drive streetscape improvements",
+   "step": "design",
+   "stepWhy": "The city's engineering presentation lists it among the design projects planned under the 2026–27 program. It names no designer and no cost.",
+   "short": "Streetscape improvements on Main Street and Butler Drive",
+   "types": [
+    "road"
+   ],
+   "cost": null,
+   "facts": [
+    {
+     "text": "Reporting on the proposed 2027–31 capital improvement program, which the Planning and Zoning Commission recommended 6-0 on August 4, 2026, Community Impact lists the engineering department's planned design projects for fiscal year 2026–27. One of them: Main Street and Butler Drive streetscape improvements. The article says the presentation \"did not include any details on project costs or specific funding sources\".",
+     "url": "https://communityimpact.com/allen/government/roads-parks-utilities-among-priorities-in-allens-proposed-2027-31-capital-improvement-program/",
+     "src": "Community Impact",
+     "date": "2026-08-06"
+    },
+    {
+     "text": "The City Council approved a $380 million budget for fiscal year 2026–27 after a public hearing at its meeting of September 8, 2026. The report on that meeting does not mention the capital improvement program.",
+     "url": "https://communityimpact.com/allen/government/allen-officials-decrease-tax-rate-adopt-380m-fy-2026-27-budget/",
+     "src": "Community Impact",
+     "date": "2026-09-09"
+    }
+   ],
+   "reading": [
+    "Allen named the design projects before hiring for them, which is the moment this page is for. The presentation gave no cost, so the size is not known.",
+    "The council adopted the 2026–27 budget on September 8, 2026, the day the program was due before it. The report on that vote does not mention the capital program, and BonRadar does not hold Allen's council records: ask Engineering whether the project is funded and whether a firm has been chosen."
+   ],
+   "pages": [
+    {
+     "label": "Report on the proposed 2027–31 program (Community Impact)",
+     "url": "https://communityimpact.com/allen/government/roads-parks-utilities-among-priorities-in-allens-proposed-2027-31-capital-improvement-program/"
+    },
+    {
+     "label": "Report on the adopted 2026–27 budget (Community Impact)",
+     "url": "https://communityimpact.com/allen/government/allen-officials-decrease-tax-rate-adopt-380m-fy-2026-27-budget/"
+    }
+   ],
+   "match": [
+    "butler drive",
+    "main street streetscape"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "allen-whisenant-sewer",
+   "program": "allen-cip-2027",
+   "name": "Aerial crossing at Whisenant Estates and Greenville sanitary sewer replacement",
+   "step": "design",
+   "stepWhy": "The city's engineering presentation lists it among the design projects planned under the 2026–27 program. It names no designer and no cost.",
+   "short": "A sewer crossing above ground at Whisenant Estates and the replacement of the Greenville sanitary sewer",
+   "types": [
+    "water"
+   ],
+   "cost": null,
+   "facts": [
+    {
+     "text": "Reporting on the proposed 2027–31 capital improvement program, which the Planning and Zoning Commission recommended 6-0 on August 4, 2026, Community Impact lists the engineering department's planned design projects for fiscal year 2026–27. One of them: Aerial crossing at Whisenant Estates and Greenville sanitary sewer replacement. The article says the presentation \"did not include any details on project costs or specific funding sources\".",
+     "url": "https://communityimpact.com/allen/government/roads-parks-utilities-among-priorities-in-allens-proposed-2027-31-capital-improvement-program/",
+     "src": "Community Impact",
+     "date": "2026-08-06"
+    },
+    {
+     "text": "The City Council approved a $380 million budget for fiscal year 2026–27 after a public hearing at its meeting of September 8, 2026. The report on that meeting does not mention the capital improvement program.",
+     "url": "https://communityimpact.com/allen/government/allen-officials-decrease-tax-rate-adopt-380m-fy-2026-27-budget/",
+     "src": "Community Impact",
+     "date": "2026-09-09"
+    }
+   ],
+   "reading": [
+    "Allen named the design projects before hiring for them, which is the moment this page is for. The presentation gave no cost, so the size is not known.",
+    "The council adopted the 2026–27 budget on September 8, 2026, the day the program was due before it. The report on that vote does not mention the capital program, and BonRadar does not hold Allen's council records: ask Engineering whether the project is funded and whether a firm has been chosen."
+   ],
+   "pages": [
+    {
+     "label": "Report on the proposed 2027–31 program (Community Impact)",
+     "url": "https://communityimpact.com/allen/government/roads-parks-utilities-among-priorities-in-allens-proposed-2027-31-capital-improvement-program/"
+    },
+    {
+     "label": "Report on the adopted 2026–27 budget (Community Impact)",
+     "url": "https://communityimpact.com/allen/government/allen-officials-decrease-tax-rate-adopt-380m-fy-2026-27-budget/"
+    }
+   ],
+   "match": [
+    "whisenant"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "allen-rockridge-water",
+   "program": "allen-cip-2027",
+   "name": "Rockridge water main replacement",
+   "step": "design",
+   "stepWhy": "The city's engineering presentation lists it among the design projects planned under the 2026–27 program. It names no designer and no cost.",
+   "short": "Replacement of the Rockridge water main, in Allen's extraterritorial jurisdiction",
+   "types": [
+    "water"
+   ],
+   "cost": null,
+   "facts": [
+    {
+     "text": "Reporting on the proposed 2027–31 capital improvement program, which the Planning and Zoning Commission recommended 6-0 on August 4, 2026, Community Impact lists the engineering department's planned design projects for fiscal year 2026–27. One of them: Rockridge water main replacement. The article says the presentation \"did not include any details on project costs or specific funding sources\".",
+     "url": "https://communityimpact.com/allen/government/roads-parks-utilities-among-priorities-in-allens-proposed-2027-31-capital-improvement-program/",
+     "src": "Community Impact",
+     "date": "2026-08-06"
+    },
+    {
+     "text": "The City Council approved a $380 million budget for fiscal year 2026–27 after a public hearing at its meeting of September 8, 2026. The report on that meeting does not mention the capital improvement program.",
+     "url": "https://communityimpact.com/allen/government/allen-officials-decrease-tax-rate-adopt-380m-fy-2026-27-budget/",
+     "src": "Community Impact",
+     "date": "2026-09-09"
+    }
+   ],
+   "reading": [
+    "Allen named the design projects before hiring for them, which is the moment this page is for. The presentation gave no cost, so the size is not known.",
+    "The council adopted the 2026–27 budget on September 8, 2026, the day the program was due before it. The report on that vote does not mention the capital program, and BonRadar does not hold Allen's council records: ask Engineering whether the project is funded and whether a firm has been chosen."
+   ],
+   "pages": [
+    {
+     "label": "Report on the proposed 2027–31 program (Community Impact)",
+     "url": "https://communityimpact.com/allen/government/roads-parks-utilities-among-priorities-in-allens-proposed-2027-31-capital-improvement-program/"
+    },
+    {
+     "label": "Report on the adopted 2026–27 budget (Community Impact)",
+     "url": "https://communityimpact.com/allen/government/allen-officials-decrease-tax-rate-adopt-380m-fy-2026-27-budget/"
+    }
+   ],
+   "match": [
+    "rockridge"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "cel-smiley-road",
+   "program": "celina-cip-2026",
+   "name": "Smiley Road reconstruction",
+   "step": "idea",
+   "stepWhy": "On the city's five-year program. The report does not say whether its money is in the $189 million approved for 2026 or in the later years, which it calls \"planned but not officially approved\". It names no designer.",
+   "short": "Smiley Road rebuilt in concrete as the first two lanes of a six-lane divided arterial",
+   "types": [
+    "road"
+   ],
+   "cost": 27000000,
+   "facts": [
+    {
+     "text": "Strategic Partnerships reports $27 million for the reconstruction of Smiley Road: a concrete road, the first two lanes of a six-lane divided arterial.",
+     "url": "https://www.spartnerships.com/celina-texas-capital-improvement-program-2026-189-million/",
+     "src": "Strategic Partnerships",
+     "date": "2026-03-20"
+    }
+   ],
+   "reading": [
+    "BonRadar does not hold Celina's council records. A project of this size often has its engineer before it reaches a capital program: ask the city who designs it, and in which year its money falls.",
+    "The other four lanes are a later project of their own."
+   ],
+   "pages": [
+    {
+     "label": "Report on the 2026 capital program (Strategic Partnerships)",
+     "url": "https://www.spartnerships.com/celina-texas-capital-improvement-program-2026-189-million/"
+    }
+   ],
+   "match": [
+    "smiley road"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "cel-downtown-streets",
+   "program": "celina-cip-2026",
+   "name": "Downtown street reconstruction",
+   "step": "partly",
+   "stepWhy": "JMT holds a $1.7 million contract to oversee the design of 70 percent of the roads slated for the next two years. The rest is not assigned in the sources read.",
+   "short": "Asphalt streets downtown rebuilt in concrete with drainage, water, sewer, sidewalks and street lighting",
+   "types": [
+    "road",
+    "drain"
+   ],
+   "cost": 86600000,
+   "costNote": "over five years",
+   "facts": [
+    {
+     "text": "Strategic Partnerships reports $86.6 million over five years for downtown streets, $17.9 million of it in 2026: asphalt streets converted to concrete, with paving, drainage, water, sewer, sidewalks and street lighting.",
+     "url": "https://www.spartnerships.com/celina-texas-capital-improvement-program-2026-189-million/",
+     "src": "Strategic Partnerships",
+     "date": "2026-03-20"
+    },
+    {
+     "text": "Community Impact reports a $1.7 million project management contract with JMT: \"JMT will oversee the design process for 70% of the roads slated for reconstruction over the next two years.\" Four streets were to start construction later in 2026: Pecan Street, Illinois Drive, South Ohio Drive and South Louisiana Drive. The whole downtown plan runs 10 to 15 years.",
+     "url": "https://communityimpact.com/prosper-celina/transportation/celina-council-taps-17m-design-consultant-for-downtown-street-reconstruction/",
+     "src": "Community Impact",
+     "date": "2026-06-09"
+    }
+   ],
+   "reading": [
+    "JMT manages the design, which leaves open who draws each street. Ask the city whether the street designs are let street by street, and how the other 30 percent is handled."
+   ],
+   "pages": [
+    {
+     "label": "Report on the design contract (Community Impact)",
+     "url": "https://communityimpact.com/prosper-celina/transportation/celina-council-taps-17m-design-consultant-for-downtown-street-reconstruction/"
+    },
+    {
+     "label": "Report on the 2026 capital program (Strategic Partnerships)",
+     "url": "https://www.spartnerships.com/celina-texas-capital-improvement-program-2026-189-million/"
+    }
+   ],
+   "match": [
+    "downtown street"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "cel-downtown-drainage",
+   "program": "celina-cip-2026",
+   "name": "Downtown drainage",
+   "step": "open",
+   "stepWhy": "The report puts it in the drainage money of the 2026 breakdown and names no designer.",
+   "short": "New drainage pipes and replaced culverts in the downtown drainage system",
+   "types": [
+    "drain"
+   ],
+   "cost": 1750000,
+   "facts": [
+    {
+     "text": "Strategic Partnerships reports $1.75 million of the 2026 drainage money for the downtown drainage system: new drainage pipes and culvert replacements.",
+     "url": "https://www.spartnerships.com/celina-texas-capital-improvement-program-2026-189-million/",
+     "src": "Strategic Partnerships",
+     "date": "2026-03-20"
+    }
+   ],
+   "reading": [
+    "BonRadar does not hold Celina's council records, so it cannot say whether an engineer has been hired. Ask the city who designs it."
+   ],
+   "pages": [
+    {
+     "label": "Report on the 2026 capital program (Strategic Partnerships)",
+     "url": "https://www.spartnerships.com/celina-texas-capital-improvement-program-2026-189-million/"
+    }
+   ],
+   "match": [
+    "downtown drainage"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "cel-celina-road-pump-station",
+   "program": "celina-cip-2026",
+   "name": "Celina Road pump station expansion",
+   "step": "idea",
+   "stepWhy": "On the city's five-year program. The report does not say whether its money is in the $189 million approved for 2026 or in the later years, which it calls \"planned but not officially approved\". It names no designer.",
+   "short": "The pump station upgraded from 25 to 35 million gallons a day",
+   "types": [
+    "water"
+   ],
+   "cost": 56100000,
+   "facts": [
+    {
+     "text": "Strategic Partnerships reports $56.1 million to upgrade the Celina Road pump station from 25 million gallons a day to 35.",
+     "url": "https://www.spartnerships.com/celina-texas-capital-improvement-program-2026-189-million/",
+     "src": "Strategic Partnerships",
+     "date": "2026-03-20"
+    }
+   ],
+   "reading": [
+    "BonRadar does not hold Celina's council records. A project of this size often has its engineer before it reaches a capital program: ask the city who designs it, and in which year its money falls."
+   ],
+   "pages": [
+    {
+     "label": "Report on the 2026 capital program (Strategic Partnerships)",
+     "url": "https://www.spartnerships.com/celina-texas-capital-improvement-program-2026-189-million/"
+    }
+   ],
+   "match": [
+    "celina road pump station"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "cel-downtown-wrp",
+   "program": "celina-cip-2026",
+   "name": "Downtown Water Reclamation Plant, Phase 2",
+   "step": "idea",
+   "stepWhy": "On the city's five-year program. The report does not say whether its money is in the $189 million approved for 2026 or in the later years, which it calls \"planned but not officially approved\". It names no designer.",
+   "short": "Treatment capacity expanded from 0.95 to 3 million gallons a day",
+   "types": [
+    "water"
+   ],
+   "cost": 50800000,
+   "facts": [
+    {
+     "text": "Strategic Partnerships reports $50.8 million for Phase 2 of the Downtown Water Reclamation Plant, which expands treatment from 0.95 to 3 million gallons a day.",
+     "url": "https://www.spartnerships.com/celina-texas-capital-improvement-program-2026-189-million/",
+     "src": "Strategic Partnerships",
+     "date": "2026-03-20"
+    }
+   ],
+   "reading": [
+    "BonRadar does not hold Celina's council records. A project of this size often has its engineer before it reaches a capital program: ask the city who designs it, and in which year its money falls."
+   ],
+   "pages": [
+    {
+     "label": "Report on the 2026 capital program (Strategic Partnerships)",
+     "url": "https://www.spartnerships.com/celina-texas-capital-improvement-program-2026-189-million/"
+    }
+   ],
+   "match": [
+    "downtown water reclamation"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "cel-legacy-hills-wrp",
+   "program": "celina-cip-2026",
+   "name": "Legacy Hills Water Reclamation Plant expansion",
+   "step": "idea",
+   "stepWhy": "On the city's five-year program. The report does not say whether its money is in the $189 million approved for 2026 or in the later years, which it calls \"planned but not officially approved\". It names no designer.",
+   "short": "The plant expanded from 0.95 to 2 million gallons a day",
+   "types": [
+    "water"
+   ],
+   "cost": 40000000,
+   "facts": [
+    {
+     "text": "Strategic Partnerships reports: \"The city will spend another $40 million to expand the Legacy Hills Water Reclamation Plant from 0.95 mgd to 2 mgd.\"",
+     "url": "https://www.spartnerships.com/celina-texas-capital-improvement-program-2026-189-million/",
+     "src": "Strategic Partnerships",
+     "date": "2026-03-20"
+    }
+   ],
+   "reading": [
+    "BonRadar does not hold Celina's council records. A project of this size often has its engineer before it reaches a capital program: ask the city who designs it, and in which year its money falls."
+   ],
+   "pages": [
+    {
+     "label": "Report on the 2026 capital program (Strategic Partnerships)",
+     "url": "https://www.spartnerships.com/celina-texas-capital-improvement-program-2026-189-million/"
+    }
+   ],
+   "match": [
+    "legacy hills"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "cel-ground-storage",
+   "program": "celina-cip-2026",
+   "name": "Ground storage tank and pump station",
+   "step": "idea",
+   "stepWhy": "On the city's five-year program. The report does not say whether its money is in the $189 million approved for 2026 or in the later years, which it calls \"planned but not officially approved\". It names no designer.",
+   "short": "An 8-mgd ground storage tank and a 25-mgd pump station, in the report's words",
+   "types": [
+    "water"
+   ],
+   "cost": 36000000,
+   "facts": [
+    {
+     "text": "Strategic Partnerships reports: \"The CIP includes a $36 million investment to build an 8-mgd ground storage tank and a 25-mgd pump station.\"",
+     "url": "https://www.spartnerships.com/celina-texas-capital-improvement-program-2026-189-million/",
+     "src": "Strategic Partnerships",
+     "date": "2026-03-20"
+    }
+   ],
+   "reading": [
+    "BonRadar does not hold Celina's council records. A project of this size often has its engineer before it reaches a capital program: ask the city who designs it, and in which year its money falls."
+   ],
+   "pages": [
+    {
+     "label": "Report on the 2026 capital program (Strategic Partnerships)",
+     "url": "https://www.spartnerships.com/celina-texas-capital-improvement-program-2026-189-million/"
+    }
+   ],
+   "match": [
+    "ground storage tank"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "fs-jenny-lind-extension",
+   "program": "fort-smith-cip-2027",
+   "name": "Jenny Lind Extension",
+   "step": "idea",
+   "stepWhy": "On the street plan presented on October 27, 2026, where staff said the 2027 and 2028 money is mostly for design and land. Several directors opposed it, and the record of the vote of November 17 does not say whether it stayed in the plan.",
+   "short": "The road project the street plan calls the Jenny Lind Extension, with design and land purchase in its first two years",
+   "types": [
+    "road"
+   ],
+   "cost": null,
+   "watch": [
+    "Several directors opposed it at the study session.",
+    "A developer offered to donate land.",
+    "Directors asked staff to consult Sebastian County and to hold public listening sessions before proceeding."
+   ],
+   "facts": [
+    {
+     "text": "The record of the board's study session of October 27, 2026 says that several directors opposed the Jenny Lind Extension in the proposed street plan. Staff said the 2027 and 2028 money is mostly for design and land acquisition, and that a developer had offered to donate land. Directors asked staff to consult Sebastian County and to hold public listening sessions before proceeding.",
+     "url": "https://www.openpublica.com/meetings/fortsmith-arkansas-meeting-portal-2026-10-27-6ae26042892584f580e44406",
+     "src": "Open Publica, record of the Fort Smith board study session",
+     "date": "2026-10-27"
+    },
+    {
+     "text": "The record of the regular meeting of November 17, 2026 says the board approved the 2027–2031 capital improvement plans. It does not say what was decided about this project.",
+     "url": "https://app.govly.com/public/meetings/134624",
+     "src": "Govly, record of the Fort Smith board meeting",
+     "date": "2026-11-17"
+    }
+   ],
+   "reading": [
+    "If it stayed in the approved plan, design is the first thing bought, in 2027 or 2028. The listening sessions come first, so the place to follow it is the board's agenda.",
+    "This page rests on a record of the meeting kept by a third party, not on the city's own packet. Check the figures with the city before you act on them.",
+    "BonRadar does not hold Fort Smith's board records, so it cannot say whether an engineer has been hired. Ask Engineering."
+   ],
+   "pages": [
+    {
+     "label": "Record of the board study session of October 27, 2026 (Open Publica)",
+     "url": "https://www.openpublica.com/meetings/fortsmith-arkansas-meeting-portal-2026-10-27-6ae26042892584f580e44406"
+    },
+    {
+     "label": "Record of the board meeting of November 17, 2026 (Govly)",
+     "url": "https://app.govly.com/public/meetings/134624"
+    },
+    {
+     "label": "The plan of the year before, in the board packet of August 26, 2025 (PDF)",
+     "url": "https://www.fortsmithar.gov/home/showpublisheddocument/13075/638914017959900000"
+    }
+   ],
+   "match": [
+    "jenny lind"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "fs-water-line-phase-5",
+   "program": "fort-smith-cip-2027",
+   "name": "48-inch water transmission line, Phase 5",
+   "step": "design",
+   "stepWhy": "The funded 2027 water plan pays for the design and the property of Phase 5, ahead of another federal grant application.",
+   "short": "Design and property acquisition for Phase 5 of the 48-inch water transmission line",
+   "types": [
+    "water"
+   ],
+   "cost": null,
+   "facts": [
+    {
+     "text": "The record of the board's study session of October 27, 2026 says the funded 2027 water plan, $5.9 million, includes design and property acquisition for Phase 5 of the 48-inch transmission line, ahead of another federal grant application, and construction inspection for Phase 2A1. It also reports $35.5 million of unfunded \"urgent water needs\" for transmission work in 2027.",
+     "url": "https://www.openpublica.com/meetings/fortsmith-arkansas-meeting-portal-2026-10-27-6ae26042892584f580e44406",
+     "src": "Open Publica, record of the Fort Smith board study session",
+     "date": "2026-10-27"
+    }
+   ],
+   "reading": [
+    "Earlier phases of this line were designed before, so an engineer may already hold the work. The record names none.",
+    "The grant application depends on the design, which is a reason for it to start on time.",
+    "This page rests on a record of the meeting kept by a third party, not on the city's own packet. Check the figures with the city before you act on them.",
+    "BonRadar does not hold Fort Smith's board records, so it cannot say whether an engineer has been hired. Ask Engineering."
+   ],
+   "pages": [
+    {
+     "label": "Record of the board study session of October 27, 2026 (Open Publica)",
+     "url": "https://www.openpublica.com/meetings/fortsmith-arkansas-meeting-portal-2026-10-27-6ae26042892584f580e44406"
+    },
+    {
+     "label": "Record of the board meeting of November 17, 2026 (Govly)",
+     "url": "https://app.govly.com/public/meetings/134624"
+    },
+    {
+     "label": "The plan of the year before, in the board packet of August 26, 2025 (PDF)",
+     "url": "https://www.fortsmithar.gov/home/showpublisheddocument/13075/638914017959900000"
+    }
+   ],
+   "match": [
+    "48-inch",
+    "transmission line"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "fs-knox-tunnel",
+   "program": "fort-smith-cip-2027",
+   "name": "Arkansas River crossing tunnel at Knox Street (48-inch water line)",
+   "step": "open",
+   "stepWhy": "The funded 2027 water plan includes the repair, and staff plans an inspection first. The record names no engineer.",
+   "short": "Repair of the tunnel that carries the 48-inch water line across the Arkansas River at Knox Street, after a smart-ball inspection",
+   "types": [
+    "water"
+   ],
+   "cost": null,
+   "watch": [
+    "Staff reported a leak of about 12 gallons a minute."
+   ],
+   "facts": [
+    {
+     "text": "The record of the board's study session of October 27, 2026 says the funded 2027 water plan includes the repair of the 48-inch Arkansas River crossing tunnel at Knox Street. Staff reported a leak of about 12 gallons a minute and plans a smart-ball inspection.",
+     "url": "https://www.openpublica.com/meetings/fortsmith-arkansas-meeting-portal-2026-10-27-6ae26042892584f580e44406",
+     "src": "Open Publica, record of the Fort Smith board study session",
+     "date": "2026-10-27"
+    }
+   ],
+   "reading": [
+    "The inspection decides the size of the repair, so the engineering scope is not set yet.",
+    "This page rests on a record of the meeting kept by a third party, not on the city's own packet. Check the figures with the city before you act on them.",
+    "BonRadar does not hold Fort Smith's board records, so it cannot say whether an engineer has been hired. Ask Engineering."
+   ],
+   "pages": [
+    {
+     "label": "Record of the board study session of October 27, 2026 (Open Publica)",
+     "url": "https://www.openpublica.com/meetings/fortsmith-arkansas-meeting-portal-2026-10-27-6ae26042892584f580e44406"
+    },
+    {
+     "label": "Record of the board meeting of November 17, 2026 (Govly)",
+     "url": "https://app.govly.com/public/meetings/134624"
+    },
+    {
+     "label": "The plan of the year before, in the board packet of August 26, 2025 (PDF)",
+     "url": "https://www.fortsmithar.gov/home/showpublisheddocument/13075/638914017959900000"
+    }
+   ],
+   "match": [
+    "knox street",
+    "river crossing"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "fs-massard-road",
+   "program": "fort-smith-cip-2027",
+   "name": "Massard Road widening",
+   "limits": "to Interstate 49",
+   "step": "open",
+   "stepWhy": "The plan of August 2025 put $500,000 in 2026 and the large money in 2029 and 2030. It names no designer.",
+   "short": "Widening of Massard Road to Interstate 49",
+   "types": [
+    "road"
+   ],
+   "cost": 12050000,
+   "costNote": "the yearly amounts of the 2025 plan added up by BonRadar",
+   "facts": [
+    {
+     "text": "The street plan in the board packet of August 26, 2025 lists the Massard Road widening to I-49 (project 23-01-A): $50,000 in 2025, $500,000 in 2026, $5,000,000 in 2029 and $6,500,000 in 2030. The project sheet in the same packet says construction starts in 2026, which does not match the table.",
+     "url": "https://www.fortsmithar.gov/home/showpublisheddocument/13075/638914017959900000",
+     "src": "City of Fort Smith, board packet with the 2026–2035 street, bridge and drainage plan",
+     "date": "2025-08-26"
+    }
+   ],
+   "reading": [
+    "The small sums of 2025 and 2026 look like design money and the 2029 and 2030 sums like construction. The packet does not say so.",
+    "These years are from the plan of August 2025. The board approved the 2027–2031 plans in November 2026, and BonRadar has not read their tables, so the years may have moved.",
+    "BonRadar does not hold Fort Smith's board records, so it cannot say whether an engineer has been hired. Ask Engineering."
+   ],
+   "pages": [
+    {
+     "label": "Record of the board study session of October 27, 2026 (Open Publica)",
+     "url": "https://www.openpublica.com/meetings/fortsmith-arkansas-meeting-portal-2026-10-27-6ae26042892584f580e44406"
+    },
+    {
+     "label": "Record of the board meeting of November 17, 2026 (Govly)",
+     "url": "https://app.govly.com/public/meetings/134624"
+    },
+    {
+     "label": "The plan of the year before, in the board packet of August 26, 2025 (PDF)",
+     "url": "https://www.fortsmithar.gov/home/showpublisheddocument/13075/638914017959900000"
+    }
+   ],
+   "match": [
+    "massard"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "fs-kelley-highway",
+   "program": "fort-smith-cip-2027",
+   "name": "Kelley Highway Extension",
+   "limits": "Midland Boulevard to Riverfront Drive",
+   "step": "open",
+   "stepWhy": "The 2025 plan funds it from 2032 to 2035, while its memo speaks of right of way in 2028 and construction in 2030. It names no designer.",
+   "short": "An extension of Kelley Highway from Midland Boulevard to Riverfront Drive",
+   "types": [
+    "road"
+   ],
+   "cost": 7150000,
+   "costNote": "the yearly amounts of the 2025 plan added up by BonRadar",
+   "facts": [
+    {
+     "text": "The street plan in the board packet of August 26, 2025 lists the Kelley Highway Extension to Riverfront Drive (project 15-01-A), from Midland Boulevard to Riverfront Drive: $10,000 in 2032, $1,200,000 in 2033, $1,200,000 in 2034 and $4,740,000 in 2035. The memo in the same packet says right of way starts in 2028 and construction in 2030, which does not match the table.",
+     "url": "https://www.fortsmithar.gov/home/showpublisheddocument/13075/638914017959900000",
+     "src": "City of Fort Smith, board packet with the 2026–2035 street, bridge and drainage plan",
+     "date": "2025-08-26"
+    }
+   ],
+   "reading": [
+    "At the October 2026 study session several directors wanted a route from Riverfront Drive to Interstate 540 for trucks. The two ideas touch, so this one may be reshaped.",
+    "These years are from the plan of August 2025. The board approved the 2027–2031 plans in November 2026, and BonRadar has not read their tables, so the years may have moved.",
+    "BonRadar does not hold Fort Smith's board records, so it cannot say whether an engineer has been hired. Ask Engineering."
+   ],
+   "pages": [
+    {
+     "label": "Record of the board study session of October 27, 2026 (Open Publica)",
+     "url": "https://www.openpublica.com/meetings/fortsmith-arkansas-meeting-portal-2026-10-27-6ae26042892584f580e44406"
+    },
+    {
+     "label": "Record of the board meeting of November 17, 2026 (Govly)",
+     "url": "https://app.govly.com/public/meetings/134624"
+    },
+    {
+     "label": "The plan of the year before, in the board packet of August 26, 2025 (PDF)",
+     "url": "https://www.fortsmithar.gov/home/showpublisheddocument/13075/638914017959900000"
+    }
+   ],
+   "match": [
+    "kelley h"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "fs-riverfront-i540",
+   "program": "fort-smith-cip-2027",
+   "name": "Riverfront Drive to Interstate 540",
+   "step": "idea",
+   "stepWhy": "Several directors supported exploring it at the October 2026 study session. No money and no plan is named.",
+   "short": "A route from Riverfront Drive to Interstate 540 that would take truck traffic off city streets",
+   "types": [
+    "road"
+   ],
+   "cost": null,
+   "facts": [
+    {
+     "text": "The record of the board's study session of October 27, 2026 says several directors supported exploring a connection from Riverfront Drive to I-540, to move truck traffic off city streets.",
+     "url": "https://www.openpublica.com/meetings/fortsmith-arkansas-meeting-portal-2026-10-27-6ae26042892584f580e44406",
+     "src": "Open Publica, record of the Fort Smith board study session",
+     "date": "2026-10-27"
+    }
+   ],
+   "reading": [
+    "An idea from the board table. If it moves, the first paid step is a route or feasibility study.",
+    "This page rests on a record of the meeting kept by a third party, not on the city's own packet. Check the figures with the city before you act on them."
+   ],
+   "pages": [
+    {
+     "label": "Record of the board study session of October 27, 2026 (Open Publica)",
+     "url": "https://www.openpublica.com/meetings/fortsmith-arkansas-meeting-portal-2026-10-27-6ae26042892584f580e44406"
+    },
+    {
+     "label": "Record of the board meeting of November 17, 2026 (Govly)",
+     "url": "https://app.govly.com/public/meetings/134624"
+    },
+    {
+     "label": "The plan of the year before, in the board packet of August 26, 2025 (PDF)",
+     "url": "https://www.fortsmithar.gov/home/showpublisheddocument/13075/638914017959900000"
+    }
+   ],
+   "match": [
+    "riverfront drive"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "fs-carthage-phoenix",
+   "program": "fort-smith-cip-2027",
+   "name": "Carthage to Phoenix drainage channel",
+   "step": "open",
+   "stepWhy": "The plan of August 2025 put small sums in 2025 and 2026 and $2.1 million in 2028. It names no designer.",
+   "short": "The drainage channel that the plan calls Carthage–Phoenix",
+   "types": [
+    "drain"
+   ],
+   "cost": 2200000,
+   "costNote": "the yearly amounts of the 2025 plan added up by BonRadar",
+   "facts": [
+    {
+     "text": "The drainage plan in the board packet of August 26, 2025 lists the Carthage–Phoenix channel (project 16-06-C): $50,000 in 2025, $50,000 in 2026 and $2,100,000 in 2028.",
+     "url": "https://www.fortsmithar.gov/home/showpublisheddocument/13075/638914017959900000",
+     "src": "City of Fort Smith, board packet with the 2026–2035 street, bridge and drainage plan",
+     "date": "2025-08-26"
+    }
+   ],
+   "reading": [
+    "The small sums of 2025 and 2026 look like design money and the 2028 sum like construction. The packet does not say so.",
+    "These years are from the plan of August 2025. The board approved the 2027–2031 plans in November 2026, and BonRadar has not read their tables, so the years may have moved.",
+    "BonRadar does not hold Fort Smith's board records, so it cannot say whether an engineer has been hired. Ask Engineering."
+   ],
+   "pages": [
+    {
+     "label": "Record of the board study session of October 27, 2026 (Open Publica)",
+     "url": "https://www.openpublica.com/meetings/fortsmith-arkansas-meeting-portal-2026-10-27-6ae26042892584f580e44406"
+    },
+    {
+     "label": "Record of the board meeting of November 17, 2026 (Govly)",
+     "url": "https://app.govly.com/public/meetings/134624"
+    },
+    {
+     "label": "The plan of the year before, in the board packet of August 26, 2025 (PDF)",
+     "url": "https://www.fortsmithar.gov/home/showpublisheddocument/13075/638914017959900000"
+    }
+   ],
+   "match": [
+    "carthage"
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "fs-ebbing-stormwater",
+   "program": "fort-smith-cip-2027",
+   "name": "Ebbing stormwater work",
+   "step": "open",
+   "stepWhy": "The plan of August 2025 spreads the money from 2026 to 2029, with reimbursements against it. It names no designer.",
+   "short": "Stormwater work that the plan labels Ebbing, paid over four years and partly reimbursed",
+   "types": [
+    "drain"
+   ],
+   "cost": 8293750,
+   "costNote": "the yearly amounts of the 2025 plan added up by BonRadar",
+   "facts": [
+    {
+     "text": "The drainage plan in the board packet of August 26, 2025 lists \"Ebbing Stormwater Work\": $535,000 in 2026, $2,295,000 in 2027, $3,642,500 in 2028 and $1,821,250 in 2029, with reimbursements that offset it. The street plan holds $2,500,000 in 2026 for Ebbing traffic infrastructure.",
+     "url": "https://www.fortsmithar.gov/home/showpublisheddocument/13075/638914017959900000",
+     "src": "City of Fort Smith, board packet with the 2026–2035 street, bridge and drainage plan",
+     "date": "2025-08-26"
+    }
+   ],
+   "reading": [
+    "Money that is reimbursed points to a partner paying for it. The packet read does not name the partner.",
+    "These years are from the plan of August 2025. The board approved the 2027–2031 plans in November 2026, and BonRadar has not read their tables, so the years may have moved.",
+    "BonRadar does not hold Fort Smith's board records, so it cannot say whether an engineer has been hired. Ask Engineering."
+   ],
+   "pages": [
+    {
+     "label": "Record of the board study session of October 27, 2026 (Open Publica)",
+     "url": "https://www.openpublica.com/meetings/fortsmith-arkansas-meeting-portal-2026-10-27-6ae26042892584f580e44406"
+    },
+    {
+     "label": "Record of the board meeting of November 17, 2026 (Govly)",
+     "url": "https://app.govly.com/public/meetings/134624"
+    },
+    {
+     "label": "The plan of the year before, in the board packet of August 26, 2025 (PDF)",
+     "url": "https://www.fortsmithar.gov/home/showpublisheddocument/13075/638914017959900000"
+    }
+   ],
+   "match": [
+    "ebbing"
+   ],
+   "checked": "2026-12-30"
   }
  ]
 }

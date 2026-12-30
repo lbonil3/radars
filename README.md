@@ -201,10 +201,18 @@ public meeting notice). Rules, checked by `radar/test-programs.js` (`RadarProgra
   voters have not decided: no approved money) or `designed` (the source names a designer, or shows the design as under way or
   done). `stepWhy` gives the source's words. The list is sorted by it, the earliest chance first, then Texas first, then the
   largest project. Each step shows its first 8 projects and a button for the rest; a search or a filter shows all that match.
+- `ask` is for a request the client itself has announced: `text` holds the client's words for when it will ask for
+  qualifications ("summer 2027", from Dallas Water Utilities' list of upcoming engineering work), `from` and `to` the months
+  those words stand for. Only a project whose design is ahead may carry it, and a fact with its link must hold the same words.
+  The app lists these under "Requests the clients have announced" at the head of the Opportunities view, the soonest first,
+  shows "RFQ" with the season on the card, and says on the page that it is a plan, not a promise. Once the season is over the
+  page says so and stops calling it planned. BonRadar does not claim such a request is not out: it may not read that site.
 - `client` and `place` are the program's unless the opportunity gives its own: a state fund lends to a city or a water
   association, and that body hires the designer (Arkansas' water bonds).
-- `cost` is the client's estimate for the whole project, never a fee. `bond` is the project's share of the program, with the
-  words it was read from. `watch` is what the client itself flags.
+- `cost` is the client's estimate for the whole project, never a fee. A citywide program line in a capital plan (Houston's
+  "Wastewater Force Main Renewal") is not a project: its `cost` is `null` and `costNote` says its money in words, so it does not
+  lead the list by size or add to the sums. `bond` is the project's share of the program, with the words it was read from.
+  `watch` is what the client itself flags.
 - `reading` is BonRadar's own analysis. The page shows it in a box of its own, under that name, apart from the facts, and says
   it is not a statement by the client. A fact must not hold a guess word: the test refuses "likely", "may be" and "suggests".
 - `match` holds the phrases that find the project in the council's records. "Has a firm been hired for it?" on the page is not
@@ -216,6 +224,15 @@ project sheets of the city's Transportation Investment Program). On 2026-12-30 t
 projects from 21 of the 38 programs. For a long list (Dallas' 2024 bond names hundreds of streets) the file takes the drainage
 and flood projects, the larger roads and every project whose design is still ahead; the client's own list is linked on each
 page. The app says this above the list.
+
+On 2026-12-30 a second pass went to the capital budget books and the council papers themselves, for what each client plans to
+buy next: 49 more projects and five more programs (233 projects from 26 of the 43 programs). What was read: the street, water
+and wastewater chapters of Houston's adopted plan (design money by fiscal year), Dallas Water Utilities' list of upcoming
+architecture and engineering work (each request with its season and project manager), Garland's capital program slides, the
+staff's answers to the council and the mayor's work session notes, Fort Smith's board papers on its 2027–2031 plans, and
+reports on Allen's and Celina's programs. The clients that hire from a standing shortlist (Plano, the Trinity River
+Authority) carry that as a fact on their program: there the way in is the shortlist, and the next request for it is the date
+to watch.
 
 A program whose source names no single project carries `oppsNote` in `programs.json` instead: one or two sentences on why
 (the client publishes spending categories only, its list sits behind a map or on a site that refuses automated readers, the

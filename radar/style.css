@@ -428,6 +428,8 @@ ul.who .hint{display:block;font-size:11.5px;text-transform:uppercase;letter-spac
 .estp-design b{color:var(--warm)}
 .w-prog.w-step b{font-size:13px;letter-spacing:0}.w-prog.w-step span{font-size:10.5px;font-weight:600;color:var(--dim);line-height:1.15}
 .w-prog.w-s-design b{color:var(--warm)}.w-prog.w-s-design span{color:var(--ink);font-weight:700;font-size:12px}
+.w-prog.w-ask span{font-size:11.5px;line-height:1.15;text-align:center}.w-prog.w-askpast span{color:var(--dim);font-weight:600}
+.ead.past b{color:var(--dim)}.easks .hint{margin:0 0 4px;font-size:12.5px}.easks h3 span{font-weight:650;letter-spacing:0;margin-left:4px}.easks details{border-top:1px solid var(--line)}.easks summary{min-height:44px;display:flex;align-items:center;font-size:13.5px;font-weight:650;color:var(--acc);cursor:pointer;list-style:none}.easks summary::-webkit-details-marker{display:none}.easks details[open] summary{display:none}
 .w-prog.w-s-partly b{color:#0f9aa8}.w-prog.w-s-idea b,.w-prog.w-s-designed b{color:var(--dim)}
 .orowl{list-style:none;margin:8px 0 0;padding:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .orowl li{border-bottom:1px solid var(--line)}.orowl li:last-child{border-bottom:0}
