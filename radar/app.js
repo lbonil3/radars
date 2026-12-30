@@ -10,7 +10,7 @@
   'use strict';
   // Which release this file belongs to. The page carries the same number (data-build on <html>). When the two differ, the browser
   // has paired a page and a script from two releases: the page's RadarRenew fetches its files again and loads once more.
-  var BUILD = 58;
+  var BUILD = 59;
   window.RadarBuild = BUILD;
   if (document.documentElement.getAttribute('data-build') !== String(BUILD) && window.RadarRenew && window.RadarRenew()) return;
   var M = window.RadarModelAll, P = window.RadarPursue, F = window.RadarFormat, NRC = window.NRC, CP = window.RadarCapture;
@@ -349,6 +349,7 @@
   function earlyFilter(type, state) { return { where: S.where, q: S.q, type: type, state: state === undefined ? S.estate : state, hide: function (v) { return passed(programItem(v)); } }; }
   function oppFilter(type, state) { return { where: S.where, q: S.q, type: type, state: state === undefined ? S.estate : state, hide: function (o) { return passed(oppItem(o)); } }; }
   function projectHost() { return S.early ? S.early.list.filter(function (v) { return v.projects.length && (S.where === 'all' || (S.where === 'texas') === v.texas); })[0] || null : null; }
+  var OPP_CAP = 8;   // cards of one group of opportunities before "Show all"
   function renderEarly() {
     var E = S.early, L = S.load;
     if (!RP || !RPU) { $('cEarly').textContent = ''; put($('earlyHead'), ''); put($('earlyList'), empty('This part of the app did not load. Reload the page.')); return; }
@@ -367,8 +368,10 @@
     if (S.eview === 'opps') {
       var os = S.type ? E.oppsFor(oppFilter(S.type)) : oppAll;
       put($('earlyHead'), sw + RPU.oppsHead(E, os, oppAll, { type: S.type, state: S.estate, states: E.states(E.oppsFor(oppFilter('', ''))) }));
+      var cap = S.eall || S.q || S.type ? Infinity : OPP_CAP;   // a long group shows its first cards until asked for all, or until a search or a kind of work narrows it
       put($('earlyList'), E.oppGroups(os).map(function (g) {
-        return '<section class="grp egrp"><div class="ghead">' + RPU.groupHead(g) + '</div>' + g.items.map(function (o) { return card(oppItem(o), 'early'); }).join('') + '</section>';
+        return '<section class="grp egrp"><div class="ghead">' + RPU.groupHead(g) + '</div>' + g.items.slice(0, cap).map(function (o) { return card(oppItem(o), 'early'); }).join('') +
+          (g.items.length > cap ? '<button type="button" class="btn wide ghost" data-earlyall>Show all ' + g.items.length + ' of this group</button>' : '') + '</section>';
       }).join('') || empty(E.opps.length ? 'No opportunity matches.' : 'The opportunities did not download.'));
     } else if (S.eview === 'council') {
       put($('earlyHead'), sw + RPU.councilHead(E, sigs, sigAll, { kind: S.sigKind }));

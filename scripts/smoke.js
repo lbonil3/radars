@@ -158,6 +158,28 @@ function serve() {
       await p.click('#earlyHead [data-early="opps"]'); await p.waitForSelector('#earlyList [data-open^="o:"]', { timeout: 5000 });
       must(await p.isVisible('#earlyHead .esteps') && await p.locator('#earlyList [data-open^="o:"]').count() >= 10 && /Design is ahead/.test(await p.locator('#earlyList .egrp').first().textContent()), 'early signs: opportunities by where design stands');
       must(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'the opportunities view is wider than the screen');
+      // many programs are broken out now: a long group shows its first cards, and one tap shows the rest
+      const capped = await p.locator('#earlyList [data-open^="o:"]').count();
+      must(capped <= 40 && await p.locator('#earlyList [data-earlyall]').count() >= 1, 'a long group of opportunities is not cut short: ' + capped);
+      await p.locator('#earlyList [data-earlyall]').first().click(); await p.waitForTimeout(200);
+      must(await p.locator('#earlyList [data-open^="o:"]').count() >= 150 && await p.locator('#earlyList [data-earlyall]').count() === 0, 'Show all did not show every opportunity');
+      await p.click('#earlyHead [data-estate="AR"]'); await p.waitForTimeout(150);
+      must(await p.locator('#earlyList [data-open^="o:"]').count() >= 8 && !/, TX/.test(await p.textContent('#earlyList')), 'the Arkansas chip shows Arkansas opportunities only');
+      await p.click('#earlyHead [data-estate=""]'); await p.waitForTimeout(100);
+      // a project that a state fund pays for is shown under the town that hires the designer; a search finds it
+      await p.fill('#q', 'clarksville'); await p.waitForTimeout(250);
+      must(await p.locator('#earlyList [data-open="o:aw-clarksville"]').count() === 1 && /City of Clarksville/.test(await p.textContent('#earlyList [data-open="o:aw-clarksville"]')), 'a search finds a town that a state fund pays for');
+      await p.fill('#q', 'peak complete'); await p.waitForTimeout(250);
+      await p.locator('#earlyList [data-open="o:dal-peak"] h3').click(); await p.waitForTimeout(200);
+      await p.waitForFunction(() => /No record found|that hires? a firm and names? this project|did not download/.test(document.getElementById('sheetBody').textContent), null, { timeout: 8000 });
+      must(/Council District 2, 7/.test(await p.textContent('#sheetBody')) && /start date of 2027/.test(await p.textContent('#sheetBody')), 'a Dallas project page: its district and what the handout says');
+      await p.goBack(); await p.waitForTimeout(250);
+      await p.fill('#q', ''); await p.waitForTimeout(250);
+      must(/programs with no project pages/.test(await p.textContent('#earlyHead')), 'the head of the list names the programs that have no project pages');
+      await p.click('#earlyHead details.cover summary'); await p.waitForTimeout(100);
+      await p.click('#earlyHead details.cover [data-goto="p:okc-2025-bond"]'); await p.waitForTimeout(250);
+      must(await p.isVisible('#sheet') && /No single projects broken out/.test(await p.textContent('#sheetBody')) && /Oklahoma City/.test(await p.textContent('#sheetBody')), 'a program named in the head of the list opens its page');
+      await p.goBack(); await p.waitForTimeout(250);
       await p.locator('#earlyList [data-open="o:fw-altamesa-east"] h3').click(); await p.waitForTimeout(200);
       const ob = await p.textContent('#sheetBody');
       must(await p.isVisible('#sheet') && /Open the project sheet/.test(ob) && /BonRadar's reading/.test(ob) && /not a statement by the client/.test(ob) && /Has a firm been hired for it\?/.test(ob), 'an opportunity page: its reading and the council records');
@@ -175,6 +197,11 @@ function serve() {
       must(await p.locator('#earlyList [data-open^="p:"]').count() >= 8 && !/, TX/.test(await p.textContent('#earlyList')), 'the Arkansas chip shows Arkansas programs only');
       must(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'the programs view is wider than the screen');
       await p.click('#earlyHead [data-estate=""]'); await p.waitForTimeout(100);
+      // a program with no project pages says why on its own screen
+      await p.fill('#q', 'plano'); await p.waitForTimeout(250);
+      await p.locator('#earlyList [data-open="p:plano-2025-bond"] h3').click(); await p.waitForTimeout(200);
+      must(/No single projects broken out/.test(await p.textContent('#sheetBody')), 'a program with no project pages says why');
+      await p.goBack(); await p.waitForTimeout(250); await p.fill('#q', ''); await p.waitForTimeout(250);
       await p.click('.tabs [data-tab="mine"]'); await p.waitForTimeout(150);
       must(await p.locator('#mineList [data-open^="p:"]').count() === 1, 'a pursued program is in My pursuits');
       if (w >= 900) must(await p.locator('#mineList table.otable tbody tr').count() >= 2, 'My pursuits as a table keeps every saved row, whatever the sort');
