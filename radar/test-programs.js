@@ -110,6 +110,11 @@ assert.ok(/cost is dollars/.test(P.oppProblems(ofile({ cost: '10 million' }), ho
 assert.ok(/match needs/.test(P.oppProblems(ofile({ match: ['st'] }), host).join()) && /match needs/.test(P.oppProblems(ofile({ match: ['Main Street'] }), host).join()), 'the words that find it in council records are real phrases, in small letters');
 assert.ok(/bond needs/.test(P.oppProblems(ofile({ bond: { amount: 1e6 } }), host).join()) && /used twice/.test(P.oppProblems({ checked: '2026-12-29', opps: [og, og] }, host).join()));
 assert.ok(/reading is a list/.test(P.oppProblems(ofile({ reading: 'Design is next.' }), host).join()));
+// ask: when the client itself says it will ask for qualifications. Its own words, the months they stand for, and only where design is ahead
+assert.deepStrictEqual(P.oppProblems(ofile({ ask: { text: 'summer 2027', from: '2027-06', to: '2027-08' } }), host), []);
+assert.ok(/ask needs/.test(P.oppProblems(ofile({ ask: { text: 'summer 2027' } }), host).join()) && /ask needs/.test(P.oppProblems(ofile({ ask: { text: '', from: '2027-06' } }), host).join()) && /ask needs/.test(P.oppProblems(ofile({ ask: { text: 'summer 2027', from: '2027-08', to: '2027-06' } }), host).join()) && /ask needs/.test(P.oppProblems(ofile({ ask: { text: 'summer 2027', from: '2027-06-01' } }), host).join()));
+assert.ok(/ask is only for a project whose design is ahead/.test(P.oppProblems(ofile({ step: 'open', ask: { text: 'summer 2027', from: '2027-06' } }), host).join()));
+opps.opps.filter((x) => x.ask).forEach((x) => assert.ok(x.facts.some((f) => f.text.toLowerCase().indexOf(x.ask.text) >= 0), x.id + ': the season of the request is in a fact, with its link'));
 
 assert.strictEqual(M.opps.length, opps.opps.length);
 const fwb = M.byId['p:fw-2026-bond'];
@@ -121,6 +126,18 @@ const alt = M.oppById['o:fw-altamesa-east'];
 assert.deepStrictEqual([alt.step, alt.stepLabel, alt.costShort, alt.client, alt.state, alt.texas, alt.main, alt.v.id], ['design', 'Design is ahead', '$137M', 'City of Fort Worth', 'TX', true, 'road', 'p:fw-2026-bond']);
 assert.ok(M.oppsFor({ q: 'culvert floodplain' }).some((o) => o.id === 'o:fw-risinger') && M.oppsFor({ where: 'texas' }).every((o) => o.texas) && M.oppsFor({ where: 'national' }).length >= 30 && M.oppsFor({ where: 'national' }).every((o) => !o.texas));
 assert.ok(M.oppsFor({ state: 'AR' }).length >= 30 && M.oppsFor({ state: 'AR' }).every((o) => o.state === 'AR'), 'the Arkansas projects, by the state chip');
+// the requests that clients have announced: the soonest first, and one whose season has passed after those still ahead
+const asks = M.asks(M.opps), flood27 = M.oppById['o:dwu-flood-2027'], trick = M.oppById['o:dwu-trickling-filter'];
+assert.ok(asks.length >= 14 && asks.every((o) => o.ask && o.step === 'design'), 'a real list of announced requests');
+assert.ok(asks.every((o, i, a) => i === 0 || (!a[i - 1].ask.past && o.ask.past) || (a[i - 1].ask.past === o.ask.past && a[i - 1].ask.from <= o.ask.from)), 'the soonest first, the passed ones last');
+assert.deepStrictEqual([flood27.ask.text, flood27.ask.from, flood27.ask.to, flood27.ask.past, flood27.v.id, flood27.client], ['summer 2027', '2027-06', '2027-08', false, 'p:dallas-capital-2027', 'City of Dallas']);
+assert.deepStrictEqual([trick.ask.text, trick.ask.past, P.build(data, feeds, signals, '2026-11-30', opps).oppById['o:dwu-trickling-filter'].ask.past], ['fall 2026', true, false], 'a season is past once its last month is over');
+assert.ok(M.oppsFor({ q: 'rfq summer 2027' }).some((o) => o.id === 'o:dwu-flood-2027') && M.asks(M.oppsFor({ state: 'AR' })).length === 0);
+assert.ok(M.byId['p:dallas-capital-2027'].opps[0].ask && !M.byId['p:dallas-capital-2027'].opps[0].ask.past, 'on its program, the request that comes first leads');
+// what the budget books and council papers name: projects of programs that had none before
+['p:garland-cip-2026', 'p:fort-smith-cip-2027', 'p:allen-cip-2027', 'p:celina-cip-2026', 'p:dallas-capital-2027'].forEach((id) => assert.ok(M.byId[id] && M.byId[id].opps.length >= 5, id + ' has its projects broken out'));
+assert.ok(M.byId['p:tra-consultant-pool-2027'].opps.length === 0 && /spring of 2028/.test(M.byId['p:tra-consultant-pool-2027'].p.oppsNote));
+assert.deepStrictEqual([M.oppById['o:hou-hirsch'].step, M.oppById['o:hou-hirsch'].costShort, M.oppById['o:gar-greenbrook'].step, M.oppById['o:fs-jenny-lind-extension'].state], ['design', '$25M', 'design', 'AR']);
 // a project that a state fund pays for belongs to the town that hires the designer, not to the fund
 const clk = M.oppById['o:aw-clarksville'];
 assert.deepStrictEqual([clk.client, clk.place, clk.state, clk.v.id, P.oppItem(clk).agency], ['City of Clarksville', 'Clarksville', 'AR', 'p:arkansas-water-bonds-2026', 'City of Clarksville']);
@@ -158,8 +175,22 @@ assert.ok(alt.x.facts.every((f) => UI.oppSources(alt).indexOf(f.url.replace(/&/g
 assert.ok(/data-estate="AR"/.test(UI.stateChips(st, '')) && /Show all states/.test(UI.stateChips(st, 'AR')) && UI.stateChips([st[0]], '') === '');
 assert.ok(/data-goto="p:twdb-fif-2026"/.test(UI.ahead(M, M.list)) && /in 66 days/.test(UI.ahead(M, M.list)));
 assert.ok(/opportunities inside/.test(UI.cardLine(fwb)) && /Opportunities inside <span>\d+<\/span>/.test(UI.sheetFacts(fwb, M)) && /data-goto="o:fw-altamesa-east"/.test(UI.sheetFacts(fwb, M)));
+assert.ok(/Request planned for spring 2027<\/span>/.test(UI.sheetFacts(M.byId['p:dallas-capital-2027'], M)) && /Request was planned for fall 2026<\/span>/.test(UI.sheetFacts(M.byId['p:dallas-capital-2027'], M)), 'the program page gives each request its season');
+// a citywide program line is not a project: no project cost, so it neither leads the list by size nor adds to the sums; its page says what the plan holds
+const line = M.oppById['o:hou-ww-force-mains'];
+assert.ok(line.cost === 0 && line.x.cost === null && /<dt>Project cost<\/dt><dd>A citywide program line, not one project: \$115,104,000 of design and construction over the five years, of which \$30,000,000 is design\.<\/dd>/.test(UI.oppFacts(line)) && /Not stated in the sources read\./.test(UI.oppFacts(flood27)));
+opps.opps.filter((x) => /citywide/.test(x.name)).forEach((x) => assert.ok(x.cost === null && /not one project/.test(x.costNote || ''), x.id + ': a citywide line carries no project cost'));
+// an announced request: the season on the card, a list of its own in the head, and the client's words on the page
+assert.ok(/w-ask"[^>]*><b>RFQ<\/b><span>summer 2027<\/span>/.test(UI.oppWhen(flood27)) && /w-askpast/.test(UI.oppWhen(trick)) && !/w-ask/.test(UI.oppWhen(alt)));
+const ah = UI.asksAhead(M, M.opps);
+assert.ok(new RegExp('Requests the clients have announced <span>' + asks.length + '</span>').test(ah) && /Such dates move\./.test(ah) && /data-goto="o:dwu-flood-2027"><span class="ead"><b>Summer<\/b><i>2027<\/i>/.test(ah), ah.slice(0, 900));
+assert.ok(ah.split('<details>')[0].split('<li>').length - 1 === 6 && new RegExp('<summary>Show the other ' + (asks.length - 6) + '</summary>').test(ah) && /class="ead past"><b>Fall<\/b><i>2026<\/i>[\s\S]*that season has passed/.test(ah), 'six show, the rest open with one tap');
+assert.ok(UI.asksAhead(M, M.oppsFor({ state: 'AR' })) === '' && ah.indexOf('not out yet') < 0, 'no claim that a request is not out: BonRadar does not read that site');
+assert.ok(/<b>Request planned for summer 2027<\/b>/.test(UI.oppStatus(flood27)) && /<dt>Request for qualifications<\/dt><dd><b>Planned for summer 2027<\/b>, on the client's own list of upcoming work\. A plan, not a promise/.test(UI.oppFacts(flood27)));
+assert.ok(/<b>Request was planned for fall 2026<\/b>/.test(UI.oppStatus(trick)) && /<b>Was planned for fall 2026\.<\/b> That season has passed\./.test(UI.oppFacts(trick)) && !/Request for qualifications<\/dt>/.test(UI.oppFacts(alt)));
 // a program with no project pages says why, on its own screen and in the head of the list
 const plano = M.byId['p:plano-2025-bond'], ohead = UI.oppsHead(M, M.opps, M.opps, { type: '', state: '', states: M.states(M.opps) });
+assert.ok(ohead.indexOf(ah) > 0, 'the announced requests stand in the head of the Opportunities view');
 assert.ok(plano.opps.length === 0 && /No single projects broken out\.<\/b> The city publishes spending categories only/.test(UI.sheetFacts(plano, M)), 'no projects: the reason is on the program');
 assert.ok(new RegExp('<b>' + M.opps.length + ' projects from ' + withOpps.size + ' of the ' + M.size + ' programs</b>').test(ohead) && /programs with no project pages<\/b>, and why/.test(ohead) && /data-goto="p:plano-2025-bond">City of Plano<\/button>, 2025 Bond Program: The city publishes spending categories only/.test(ohead), ohead.slice(-600));
 // the note is shown on the program and in the head of the list, so it cannot point "above"

@@ -23,12 +23,16 @@
      council  the id of the client's records in council-signals.json and local-awards.json (hou, hc, fw, dal, aus)
      oppsNote for a program with no opportunities: why its single projects are not broken out (the client names none, a site refuses readers)
 
-   An opportunity: { id, program, client, place, name, limits, district, step, stepWhy, short, what, types, cost, costNote, bond: { amount, note },
-                     partners: [..], watch: [..], facts, pages, reading: [..], match: [..], checked }
+   An opportunity: { id, program, client, place, name, limits, district, step, stepWhy, ask: { text, from, to }, short, what, types, cost, costNote,
+                     bond: { amount, note }, partners: [..], watch: [..], facts, pages, reading: [..], match: [..], checked }
      program  the id of the program it belongs to
      client   only where the body that hires the designer is not the program's client (a town that a state fund pays for), with its place
      step     where its design stands, as the sources state it (STEPS below)
+     ask      when the client itself says it will ask for qualifications, on its own list of upcoming work: text as the list words it
+              ("summer 2027"), from and to as the first and last month of that span (YYYY-MM). Only for a project whose design is ahead.
      cost     the client's estimate for the whole project, in dollars, or null. Never a fee.
+     costNote words that go with the cost. Where cost is null it says what the source does state: a citywide program line has no
+              project cost, so its yearly design money is said here and it is not counted as a project's size.
      bond     the money the program holds for it, where that is not the whole cost: a bond line shared with other work, a state loan
      watch    what the client itself flags about the project (complexity, floodplain, railroad), in the sheet's words
      reading  BonRadar's own reading of the facts. Shown under that name, apart from the facts.
@@ -151,19 +155,23 @@
       var v = byPid[x.program] || null, p = v ? v.p : {};
       var types = (x.types || []).filter(function (t) { return TYPES[t]; }), main = types.filter(function (t) { return CIVIL.indexOf(t) >= 0; })[0] || types[0] || 'other';
       var st = STEP[x.step] || STEP.open, age = x.checked ? dayNum(today) - dayNum(x.checked) : null;
+      var ask = x.ask && x.ask.text && parts(x.ask.from) ? { text: x.ask.text, from: x.ask.from, to: x.ask.to || x.ask.from, past: isPast(x.ask.to || x.ask.from, today) } : null;
       var o = {
         id: 'o:' + x.id, x: x, v: v, client: x.client || p.client || '', state: p.state || '', place: x.place || p.place || '', texas: p.state === 'TX',
-        step: st.id, stepLabel: st.label, types: types, main: main,
+        step: st.id, stepLabel: st.label, ask: ask, types: types, main: main,
         title: x.name + (x.limits ? ', ' + x.limits : ''), cost: x.cost > 0 ? x.cost : 0, costShort: x.cost > 0 ? money(x.cost) : '',
         stale: age !== null && age > STALE_DAYS, checked: x.checked || '',
-        text: [x.name, x.limits, x.short, x.what, x.client, x.place, p.client, p.name, p.place, p.state, STATES[p.state], st.label, x.district ? 'district ' + x.district : ''].concat(x.partners || [], x.watch || [], (x.facts || []).map(function (f) { return f.text; }), types.map(function (t) { return TYPES[t]; })).filter(Boolean).join(' ').toLowerCase()
+        text: [x.name, x.limits, x.short, x.what, x.client, x.place, p.client, p.name, p.place, p.state, STATES[p.state], st.label, ask ? 'request for qualifications rfq ' + ask.text : '', x.district ? 'district ' + x.district : ''].concat(x.partners || [], x.watch || [], (x.facts || []).map(function (f) { return f.text; }), types.map(function (t) { return TYPES[t]; })).filter(Boolean).join(' ').toLowerCase()
       };
       if (v) v.opps.push(o);
       return o;
     });
-    // the earliest chance first; inside a step Texas first, then the largest, then by client so that one client's projects stay together
-    opps.sort(function (a, b) { return STEP[a.step].n - STEP[b.step].n || (a.texas === b.texas ? 0 : a.texas ? -1 : 1) || b.cost - a.cost || (a.client < b.client ? -1 : a.client > b.client ? 1 : 0) || (a.title < b.title ? -1 : 1); });
-    list.forEach(function (v) { v.opps.sort(function (a, b) { return STEP[a.step].n - STEP[b.step].n || b.cost - a.cost; }); });
+    // the earliest chance first; inside a step the projects whose request the client has announced, the soonest first, then Texas first,
+    // then the largest, then by client so that one client's projects stay together
+    // announced requests in order: the soonest first; one whose season has passed comes after those that are still ahead
+    function askKey(o) { return o.ask ? (o.ask.past ? '9990-' : '') + o.ask.from : '9999'; }
+    opps.sort(function (a, b) { return STEP[a.step].n - STEP[b.step].n || (a.texas === b.texas ? 0 : a.texas ? -1 : 1) || b.cost - a.cost || (askKey(a) < askKey(b) ? -1 : askKey(a) > askKey(b) ? 1 : 0) || (a.client < b.client ? -1 : a.client > b.client ? 1 : 0) || (a.title < b.title ? -1 : 1); });
+    list.forEach(function (v) { v.opps.sort(function (a, b) { return STEP[a.step].n - STEP[b.step].n || (askKey(a) < askKey(b) ? -1 : askKey(a) > askKey(b) ? 1 : 0) || b.cost - a.cost; }); });
     var oppById = {}; opps.forEach(function (o) { oppById[o.id] = o; });
 
     return {
@@ -186,6 +194,8 @@
       oppGroups: function (os) {
         return STEPS.map(function (s) { return { id: s.id, label: s.label, why: s.why, items: os.filter(function (o) { return o.step === s.id; }) }; }).filter(function (g) { return g.items.length; });
       },
+      /** The requests for qualifications that clients have announced on their own lists, the soonest first: the opportunities that carry ask. */
+      asks: function (os) { return os.filter(function (o) { return o.ask; }).sort(function (a, b) { return askKey(a) < askKey(b) ? -1 : askKey(a) > askKey(b) ? 1 : b.cost - a.cost; }); },
       /** How many of a list are in each state, the largest first: [{ state, label, n }] */
       states: function (xs) {
         var n = {}; xs.forEach(function (x) { if (x.state) n[x.state] = (n[x.state] || 0) + 1; });
@@ -355,6 +365,10 @@
       if (!pids[x.program]) bad(w, 'program must be the id of a program in programs.json');
       if (!STEP[x.step]) bad(w, 'step must be one of ' + STEPS.map(function (s) { return s.id; }).join(', '));
       if (!x.stepWhy) bad(w, 'needs stepWhy: what the source says about where design stands');
+      if (x.ask !== undefined) {
+        if (!(x.ask && typeof x.ask.text === 'string' && x.ask.text.trim() && /^\d{4}-\d{2}$/.test(x.ask.from || '') && date(x.ask.from, true) && (x.ask.to === undefined || (/^\d{4}-\d{2}$/.test(x.ask.to) && date(x.ask.to, true) && x.ask.to >= x.ask.from)))) bad(w, 'ask needs text (the client\'s words for when it will ask for qualifications) and from, with an optional to, as YYYY-MM');
+        if (x.step !== 'design') bad(w, 'ask is only for a project whose design is ahead (step design)');
+      }
       if (!x.short) bad(w, 'needs short: one line on what is to be built');
       if (!(Array.isArray(x.types) && x.types.length && x.types.every(function (t) { return TYPES[t] && t !== 'other'; }))) bad(w, 'types must name the kinds of work: ' + Object.keys(TYPES).filter(function (t) { return t !== 'other'; }).join(', '));
       if (x.cost !== null && !(typeof x.cost === 'number' && x.cost > 0)) bad(w, 'cost is dollars as a number, or null when the source states none');

@@ -10,7 +10,7 @@
   'use strict';
   // Which release this file belongs to. The page carries the same number (data-build on <html>). When the two differ, the browser
   // has paired a page and a script from two releases: the page's RadarRenew fetches its files again and loads once more.
-  var BUILD = 59;
+  var BUILD = 60;
   window.RadarBuild = BUILD;
   if (document.documentElement.getAttribute('data-build') !== String(BUILD) && window.RadarRenew && window.RadarRenew()) return;
   var M = window.RadarModelAll, P = window.RadarPursue, F = window.RadarFormat, NRC = window.NRC, CP = window.RadarCapture;

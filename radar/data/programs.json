@@ -1,6 +1,6 @@
 {
  "about": "Capital programs of cities, counties and agencies: bond programs, capital improvement plans and state funding rounds. Researched from public pages (the client's own program page, its budget documents, a news story). Every fact carries the https link it was read from, and every program the day it was last checked. Rules: radar/programs.js (problems). Do not write a figure from memory.",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "programs": [
   {
    "id": "sa-2027-bond",
@@ -298,6 +298,12 @@
      "text": "Inside Proposition A: $328,246,000 for street construction, reconstruction and rehabilitation, $90,646,000 for traffic operations, $40,915,000 for traffic safety, $39,273,000 for bridges and $7,502,000 for railroad crossings. The bond book names 12 arterial projects; five of them are marked \"Design and Land Acquisition Only\".",
      "url": "https://www.fortworthtexas.gov/files/assets/public/v/5/the-fwlab/documents/bond-program/2026-bond-program/2026-bond-program-booklet_final_260325_digital-1.pdf",
      "src": "City of Fort Worth"
+    },
+    {
+     "text": "The city publishes \"Capital Projects - Estimated Advertisement - 12 Month Look Ahead\": the capital projects it plans to advertise for construction, with the dates of the bid advertisement and the bid opening, the project manager and a range for the construction estimate. The edition of December 7, 2026 runs to 15 pages, with arterial streets, stormwater, water and sanitary sewer projects.",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/1/finance/documents/cip-advertisement/12072026-cip-advertisement-1-year-lookahead.pdf",
+     "src": "City of Fort Worth",
+     "date": "2026-12-07"
     }
    ],
    "pages": [
@@ -316,6 +322,10 @@
     {
      "label": "Project sheets (Transportation Investment Program)",
      "url": "https://www.fortworthtexas.gov/departments/tpw/tip"
+    },
+    {
+     "label": "Construction bids planned in the next 12 months (PDF, December 7, 2026)",
+     "url": "https://www.fortworthtexas.gov/files/assets/public/v/1/finance/documents/cip-advertisement/12072026-cip-advertisement-1-year-lookahead.pdf"
     }
    ],
    "checked": "2026-12-29",
@@ -1291,6 +1301,16 @@
      "url": "https://communityimpact.com/plano-north/election/plano-voters-pass-all-7-bond-propositions/",
      "src": "Community Impact",
      "date": "2025-05-03"
+    },
+    {
+     "text": "Plano hires its design consultants from shortlists that it picks by request for qualifications, through its IonWave site only. Its page links a 2025–2029 shortlist for civil design (request 2025-0154-AC, six categories from residential street reconstruction to drainage analysis and design) and a 2023–2027 shortlist for water and wastewater (request 2023-0525-XR, three categories).",
+     "url": "https://www.plano.gov/consultant-selection",
+     "src": "City of Plano, consultant selection"
+    },
+    {
+     "text": "The city sets aside $3,000,000 a year in its municipal drainage budget for erosion control, and writes: \"The City hires an engineering consultant to walk all our streams and inspect/evaluate streambank erosion every five years.\" The last such assessment was contracted in late 2022.",
+     "url": "https://www.plano.gov/streambank-stabilization",
+     "src": "City of Plano, streambank stabilization"
     }
    ],
    "pages": [
@@ -1305,10 +1325,30 @@
     {
      "label": "The city's bond referendum page",
      "url": "https://engage.zencity.io/plano-tx/en-US/projects/2025-bond-referendum"
+    },
+    {
+     "label": "How Plano selects design consultants, with its shortlists",
+     "url": "https://www.plano.gov/consultant-selection"
+    },
+    {
+     "label": "Water and wastewater shortlist, 2023–2027 (PDF)",
+     "url": "https://content.civicplus.com/api/assets/tx-plano/5d4abf58-a3a7-43e9-9534-5f2689c73b2e?cache=1800"
+    },
+    {
+     "label": "Civil design shortlist, 2025–2029 (PDF)",
+     "url": "https://content.civicplus.com/api/assets/tx-plano/9f2eaf8f-1dc7-4ea5-9119-b919f60b0f25?cache=1800"
+    },
+    {
+     "label": "Community Investment Program book, 2026–27 (PDF, 40 MB)",
+     "url": "https://content.civicplus.com/api/assets/tx-plano/7890a81d-cf7a-4663-beae-a07471d8b203?cache=1800"
+    },
+    {
+     "label": "Streambank stabilization program",
+     "url": "https://www.plano.gov/streambank-stabilization"
     }
    ],
-   "checked": "2026-12-29",
-   "oppsNote": "The city publishes spending categories only, such as $130 million for arterial street reconstruction and $14 million for bridges. It names no street."
+   "checked": "2026-12-30",
+   "oppsNote": "The city publishes spending categories only, such as $130 million for arterial street reconstruction and $14 million for bridges. It names no street. Its 2026–27 Community Investment Program book, linked on this program's page, is too large a file for BonRadar to read."
   },
   {
    "id": "arlington-2025-bond",
@@ -1422,7 +1462,7 @@
     }
    ],
    "checked": "2026-12-29",
-   "oppsNote": "No list of named streets was found. The city presents the bond as citywide programs."
+   "oppsNote": "No list of named streets was found. The city presents the bond as citywide programs. It names its projects in the Capital Improvement Program it writes each year, which is a program of its own here."
   },
   {
    "id": "montgomery-2025-road-bond",
@@ -1667,17 +1707,26 @@
      "text": "Flood protection and storm drainage management has $78,261,736 this year and $87,861,729 planned for 2027–28. Street and transportation has $108,101,536 this year and $144,509,663 planned for 2027–28.",
      "url": "https://dallascityhall.com/departments/budget/financialtransparency/AnnualBudget/13.%20Capital%20Improvement%20Plan%20(FY%202026-27).pdf",
      "src": "City of Dallas"
+    },
+    {
+     "text": "Dallas Water Utilities publishes a list of the engineering and construction work it plans to ask for. The edition updated in August 2026 names 14 architecture and engineering requests, each with the season of its request for qualifications, and 35 construction contracts with their estimates.",
+     "url": "https://dallascityhall.com/departments/waterutilities/Documents/2-year%20look%20ahead%20-%20DWU%20Capital%20Projects%20-%20August%202026.pdf",
+     "src": "Dallas Water Utilities",
+     "date": "2026-08"
     }
    ],
    "pages": [
     {
      "label": "Capital improvement plan, fiscal 2026–27 (PDF)",
      "url": "https://dallascityhall.com/departments/budget/financialtransparency/AnnualBudget/13.%20Capital%20Improvement%20Plan%20(FY%202026-27).pdf"
+    },
+    {
+     "label": "Dallas Water Utilities: upcoming engineering and construction work (PDF, August 2026)",
+     "url": "https://dallascityhall.com/departments/waterutilities/Documents/2-year%20look%20ahead%20-%20DWU%20Capital%20Projects%20-%20August%202026.pdf"
     }
    ],
    "council": "dal",
-   "checked": "2026-12-29",
-   "oppsNote": "Not broken out yet. The street and flood projects that Dallas pays for with bonds are under its 2024 Bond Program."
+   "checked": "2026-12-30"
   },
   {
    "id": "fw-tip",
@@ -2234,6 +2283,262 @@
    ],
    "checked": "2026-12-29",
    "oppsNote": "The city's project pages load empty for a reader, and the local newspaper that covers them refuses readers. Not read."
+  },
+  {
+   "id": "garland-cip-2026",
+   "client": "City of Garland",
+   "state": "TX",
+   "place": "Garland",
+   "name": "Capital Improvement Program (a new one each year)",
+   "kind": "cip",
+   "stage": "plan",
+   "amount": null,
+   "types": [
+    "road",
+    "drain",
+    "water"
+   ],
+   "facts": [
+    {
+     "text": "For the 2026 Capital Improvement Program the city's calendar put the council's public hearing on January 20, 2026 and the scheduled adoption on February 3, 2026, with a work session on February 2. Staff were to bring changes to the 2026 list of streets from the 2025 bond to that work session.",
+     "url": "https://garlandtx.gov/DocumentCenter/View/23159/2026-Proposed-CIP-Discussion-PDF?bidId=",
+     "src": "City of Garland, 2026 proposed capital program"
+    },
+    {
+     "text": "The water utility's part of the 2026 proposed program is $41,884,000 for water, $40,874,000 for wastewater collection and $26,369,000 for wastewater treatment.",
+     "url": "https://garlandtx.gov/DocumentCenter/View/23098/CIP---Water-and-Wastewater-2026-Presentation-PDF?bidId=",
+     "src": "City of Garland, 2026 proposed capital program, Water Utilities"
+    },
+    {
+     "text": "In the 2025 proposed program the streets part was $40,015,000 for that year and the stormwater part $1,483,000. The council saw it in a special work session on January 11, 2025.",
+     "url": "https://garlandtx.gov/DocumentCenter/View/20447/Engineering-Drainage-and-Stormwater-CIP-Presentation-2025-PDF?bidId=",
+     "src": "City of Garland, 2025 proposed capital program, Engineering",
+     "date": "2025-01-11"
+    },
+    {
+     "text": "Mayor Dylan Hedrick's notes for the work session of December 14, 2026 already speak of the 2027 program: it gets a separate $5.5 million project for the Naaman Forest segment west of Holford Road.",
+     "url": "https://dylanhedrick.substack.com/p/work-session-notes-december-14-2026",
+     "src": "Mayor Dylan Hedrick, work session notes",
+     "date": "2026-12-13"
+    }
+   ],
+   "pages": [
+    {
+     "label": "2026 proposed program: discussion paper with the council calendar (PDF)",
+     "url": "https://garlandtx.gov/DocumentCenter/View/23159/2026-Proposed-CIP-Discussion-PDF?bidId="
+    },
+    {
+     "label": "Water Utilities slides, 2026 program (PDF)",
+     "url": "https://garlandtx.gov/DocumentCenter/View/23098/CIP---Water-and-Wastewater-2026-Presentation-PDF?bidId="
+    },
+    {
+     "label": "Engineering slides, 2025 program: streets, stormwater, Gatewood drainage (PDF)",
+     "url": "https://garlandtx.gov/DocumentCenter/View/20447/Engineering-Drainage-and-Stormwater-CIP-Presentation-2025-PDF?bidId="
+    },
+    {
+     "label": "Staff answers to council questions on the 2026 program (PDF)",
+     "url": "https://garlandtx.gov/DocumentCenter/View/23204/Staff-Responses-to-Questions-about-the-2026-CIP-PDF"
+    },
+    {
+     "label": "The mayor's notes for the work session of December 14, 2026",
+     "url": "https://dylanhedrick.substack.com/p/work-session-notes-december-14-2026"
+    },
+    {
+     "label": "Engineering bid schedule (PDF)",
+     "url": "https://garlandtx.gov/DocumentCenter/View/400/Bid-Schedule-Updated-182025-PDF"
+    }
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "fort-smith-cip-2027",
+   "client": "City of Fort Smith",
+   "state": "AR",
+   "place": "Fort Smith",
+   "name": "Capital improvement plans, 2027–2031",
+   "kind": "cip",
+   "stage": "plan",
+   "decided": "2026-11-17",
+   "amount": null,
+   "types": [
+    "road",
+    "drain",
+    "water"
+   ],
+   "facts": [
+    {
+     "text": "The Board of Directors approved the 2027–2031 capital improvement plans, for streets, bridges, drainage, water and other work, at its regular meeting of November 17, 2026. A streets plan with a city paving program passed 5 to 1 with one abstention.",
+     "url": "https://app.govly.com/public/meetings/134624",
+     "src": "Govly, record of the Fort Smith board meeting",
+     "date": "2026-11-17"
+    },
+    {
+     "text": "At the study session of October 27, 2026 the engineering director presented the street, bridge and drainage plan, a five-year plan with a ten-year look ahead paid by the 5/8-cent sales tax: a 2027 starting balance of $64.06 million, $19.59 million of expected sales tax and $38.46 million of planned spending.",
+     "url": "https://www.openpublica.com/meetings/fortsmith-arkansas-meeting-portal-2026-10-27-6ae26042892584f580e44406",
+     "src": "Open Publica, record of the Fort Smith board study session",
+     "date": "2026-10-27"
+    },
+    {
+     "text": "The same session heard a funded 2027 water plan of $5.9 million, $35.5 million of unfunded \"urgent water needs\", and 2027 wastewater plans of $40.38 million outside the federal consent decree and $69.374 million under it. Several directors said they would vote against the consent decree program manager contract without savings incentives or pay tied to performance.",
+     "url": "https://www.openpublica.com/meetings/fortsmith-arkansas-meeting-portal-2026-10-27-6ae26042892584f580e44406",
+     "src": "Open Publica, record of the Fort Smith board study session",
+     "date": "2026-10-27"
+    },
+    {
+     "text": "For the 2026 cycle the interim engineering director proposed no new streets, citing lower income, and said the city would re-rate its streets in 2026 for the 2027 plan.",
+     "url": "https://talkbusiness.net/2025/11/city-engineer-says-tough-decisions-needed-with-fort-smith-street-work-plans/",
+     "src": "Talk Business & Politics",
+     "date": "2025-11-01"
+    }
+   ],
+   "pages": [
+    {
+     "label": "Record of the board study session of October 27, 2026 (Open Publica)",
+     "url": "https://www.openpublica.com/meetings/fortsmith-arkansas-meeting-portal-2026-10-27-6ae26042892584f580e44406"
+    },
+    {
+     "label": "Record of the board meeting of November 17, 2026 (Govly)",
+     "url": "https://app.govly.com/public/meetings/134624"
+    },
+    {
+     "label": "The plan of the year before, in the board packet of August 26, 2025 (PDF)",
+     "url": "https://www.fortsmithar.gov/home/showpublisheddocument/13075/638914017959900000"
+    }
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "allen-cip-2027",
+   "client": "City of Allen",
+   "state": "TX",
+   "place": "Allen",
+   "name": "Capital Improvement Program, 2027–2031",
+   "kind": "cip",
+   "stage": "plan",
+   "amount": null,
+   "types": [
+    "road",
+    "water",
+    "park"
+   ],
+   "facts": [
+    {
+     "text": "The Planning and Zoning Commission voted 6-0 on August 4, 2026 to recommend the proposed 2027–31 capital improvement program. The article says it goes to the City Council for final action at its September 8 meeting.",
+     "url": "https://communityimpact.com/allen/government/roads-parks-utilities-among-priorities-in-allens-proposed-2027-31-capital-improvement-program/",
+     "src": "Community Impact",
+     "date": "2026-08-06"
+    },
+    {
+     "text": "The engineering presentation gave no project costs or funding sources. It named five planned design projects: a sanitary sewer crossing at Whisenant Estates with the Greenville sewer replacement, two more lanes on Exchange Parkway from SH 121 to Alma Drive, the Main Street and Butler Drive streetscape, the Rockridge water main, and the widening of Watters Road from SH 121 to Exchange Parkway. Parks projects come to about $18 million.",
+     "url": "https://communityimpact.com/allen/government/roads-parks-utilities-among-priorities-in-allens-proposed-2027-31-capital-improvement-program/",
+     "src": "Community Impact",
+     "date": "2026-08-06"
+    },
+    {
+     "text": "The City Council approved a $380 million budget for fiscal year 2026–27 after a public hearing at its meeting of September 8, 2026. The report on that meeting does not mention the capital improvement program.",
+     "url": "https://communityimpact.com/allen/government/allen-officials-decrease-tax-rate-adopt-380m-fy-2026-27-budget/",
+     "src": "Community Impact",
+     "date": "2026-09-09"
+    }
+   ],
+   "pages": [
+    {
+     "label": "Report on the proposed 2027–31 program (Community Impact)",
+     "url": "https://communityimpact.com/allen/government/roads-parks-utilities-among-priorities-in-allens-proposed-2027-31-capital-improvement-program/"
+    },
+    {
+     "label": "Report on the adopted 2026–27 budget (Community Impact)",
+     "url": "https://communityimpact.com/allen/government/allen-officials-decrease-tax-rate-adopt-380m-fy-2026-27-budget/"
+    }
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "celina-cip-2026",
+   "client": "City of Celina",
+   "state": "TX",
+   "place": "Celina",
+   "name": "Five-year Capital Improvement Program (first year 2026)",
+   "kind": "cip",
+   "stage": "plan",
+   "amount": 853000000,
+   "amountNote": "five years; $189 million approved for 2026",
+   "types": [
+    "water",
+    "road",
+    "drain",
+    "park",
+    "bldg"
+   ],
+   "facts": [
+    {
+     "text": "Celina approved $189 million of capital spending for 2026, the first stage of an $853 million five-year capital improvement program. The report says the later years are \"planned but not officially approved\".",
+     "url": "https://www.spartnerships.com/celina-texas-capital-improvement-program-2026-189-million/",
+     "src": "Strategic Partnerships",
+     "date": "2026-03-20"
+    },
+    {
+     "text": "The largest items are water and wastewater: the Celina Road pump station ($56.1 million), Phase 2 of the Downtown Water Reclamation Plant ($50.8 million), the Legacy Hills Water Reclamation Plant ($40 million) and a ground storage tank with a pump station ($36 million). Downtown streets take $86.6 million over five years. The report does not say which of these fall in 2026, apart from $17.9 million of the downtown streets.",
+     "url": "https://www.spartnerships.com/celina-texas-capital-improvement-program-2026-189-million/",
+     "src": "Strategic Partnerships",
+     "date": "2026-03-20"
+    }
+   ],
+   "pages": [
+    {
+     "label": "Report on the 2026 capital program (Strategic Partnerships)",
+     "url": "https://www.spartnerships.com/celina-texas-capital-improvement-program-2026-189-million/"
+    }
+   ],
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "tra-consultant-pool-2027",
+   "client": "Trinity River Authority of Texas",
+   "state": "TX",
+   "place": "Trinity River basin",
+   "name": "Capital projects: the consultant pool for fiscal years 2027–2028",
+   "kind": "cip",
+   "stage": "plan",
+   "amount": null,
+   "types": [
+    "water"
+   ],
+   "facts": [
+    {
+     "text": "The Authority hires its engineers in two steps. It asks for qualifications for professional services every two years, in the spring of even-numbered years, and then invites the qualified firms to propose on single projects as they come up during the two years.",
+     "url": "https://www.trinityra.org/construction/consultants.php",
+     "src": "Trinity River Authority"
+    },
+    {
+     "text": "The request for fiscal years 2027–2028 was posted on June 6, 2026, with responses due on August 24, 2026. The contract term runs from December 1, 2026 to November 30, 2028. It covers 18 primary and 13 specialty categories, among them wastewater treatment, wastewater pipelines, lift stations, riverine modeling and collection system master planning, and a firm may qualify for up to twelve.",
+     "url": "https://www.highergov.com/sl/contract-opportunity/tx-tra-request-for-qualifications-professio-69021172/",
+     "src": "HigherGov, copy of the Authority's request",
+     "date": "2026-06-06"
+    },
+    {
+     "text": "For fiscal years 2025 and 2026 the Authority published a list of anticipated projects by system (Central Regional, Denton Creek, Mountain Creek, Red Oak Creek, Ten Mile Creek and others), each with its phase: study, field assessment, preliminary design, final design, construction administration or inspection.",
+     "url": "https://cms9files.revize.com/trinityriverauth/documents_center/construction/2025-2026_Anticipated_Projects.pdf",
+     "src": "Trinity River Authority",
+     "date": "2024-05-22"
+    }
+   ],
+   "pages": [
+    {
+     "label": "How the Authority selects consultants",
+     "url": "https://www.trinityra.org/construction/consultants.php"
+    },
+    {
+     "label": "Anticipated projects, fiscal years 2025–2026 (PDF)",
+     "url": "https://cms9files.revize.com/trinityriverauth/documents_center/construction/2025-2026_Anticipated_Projects.pdf"
+    },
+    {
+     "label": "The 2027–2028 request for qualifications (copy at HigherGov)",
+     "url": "https://www.highergov.com/sl/contract-opportunity/tx-tra-request-for-qualifications-professio-69021172/"
+    }
+   ],
+   "oppsNote": "The Authority names its projects to the firms in its pool, project by project. Its list of anticipated projects for fiscal years 2027 and 2028 was not found; the list for 2025 and 2026 is linked on this program's page. Responses for the 2027 and 2028 pool were due in August 2026. By the Authority's two-year cycle, the next request would come in the spring of 2028.",
+   "checked": "2026-12-30"
   }
  ]
 }

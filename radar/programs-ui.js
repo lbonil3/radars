@@ -86,7 +86,26 @@
   function stepOf(o) { return RP.STEPS.filter(function (x) { return x.id === o.step; })[0] || RP.STEPS[1]; }
   function li(t) { return '<li>' + esc(t) + '</li>'; }
   /** The date block of an opportunity's card says where its design stands. */
-  function oppWhen(o) { var st = stepOf(o); return '<div class="when w-prog w-step w-s-' + esc(o.step) + '"><b>' + esc(st.top) + '</b><span>' + esc(st.bottom) + '</span></div>'; }
+  function oppWhen(o) {
+    var st = stepOf(o);
+    if (o.ask) return '<div class="when w-prog w-step w-s-design w-ask' + (o.ask.past ? ' w-askpast' : '') + '" title="The client says it will ask for qualifications: ' + esc(o.ask.text) + '"><b>RFQ</b><span>' + esc(o.ask.text) + '</span></div>';
+    return '<div class="when w-prog w-step w-s-' + esc(o.step) + '"><b>' + esc(st.top) + '</b><span>' + esc(st.bottom) + '</span></div>';
+  }
+  /** The requests for qualifications that clients have announced, the soonest first. Each opens its page. The first six show; the rest open with one tap. */
+  function asksAhead(model, os) {
+    var a = model.asks(os); if (!a.length) return '';
+    var SHOW = 6;
+    function row(o) {
+      var m = /^(.*?)\s*(\d{4})$/.exec(o.ask.text) || [null, o.ask.text, ''];
+      return '<li><button type="button" data-goto="' + esc(o.id) + '"><span class="ead' + (o.ask.past ? ' past' : '') + '"><b>' + esc(cap1(m[1])) + '</b><i>' + esc(m[2]) + '</i></span>' +
+        '<span class="eat"><b>' + esc(o.x.name) + '</b><span>' + esc(o.client) + (o.ask.past ? ' · that season has passed' : '') + '</span></span></button></li>';
+    }
+    return '<section class="eahead easks" aria-label="Requests the clients have announced"><h3>Requests the clients have announced <span>' + a.length + '</span></h3>' +
+      '<p class="hint">From the clients\' own lists of upcoming work: the season in which each says it will ask for qualifications. Such dates move.</p>' +
+      '<ol>' + a.slice(0, SHOW).map(row).join('') + '</ol>' +
+      (a.length > SHOW ? '<details><summary>Show the other ' + (a.length - SHOW) + '</summary><ol>' + a.slice(SHOW).map(row).join('') + '</ol></details>' : '') + '</section>';
+  }
+  function cap1(s) { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
   function oppLine(o) {
     return '<p class="pline">' + esc(o.x.short) + (o.v ? ' <span class="sep">|</span> In the ' + esc(o.v.p.name) : '') + '</p>';
   }
@@ -106,7 +125,7 @@
     var hosts = {}, withOpps = 0; model.opps.forEach(function (x) { if (x.v) hosts[x.v.p.client] = 1; });
     var none = model.list.filter(function (v) { return !v.opps.length; }); withOpps = model.list.length - none.length;
     return '<p class="lead"><b>' + plural(list.length, 'opportunity', 'opportunities') + '</b>: single projects inside a bond program or a capital plan, each with a page of its own. The earliest chance comes first: the projects whose design has not been bought yet.</p>' +
-      steps(model, list) + stateChips(o.states || [], o.state) + typeChips(counts, o.type) +
+      steps(model, list) + stateChips(o.states || [], o.state) + typeChips(counts, o.type) + asksAhead(model, list) +
       '<details class="cover"><summary><b>' + plural(model.opps.length, 'project') + ' from ' + withOpps + ' of the ' + plural(model.list.length, 'program') + '</b>, read by hand, last on ' + esc(RP.fmtWhen(model.oppsChecked)) + '.</summary>' +
       '<p>Each project was read on the client\'s own pages where it has them: its bond book, its project sheets, its council papers. Where the client publishes no list, a local news report of the list was read. Every fact links to the page it came from. Costs are the client\'s estimates for the whole project, never a fee.</p>' +
       '<p>For long lists BonRadar took the drainage and flood projects, the larger roads, and every project whose design is still ahead. The client\'s own list, linked on each page, is the whole one.</p>' +
@@ -120,7 +139,10 @@
       return '<li class="ot-' + at[i] + '"><i>' + (at[i] === 'done' ? '✓' : at[i] === 'ask' ? '?' : '') + '</i><b>' + esc(t) + '</b><span>' + WORD[at[i]] + '</span></li>';
     }).join('') + '</ol>';
   }
-  function oppStatus(o) { var st = stepOf(o); return '<div class="bigdue ' + (o.step === 'design' ? 'warm' : '') + '"><b>' + esc(st.label) + '</b><span>' + esc(o.x.stepWhy || st.why) + '</span></div>' + oppTrack(o); }
+  function oppStatus(o) {
+    var st = stepOf(o);
+    return '<div class="bigdue ' + (o.step === 'design' ? 'warm' : '') + '"><b>' + esc(o.ask ? (o.ask.past ? 'Request was planned for ' : 'Request planned for ') + o.ask.text : st.label) + '</b><span>' + esc(o.x.stepWhy || st.why) + '</span></div>' + oppTrack(o);
+  }
   /** The facts of one opportunity, as the sources state them. */
   function oppFacts(o) {
     var x = o.x, v = o.v, st = stepOf(o), out = '';
@@ -129,7 +151,10 @@
       '<dt>Where</dt><dd>' + esc(x.limits || o.place) + (x.district ? ' · Council District ' + esc(x.district) : '') + '</dd>' +
       (v ? '<dt>Part of</dt><dd><button type="button" class="linkbtn" data-goto="' + esc(v.id) + '">' + esc(v.title) + '</button>' + (v.amountShort ? ' (' + esc(v.amountShort) + ')' : '') + '</dd>' : '') +
       '<dt>Design</dt><dd><b>' + esc(st.label) + '.</b> ' + esc(st.why) + '</dd>' +
-      '<dt>Project cost</dt><dd>' + (o.cost ? '<b>' + esc(o.costShort) + '</b>' + (x.costNote ? (/^(?:in|with) /.test(x.costNote) ? ' ' : ', ') + esc(x.costNote) : '') + '. The client\'s estimate for the whole project, not a fee.' : 'Not stated in the sources read.') + '</dd>' +
+      (o.ask ? '<dt>Request for qualifications</dt><dd>' + (o.ask.past
+        ? '<b>Was planned for ' + esc(o.ask.text) + '.</b> That season has passed. Look for it under Open now, or ask the client whether it moved.'
+        : '<b>Planned for ' + esc(o.ask.text) + '</b>, on the client\'s own list of upcoming work. A plan, not a promise: such dates move.') + '</dd>' : '') +
+      '<dt>Project cost</dt><dd>' + (o.cost ? '<b>' + esc(o.costShort) + '</b>' + (x.costNote ? (/^(?:in|with) /.test(x.costNote) ? ' ' : ', ') + esc(x.costNote) : '') + '. The client\'s estimate for the whole project, not a fee.' : x.costNote ? esc(x.costNote) : 'Not stated in the sources read.') + '</dd>' +
       (x.bond ? '<dt>In the program</dt><dd><b>' + RP.money(x.bond.amount) + '</b>, from ' + esc(x.bond.note) + '.</dd>' : '') +
       (x.partners && x.partners.length ? '<dt>Who pays</dt><dd>' + x.partners.map(esc).join(' · ') + '</dd>' : '') +
       (x.watch && x.watch.length ? '<dt>What the client flags</dt><dd><ul class="pfacts">' + x.watch.map(li).join('') + '</ul></dd>' : '') + '</dl>';
@@ -168,7 +193,7 @@
   }
   /** One opportunity as a row inside its program's screen. */
   function oppRow(o) {
-    return '<li><button type="button" class="orow" data-goto="' + esc(o.id) + '"><span class="orow-s s-' + esc(o.step) + '">' + esc(o.stepLabel) + '</span><b>' + esc(o.title) + '</b><span class="hint">' + esc(o.x.short) + (o.costShort ? ' · ' + esc(o.costShort) : '') + '</span></button></li>';
+    return '<li><button type="button" class="orow" data-goto="' + esc(o.id) + '"><span class="orow-s s-' + esc(o.step) + '">' + esc(o.ask ? (o.ask.past ? 'Request was planned for ' : 'Request planned for ') + o.ask.text : o.stepLabel) + '</span><b>' + esc(o.title) + '</b><span class="hint">' + esc(o.x.short) + (o.costShort ? ' · ' + esc(o.costShort) : '') + '</span></button></li>';
   }
 
   // ---------- council agendas ----------
@@ -292,5 +317,5 @@
 
   return { when: when, cardLine: cardLine, switcher: switcher, stages: stages, programsHead: programsHead, groupHead: groupHead, councilHead: councilHead, councilList: councilList, signalRow: signalRow,
     projectsOf: projectsOf, projectsHead: projectsHead, projectsList: projectsList, statusBlock: statusBlock, sheetFacts: sheetFacts, COLOR: COLOR, VIEWS: VIEWS,
-    stateChips: stateChips, ahead: ahead, steps: steps, oppWhen: oppWhen, oppLine: oppLine, oppsHead: oppsHead, oppStatus: oppStatus, oppFacts: oppFacts, oppReading: oppReading, oppRecords: oppRecords, oppSources: oppSources, oppRow: oppRow };
+    stateChips: stateChips, ahead: ahead, steps: steps, oppWhen: oppWhen, asksAhead: asksAhead, oppLine: oppLine, oppsHead: oppsHead, oppStatus: oppStatus, oppFacts: oppFacts, oppReading: oppReading, oppRecords: oppRecords, oppSources: oppSources, oppRow: oppRow };
 });

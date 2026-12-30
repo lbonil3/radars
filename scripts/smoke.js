@@ -166,6 +166,14 @@ function serve() {
       await p.click('#earlyHead [data-estate="AR"]'); await p.waitForTimeout(150);
       must(await p.locator('#earlyList [data-open^="o:"]').count() >= 8 && !/, TX/.test(await p.textContent('#earlyList')), 'the Arkansas chip shows Arkansas opportunities only');
       await p.click('#earlyHead [data-estate=""]'); await p.waitForTimeout(100);
+      // the requests that clients have announced on their own lists of upcoming work: the soonest six, the rest one tap away, each opening its page
+      must(/Requests the clients have announced/.test(await p.textContent('#earlyHead .easks')) && await p.locator('#earlyHead .easks > ol > li').count() === 6, 'the announced requests stand in the head of the opportunities');
+      await p.click('#earlyHead .easks details summary'); await p.waitForTimeout(100);
+      must(await p.locator('#earlyHead .easks li:visible').count() >= 14, 'the other announced requests did not open');
+      await p.click('#earlyHead .easks [data-goto="o:dwu-flood-2027"]'); await p.waitForTimeout(250);
+      must(await p.isVisible('#sheet') && /Request planned for summer 2027/.test(await p.textContent('#sheetBody')) && /A plan, not a promise/.test(await p.textContent('#sheetBody')) && /Curran Stokes/.test(await p.textContent('#sheetBody')), 'an announced request opens its page, with the season the client gives');
+      await p.goBack(); await p.waitForTimeout(250);
+      must(!(await p.isVisible('#sheet')), 'Back did not close the page of an announced request');
       // a project that a state fund pays for is shown under the town that hires the designer; a search finds it
       await p.fill('#q', 'clarksville'); await p.waitForTimeout(250);
       must(await p.locator('#earlyList [data-open="o:aw-clarksville"]').count() === 1 && /City of Clarksville/.test(await p.textContent('#earlyList [data-open="o:aw-clarksville"]')), 'a search finds a town that a state fund pays for');
