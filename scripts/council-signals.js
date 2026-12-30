@@ -17,8 +17,10 @@ const norm = (s) => String(s || '').replace(/[‘’]/g, "'").replace(/[“”]/
 
 // A firm's legal ending right after a "with": the item hires or pays someone. "City of", "County" and "District" are not firms.
 const FIRM_END = /\b(?:Inc|Incorporated|LLC|L\.L\.C|LLP|L\.L\.P|LP|L\.P|Ltd|Corp|Corporation|Company|Co|PLLC|P\.C|PC|Associates|Consultants|Engineers|Group|Joint Venture|JV)\b\.?/;
-const HIRE = /\bto negotiate with\b|\bprofessional [\w\s,\/&-]{0,60}services\b[^.;]{0,60}\b(?:with|between)\b/i;
-const CONTRACT = new RegExp('\\b(?:contract|agreement|amendment|supplement(?:al)?|task order|work order|change order|renewal|purchase order|negotiat\\w+|award\\w*)\\b[^.;]{0,140}\\b(?:with|to|between)\\b[^;]{0,200}?' + FIRM_END.source, 'i');
+const HIRE = /\bto negotiate with\b|\bprofessional [\w\s,\/&-]{0,60}services\b[^.;]{0,60}\b(?:with|between)\b|\b(?:engineering|architectural|design|consulting)(?: services)? (?:agreement|contract)s?\b[^.;]{0,80}\bwith\b/i;
+const CONTRACT = new RegExp('\\b(?:contracts?|agreements?|amendments?|supplement(?:al)?|task orders?|work orders?|change orders?|renewals?|purchase orders?|negotiat\\w+|award\\w*)\\b[^.;]{0,140}\\b(?:with|to|between)\\b[^;]{0,200}?' + FIRM_END.source, 'i');
+// For the question "does it hire someone": "Amendment No. 6" and "$366,750.00" do not end a sentence.
+const flat = (t) => t.replace(/\bNos?\.\s*(?=\d)/gi, 'No ').replace(/(\d)\.(?=\d)/g, '$1');
 // The kinds of work Radar is about. An item must name one (bond elections and capital plans excepted).
 const CIVIL = /drain|flood|detention|channel|bayou|creek|watershed|storm ?water|storm sewer|levee|\bdam\b|reservoir|street|road|bridge|highway|freeway|intersection|corridor|thoroughfare|sidewalk|\btrails?\b|hike and bike|mobility|traffic|signal|paving|pavement|\bFM \d|\bSH \d|\bIH[- ]?\d|\bUS \d|loop \d|water ?line|water main|water supply|water treatment|water plant|water system|waste ?water|sanitary|sewer|lift station|pump station|force main|pipeline|transmission main|reclaimed water|utility relocation|infrastructure|airport|runway|taxiway|transit|rail\b/i;
 const kindOfWork = (t) => (/drain|flood|detention|channel|bayou|creek|watershed|storm ?water|storm sewer|levee|\bdam\b/i.test(t) ? 'drain'
@@ -33,21 +35,30 @@ const RULES = [
   { k: 'plan', any: true, re: /\b(?:adopt|approv|accept|amend|updat|establish)\w*[^.;]{0,160}?\b(?:capital improvements? (?:plan|program)\b|\bCIP\b|capital (?:plan|budget)\b|(?:five|six|ten)[- ]year (?:capital|CIP)|(?:master|comprehensive) (?:drainage|thoroughfare|water|wastewater|mobility|transportation|streets?|utility|storm ?water) plan\b|(?:drainage|storm ?water|storm water|flood\w*|thoroughfare|mobility|transportation|water|wastewater|utilit\w+|streets?|sidewalks?|bicycle|bikeways?|trails?|parks?|airport)[\w ,&\/-]{0,40} master plan\b|impact fee[\w ,&\/-]{0,60}(?:study|update|capital improvements plan|land use assumptions)|long[- ]range (?:water|transportation|capital)[\w -]{0,20} plan\b|strategic mobility plan\b|vision zero (?:action )?plan\b|watershed (?:master |protection )?plan\b)/i },
   { k: 'rfq', re: /\b(?:advertis\w+|solicit\w*|seek\w*|issu\w+|releas\w+)\b[^.;]{0,100}\b(?:requests? for qualifications|statements? of qualifications|qualifications|\bRFQs?\b|\bSOQs?\b)\b/i, also: /engineer|architect|design|survey|geotechnical|materials testing|inspection|construction management|program management|professional services/i },
   { k: 'grant', re: /\b(?:grant|loan|financial assistance|funding)\b/i, also: /\b(?:appl(?:y|ication)|submit\w*|submission|accept\w*|ratif\w+|award\w*)\b/i, need: FUNDER },
-  { k: 'fund', re: /\b(?:interlocal|inter-local|advance funding|local project advance funding|participation|partnership|cost[- ]shar\w+|joint (?:funding|participation)|funding|development|reimbursement|project)\s+(?:cooperation |cooperative )?(?:agreement|contract)\b|\b(?:LPAFA|AFA|ILA)\b/i, need: PARTNER, also: /design|engineering|construct|study|improvements?|project|reconstruct|extension|widening|replacement|rehabilitat/i },
+  { k: 'fund', re: /\b(?:interlocal|inter-local|advance funding|local project advance funding|participation|partnership|cost[- ]shar\w+|joint (?:funding|participation)|funding|development|reimbursement|project)\s+(?:cooperation |cooperative )?(?:agreement|contract)\b|\b(?:LPAFA|AFA|ILA)\b/i, need: PARTNER, also: /design|engineering|construct|stud(?:y|ies)|improvements?|project|reconstruct|extension|widening|replacement|rehabilitat/i },
   { k: 'study', re: /\b(?:accept|receiv|approv|adopt|present|brief)\w*[^.;]{0,140}?\b(?:preliminary engineering report|feasibility study|drainage (?:study|analysis)|flood (?:study|risk reduction study|protection planning study)|corridor study|traffic study|alternatives analysis|planning study|watershed study|engineering study|schematic design|conceptual design|needs assessment)\b/i }
 ];
 // Fort Worth closes many money items with "... and Amend the Fiscal Years 2027-2031 Capital Improvement Program": bookkeeping, not a plan.
-const TAIL = /,?\s*(?:and\s+)?amend(?:ing)?\s+the\s+fiscal\s+years?\s+\d{4}\s*[-–]\s*\d{4}\s+capital\s+improvement\s+program\b/gi;
+// So do "... Amend the Fiscal Year 2027 Adopted Budget and Fiscal Years 2027-2031 Capital Improvement Program" and "... Appropriation
+// Ordinance to Effect a Portion of Water's Contribution to the Fiscal Years 2027-2031 Capital Improvement Program".
+const TAIL = /,?\s*(?:and\s+)?amend(?:ing)?\s+the\s+fiscal\s+years?\s+\d{4}(?:\s*[-–]\s*\d{4})?\s+(?:adopted\s+budget(?:\s+and\s+(?:the\s+)?fiscal\s+years?\s+\d{4}\s*[-–]\s*\d{4}\s+capital\s+improvement\s+program)?|capital\s+improvement\s+program)\b|\bto\s+effect\s+a\s+portion\s+of\s+[^.;]{0,90}?\bcapital\s+improvement\s+program\b/gi;
+// Austin and Dallas close an item with where the money is: "Funding: $2,000,000 is available in the Capital Budget of ...", "- Financing: Water Construction Fund".
+const MONEY_TAIL = /\s[-–]?\s*(?:Funding|Financing)\s*:\s[\s\S]*$/;
 // Words that say where the money comes from, not what is being decided ("Financing: 2024 Bond Program", "(2022 Bond Program)").
 const SOURCE_OF_MONEY = /\((?:\d{4}\s+)?(?:bond program|bond funds?|capital improvement program|CIP)[^)]{0,40}\)|\b(?:financing|funding source|funded (?:by|from|through)|from the|out of(?: the)?|within the)\s*:?\s*[^.;]{0,80}?\b(?:bond program|bond funds?|capital improvement (?:plan|program)|CIP)\b(?:\s+funds?)?/gi;
-const NOT_WORKS = /election services|voting (?:equipment|machines)|law enforcement|library services|animal (?:control|services)|fire protection|emergency medical|ambulance|public health|dispatch|jail|inmate|tax (?:collection|abatement)|mowing|janitorial|software|radio system|vehicles?\b|fuel\b|food service|workforce|housing (?:program|assistance)|rental assistance|homeless|child care|after[- ]school|mental health|vaccin|crime|police|sheriff|constable|prosecut|court costs|juvenile/i;
+const NOT_WORKS = /traffic enforcement|enforcement program|routine airport maintenance|election services|voting (?:equipment|machines)|law enforcement|library services|animal (?:control|services)|fire protection|emergency medical|ambulance|public health|dispatch|jail|inmate|tax (?:collection|abatement)|mowing|janitorial|software|radio system|vehicles?\b|fuel\b|food service|workforce|housing (?:program|assistance)|rental assistance|homeless|child care|after[- ]school|mental health|vaccin|crime|police|sheriff|constable|prosecut|court costs|juvenile/i;
+
+// Never an early sign, whatever else the item says: land is taken for a project whose design is done, a grant's dates are moved, a
+// regular report is handed in, a builder is picked on price, a past storm's costs are paid back.
+const NOT_SIGN = /\beminent domain\b|\bcondemnation proceedings?\b|\bto extend the (?:grant |project )?(?:end date|period of performance|performance period|grant period|completion date)\b|\b(?:quarterly|monthly|semi-?annual|annual) (?:update|progress report|status report|report)\b|\blowest[- ](?:priced?|cost|responsible|and best)\b[^.;]{0,40}\b(?:proposal|bid|bidder|offer)\b|\bpublic assistance\b[^;]{0,200}\bexpenses\b/i;
 
 /** One agenda item's wording -> { k: the kind of early sign, w: the kind of work } or null. */
 function classify(text) {
   const full = norm(text);
   if (full.length < 25) return null;
-  const t = full.replace(TAIL, '').replace(SOURCE_OF_MONEY, ' ');
-  const hires = CONTRACT.test(t) || HIRE.test(t), civil = CIVIL.test(t);
+  if (NOT_SIGN.test(full)) return null;
+  const t = full.replace(MONEY_TAIL, '').replace(TAIL, '').replace(SOURCE_OF_MONEY, ' ');
+  const hires = CONTRACT.test(flat(t)) || HIRE.test(flat(t)), civil = CIVIL.test(t);
   for (const r of RULES) {
     if (!r.re.test(t)) continue;
     if (r.also && !r.also.test(t)) continue;
@@ -89,15 +100,32 @@ function make(it, today) {
   return rec;
 }
 
+/** Raise when a rule changes. The builder then reads every meeting in its window again, source by source (build-signals.js). */
+const RULES_VERSION = 2;
+/** A signal kept from an earlier run, held to today's rules: the signal as it stands now, or null when it is no early sign.
+    Its wording was cut to MAX_TEXT, so only what the kept words can tell is used. An item that is never a sign, that hires a named
+    firm or that is not about works goes. Where the kept words classify, their kind stands. A "plan" whose plan is not in the kept
+    words goes too: it was bookkeeping at the end of the item. Anything else stays as it is until its meeting is read again. */
+function again(s) {
+  const x = norm(s && s.x); if (!x) return null;
+  if (NOT_SIGN.test(x)) return null;
+  const t = x.replace(MONEY_TAIL, '').replace(TAIL, '').replace(SOURCE_OF_MONEY, ' ');
+  if (s.k !== 'bond' && (CONTRACT.test(flat(t)) || HIRE.test(flat(t)))) return null;
+  if (s.k !== 'bond' && s.k !== 'plan' && NOT_WORKS.test(t)) return null;
+  const now = classify(x);
+  if (now) return now.k === s.k && now.w === s.w ? s : Object.assign({}, s, now);
+  return s.k === 'plan' ? null : s;
+}
+
 const KEEP_DAYS = 240;
 /** The file's signals after a run. prev: the signals kept so far. fresh: the signals of the meetings read now. reread: { c: { meeting key: 1 } }
     for the meetings read now (their earlier signals are replaced, so an item that was withdrawn goes away). Older than KEEP_DAYS: dropped. */
 function merge(prev, fresh, reread, today) {
   const floor = new Date(Date.parse(today) - KEEP_DAYS * 864e5).toISOString().slice(0, 10), byId = {};
-  (prev || []).forEach((s) => { if (!(reread[s.c] && reread[s.c][s.m])) byId[s.id] = s; });
+  (prev || []).forEach((s) => { if (reread[s.c] && reread[s.c][s.m]) return; const now = again(s); if (now) byId[now.id] = now; });
   (fresh || []).forEach((s) => { byId[s.id] = s; });
   return Object.keys(byId).map((k) => byId[k]).filter((s) => s.t >= floor).map((s) => { const o = Object.assign({}, s); if (o.up && o.t < today) delete o.up; return o; })
     .sort((a, b) => (a.t < b.t ? 1 : a.t > b.t ? -1 : a.id < b.id ? -1 : 1));
 }
 
-module.exports = { classify, houstonItems, make, merge, kindOfWork, KEEP_DAYS, RULES };
+module.exports = { classify, houstonItems, make, merge, again, kindOfWork, KEEP_DAYS, RULES, RULES_VERSION };

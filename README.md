@@ -259,6 +259,17 @@ says where money comes from ("2022 Bond Program", "Amend the Fiscal Years 2027-2
 except for bond elections and capital plans, an item must be about civil works. The record is the item's own wording, its day
 and its link. Items are kept for 240 days. A source that fails keeps what it gave before, and the run never fails the refresh.
 
+The first real reading was on 2026-12-30 (started by hand): 130 items from 49 meetings, all five sources read. About 40 of them
+were no early signs, and the rules were tightened on their wording (`test-programs.js` keeps the real sentences): an item about
+eminent domain, an amendment that only moves a grant's end date, a quarterly or semi-annual report, a builder picked on the
+lowest proposal and a past storm's costs paid back are never signs; an enforcement or routine-upkeep grant is not works; Fort
+Worth's bookkeeping at the end of a money item ("... to Effect a Portion of Water's Contribution to the Fiscal Years 2027-2031
+Capital Improvement Program") is not a capital plan; the words after "Funding:" or "Financing:" at the end of an Austin or
+Dallas item say where the money is, not what is decided; and a firm is hired also where its name has no "Inc." ("Engineering
+Agreement with Brown and Caldwell") or the sentence holds "No. 6" or "$366,750.00". When a rule changes, raise `RULES_VERSION` in
+`council-signals.js`: each source is then read once more as on a first run, and the signals kept from before are held to the
+new rules as far as their kept wording (340 characters) tells.
+
 A program can be saved, pursued or passed like any listing (ids `p:<id>`), with a next step and notes, and shows in My pursuits.
 Its screen also shows the client's key contacts and the firms its council has hired (`RadarIntel.forClient`).
 
