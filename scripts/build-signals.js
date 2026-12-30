@@ -8,6 +8,7 @@
      City of Austin      the council's meeting pages, with the "Actions taken" page
      City of Dallas      the council's voting record on Dallas OpenData (a few weeks behind)
    First run: the last FIRST_DAYS. Later runs: only what is new, and the last AGAIN_DAYS of the sources that publish an outcome later.
+   When the rules change (council-signals.js RULES_VERSION), each source is read once more as on a first run.
    Signals are kept for council-signals.js KEEP_DAYS. A source that fails keeps what it gave before, and says so; the run itself never
    fails, so one closed site cannot stop the weekly refresh.
    Run in GitHub Actions (the build container cannot reach these sites; agenda documents need pdftotext). */
@@ -63,10 +64,12 @@ async function run(prev, io, now) {
     const w = was[src.c] || {}, route = src.route ? OR.ROUTES[src.route] : null, first = plus(today, -FIRST_DAYS);
     // from where to read: everything in the first window; then from the day after the newest meeting read (sources that add an
     // outcome later are read again for their last weeks)
+    // read under other rules (council-signals.js RULES_VERSION): the whole window again, so what the old rules kept wrongly goes
+    const renew = w.rules !== CS.RULES_VERSION;
     let since = first;
-    if (w.through) since = src.again ? plus(w.through < today ? w.through : today, -AGAIN_DAYS) : src.c === 'dal' ? plus(today, -DALLAS_DAYS) : plus(w.through, 1);
+    if (w.through && !renew) since = src.again ? plus(w.through < today ? w.through : today, -AGAIN_DAYS) : src.c === 'dal' ? plus(today, -DALLAS_DAYS) : plus(w.through, 1);
     if (since < first) since = first;
-    const got = [], done = {}; (w.done || []).forEach((k) => { done[k] = 1; });
+    const got = [], done = {}; if (!renew) (w.done || []).forEach((k) => { done[k] = 1; });
     const seen = (it) => { const s = CS.make(Object.assign({ c: src.c }, it), today); if (s) got.push(s); return s; };
     const state = { client: src.client, court: src.court, state: src.state, name: route ? route.name : src.name, page: route ? route.page : src.page, outcome: route ? !!route.outcome : !!src.outcome, lag: (route && route.lag) || undefined };
     try {
@@ -82,10 +85,10 @@ async function run(prev, io, now) {
       const through = meetings.map((m) => m.date).concat(w.through ? [w.through] : []).sort().pop() || null;
       // a meeting read once is not asked again where the source never adds an outcome (Houston, Fort Worth)
       const keep = src.c === 'hou' ? Object.keys(done).concat(meetings.map((m) => String(m.key))).slice(-200) : undefined;
-      sources[src.c] = Object.assign(state, { ok: true, readAt: nowIso, through, meetings: meetings.length, done: keep });
+      sources[src.c] = Object.assign(state, { ok: true, rules: CS.RULES_VERSION, readAt: nowIso, through, meetings: meetings.length, done: keep });
       log.push(src.c + ' ' + got.length + ' from ' + meetings.length + ' meeting' + (meetings.length === 1 ? '' : 's'));
     } catch (e) {
-      sources[src.c] = Object.assign(state, { ok: false, readAt: w.readAt || null, through: w.through || null, done: w.done, error: String(e && e.message || e).slice(0, 160), blocked: LA.refused(e && e.message) ? true : undefined, failedAt: nowIso });
+      sources[src.c] = Object.assign(state, { ok: false, rules: w.rules, readAt: w.readAt || null, through: w.through || null, done: w.done, error: String(e && e.message || e).slice(0, 160), blocked: LA.refused(e && e.message) ? true : undefined, failedAt: nowIso });
       log.push(src.c + ' not read (' + sources[src.c].error + ')');
     }
   }

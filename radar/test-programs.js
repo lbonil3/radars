@@ -259,6 +259,40 @@ assert.strictEqual(kind('Request for approval to accept the preliminary engineer
 const awards = read('local-awards.json').awards;
 assert.ok(awards.filter((a) => CS.classify(a.x)).length <= awards.length / 200, 'award records are not mistaken for early signs (at most 1 in 200, so one odd title cannot stop a weekly refresh)');
 
+// ---- the first real reading (2026-12-30) kept about 40 items in 130 that are no early signs. Their wording, as the councils wrote it:
+// land taken for a project, a grant's dates moved, a regular report, a builder picked on price, a storm's costs paid back
+[
+  'Approve a resolution authorizing the filing of eminent domain proceedings and payment to acquire the property interests needed in support of Austin Energy\'s Capital Express Central Structure Relocation Project for the public use of relocating various transmission structures along Interstate 35. Funding: $250,000 is available in the Capital Budget of Austin Energy; a grant application to the Texas Department of Transportation was accepted.',
+  'Request by the Flood Control District for approval to accept an amendment to an agreement with the Texas Division of Emergency Management to extend the period of performance to April 1, 2028, for the Federal Emergency Management Agency Pre-Disaster Mitigation Grant (Sims Bayou Watershed, Bond ID C-09).',
+  'Request by the Flood Control District for approval to accept an amendment to an agreement with the Federal Emergency Management Agency to extend the grant end date to September 30, 2028, and reallocate budget for the Cooperating Technical Partners Program grant for flood mapping.',
+  'Transmittal by Harris County Hospital District dba Harris Health of a quarterly update on the 2023 Voted Bond Program and Strategic Facilities Capital Plan, reflecting updates and activity as of Q4 of fiscal year 2026.',
+  'Adopt Water and Wastewater Capital Improvement Plan Semi-Annual Progress Report on the Collection and Expense of Water and Wastewater Impact Fees for the Time Period from January 1, 2026 to June 30, 2026',
+  'Transmittal by the Office of the Purchasing Agent of an award of a Community Development Block Grant Disaster Recovery (CDBG-DR) project on the basis of lowest priced proposal meeting requirements for drainage improvements in Precinct 2.',
+  'Approve an ordinance amending the Fiscal Year 2026-2027 Operating Budget Special Revenue Fund to accept and appropriate Federal Emergency Management Agency Public Assistance grant funds from the Texas Department of Emergency Management in the amounts of $150,368 for Winter Storm Uri expenses and $191,000 for street and drainage debris expenses.',
+  // not works: enforcement and upkeep grants
+  'Authorize (1) the application for and acceptance of a grant from the National Highway Traffic Safety Administration through the Texas Department of Transportation (TxDOT) for the Selective Traffic Enforcement Program (STEP) Comprehensive 2027 in the amount of $870,000.00',
+  'Authorize the (1) acceptance of the FY 2027 grant from the Texas Department of Transportation (TxDOT) Aviation Division for TxDOT FY27 Routine Airport Maintenance Program Grant Fund in the amount of $100,000.00 for the annual Routine Airport Maintenance Program Project at Dallas Executive Airport',
+  // Fort Worth's bookkeeping at the end of a money item is not a capital plan
+  'Adopt Ordinances Appropriating $930,000.00 for the Emergency Medical Services Facilities Programmable Capital Project, and Amend the Fiscal Year 2027 Adopted Budget and Fiscal Years 2027-2031 Capital Improvement Program',
+  'Accept Tarrant Regional Water District Reimbursement in an Amount Up to $2,528,683.15 in Relation to the Fort Worth Central City Expenditures Incurred by the City of Fort Worth Water Department and Adopt Appropriation Ordinances to Effect a Portion of Water\'s Fiscal Years 2027-2031 Capital Improvement Program',
+  'Accept Funds from the Sale of Platted Lake Worth Lots in the Amount of $115,000.00, Authorize the Use of Funds from the Water and Sewer Fund, Adopt Appropriation Ordinances, and Amend the Fiscal Year 2026 Adopted Budget to Effect a Portion of Water\'s Contribution to the Fiscal Years 2026-2030 Capital Improvement Program',
+  // a named firm is hired or paid: "No. 6" and "$366,750.00" do not end the sentence, and a firm need not end in "Inc."
+  'Authorize Execution of Amendment No. 6 to an Engineering Agreement with Brown and Caldwell in the Amount of $366,750.00 for a Revised Contract Amount of $10,908,127.00 for the Emerging Contaminants Treatment Study Project and Adopt Appropriation Ordinance to Effect a Portion of Water\'s Contribution to the Fiscal Years 2027-2031 Capital Improvement Program',
+  'Authorize Execution of a Professional Services Agreement in the Amount of $16,040,906.00 with CDM Smith, Inc. for Construction Management During Construction of the Mary\'s Creek Water Reclamation Facility and Adopt Appropriation Ordinance to Effect a Portion of Water\'s Contribution to the Fiscal Years 2027-2031 Capital Improvement Program',
+  'Authorize Execution of Amendment No. 5 to City Secretary Contract No. 55468 in an Annual Amount Up to $2,300,000.00 with Insight Global, LLC for Professional Consulting Services Related to a New Customer Information System for the Water Department, and Amend the Fiscal Years 2027-2031 Capital Improvement Program',
+  'Ratify Emergency Contracts with William J. Schultz, Inc. dba Circle C Construction Company and Winston Electric, Inc. dba Acme Electric Company, in the Final Amounts of $588,424.30 and $331,900.00, Respectively, for the Emergency 84-inch Raw Water Line Repairs at Rolling Hills Water Treatment Plant and Amend the Fiscal Years 2026-2030 Capital Improvement Program'
+].forEach((t) => assert.strictEqual(kind(t), null, 'not an early sign: ' + t.slice(0, 90)));
+// and what that reading rightly kept still stands
+assert.strictEqual(kind('Request for approval to execute an Interlocal Agreement with the City of Friendswood to evaluate potential drainage and roadway improvements along Bay Area Boulevard from FM 528 to Grissom Road, including geotechnical, engineering, drainage, pavement, and feasibility studies, UPIN 26102MF3YG01, Precinct 2.'), 'fund/drain');
+assert.strictEqual(kind('Request for approval to advertise for professional planning and schematic design services to conduct feasibility studies for potential corridors in the northeast area of Harris County to address economic growth in the area (Precincts 1 & 3).'), 'study/road');
+assert.strictEqual(kind('Adopt a Resolution Authorizing Execution of an Advance Funding Agreement with the Texas Department of Transportation in the Amount Up to $24,455,499.00 with Local Participation in the Amount of $9,391,500.00, Plus Cost Overruns, for the East Altamesa- Sublett Connector Major Roadway Project, Adopt Appropriation Ordinance, and Amend the Fiscal Year 2027 Adopted Budget and Fiscal Years 2027-2031 Capital Improvement Program'), 'fund/road');
+assert.strictEqual(kind('Request by the Flood Control District for approval to accept from the Texas Water Development Board grant funds in the amount of $13,000,000, with a required match of $15,000,000, for the Flood Infrastructure Fund - SAFER Study grant.'), 'grant/drain');
+assert.strictEqual(kind('RESOLUTION approving and authorizing the Submission of a Financial Assistance Application under the Texas Water Development Board\'s Clean Water State Revolving Fund Program for the City\'s Northbelt Wastewater Treatment Plant Improvements and Expansion Project'), 'grant/water');
+assert.strictEqual(kind('Conduct a Public Hearing and Approve Amendment to the Master Transportation Plan to Realign Portions of Walsh Avenue and Mad Canyon Road on the Master Roadway Network'), 'plan/road');
+// where the money comes from, at the end of an Austin or Dallas item, does not decide the kind: an advance funding agreement is cost sharing, not a capital plan
+assert.strictEqual(kind('Approve an ordinance authorizing negotiation and execution of an Advanced Funding Agreement with the Texas Department of Transportation for the design and construction of a boardwalk segment on the south bank of Lady Bird Lake, to connect to the Ann and Roy Butler Hike and Bike Trail. Funding: $3,000,000 is available in the Capital Budget of the Parks and Recreation Department.'), 'fund/road');
+assert.strictEqual(kind('Authorize an Interlocal Agreement between the City of Dallas, North Texas Municipal Water District, Tarrant Regional Water District, Upper Trinity Regional Water District, and the City of Irving for Regional Water Supply Planning Studies - Not to exceed $83,125.00 - Financing: Water Construction Fund'), 'fund/water');
+
 // one Houston agenda: every numbered item, in the city's style
 const houHtml = '<div><p>AGENDA - COUNCIL MEETING Tuesday, January 12, 2027</p><table><tr><td>1.</td><td>PUBLIC HEARING regarding the designation of a reinvestment zone</td></tr>' +
   '<tr><td>14.</td><td>ORDINANCE approving and authorizing Interlocal Agreement between City of Houston and HARRIS COUNTY FLOOD CONTROL DISTRICT for the Inwood Forest Stormwater Detention Basin Project - DISTRICT A - PECK</td></tr><tr><td>Ordinance Report</td></tr>' +
@@ -275,10 +309,20 @@ assert.strictEqual(CS.make({ c: 'fw', date: '2027-01-12', n: '27-0010', text: '(
 assert.ok(!/^\(CD/.test(CS.make({ c: 'fw', date: '2027-01-12', n: '27-0010', text: '(CD 7) ' + made.x, url: 'u', ok: null, meeting: '20270112' }, '2026-12-29').x), 'the council district tag is not part of the wording');
 // kept between runs: a meeting read again replaces its earlier items (a withdrawn item goes away); old ones age out
 const older = { id: 'hc:400000:3', c: 'hc', t: '2026-03-01', k: 'fund', w: 'road', x: 'old', u: 'u', m: '400000' }, gone = { id: 'hc:413000:99', c: 'hc', t: '2026-12-17', k: 'grant', w: 'drain', x: 'withdrawn', u: 'u', m: '413000', p: 1 };
-const other = { id: 'fw:20261208:26-1200', c: 'fw', t: '2026-12-08', k: 'plan', w: 'drain', x: 'kept', u: 'u', m: '20261208', p: 1 };
+const other = { id: 'fw:20261208:26-1200', c: 'fw', t: '2026-12-08', k: 'plan', w: 'drain', x: 'Adopt the 2027 Stormwater Master Plan', u: 'u', m: '20261208', p: 1 };
 const approved = Object.assign({}, made); delete approved.p;
 assert.deepStrictEqual(CS.merge([older, gone, other, made], [approved], { hc: { 413000: 1 } }, '2026-12-29').map((s) => s.id + (s.p ? ' agenda' : '')), ['hc:413000:41', 'fw:20261208:26-1200 agenda'],
   'newest first; the meeting read again now says approved and lost its withdrawn item; a signal older than ' + CS.KEEP_DAYS + ' days is dropped');
+// signals kept from an earlier run are held to today's rules, as far as their kept words tell: what is never a sign goes, a kind that
+// the words now give stands, a "plan" whose plan is not in the kept words goes (it was bookkeeping past the cut), the rest stays
+const keptS = (k, x) => ({ id: 'fw:20261208:' + x.length, c: 'fw', t: '2026-12-08', k, w: 'road', x, u: 'u', m: '20261208', p: 1 });
+assert.strictEqual(CS.again(keptS('grant', 'Approve a resolution authorizing the filing of eminent domain proceedings and payment to acquire the property interests needed for a road project …')), null);
+assert.strictEqual(CS.again(keptS('plan', 'Authorize the Sale of City Fee-Owned Properties, Located at 900, 908, 910 Monroe Street and the Property Known as the "Motor Pool Lot" …')), null);
+assert.strictEqual(CS.again(keptS('plan', 'Authorize Execution of Amendment No. 6 to an Engineering Agreement with Brown and Caldwell in the Amount of $366,750.00 for the Treatment Study Project …')), null);
+assert.deepStrictEqual([CS.again(keptS('plan', 'Approve an ordinance authorizing negotiation and execution of an Advanced Funding Agreement with the Texas Department of Transportation for the design and construction of a boardwalk segment to connect to the Butler Hike and Bike Trail for a to …')).k], ['fund']);
+const cutShort = keptS('fund', 'ORDINANCE 1) appropriating $154,020.00 from Parks Special Fund for transfer to Public Works and Engineering; 2) approving and authorizing Interlocal Agreement among City of Houston, Texas, SOUTH POST OAK REDEVELOPMENT AUTHORITY …');
+assert.strictEqual(CS.again(cutShort), cutShort, 'a signal whose deciding words lie past the cut stays until its meeting is read again');
+assert.ok(CS.RULES_VERSION >= 2);
 
 // ---- a whole run, with made-up pages standing in for the five sites
 const hcRow = (id, day) => '<tr>\n<td>\n<a target="_blank" href="/videos/' + id + '">Commissioners Court</a>\n</td>\n<td nowrap>\n  ' + day + '\n</td>\n<td>\n<a target="_blank" href="/videos/' + id + '/agenda">Agenda</a>\n</td>\n</tr>';
@@ -342,6 +386,18 @@ const io = {
   assert.deepStrictEqual([third.file.sources.hc.ok, third.file.sources.hc.blocked, third.file.sources.hc.readAt, third.file.sources.hc.through], [false, true, second.file.sources.hc.readAt, '2026-12-17']);
   assert.ok(/^HTTP 403/.test(third.file.sources.hc.error) && third.file.signals.some((s) => s.id === 'hc:413000:1') && third.file.sources.aus.ok);
   assert.strictEqual(third.file.signals.filter((s) => s.up).length, 0, 'a meeting that has been held is no longer "ahead"');
+
+  // the rules changed since a source was last read: its whole window is read again, Houston's agenda included, and what the old rules
+  // kept wrongly goes. A source that is refused on that run keeps its old mark, so it is read again in full the next time.
+  asked.length = 0;
+  const oldRules = JSON.parse(JSON.stringify(second.file));
+  Object.keys(oldRules.sources).forEach((c) => { delete oldRules.sources[c].rules; });
+  oldRules.signals.push({ id: 'hou:5150:99', c: 'hou', t: '2027-01-12', k: 'plan', w: 'other', x: 'ORDINANCE appropriating $1,000,000.00 for a fire station', u: 'u', m: '5150', p: 1 });
+  const renewed = await BS.run(oldRules, io3, now + 8 * 864e5);
+  assert.ok(asked.some((u) => /compiledMeetingDocumentFileId=5150/.test(u)), 'new rules: an agenda read once is read again');
+  assert.ok(!renewed.file.signals.some((s) => s.id === 'hou:5150:99') && renewed.file.signals.some((s) => s.id === 'hou:5150:14'));
+  assert.deepStrictEqual([renewed.file.sources.hou.rules, renewed.file.sources.fw.rules, renewed.file.sources.hc.rules, renewed.file.sources.hc.ok], [CS.RULES_VERSION, CS.RULES_VERSION, undefined, false]);
+  assert.strictEqual(f.sources.hou.rules, CS.RULES_VERSION, 'a source says under which rules it was read');
 
   // ---- the model reads the signals: newest first, by client for a program, by kind and by words
   const M2 = P.build(data, feeds, f, '2026-12-29');

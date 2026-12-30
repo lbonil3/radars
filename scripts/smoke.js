@@ -153,6 +153,12 @@ function serve() {
       must(await p.locator('#earlyList .pj').count() >= 20 && await p.isVisible('#earlyHead .mbars'), 'early signs: projects in design');
       await p.click('#earlyHead [data-early="council"]'); await p.waitForTimeout(150);
       must(/early signs?/i.test(await p.textContent('#earlyHead')), 'early signs: council agendas');
+      // a council sign is a date and its wording side by side: the wording has the card's width, not the date's narrow column
+      if (await p.locator('#earlyList .sig').count()) {
+        const sigCard = await p.locator('#earlyList .sig').first().boundingBox(), sigText = await p.locator('#earlyList .sig .sbody').first().boundingBox();
+        must(sigText.width > sigCard.width * 0.6, 'a council sign: its wording is squeezed into ' + Math.round(sigText.width) + ' of ' + Math.round(sigCard.width) + ' pixels');
+        must(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'the council agendas view is wider than the screen');
+      }
       // opportunities: the single projects inside a program, by where design stands. Each has a page of its own: the facts as the
       // client states them, BonRadar's reading under its own name, the council records that name it, and a way to its program and back
       await p.click('#earlyHead [data-early="opps"]'); await p.waitForSelector('#earlyList [data-open^="o:"]', { timeout: 5000 });
