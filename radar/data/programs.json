@@ -96,7 +96,8 @@
      "url": "https://cosagis.maps.arcgis.com/apps/webappviewer/index.html?id=939d9e04b9f94afd877fa335f9ff5444"
     }
    ],
-   "checked": "2026-12-29"
+   "checked": "2026-12-29",
+   "oppsNote": "The city's list of potential projects (September 30, 2026) sits on a site that refuses automated readers, so BonRadar did not read it. Open it from \"Reports and presentations\", linked on this program's page. The committees' list goes to the mayor and council in January or February 2027."
   },
   {
    "id": "georgetown-2027-bond",
@@ -376,7 +377,8 @@
     }
    ],
    "checked": "2026-12-29",
-   "council": "aus"
+   "council": "aus",
+   "oppsNote": "The city has named no parks project yet. It says the project details come on its bond dashboard in early 2027."
   },
   {
    "id": "raleigh-2026-bond",
@@ -534,7 +536,8 @@
      "url": "https://www.arcgis.com/apps/dashboards/a05d9b471a994db9951cbbfc5172dcea"
     }
    ],
-   "checked": "2026-12-29"
+   "checked": "2026-12-29",
+   "oppsNote": "The city shows its 547 projects only on an interactive map, which BonRadar cannot read as text. The map is linked on this program's page."
   },
   {
    "id": "denver-2025-bond",
@@ -578,7 +581,8 @@
      "url": "https://denvergov.org/Government/Citywide-Programs-and-Initiatives/GO-Bonds/2025-Vibrant-Denver-Bond"
     }
    ],
-   "checked": "2026-12-29"
+   "checked": "2026-12-29",
+   "oppsNote": "The city's bond page names no project in its text. Its project list and map are separate tools that BonRadar did not read."
   },
   {
    "id": "houston-cip-2027",
@@ -738,7 +742,8 @@
     }
    ],
    "checked": "2026-12-29",
-   "horizon": "10 years"
+   "horizon": "10 years",
+   "oppsNote": "A ten-year statewide plan. Its projects are in TxDOT's own lists, district by district, and BonRadar has not broken them out."
   },
   {
    "id": "hcfcd-2018-bond",
@@ -799,7 +804,8 @@
     }
    ],
    "checked": "2026-12-29",
-   "council": "hc"
+   "council": "hc",
+   "oppsNote": "The district's bond page lists no project in its text. Its project pages, watershed by watershed, are not read yet."
   },
   {
    "id": "harris-2022-bond",
@@ -862,7 +868,8 @@
     }
    ],
    "checked": "2026-12-29",
-   "council": "hc"
+   "council": "hc",
+   "oppsNote": "The county shows its bond projects in a dashboard that BonRadar cannot read as text. Its pages name spending categories only."
   },
   {
    "id": "dallas-2024-bond",
@@ -1095,7 +1102,8 @@
     }
    ],
    "council": "dal",
-   "checked": "2026-12-29"
+   "checked": "2026-12-29",
+   "oppsNote": "The election is not called, and no project list exists yet."
   },
   {
    "id": "grand-prairie-2026-bond",
@@ -1289,9 +1297,18 @@
     {
      "label": "Election result (Community Impact)",
      "url": "https://communityimpact.com/plano-north/election/plano-voters-pass-all-7-bond-propositions/"
+    },
+    {
+     "label": "Proposition A sheet: the street categories (PDF)",
+     "url": "https://media-assets-eng.zencity.io/builder-documents/e1c63fc9-4859-459a-b8a3-5e11adec30ef-1774392317431-2025Bond-PropositionA.pdf"
+    },
+    {
+     "label": "The city's bond referendum page",
+     "url": "https://engage.zencity.io/plano-tx/en-US/projects/2025-bond-referendum"
     }
    ],
-   "checked": "2026-12-29"
+   "checked": "2026-12-29",
+   "oppsNote": "The city publishes spending categories only, such as $130 million for arterial street reconstruction and $14 million for bridges. It names no street."
   },
   {
    "id": "arlington-2025-bond",
@@ -1404,7 +1421,8 @@
      "url": "https://www.keranews.org/government/2025-05-03/garland-mayoral-election-bond-package"
     }
    ],
-   "checked": "2026-12-29"
+   "checked": "2026-12-29",
+   "oppsNote": "No list of named streets was found. The city presents the bond as citywide programs."
   },
   {
    "id": "montgomery-2025-road-bond",
@@ -1503,7 +1521,8 @@
      "url": "https://www.twdb.texas.gov/financial/programs/fif/index.asp"
     }
    ],
-   "checked": "2026-12-29"
+   "checked": "2026-12-29",
+   "oppsNote": "A funding round, not a project list: cities apply first. Short applications are due March 5, 2027, and the projects are known after that."
   },
   {
    "id": "texas-water-fund",
@@ -1544,7 +1563,8 @@
      "url": "https://www.cbsnews.com/texas/news/texas-election-results-proposition-4-texas-water-fund"
     }
    ],
-   "checked": "2026-12-29"
+   "checked": "2026-12-29",
+   "oppsNote": "A state fund, not a project list. Projects are named when the Texas Water Development Board commits money to them."
   },
   {
    "id": "ntmwd-capital-2027",
@@ -1601,7 +1621,8 @@
      "url": "https://communityimpact.com/frisco/development/north-texas-municipal-water-district-plans-5b-in-capital-investments-to-meet-demand/"
     }
    ],
-   "checked": "2026-12-29"
+   "checked": "2026-12-29",
+   "oppsNote": "No project list of the district was found in a form BonRadar can read. The report that was read names one project, the Wylie Water Treatment Plant expansion, which is under construction."
   },
   {
    "id": "dallas-capital-2027",
@@ -1655,7 +1676,8 @@
     }
    ],
    "council": "dal",
-   "checked": "2026-12-29"
+   "checked": "2026-12-29",
+   "oppsNote": "Not broken out yet. The street and flood projects that Dallas pays for with bonds are under its 2024 Bond Program."
   },
   {
    "id": "fw-tip",
@@ -2008,7 +2030,8 @@
      "url": "https://www.spartnerships.com/arkansas-voters-pass-385m-bond-for-sewer-upgrades/"
     }
    ],
-   "checked": "2026-12-29"
+   "checked": "2026-12-29",
+   "oppsNote": "The city lists its sewer projects once they are under construction, each with its engineer and contractor. It publishes no list of the projects still to be designed."
   },
   {
    "id": "ardot-stip-2027",
@@ -2059,7 +2082,8 @@
      "url": "https://media.ark.org/ardot/2027-2030_STIP_Draft_General_Electronic.pdf"
     }
    ],
-   "checked": "2026-12-29"
+   "checked": "2026-12-29",
+   "oppsNote": "A statewide four-year list of highway jobs, published as a draft, and not broken out yet. The department advertises its consultant work on a page of its own, linked on this program's page."
   },
   {
    "id": "little-rock-streets-2027",
@@ -2208,7 +2232,8 @@
      "url": "https://www.axios.com/local/nw-arkansas/2023/05/10/northwest-arkansas-special-election-results-benton-washington"
     }
    ],
-   "checked": "2026-12-29"
+   "checked": "2026-12-29",
+   "oppsNote": "The city's project pages load empty for a reader, and the local newspaper that covers them refuses readers. Not read."
   }
  ]
 }

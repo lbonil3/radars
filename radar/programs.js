@@ -10,7 +10,7 @@
                                        a capital plan adopted, a grant or a partner agreement for a project (scripts/build-signals.js)
 
    A program: { id, client, state, place, name, kind, stage, amount, amountNote, decided, next: { date, label }, horizon, types,
-                parts: [{ label, amount, type }], facts: [{ text, url, src, date }], pages: [{ label, url }], note, feed, council, checked }
+                parts: [{ label, amount, type }], facts: [{ text, url, src, date }], pages: [{ label, url }], note, feed, council, oppsNote, checked }
      kind     bond (a bond program) | cip (a capital plan) | fund (a state fund that pays for local projects, round by round)
      stage    vote      voters decide on a day that is still ahead (next.date)
               approved  voters approved it (decided: the day). The app shows it as "work is starting" for NEW_MONTHS, then as "under way".
@@ -21,12 +21,15 @@
      draft    true for a plan that is published as a draft
      next     for a vote: the election. For any other program: a dated step that is still ahead (an application deadline).
      council  the id of the client's records in council-signals.json and local-awards.json (hou, hc, fw, dal, aus)
+     oppsNote for a program with no opportunities: why its single projects are not broken out (the client names none, a site refuses readers)
 
-   An opportunity: { id, program, name, limits, district, step, stepWhy, short, what, types, cost, costNote, bond: { amount, note },
+   An opportunity: { id, program, client, place, name, limits, district, step, stepWhy, short, what, types, cost, costNote, bond: { amount, note },
                      partners: [..], watch: [..], facts, pages, reading: [..], match: [..], checked }
      program  the id of the program it belongs to
+     client   only where the body that hires the designer is not the program's client (a town that a state fund pays for), with its place
      step     where its design stands, as the sources state it (STEPS below)
      cost     the client's estimate for the whole project, in dollars, or null. Never a fee.
+     bond     the money the program holds for it, where that is not the whole cost: a bond line shared with other work, a state loan
      watch    what the client itself flags about the project (complexity, floodplain, railroad), in the sheet's words
      reading  BonRadar's own reading of the facts. Shown under that name, apart from the facts.
      match    phrases (small letters) that find the project in the council's records: "altamesa", "bonds ranch road"          */
@@ -49,11 +52,11 @@
   ];
   // Where the design of one project stands. The order is the order of the list: the earliest chance first.
   var STEPS = [
-    { id: 'design', label: 'Design is ahead', top: 'Design', bottom: 'ahead', why: 'The program pays for design and land only. The design contract is the thing to go after.' },
+    { id: 'design', label: 'Design is ahead', top: 'Design', bottom: 'ahead', why: 'The source says the design is still to come, or that the money is for design. The design contract is the thing to go after.' },
     { id: 'open', label: 'Funded, designer not named', top: 'Funded', bottom: 'designer unknown', why: 'The program pays for the project, and its sources do not say who designs it. Ask the client where design stands.' },
     { id: 'partly', label: 'Partly designed', top: 'Part', bottom: 'designed', why: 'Part of the design was paid for earlier. The rest of the design and the services during construction are still to come.' },
-    { id: 'idea', label: 'Planned, no money named', top: 'Idea', bottom: 'no money yet', why: 'On the client\'s plan, with no funding named. Worth knowing early. Not a contract soon.' },
-    { id: 'designed', label: 'Already designed', top: 'Design', bottom: 'done', why: 'The source marks it as designed. What is left: services during construction, inspection and testing.' }
+    { id: 'idea', label: 'Planned, no approved money', top: 'Idea', bottom: 'no money yet', why: 'On the client\'s plan or on a bond list that voters have not decided, with no approved money. Worth knowing early. Not a contract soon.' },
+    { id: 'designed', label: 'Design taken or done', top: 'Design', bottom: 'taken', why: 'The source names a designer, or shows the design as under way or done. What is left: services during construction, inspection and testing.' }
   ];
   var STEP = {}; STEPS.forEach(function (x, i) { STEP[x.id] = x; x.n = i; });
   // The road from money to construction, and how far each step of STEPS has come on it: done | now (the next thing to happen) | ask (the sources do not say) | todo
@@ -149,16 +152,17 @@
       var types = (x.types || []).filter(function (t) { return TYPES[t]; }), main = types.filter(function (t) { return CIVIL.indexOf(t) >= 0; })[0] || types[0] || 'other';
       var st = STEP[x.step] || STEP.open, age = x.checked ? dayNum(today) - dayNum(x.checked) : null;
       var o = {
-        id: 'o:' + x.id, x: x, v: v, client: p.client || '', state: p.state || '', place: p.place || '', texas: p.state === 'TX',
+        id: 'o:' + x.id, x: x, v: v, client: x.client || p.client || '', state: p.state || '', place: x.place || p.place || '', texas: p.state === 'TX',
         step: st.id, stepLabel: st.label, types: types, main: main,
         title: x.name + (x.limits ? ', ' + x.limits : ''), cost: x.cost > 0 ? x.cost : 0, costShort: x.cost > 0 ? money(x.cost) : '',
         stale: age !== null && age > STALE_DAYS, checked: x.checked || '',
-        text: [x.name, x.limits, x.short, x.what, p.client, p.name, p.place, p.state, STATES[p.state], st.label, x.district ? 'district ' + x.district : ''].concat(x.partners || [], x.watch || [], (x.facts || []).map(function (f) { return f.text; }), types.map(function (t) { return TYPES[t]; })).filter(Boolean).join(' ').toLowerCase()
+        text: [x.name, x.limits, x.short, x.what, x.client, x.place, p.client, p.name, p.place, p.state, STATES[p.state], st.label, x.district ? 'district ' + x.district : ''].concat(x.partners || [], x.watch || [], (x.facts || []).map(function (f) { return f.text; }), types.map(function (t) { return TYPES[t]; })).filter(Boolean).join(' ').toLowerCase()
       };
       if (v) v.opps.push(o);
       return o;
     });
-    opps.sort(function (a, b) { return STEP[a.step].n - STEP[b.step].n || b.cost - a.cost || (a.title < b.title ? -1 : 1); });
+    // the earliest chance first; inside a step Texas first, then the largest, then by client so that one client's projects stay together
+    opps.sort(function (a, b) { return STEP[a.step].n - STEP[b.step].n || (a.texas === b.texas ? 0 : a.texas ? -1 : 1) || b.cost - a.cost || (a.client < b.client ? -1 : a.client > b.client ? 1 : 0) || (a.title < b.title ? -1 : 1); });
     list.forEach(function (v) { v.opps.sort(function (a, b) { return STEP[a.step].n - STEP[b.step].n || b.cost - a.cost; }); });
     var oppById = {}; opps.forEach(function (o) { oppById[o.id] = o; });
 
@@ -355,6 +359,7 @@
       if (!(Array.isArray(x.types) && x.types.length && x.types.every(function (t) { return TYPES[t] && t !== 'other'; }))) bad(w, 'types must name the kinds of work: ' + Object.keys(TYPES).filter(function (t) { return t !== 'other'; }).join(', '));
       if (x.cost !== null && !(typeof x.cost === 'number' && x.cost > 0)) bad(w, 'cost is dollars as a number, or null when the source states none');
       if (x.bond && !(typeof x.bond.amount === 'number' && x.bond.amount > 0 && x.bond.note)) bad(w, 'bond needs an amount in dollars and a note saying where the figure is from');
+      if (x.client !== undefined && !(typeof x.client === 'string' && x.client.trim())) bad(w, 'client, when given, is the name of the body that hires the designer');
       if (x.partners && !texts(x.partners)) bad(w, 'partners is a list of names');
       if (x.watch && !texts(x.watch)) bad(w, 'watch is a list of sentences');
       if (x.reading && !texts(x.reading)) bad(w, 'reading is a list of sentences');

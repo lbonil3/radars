@@ -103,13 +103,15 @@
   function oppsHead(model, list, all, o) {
     var n = {}; all.forEach(function (x) { x.types.forEach(function (t) { n[t] = (n[t] || 0) + 1; }); });
     var counts = Object.keys(n).map(function (t) { return { type: t, label: RP.TYPES[t], n: n[t] }; }).sort(function (a, b) { return b.n - a.n; });
-    var hosts = {}; model.opps.forEach(function (x) { if (x.v) hosts[x.v.p.client] = 1; });
+    var hosts = {}, withOpps = 0; model.opps.forEach(function (x) { if (x.v) hosts[x.v.p.client] = 1; });
+    var none = model.list.filter(function (v) { return !v.opps.length; }); withOpps = model.list.length - none.length;
     return '<p class="lead"><b>' + plural(list.length, 'opportunity', 'opportunities') + '</b>: single projects inside a bond program or a capital plan, each with a page of its own. The earliest chance comes first: the projects whose design has not been bought yet.</p>' +
       steps(model, list) + stateChips(o.states || [], o.state) + typeChips(counts, o.type) +
-      '<details class="cover"><summary><b>A first example:</b> ' + esc(Object.keys(hosts).join(', ')) + ', read by hand on ' + esc(RP.fmtWhen(model.oppsChecked)) + '.</summary>' +
-      '<p>Each project was read on the client\'s own pages: its bond book, the project sheet of each road and the public meeting notices. Every fact links to the page it came from. Costs are the client\'s estimates for the whole project, never a fee.</p>' +
+      '<details class="cover"><summary><b>' + plural(model.opps.length, 'project') + ' from ' + withOpps + ' of the ' + plural(model.list.length, 'program') + '</b>, read by hand, last on ' + esc(RP.fmtWhen(model.oppsChecked)) + '.</summary>' +
+      '<p>Each project was read on the client\'s own pages where it has them: its bond book, its project sheets, its council papers. Where the client publishes no list, a local news report of the list was read. Every fact links to the page it came from. Costs are the client\'s estimates for the whole project, never a fee.</p>' +
+      '<p>For long lists BonRadar took the drainage and flood projects, the larger roads, and every project whose design is still ahead. The client\'s own list, linked on each page, is the whole one.</p>' +
       '<p><b>BonRadar\'s reading</b> on each page is an analysis of those facts, and is marked as one. The council records on each page are looked up when you open it.</p>' +
-      '<p>The other programs do not have their projects broken out yet.</p></details>';
+      (none.length ? '<p><b>' + plural(none.length, 'program') + ' with no project pages</b>, and why:</p><ul class="pfacts">' + none.map(function (v) { return '<li><button type="button" class="linkbtn" data-goto="' + esc(v.id) + '">' + esc(v.p.client) + '</button>, ' + esc(v.p.name) + ': ' + esc(v.p.oppsNote || 'not read yet.') + '</li>'; }).join('') + '</ul>' : '') + '</details>';
   }
   /** The road from money to construction as four dots: what is done, what comes next, what the sources do not say. */
   function oppTrack(o) {
@@ -152,8 +154,8 @@
     if (!named) return head + '<p class="hint">BonRadar does not read this client\'s council records, so it cannot say. Ask the client.</p></section>';
     var span = named.from && named.to ? ' (' + esc(RP.fmtWhen(named.from.slice(0, 7))) + ' to ' + esc(RP.fmtWhen(named.to.slice(0, 7))) + ')' : '';
     var body = named.rows.length
-      ? '<p class="hint">' + plural(named.rows.length, 'record') + ' of the ' + esc(named.court || 'council') + (named.rows.length === 1 ? ' that hires a firm and names this road' : ' that hire a firm and name this road') + span + '. Read the wording: a record can be about another stretch of the same road.</p><ul class="orows">' + named.rows.slice(0, 8).map(recordRow).join('') + '</ul>'
-      : '<p class="onone"><b>No record found.</b> None of the ' + named.n + ' ' + esc(named.court || 'council') + ' items BonRadar holds for the ' + esc(named.client) + span + ' that hire a firm names this road.</p><p class="hint">That is a sign that design has not been awarded, not proof. BonRadar keeps the first words of each item, so a road named late in a long title is missed.</p>';
+      ? '<p class="hint">' + plural(named.rows.length, 'record') + ' of the ' + esc(named.court || 'council') + (named.rows.length === 1 ? ' that hires a firm and names this project' : ' that hire a firm and name this project') + span + '. Read the wording: a record can be about another part of the same road or creek.</p><ul class="orows">' + named.rows.slice(0, 8).map(recordRow).join('') + '</ul>'
+      : '<p class="onone"><b>No record found.</b> None of the ' + named.n + ' ' + esc(named.court || 'council') + ' items BonRadar holds for the ' + esc(named.client) + span + ' that hire a firm names this project.</p><p class="hint">That is a sign that design has not been awarded, not proof. BonRadar keeps the first words of each item, so a project named late in a long title is missed.</p>';
     if (sigs && sigs.length) body += '<h4>On the agendas</h4>' + sigs.slice(0, 4).map(function (g) { return signalRow(g, model); }).join('');
     return head + body + '</section>';
   }
@@ -269,9 +271,11 @@
       '<dt>What is known</dt><dd><ul class="pfacts">' + (p.facts || []).map(factRow).join('') + '</ul></dd>' +
       (p.note ? '<dt>BonRadar\'s note</dt><dd>' + esc(p.note) + '</dd>' : '') +
       '<dt>Pages</dt><dd>' + (p.pages || []).map(function (x) { return link(x.url, x.label); }).join('<br>') + '</dd>' +
-      '<dt>Checked</dt><dd>' + esc(RP.fmtWhen(p.checked)) + ', by reading the pages above. Checked again each month.</dd></dl>';
+      '<dt>Checked</dt><dd>' + esc(RP.fmtWhen(p.checked)) + ', by reading the pages above.</dd></dl>';
     if (v.opps.length) {
       out += '<section class="psec"><h3>Opportunities inside <span>' + v.opps.length + '</span></h3><p class="hint">Single projects of this program, each with a page of its own. The earliest chance first.</p><ul class="orowl">' + v.opps.map(oppRow).join('') + '</ul></section>';
+    } else if (p.oppsNote) {
+      out += '<section class="psec"><h3>Opportunities inside <span>0</span></h3><p class="hint"><b>No single projects broken out.</b> ' + esc(p.oppsNote) + '</p></section>';
     }
     if (v.projects.length) {
       out += '<section class="psec"><h3>Projects in design <span>' + v.projects.length + '</span></h3><p class="hint">Soonest construction start first. Read weekly from the city\'s map data.</p><ul class="pjs">' + v.projects.slice(0, 6).map(projectRow).join('') + '</ul>' +

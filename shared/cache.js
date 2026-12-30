@@ -5,7 +5,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
   // One number per release. radar/index.html (data-build) and radar/app.js (BUILD) carry the same number: see "Updates" in the README.
-  var VERSION = 58;
+  var VERSION = 59;
   var SHARED = ['storage.js', 'theme.js', 'capture.js', 'cache.js', 'format.js', 'briefing.js', 'design.css', 'fit.js', 'fit-ui.js', 'sync.js', 'sync-ui.js', 'compete.js'];
   function shared(prefix) { return SHARED.map(function (f) { return prefix + f; }); }
   function name(app) {

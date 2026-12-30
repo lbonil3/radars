@@ -196,18 +196,31 @@ was opened from. The file is researched by hand like the programs, from the clie
 public meeting notice). Rules, checked by `radar/test-programs.js` (`RadarPrograms.oppProblems`):
 
 - `program` names a program in `programs.json`. Every fact carries its https link and source, and every opportunity its checked day.
-- `step` says where design stands, as the sources state it: `design` (the program pays for design and land only), `open` (funded,
-  no designer named in the sources), `partly`, `idea` (no money named) or `designed`. `stepWhy` gives the source's words. The
-  list is sorted by it, the earliest chance first.
-- `cost` is the client's estimate for the whole project, never a fee. `watch` is what the client itself flags.
+- `step` says where design stands, as the sources state it: `design` (the source says the design is still to come, or that the
+  money is for design), `open` (funded, no designer named in the sources), `partly`, `idea` (on a plan, or on a bond list that
+  voters have not decided: no approved money) or `designed` (the source names a designer, or shows the design as under way or
+  done). `stepWhy` gives the source's words. The list is sorted by it, the earliest chance first, then Texas first, then the
+  largest project. Each step shows its first 8 projects and a button for the rest; a search or a filter shows all that match.
+- `client` and `place` are the program's unless the opportunity gives its own: a state fund lends to a city or a water
+  association, and that body hires the designer (Arkansas' water bonds).
+- `cost` is the client's estimate for the whole project, never a fee. `bond` is the project's share of the program, with the
+  words it was read from. `watch` is what the client itself flags.
 - `reading` is BonRadar's own analysis. The page shows it in a box of its own, under that name, apart from the facts, and says
   it is not a statement by the client. A fact must not hold a guess word: the test refuses "likely", "may be" and "suggests".
 - `match` holds the phrases that find the project in the council's records. "Has a firm been hired for it?" on the page is not
   written by hand: it is looked up, when the page opens, in the award records behind the Intel room (`RadarIntel.named`). No
   record is a sign that design has not been awarded, not proof, and the page says so.
 
-The first program broken out this way is Fort Worth's 2026 bond (15 road projects, read 2026-12-29 from the bond book and the
-project sheets of the city's Transportation Investment Program).
+The first program broken out this way was Fort Worth's 2026 bond (15 road projects, read 2026-12-29 from the bond book and the
+project sheets of the city's Transportation Investment Program). On 2026-12-30 the other programs were read the same way: 184
+projects from 21 of the 38 programs. For a long list (Dallas' 2024 bond names hundreds of streets) the file takes the drainage
+and flood projects, the larger roads and every project whose design is still ahead; the client's own list is linked on each
+page. The app says this above the list.
+
+A program whose source names no single project carries `oppsNote` in `programs.json` instead: one or two sentences on why
+(the client publishes spending categories only, its list sits behind a map or on a site that refuses automated readers, the
+vote is not called). The test asks every program for opportunities or for that note, and the app shows the note on the
+program's page and under the count of the Opportunities view. Such a site is not read another way.
 
 **Projects in design (`program-projects.json`, `scripts/build-programs.js`)**: where a client publishes the projects inside its
 plan as data, they are read weekly. Today that is the City of Houston: the "CIP Active All" layer of Houston Public Works' map
